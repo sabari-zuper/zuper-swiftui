@@ -1,12 +1,20 @@
 import SwiftUI
 
 /// An icon matching Zuper name.
+///
+/// Native variant: SF Symbols scale with Apple's Dynamic Type curve (`@ScaledMetric`, relative to
+/// `.body`) and Ink colours become the semantic label colours.
 public struct Icon: View {
     
     public static let sfSymbolToZuperSizeRatio: CGFloat = 0.75
     public static let averageIconContentPadding: CGFloat = .xxxSmall
     
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
+    @ScaledMetric(relativeTo: .body) private var nativeScale: CGFloat = 1
+
+    /// Dynamic Type multiplier: Apple's curve in the native variant, Zuper's ratio table otherwise.
+    private var scale: CGFloat { variant == .native ? nativeScale : sizeCategory.ratio }
     
     let content: Content
     let size: Size
@@ -30,21 +38,31 @@ public struct Icon: View {
             image
                 .resizable()
                 .aspectRatio(contentMode: mode)
-                .frame(width: size.value, height: size.value * sizeCategory.ratio)
+                .frame(width: size.value, height: size.value * scale)
                 .accessibility(hidden: true)
         case .sfSymbol(let systemName, let color?, let weight):
             Image(systemName: systemName)
-                .foregroundColor(color)
-                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * sizeCategory.ratio, weight: weight))
+                .foregroundColor(variant == .native ? Self.nativeColor(color) : color)
+                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * scale, weight: weight))
         case .sfSymbol(let systemName, nil, let weight):
             Image(systemName: systemName)
             // foregroundColor(nil) prevents further overrides
-                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * sizeCategory.ratio, weight: weight))
+                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * scale, weight: weight))
         case .none:
             EmptyView()
         }
     }
     
+    /// Ink tokens as semantic label colours; any other colour is kept.
+    static func nativeColor(_ color: Color) -> Color {
+        switch color {
+        case .inkDark:      return Color(uiColor: .label)
+        case .inkNormal:    return Color(uiColor: .secondaryLabel)
+        case .inkLight:     return Color(uiColor: .tertiaryLabel)
+        default:            return color
+        }
+    }
+
     func iconContentBaselineOffset(height: CGFloat) -> CGFloat {
         baselineOffset + size.textBaselineAlignmentGuide(sizeCategory: sizeCategory, height: height)
     }
