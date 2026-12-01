@@ -78,9 +78,15 @@ public enum CardStyle {
 /// ```
 ///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
+///
+/// ## Native variant
+/// `.grouped` and `.filled` use the corner radius of an inset-grouped `List` section on the running
+/// iOS (24 pt on iOS 26, 10 pt before), so a card sits next to native lists without a seam. Cards hold
+/// content, so they never get Liquid Glass (glass is for controls and navigation).
 public struct Card<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
 
     let content: Content
     let contentLayout: CardContentLayout
@@ -96,7 +102,7 @@ public struct Card<Content: View>: View {
         .padding(contentPadding)
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
         .background(resolvedBackgroundColor)
-        .modifier(CardStyleModifier(style: style, showBorder: showBorder))
+        .modifier(CardStyleModifier(style: resolvedStyle, showBorder: showBorder, variant: variant))
         .ignoreScreenLayoutHorizontalPadding()
         // .padding(.horizontal, horizontalInset)
         .listRowSeparator(.hidden)
@@ -107,7 +113,7 @@ public struct Card<Content: View>: View {
     /// Horizontal inset based on card style.
     /// iOS 26 styles get 16pt inset, legacy styles stay edge-to-edge.
     private var horizontalInset: CGFloat {
-        switch style {
+        switch resolvedStyle {
         case .bordered, .plain:
             return 0
         case .filled, .grouped:
@@ -117,12 +123,19 @@ public struct Card<Content: View>: View {
 
     // MARK: - Private
 
+    /// Native: the deprecated `.bordered` renders as `.grouped` (its documented migration); iOS has no
+    /// bordered card.
+    private var resolvedStyle: CardStyle {
+        if variant == .native, case .bordered = style { return .grouped }
+        return style
+    }
+
     private var resolvedBackgroundColor: Color {
         if let backgroundColor {
             return backgroundColor
         }
 
-        switch style {
+        switch resolvedStyle {
         case .bordered:
             return .whiteDarker
         case .filled:
@@ -162,9 +175,20 @@ public struct Card<Content: View>: View {
 private struct CardStyleModifier: ViewModifier {
     let style: CardStyle
     let showBorder: Bool
+    var variant: ZuperVariant = .zuper
 
     /// iOS standard card corner radius
-    private let iosCornerRadius: CGFloat = 20
+    private var iosCornerRadius: CGFloat {
+        variant == .native ? Self.nativeSectionCornerRadius : 20
+    }
+
+    /// Corner radius of an inset-grouped `List` section, measured on the simulators (IOS-4997): 24 pt on
+    /// iOS 26.5, 10 pt on iOS 17.5. SwiftUI exposes no API for it.
+    /// ponytail: measured constant; re-measure when a new iOS changes list sections.
+    static var nativeSectionCornerRadius: CGFloat {
+        if #available(iOS 26, *) { return 24 }
+        return 10
+    }
 
     func body(content: Content) -> some View {
         switch style {
@@ -453,6 +477,27 @@ struct CardPreviews: PreviewProvider {
         standalone
             .screenLayout()
             .background(Color.screen)
+    }
+
+    /// Cases added in 3.1.0 (IOS-4997): each style holding rows, on a grouped background.
+    static var additions: some View {
+        VStack(spacing: .large) {
+            Card(contentLayout: .fill, style: .grouped) {
+                VStack(alignment: .leading, spacing: .small) {
+                    KeyValue("Roof type", value: "Asphalt shingle")
+                    Separator()
+                    KeyValue("Survey date", value: "Dec 4, 2026 at 10:30 AM")
+                }
+                .padding(.medium)
+            }
+            Card(contentLayout: .default(), style: .filled) {
+                Text("Filled card", size: .body)
+            }
+            Card(contentLayout: .default(), style: .plain) {
+                Text("Plain card", size: .body)
+            }
+        }
+        .padding(.medium)
     }
 }
 
