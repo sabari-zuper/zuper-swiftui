@@ -71,7 +71,12 @@ private extension GalleryTests {
     /// iPhone 17 Pro (iOS 26) is 402 pt wide, iPhone SE (iOS 17) 375 pt.
     var width: CGFloat { ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26 ? 402 : 375 }
 
-    var isRecording: Bool { ProcessInfo.processInfo.environment["SNAPSHOT_RECORD"] == "1" }
+    /// `SNAPSHOT_RECORD=1` re-records every variant; `SNAPSHOT_RECORD_NATIVE=1` only `.native`, so the
+    /// `.zuper` images (recorded on 3.0.13) keep proving the default look is unchanged.
+    func isRecording(_ variant: ZuperVariant) -> Bool {
+        let env = ProcessInfo.processInfo.environment
+        return env["SNAPSHOT_RECORD"] == "1" || (variant == .native && env["SNAPSHOT_RECORD_NATIVE"] == "1")
+    }
 
     func directory(variant: String, file: StaticString) -> String {
         let os = "iOS\(ProcessInfo.processInfo.operatingSystemVersion.majorVersion)"
@@ -82,11 +87,12 @@ private extension GalleryTests {
     }
 
     func gallery<V: View>(_ content: V, file: StaticString = #filePath, testName: String = #function, line: UInt = #line) {
-        let variant = "zuper"
+        for variant in ZuperVariant.allCases {
         for mode in Mode.allCases {
             // Text size is also set on the SwiftUI side: the image is measured before the UIKit trait
             // applies, so a trait alone gives an accessibility image clipped to the light height.
             let view = content
+                .zuperVariant(variant)
                 .dynamicTypeSize(mode == .accessibility ? .accessibility3 : .large)
                 .frame(width: width)
                 .fixedSize(horizontal: false, vertical: true)
@@ -95,15 +101,16 @@ private extension GalleryTests {
                 matching: view,
                 as: .image(layout: .sizeThatFits, traits: mode.traits),
                 named: mode.rawValue,
-                record: isRecording,
-                snapshotDirectory: directory(variant: variant, file: file),
+                record: isRecording(variant),
+                snapshotDirectory: directory(variant: "\(variant)", file: file),
                 file: file,
                 testName: String(testName.dropLast(2)),
                 line: line
             )
-            if let failure, !isRecording {
-                XCTFail(failure, file: file, line: line)
+            if let failure, !isRecording(variant) {
+                XCTFail("[\(variant) \(mode.rawValue)] \(failure)", file: file, line: line)
             }
+        }
         }
     }
 }
