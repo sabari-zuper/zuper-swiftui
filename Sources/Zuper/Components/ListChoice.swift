@@ -47,12 +47,20 @@ public enum ListChoiceIconBackgroundSize {
 
 
 /// Shows one of a selectable list of items with similar structures.
+///
+/// Native variant: an iOS `List` row. `.body` title (default size), the system disclosure indicator
+/// (`chevron.right`, footnote semibold, tertiary), Settings-style icon tiles (solid colour, white glyph),
+/// at least 44 pt tall, system press highlight and no forced haptic.
+///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     public let verticalPadding: CGFloat = .small + 1/3   // Results in ±45 height at normal text size
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
+
+    private var isNative: Bool { variant == .native }
 
     let title: String
     let description: String
@@ -76,14 +84,14 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         if isEmpty == false {
             SwiftUI.Button(
                 action: {
-                    HapticsProvider.sendHapticFeedback(.light(0.5))
+                    if !isNative { HapticsProvider.sendHapticFeedback(.light(0.5)) }
                     action()
                 },
                 label: {
                     buttonContent
                 }
             )
-            .buttonStyle(ListChoiceButtonStyle(showsPressHighlight: showsPressHighlight))
+            .buttonStyle(ListChoiceButtonStyle(showsPressHighlight: showsPressHighlight, isNative: isNative))
             .accessibilityElement(children: .ignore)
             .accessibility(label: .init(title))
             .accessibility(value: .init(value))
@@ -115,6 +123,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             }
         }
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
+        .frame(minHeight: isNative ? 44 : nil)
         .overlay(separator, alignment: .bottom)
     }
     
@@ -152,7 +161,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 
                 if isHeaderTextEmpty == false {
                     VStack(alignment: .labelTextLeading, spacing: .xxxSmall) {
-                        Text(title, size: titleSize, color: titleColor, weight: titleWeight)
+                        Text(title, size: resolvedTitleSize, color: titleColor, weight: resolvedTitleWeight)
                             .accessibility(.listChoiceTitle)
                         Text(description, size: .footnote, color: .inkNormal)
                             .accessibility(.listChoiceDescription)
@@ -164,8 +173,28 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         }
     }
 
+    /// Native: a list row title is `.body` regular; explicit sizes and weights (e.g. a `.headline`
+    /// card title) are kept.
+    private var resolvedTitleSize: TextSize {
+        if isNative, case .subheadline = titleSize { return .body }
+        return titleSize
+    }
+
+    private var resolvedTitleWeight: Font.Weight {
+        isNative && titleWeight == .medium ? .regular : titleWeight
+    }
+
     @ViewBuilder var iconView: some View {
-        if let iconBackgroundColor {
+        if isNative, let iconBackgroundColor {
+            // Settings-style tile: solid colour, white glyph.
+            Icon(content: iconContent, size: .custom(iconBackgroundSize.value / 1.5))
+                .foregroundColor(.white)
+                .frame(width: iconBackgroundSize.value, height: iconBackgroundSize.value)
+                .background(
+                    RoundedRectangle(cornerRadius: iconBackgroundSize.value * 0.25, style: .continuous)
+                        .fill(iconBackgroundColor)
+                )
+        } else if let iconBackgroundColor {
             Icon(content: iconContent, size: .custom(iconBackgroundSize.value/1.5))
                 .foregroundColor(iconBackgroundColor)
                 .frame(width: iconBackgroundSize.value, height: iconBackgroundSize.value)
@@ -184,8 +213,16 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             case .none:
                 EmptyView()
             case .disclosure(let color):
+                if isNative {
+                    // The system disclosure indicator.
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                } else {
                     icon("chevron.right", color: color)
                     .padding(.leading, -.xSmall)
+                }
             case .button(let type):
                 disclosureButton(type: type)
             case .buttonLink(let label, let style):
@@ -538,9 +575,11 @@ extension ListChoice {
     struct ListChoiceButtonStyle: SwiftUI.ButtonStyle {
 
         let showsPressHighlight: Bool
+        var isNative = false
 
-        init(showsPressHighlight: Bool = true) {
+        init(showsPressHighlight: Bool = true, isNative: Bool = false) {
             self.showsPressHighlight = showsPressHighlight
+            self.isNative = isNative
         }
 
         func makeBody(configuration: Configuration) -> some View {
@@ -552,7 +591,9 @@ extension ListChoice {
         }
 
         func backgroundColor(isPressed: Bool) -> Color {
-            isPressed && showsPressHighlight ? .inkNormal.opacity(0.06) : .clear
+            guard isPressed && showsPressHighlight else { return .clear }
+            // Native: a system grey like a selected List row (exact shade unverified).
+            return isNative ? Color(uiColor: .systemGray4) : .inkNormal.opacity(0.06)
         }
     }
 }
