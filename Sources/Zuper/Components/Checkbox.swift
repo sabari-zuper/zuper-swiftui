@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Enables users to pick multiple options from a group.
 ///
+/// Native variant: the iOS selection indicator (see `NativeSelectionControl`, decision N1).
+///
 /// Can be also used to display just the checkbox with no label or description.
 public struct Checkbox: View {
 
@@ -11,7 +13,18 @@ public struct Checkbox: View {
     let isChecked: Bool
     let action: () -> Void
 
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
+        if variant == .native {
+            NativeSelectionControl(title: title, description: description, isOn: isChecked,
+                                   isDisabled: state == .disabled, action: action)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 HapticsProvider.sendHapticFeedback(.light(0.5))
