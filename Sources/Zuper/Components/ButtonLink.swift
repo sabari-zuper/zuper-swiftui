@@ -1,7 +1,12 @@
 import SwiftUI
 
 /// Displays a single, less important action a user can take.
+///
+/// Native variant: a SwiftUI `Button` with the `.borderless` style (iOS text button): `.body` text in the
+/// app tint, system press feedback, `role: .destructive` for destructive, system status colours.
 public struct ButtonLink: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     let label: String
     let colorStyle: ColorStyle
@@ -11,6 +16,32 @@ public struct ButtonLink: View {
     let action: () -> Void
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeBody: some View {
+        SwiftUI.Button(role: colorStyle == .destructive ? .destructive : nil, action: action) {
+            HStack(spacing: .xSmall) {
+                if style != .text {
+                    Icon(content: iconContent, size: iconSize)
+                }
+                if style != .icon {
+                    SwiftUI.Text(label)
+                        .font(.body)
+                }
+            }
+            .frame(maxWidth: size.maxWidth, minHeight: size == .default ? nil : 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .tint(colorStyle.nativeTint)
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 HapticsProvider.sendHapticFeedback(.light(0.5))
@@ -98,6 +129,19 @@ public extension ButtonLink {
                 case .status(.warning):     return (.orangeNormal, .orangeLightActive)
                 case .status(.critical):    return (.redNormal, .redLightActive)
                 case .custom(let colors):   return colors
+            }
+        }
+
+        /// Native tint: `nil` keeps the app tint (primary) or lets `role: .destructive` colour it.
+        var nativeTint: SwiftUI.Color? {
+            switch self {
+                case .primary, .destructive:    return nil
+                case .neutral:                  return .primary
+                case .status(.info):            return .blue
+                case .status(.success):         return .green
+                case .status(.warning):         return .orange
+                case .status(.critical):        return .red
+                case .custom(let colors):       return SwiftUI.Color(uiColor: colors.normal)
             }
         }
 

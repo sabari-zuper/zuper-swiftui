@@ -2,6 +2,8 @@ import Combine
 import SwiftUI
 
 /// A  companion component to ``Text`` that only shows TextLinks, detected in html formatted content.
+///
+/// Native variant: links use the view's tint colour (as iOS text views do); status colours are system colours.
 @available(iOS, deprecated: 15.0, message: "Will be replaced with a native markdown-enabled Text component")
 public struct TextLink: UIViewRepresentable {
 
@@ -34,8 +36,19 @@ public struct TextLink: UIViewRepresentable {
             content: content,
             size: bounds,
             lineLimit: context.environment.lineLimit ?? 0,
-            color: color.uiValue
+            color: linkColor(for: uiView, variant: context.environment.zuperVariant)
         )
+    }
+
+    /// Native variant: links take the view's tint, as iOS text views draw them. Explicit `.custom` and
+    /// status colours are kept.
+    private func linkColor(for view: UIView, variant: ZuperVariant) -> UIColor {
+        guard variant == .native else { return color.uiValue }
+        switch color {
+        case .primary:              return view.tintColor
+        case .secondary:            return .label
+        case .status, .custom:      return color.nativeUIValue
+        }
     }
     
     public class Coordinator {
@@ -92,6 +105,18 @@ extension TextLink {
 
         public var value: SwiftUI.Color {
             SwiftUI.Color(uiValue)
+        }
+
+        /// Status colours as system colours (native variant); custom colours unchanged.
+        var nativeUIValue: UIColor {
+            switch self {
+                case .status(.info):        return .systemBlue
+                case .status(.success):     return .systemGreen
+                case .status(.warning):     return .systemOrange
+                case .status(.critical):    return .systemRed
+                case .custom(let color):    return color
+                case .primary, .secondary:  return uiValue
+            }
         }
 
         public var uiValue: UIColor {
