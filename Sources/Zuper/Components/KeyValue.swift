@@ -1,12 +1,19 @@
 import SwiftUI
 
-/// A pair of label and value to display read-only information.
-/// Now uses native iOS 16+ LabeledContent for better performance and integration.
+/// A pair of label and value to display read-only information, built on `LabeledContent`.
+///
+/// Native variant: `.vertical` is the Contacts pattern (secondary `.subheadline` label above a primary
+/// `.body` value); `.horizontal` is the system `LabeledContent` row (iOS Settings pattern). Use
+/// ``init(_:size:layout:alignment:value:)`` when the value is a link, button or any other view.
 @available(iOS 16.0, *)
 public struct KeyValue: View {
 
+    @Environment(\.zuperVariant) private var variant
+    @Environment(\.sizeCategory) private var sizeCategory
+
     let key: String
     let value: String
+    let customValue: AnyView?
     let size: Size
     let layout: Layout
     let alignment: HorizontalAlignment
@@ -14,32 +21,63 @@ public struct KeyValue: View {
     public var body: some View {
         if isEmpty {
             EmptyView()
+        } else if let customValue {
+            // Custom values can be interactive (links, buttons), so VoiceOver keeps them reachable.
+            labeledContent(value: customValue.font(valueFont).foregroundStyle(valueStyle))
+                .accessibilityElement(children: .combine)
         } else {
-            LabeledContent {
-                valueText
-                    .accessibility(.keyValueValue)
-            } label: {
-                keyText
-                    .accessibility(.keyValueKey)
-            }
-            .labeledContentStyle(ZuperKeyValueStyle(size: size, layout: layout, alignment: alignment))
-            .accessibilityElement(children: .ignore)
-            .accessibility(label: .init(key))
-            .accessibility(value: .init(value))
-            .accessibility(addTraits: .isStaticText)
+            labeledContent(value: valueText)
+                .accessibilityElement(children: .ignore)
+                .accessibility(label: .init(key))
+                .accessibility(value: .init(value))
+                .accessibility(addTraits: .isStaticText)
         }
     }
-    
+
+    private func labeledContent(value: some View) -> some View {
+        LabeledContent {
+            value
+                .accessibility(.keyValueValue)
+        } label: {
+            keyText
+                .accessibility(.keyValueKey)
+        }
+        .labeledContentStyle(ZuperKeyValueStyle(size: size, layout: layout, alignment: alignment, variant: variant))
+    }
+
+    private var isNative: Bool { variant == .native }
+
     @ViewBuilder private var keyText: some View {
-        Text(key, size: size.valueSize, color: .inkNormal, alignment: .init(alignment))
+        if isNative {
+            Text(key, size: size.nativeKeySize(layout), color: layout == .horizontal ? .primary : .secondary,
+                 alignment: .init(alignment))
+        } else {
+            Text(key, size: size.valueSize, color: .inkNormal, alignment: .init(alignment))
+        }
     }
-    
+
     @ViewBuilder private var valueText: some View {
-        Text(value, size: size.valueSize, weight: .medium, alignment: .init(alignment))
+        if isNative {
+            Text(value, size: size.nativeValueSize, color: layout == .horizontal ? .secondary : .primary,
+                 alignment: .init(alignment))
+        } else {
+            Text(value, size: size.valueSize, weight: .medium, alignment: .init(alignment))
+        }
     }
-    
+
+    /// Font for a custom value view, matching the text value of the same variant.
+    private var valueFont: Font {
+        isNative
+            ? .system(size.nativeValueSize.textStyle)
+            : .system(size: size.valueSize.value * sizeCategory.ratio, weight: .medium)
+    }
+
+    private var valueStyle: HierarchicalShapeStyle {
+        isNative && layout == .horizontal ? .secondary : .primary
+    }
+
     private var isEmpty: Bool {
-        key.isEmpty && value.isEmpty
+        key.isEmpty && value.isEmpty && customValue == nil
     }
 }
 
@@ -49,11 +87,16 @@ struct ZuperKeyValueStyle: LabeledContentStyle {
     let size: KeyValue.Size
     let layout: KeyValue.Layout
     let alignment: HorizontalAlignment
+    var variant: ZuperVariant = .zuper
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     func makeBody(configuration: Configuration) -> some View {
+        // Native, accessibility sizes: the value goes under the label, as in iOS Settings, instead of
+        // squeezing both into one line.
+        let layout = variant == .native && dynamicTypeSize.isAccessibilitySize ? .vertical : self.layout
         switch layout {
         case .vertical:
-            VStack(alignment: alignment, spacing: .xxSmall) {
+            VStack(alignment: alignment, spacing: variant == .native ? .xxxSmall : .xxSmall) {
                 configuration.label
                 configuration.content
             }
@@ -81,6 +124,26 @@ extension KeyValue {
     ) {
         self.key = key
         self.value = value
+        self.customValue = nil
+        self.size = size
+        self.layout = layout
+        self.alignment = alignment
+    }
+
+    /// Creates Zuper KeyValue component whose value is any view (a link, a button, a lookup…).
+    ///
+    /// The value gets the same font and colour as a text value of the same variant; `SwiftUI.Text`
+    /// inside inherits them.
+    public init<Value: View>(
+        _ key: String,
+        size: Size = .normal,
+        layout: Layout = .vertical,
+        alignment: HorizontalAlignment = .leading,
+        @ViewBuilder value: () -> Value
+    ) {
+        self.key = key
+        self.value = ""
+        self.customValue = AnyView(value())
         self.size = size
         self.layout = layout
         self.alignment = alignment
@@ -114,6 +177,20 @@ extension KeyValue {
                 case .normal:   return .subheadline  // 16pt - Apple HIG secondary content
                 case .large:    return .callout     // 17pt - Apple HIG primary content
             }
+        }
+
+        /// Native label: `.subheadline` above the value (Contacts), `.body` beside it (Settings row).
+        func nativeKeySize(_ layout: Layout) -> TextSize {
+            switch (self, layout) {
+            case (.normal, .vertical):      return .subheadline
+            case (.large, .vertical):       return .body
+            case (_, .horizontal):          return .body
+            }
+        }
+
+        /// Native value: `.body`, or `.title3` for `.large`.
+        var nativeValueSize: TextSize {
+            self == .normal ? .body : .title3
         }
     }
 }
@@ -170,6 +247,21 @@ struct KeyValuePreviews: PreviewProvider {
     static var snapshot: some View {
         storybook
             .padding(.medium)
+    }
+
+    /// Cases added in 3.1.0 (IOS-4997): a custom value view in each layout.
+    static var additions: some View {
+        VStack(alignment: .leading, spacing: .large) {
+            KeyValue("Website") {
+                SwiftUI.Text("zuper.co").foregroundStyle(.tint)
+            }
+            KeyValue("Assigned to", layout: .horizontal) {
+                SwiftUI.Label("Priya Raman", systemImage: "person.crop.circle")
+            }
+            KeyValue("Notes", value: longValue)
+            KeyValue("Tax exempt", value: "-")
+        }
+        .padding(.medium)
     }
 }
 

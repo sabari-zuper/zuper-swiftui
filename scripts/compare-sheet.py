@@ -41,6 +41,6 @@ img{{width:{width}px;display:block}}</style></head><body>
         png = OUT / f"{name}-{os}.png"
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         "--allow-file-access-from-files", "--force-device-scale-factor=1",
-                        f"--window-size={width * 2 + 30},{total}", f"--screenshot={png}", f"file://{page}"],
+                        f"--window-size={width * 2 + 160},{total}", f"--screenshot={png}", f"file://{page}"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(png)
