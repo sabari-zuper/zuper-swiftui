@@ -1,7 +1,10 @@
 import SwiftUI
 
 /// Indicates when there’s no data to show, like when a search has no results.
+/// Native variant (iOS 17+): `ContentUnavailableView`, with the illustration as its image.
 public struct EmptyState: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     let title: String
     let description: String
@@ -11,6 +14,25 @@ public struct EmptyState: View {
     let layout: Illustration.Layout
 
     public var body: some View {
+        if variant == .native, #available(iOS 17, *) {
+            ContentUnavailableView {
+                VStack(spacing: .medium) {
+                    Illustration(imgName, bundle: bundle, layout: layout)
+                    SwiftUI.Text(title)
+                }
+            } description: {
+                if description.isEmpty == false {
+                    SwiftUI.Text(description)
+                }
+            } actions: {
+                actions
+            }
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         VStack(spacing: .medium) {
             Illustration(imgName, bundle: bundle, layout: layout)
                 .padding(.top, .large)

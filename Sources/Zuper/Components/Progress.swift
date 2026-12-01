@@ -1,11 +1,25 @@
 import SwiftUI
 
+/// Shows how far a task has gone.
+///
+/// Native variant: SwiftUI `ProgressView(value:)` in the linear style (system track, tint fill).
 public struct Progress: View {
 
     public static let height: CGFloat = 5
     public let progress: CGFloat
 
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
+        if variant == .native {
+            ProgressView(value: max(min(1, progress), 0))
+                .progressViewStyle(.linear)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         Capsule()
             .frame(height: Self.height)
             .foregroundColor(Color.cloudNormal)

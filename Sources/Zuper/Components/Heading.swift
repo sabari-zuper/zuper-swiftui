@@ -3,9 +3,11 @@ import SwiftUI
 /// Shows the content hierarchy and improves the reading experience. Also known as Title.
 ///
 /// - Important: Component has fixed vertical size.
+/// Native variant: the system text style (Apple's Dynamic Type curve) and semantic label colour.
 public struct Heading: View {
 
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
 
     let content: String
     let style: Style
@@ -25,16 +27,21 @@ public struct Heading: View {
     }
 
     func text(sizeCategory: ContentSizeCategory) -> SwiftUI.Text {
-        let baseText = SwiftUI.Text(verbatim: content)
-            .zuperFont(
-                size: style.size,
-                weight: style.weight,
-                style: style.textStyle,
-                sizeCategory: sizeCategory
-            )
-        
+        let baseText: SwiftUI.Text
+        if variant == .native {
+            baseText = SwiftUI.Text(verbatim: content).font(.system(style.textStyle, weight: style.weight))
+        } else {
+            baseText = SwiftUI.Text(verbatim: content)
+                .zuperFont(
+                    size: style.size,
+                    weight: style.weight,
+                    style: style.textStyle,
+                    sizeCategory: sizeCategory
+                )
+        }
+
         if let textColor = color?.textColor {
-            return baseText.foregroundColor(textColor.value)
+            return baseText.foregroundColor(variant == .native ? SwiftUI.Color(uiColor: textColor.nativeUIValue) : textColor.value)
         } else {
             return baseText
         }

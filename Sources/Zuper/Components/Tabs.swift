@@ -18,9 +18,11 @@ public enum TabsDistribution {
 ///             Tab("three", style: .underlined(.blueNormal))
 ///         }
 ///     }
+/// Native variant: a segmented `Picker` built from the `Tab` labels.
 public struct Tabs<Content: View>: View {
 
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
     @Binding var selectedIndex: Int
 
     let underlineHeight: CGFloat = .xxxSmall
@@ -29,6 +31,30 @@ public struct Tabs<Content: View>: View {
     @ViewBuilder let content: Content
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    /// The hidden tabs only publish their labels; the segmented control draws them.
+    private var nativeBody: some View {
+        HStack(spacing: 0) { content }
+            .fixedSize(horizontal: false, vertical: true)
+            .hidden()
+            .overlayPreferenceValue(Tab.PreferenceKey.self) { preferences in
+                Picker("", selection: $selectedIndex) {
+                    ForEach(preferences.indices, id: \.self) { index in
+                        SwiftUI.Text(preferences[index].label).tag(index)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            }
+    }
+
+    private var zuperBody: some View {
         HStack(spacing: 0) {
             content
                 .lineLimit(lineLimit)
