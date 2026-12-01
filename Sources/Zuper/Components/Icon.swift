@@ -59,6 +59,10 @@ public struct Icon: View {
         case .inkDark:      return Color(uiColor: .label)
         case .inkNormal:    return Color(uiColor: .secondaryLabel)
         case .inkLight:     return Color(uiColor: .tertiaryLabel)
+        case .blueNormal:   return Color(uiColor: .systemBlue)
+        case .greenNormal:  return Color(uiColor: .systemGreen)
+        case .orangeNormal: return Color(uiColor: .systemOrange)
+        case .redNormal:    return Color(uiColor: .systemRed)
         default:            return color
         }
     }

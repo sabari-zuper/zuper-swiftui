@@ -16,6 +16,8 @@ public enum InputFieldStyle {
 /// - Important: Component expands horizontally unless prevented by `fixedSize` modifier.
 public struct InputField<Value>: View where Value: LosslessStringConvertible {
 
+    @Environment(\.zuperVariant) private var variant
+
     private enum Mode {
         case actionsHandler(onEditingChanged: (Bool) -> Void, onCommit: () -> Void, isSecure: Bool)
         case formatter(formatter: Formatter)
@@ -73,8 +75,8 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                         .disableAutocorrection(isAutocompleteEnabled == false)
                         .textContentType(textContent)
                         .keyboardType(keyboard)
-                        .zuperFont(size: TextSize.body.value, style: .body)
-                        .accentColor(.indicoNormal)
+                        .modifier(InputFieldFont(isNative: variant == .native))
+                        .accentColor(variant == .native ? nil : .indicoNormal)
                         .background(textFieldPlaceholder, alignment: .leading)
                         .disabled(state == .disabled)
                         .focused($inputFocus)
@@ -739,5 +741,19 @@ struct InputFieldDynamicTypePreviews: PreviewProvider {
             InputField(InputFieldPreviews.label, value: state, prefix: gridIcon, suffix: gridIcon, placeholder: InputFieldPreviews.placeholder, state: .default)
         }
         InputField("Secured", value: .constant(""), placeholder: "Input password", isSecure: true)
+    }
+}
+
+/// Native: the system `.body` style. `.zuper` keeps exactly the 3.0.13 `zuperFont` (a `.font(nil)` would
+/// reset it and change the accessibility sizes).
+private struct InputFieldFont: ViewModifier {
+    let isNative: Bool
+
+    func body(content: Content) -> some View {
+        if isNative {
+            content.font(.body)
+        } else {
+            content.zuperFont(size: TextSize.body.value, style: .body)
+        }
     }
 }

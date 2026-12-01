@@ -39,6 +39,15 @@ public enum Message: Equatable, CustomStringConvertible {
         }
     }
     
+    /// Native variant: help and normal messages are secondary text; warning / error system colours.
+    public var nativeUIColor: UIColor {
+        switch self {
+        case .normal, .help:    return .secondaryLabel
+        case .warning:          return .systemOrange
+        case .error:            return .systemRed
+        }
+    }
+
     public var uiColor: UIColor {
         switch self {
         case .normal:   return .inkNormal

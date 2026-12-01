@@ -4,6 +4,7 @@ import SwiftUI
 public struct FieldMessage: View {
 
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
 
     let message: Message?
     let spacing: CGFloat
@@ -13,11 +14,12 @@ public struct FieldMessage: View {
             // A Label should be used instead when Zuper fixes the non-matching icon to label sizing
             HStack(alignment: .firstTextBaseline, spacing: spacing) {
                 Icon(content: message.icon, size: .small)
+                    .foregroundColor(variant == .native ? Color(uiColor: message.nativeUIColor) : nil)
                     .accessibility(.fieldMessageIcon)
                     .alignmentGuide(.firstTextBaseline) { _ in
                         Icon.Size.small.value * sizeCategory.ratio * 0.82 - 2 * (sizeCategory.ratio - 1)
                     }
-                Text(message.description, color: .custom(message.uiColor))
+                Text(message.description, color: .custom(variant == .native ? message.nativeUIColor : message.uiColor))
                     .accessibility(.fieldMessage)
             }
             .transition(.opacity.animation(.easeOut(duration: 0.2)))

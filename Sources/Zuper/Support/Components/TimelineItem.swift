@@ -139,6 +139,16 @@ public enum TimelineItemType: Equatable {
         }
     }
 
+    /// Native variant: system status colours.
+    var nativeColor: Color {
+        switch self {
+        case .past, .present(.success), .present(nil):     return Zuper.Status.success.nativeColor
+        case .present(.critical):                           return Zuper.Status.critical.nativeColor
+        case .present(.warning), .present(.neutral):        return Zuper.Status.warning.nativeColor
+        case .future:                                       return Color(uiColor: .systemFill)
+        }
+    }
+
     public var color: Color {
         switch self {
             case .past:                  return Zuper.Status.success.color

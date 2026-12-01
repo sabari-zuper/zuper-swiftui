@@ -24,9 +24,15 @@ public enum AlertButtons {
 ///
 /// Use at most two actions in each Alert: one primary and one subtle.
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
+/// Native variant: a status-tinted system background (15%) with no stroke, the inset-grouped section
+/// radius, label-coloured text and a status-coloured icon. iOS has no inline alert; system alerts are
+/// `.alert` / `.confirmationDialog`.
 public struct Alert<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
+
+    private var isNative: Bool { variant == .native }
 
     let title: String
     let description: String
@@ -41,13 +47,14 @@ public struct Alert<Content: View>: View {
     public var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
             Icon(content: iconContent, size: .default)
-                .foregroundColor(status.color)
+                .foregroundColor(isNative ? status.nativeColor : status.color)
                 .accessibility(.alertIcon)
             
             VStack(alignment: .leading, spacing: .medium) {
                 if isHeaderEmpty == false {
                     VStack(alignment: .leading, spacing: .xxSmall) {
-                        Text(title, color: applyStatusColor ? .custom(status.uiColor) : .inkDark, weight: .bold)
+                        Text(title, color: applyStatusColor ? .custom(isNative ? status.nativeUIColor : status.uiColor) : .inkDark,
+                             weight: isNative ? .semibold : .bold)
                             .accessibility(.alertTitle)
                         ZText(description, color: applyStatusColor ? .custom(status.uiColor) : .inkDark, linkColor: .secondary, linkAction: descriptionLinkAction)
                             .accessibility(.alertDescription)
@@ -68,8 +75,7 @@ public struct Alert<Content: View>: View {
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
         .padding([.vertical, .trailing], .medium)
         .padding(.leading, iconContent.isEmpty ? .medium : .small)
-        .background(background)
-        .cornerRadius(BorderRadius.iOS26)
+        .modifier(AlertSurface(isNative: isNative, zuperBackground: background, nativeBackground: nativeBackground))
         .accessibilityElement(children: .contain)
     }
 
@@ -93,6 +99,10 @@ public struct Alert<Content: View>: View {
                     EmptyView()
             }
         }
+    }
+
+    private var nativeBackground: Color {
+        isSuppressed ? Color(uiColor: .secondarySystemGroupedBackground) : status.nativeColor.opacity(0.15)
     }
 
     @ViewBuilder var background: some View {
@@ -379,5 +389,24 @@ struct AlertDynamicTypePreviews: PreviewProvider {
 
     @ViewBuilder static var content: some View {
         AlertPreviews.standalone
+    }
+}
+
+/// `.zuper` keeps the exact 3.0.13 modifiers (`.background` + `.cornerRadius`), so its pixels match.
+private struct AlertSurface<ZuperBackground: View>: ViewModifier {
+    let isNative: Bool
+    let zuperBackground: ZuperBackground
+    let nativeBackground: Color
+
+    func body(content: Content) -> some View {
+        if isNative {
+            content
+                .background(nativeBackground)
+                .clipShape(RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
+        } else {
+            content
+                .background(zuperBackground)
+                .cornerRadius(BorderRadius.iOS26)
+        }
     }
 }

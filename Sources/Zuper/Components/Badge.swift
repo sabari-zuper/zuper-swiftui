@@ -4,7 +4,11 @@ import SwiftUI
 ///
 /// Badges are indicators of static information.
 /// They can be updated when a status changes, but they should not be actionable.
+/// Native variant: system colours (status tints at 15% behind the system colour, filled when inverted),
+/// no outline. Apple has no standalone badge, so the capsule layout stays.
 public struct Badge: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     public static let verticalPadding: CGFloat = 4 + 1/3 // Results in ±24 height at normal text size
     public static let textSize: TextSize = .caption
@@ -19,9 +23,10 @@ public struct Badge: View {
 
     public var body: some View {
         if isEmpty == false {
-            let labelColor = style.labelColor
-            let outlineColor = style.outlineColor
-            let background = style.background
+            let isNative = variant == .native
+            let labelColor = isNative ? style.nativeLabelColor : style.labelColor
+            let outlineColor = isNative ? .clear : style.outlineColor
+            let background = isNative ? AnyView(style.nativeBackground) : AnyView(style.background)
             
             HStack(spacing: 0) {
                 HStack(spacing: .xxSmall) {
@@ -104,6 +109,29 @@ public extension Badge {
         case neutral
         case status(_ status: Status, inverted: Bool = false)
         case custom(labelColor: UIColor, outlineColor: SwiftUI.Color, backgroundColor: SwiftUI.Color)
+
+        /// Native label colour: semantic label colours and system status colours.
+        var nativeLabelColor: UIColor {
+            switch self {
+                case .light, .neutral:                      return .label
+                case .lightInverted:                        return .systemBackground
+                case .status(let status, false):            return status.nativeUIColor
+                case .status(_, true):                      return .white
+                case .custom(let labelColor, _, _):         return labelColor
+            }
+        }
+
+        /// Native background: system fills, status tint at 15% or filled when inverted.
+        var nativeBackground: Color {
+            switch self {
+                case .light:                                return Color(uiColor: .tertiarySystemFill)
+                case .neutral:                              return Color(uiColor: .secondarySystemFill)
+                case .lightInverted:                        return Color(uiColor: .label)
+                case .status(let status, false):            return status.nativeColor.opacity(0.15)
+                case .status(let status, true):             return status.nativeColor
+                case .custom(_, _, let backgroundColor):    return backgroundColor
+            }
+        }
 
         public var outlineColor: Color {
             switch self {

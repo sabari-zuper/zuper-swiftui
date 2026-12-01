@@ -4,6 +4,7 @@ import SwiftUI
 /// Solves the touch-down, touch-up animations that would otherwise need gesture avoidance logic.
 public struct TileButtonStyle: SwiftUI.ButtonStyle {
 
+
     let style: TileBorderStyle
     let isSelected: Bool
     let status: Status?
@@ -17,14 +18,25 @@ public struct TileButtonStyle: SwiftUI.ButtonStyle {
         self.backgroundColor = backgroundColor
     }
 
+    @Environment(\.zuperVariant) private var variant
+    @Environment(\.isInsideTileGroup) private var isInsideTileGroup
+
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .background(backgroundColor(isPressed: configuration.isPressed))
-            .tileBorder(
-                style,
-                isSelected: isSelected,
-                status: status
-            )
+        if variant == .native {
+            // Native: a grouped section row; no border or shadow.
+            configuration.label
+                .background(Color(uiColor: configuration.isPressed ? .systemGray4 : .secondarySystemGroupedBackground))
+                .clipShape(RoundedRectangle(cornerRadius: isInsideTileGroup ? 0 : NativeMetrics.sectionCornerRadius,
+                                            style: .continuous))
+        } else {
+            configuration.label
+                .background(backgroundColor(isPressed: configuration.isPressed))
+                .tileBorder(
+                    style,
+                    isSelected: isSelected,
+                    status: status
+                )
+        }
     }
 
     func backgroundColor(isPressed: Bool) -> Color {
@@ -50,6 +62,9 @@ public enum TileDisclosure {
 /// Can be used standalone or wrapped inside a ``TileGroup``.
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct Tile<Content: View>: View {
+
+    @Environment(\.zuperVariant) private var variant
+
 
     @Environment(\.isInsideTileGroup) var isInsideTileGroup
     @Environment(\.isTileSeparatorVisible) var isTileSeparatorVisible
@@ -148,6 +163,13 @@ public struct Tile<Content: View>: View {
         switch disclosure {
             case .none, .buttonLink:
                 EmptyView()
+            case .icon(let icon, _) where variant == .native && icon == .chevronRight:
+                // The system disclosure indicator.
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .padding(.leading, .xSmall)
+                    .accessibility(.tileDisclosureIcon)
             case .icon(let icon, _):
                 Icon(content: icon)
                     .foregroundColor(.inkNormal)

@@ -182,13 +182,7 @@ private struct CardStyleModifier: ViewModifier {
         variant == .native ? Self.nativeSectionCornerRadius : 20
     }
 
-    /// Corner radius of an inset-grouped `List` section, measured on the simulators (IOS-4997): 24 pt on
-    /// iOS 26.5, 10 pt on iOS 17.5. SwiftUI exposes no API for it.
-    /// ponytail: measured constant; re-measure when a new iOS changes list sections.
-    static var nativeSectionCornerRadius: CGFloat {
-        if #available(iOS 26, *) { return 24 }
-        return 10
-    }
+    static var nativeSectionCornerRadius: CGFloat { NativeMetrics.sectionCornerRadius }
 
     func body(content: Content) -> some View {
         switch style {

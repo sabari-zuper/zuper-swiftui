@@ -101,7 +101,43 @@ extension Tag {
         let isSelected: Bool
         let isActive: Bool
 
+        @Environment(\.zuperVariant) private var variant
+
         public func makeBody(configuration: Configuration) -> some View {
+            if variant == .native {
+                nativeBody(configuration)
+            } else {
+                zuperBody(configuration)
+            }
+        }
+
+        /// Native: a capsule filter chip. Selected = tint fill, white label; focused = tint at 15%,
+        /// tint label; otherwise a system fill with the label colour.
+        private func nativeBody(_ configuration: Configuration) -> some View {
+            let pressed = configuration.isPressed || isActive
+            return HStack(spacing: .xSmall) {
+                configuration.label
+                    .lineLimit(1)
+                if case .removable(let removeAction) = style {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.footnote)
+                        .opacity(0.6)
+                        .onTapGesture(perform: removeAction)
+                        .accessibility(addTraits: .isButton)
+                }
+            }
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white) : isFocused ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+            .padding(.horizontal, Tag.horizontalPadding)
+            .frame(minHeight: .touchTarget)
+            .background {
+                Capsule()
+                    .fill(isSelected ? AnyShapeStyle(.tint) : isFocused ? AnyShapeStyle(.tint.opacity(0.15))
+                          : AnyShapeStyle(Color(uiColor: .tertiarySystemFill)))
+                    .opacity(pressed ? 0.7 : 1)
+            }
+        }
+
+        private func zuperBody(_ configuration: Configuration) -> some View {
             HStack(spacing: .xSmall) {
                 configuration.label
                     .foregroundColor(labelColor)

@@ -17,8 +17,10 @@ import SwiftUI
 ///     Tile("Title")
 /// }
 /// ```
+/// Native variant: an inset-grouped section (native radius, no shadow).
 public struct TileGroup<Content: View>: View {
 
+    @Environment(\.zuperVariant) private var variant
     @ViewBuilder let content: Content
 
     public var body: some View {
@@ -29,9 +31,7 @@ public struct TileGroup<Content: View>: View {
             }
             // hide any last separator automatically by clipping it
             .padding(.bottom, -Separator.Thickness.default.value)
-            .clipShape(RoundedRectangle(cornerRadius: BorderRadius.iOS26))
-            .compositingGroup()
-            .elevation(.card, shape: .roundedRectangle())
+            .modifier(GroupSurface(isNative: variant == .native))
         }
     }
 
@@ -104,5 +104,22 @@ struct TileGroupPreviews: PreviewProvider {
     static var snapshot: some View {
         standalone
             .padding(.medium)
+    }
+}
+
+/// `.zuper` keeps the exact 3.0.13 modifiers so its pixels match.
+private struct GroupSurface: ViewModifier {
+    let isNative: Bool
+
+    func body(content: Content) -> some View {
+        if isNative {
+            content
+                .clipShape(RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
+        } else {
+            content
+                .clipShape(RoundedRectangle(cornerRadius: BorderRadius.iOS26))
+                .compositingGroup()
+                .elevation(.card, shape: .roundedRectangle())
+        }
     }
 }
