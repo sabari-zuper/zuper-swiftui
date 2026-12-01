@@ -1,0 +1,30 @@
+# One component in one variant: a screenshot per screen until the end marker shows (IOS-4997).
+# Env: COMPONENT, VARIANT (zuper|native). Run with --test-output-dir for the screenshot folder.
+appId: com.zuper.designsystem.gallery
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+    arguments:
+      component: ${COMPONENT}
+      variant: ${VARIANT}
+- extendedWaitUntil:
+    visible:
+      id: gallery-${COMPONENT}
+    timeout: 10000
+- waitForAnimationToEnd
+- evalScript: ${output.page = 1}
+- takeScreenshot: ${COMPONENT}-p${output.page}
+- repeat:
+    while:
+      notVisible:
+        id: gallery-end
+    times: 12
+    commands:
+      - swipe:
+          start: 50%, 80%
+          end: 50%, 25%
+          duration: 600
+      - waitForAnimationToEnd
+      - evalScript: ${output.page = output.page + 1}
+      - takeScreenshot: ${COMPONENT}-p${output.page}

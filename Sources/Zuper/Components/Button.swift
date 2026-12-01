@@ -1,10 +1,17 @@
 import SwiftUI
 
 /// Displays a single important action a user can take.
+///
+/// Native variant (iOS 26 HIG): Liquid Glass button styles: `.glassProminent` for primary, prominent,
+/// destructive (`role: .destructive`) and status; `.glass` for secondary, neutral and subtle status.
+/// Capsule shape, system control sizes, no forced haptics. Before iOS 26: `.borderedProminent` /
+/// `.bordered`.
+///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct Button: View {
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
 
     let label: String
     let iconContent: Icon.Content
@@ -14,6 +21,40 @@ public struct Button: View {
     let action: () -> Void
 
     public var body: some View {
+        if variant == .native {
+            nativeStyled(nativeButton, prominent: style.isNativeProminent)
+                .controlSize(size == .small ? .small : .large)
+                .buttonBorderShape(.capsule)
+                .tint(style.nativeTint)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeButton: some View {
+        SwiftUI.Button(role: style.isNativeDestructive ? .destructive : nil, action: action) {
+            HStack(spacing: .xSmall) {
+                Icon(content: iconContent, size: iconSize)
+                if label.isEmpty == false {
+                    SwiftUI.Text(label)
+                        .font((size == .small ? Font.subheadline : .body).weight(.semibold))
+                }
+                Icon(content: disclosureIconContent, size: iconSize)
+            }
+            .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity)
+        }
+    }
+
+    @ViewBuilder
+    private func nativeStyled(_ button: some View, prominent: Bool) -> some View {
+        if #available(iOS 26, *) {
+            if prominent { button.buttonStyle(.glassProminent) } else { button.buttonStyle(.glass) }
+        } else {
+            if prominent { button.buttonStyle(.borderedProminent) } else { button.buttonStyle(.bordered) }
+        }
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 presentHapticFeedback()
@@ -137,6 +178,32 @@ extension Button {
         case destructive
         case prominent
         case status(_ status: Status, subtle: Bool = false)
+
+        /// Native: filled (`.glassProminent` / `.borderedProminent`) or not (`.glass` / `.bordered`).
+        var isNativeProminent: Bool {
+            switch self {
+            case .primary, .prominent, .destructive, .status(_, false):    return true
+            case .secondary, .neutral, .status(_, true):                    return false
+            }
+        }
+
+        var isNativeDestructive: Bool {
+            if case .destructive = self { return true }
+            return false
+        }
+
+        /// Native tint: `nil` keeps the app tint; status colours are system colours.
+        var nativeTint: SwiftUI.Color? {
+            switch self {
+            case .primary, .prominent, .secondary:  return nil
+            case .neutral:                          return .primary
+            case .destructive:                      return .red
+            case .status(.info, _):                 return .blue
+            case .status(.success, _):              return .green
+            case .status(.warning, _):              return .orange
+            case .status(.critical, _):             return .red
+            }
+        }
 
         public var foregroundColor: Color {
             Color(foregroundUIColor)
