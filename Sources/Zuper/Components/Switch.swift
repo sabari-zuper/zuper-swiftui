@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Offers a control to toggle a setting on or off.
+///
+/// Native variant: SwiftUI `Toggle` (label hidden) in system green, the iOS default. It is set
+/// explicitly because an app-wide tint (e.g. black) would otherwise colour the switch.
 public struct Switch: View {
     
     public static let size = CGSize(width: 50, height: 28)
@@ -17,7 +20,20 @@ public struct Switch: View {
     let hasIcon: Bool
     let isEnabled: Bool
     
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
+        if variant == .native {
+            Toggle("", isOn: $isOn)
+                .labelsHidden()
+                .tint(Color(uiColor: .systemGreen))
+                .disabled(isEnabled == false)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         capsule
             .overlay(indicator)
             .accessibility(addTraits: [.isButton])
