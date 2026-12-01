@@ -10,8 +10,13 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// Native variant: SwiftUI's `DisclosureGroup` (the iOS disclosure triangle: points right when closed,
+/// down when open; VoiceOver reads the expanded state).
+///
 /// - Note: [Orbit.kiwi documentation](https://orbit.kiwi/components/collapse/)
 public struct Collapse<Header: View, Content: View>: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     private let headerVerticalPadding: CGFloat
     private let showSeparator: Bool
@@ -20,6 +25,28 @@ public struct Collapse<Header: View, Content: View>: View {
     @ViewBuilder private let header: Header
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeBody: some View {
+        BindingSource(isExpanded, fallbackInitialValue: false) { $isExpanded in
+            DisclosureGroup(isExpanded: $isExpanded) {
+                content
+                    .padding(.vertical, .small)
+            } label: {
+                header
+                    .accessibility(.collapseHeader)
+                    .padding(.vertical, headerVerticalPadding)
+            }
+            .overlay(separator, alignment: .bottom)
+        }
+    }
+
+    private var zuperBody: some View {
         BindingSource(isExpanded, fallbackInitialValue: false) { $isExpanded in
             VStack(alignment: .leading, spacing: 0) {
                 SwiftUI.Button {
