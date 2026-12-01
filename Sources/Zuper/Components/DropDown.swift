@@ -4,6 +4,9 @@ import SwiftUI
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct DropDown: View {
 
+    @Environment(\.zuperVariant) private var variant
+
+
     @Binding private var messageHeight: CGFloat
     
     let label: String
@@ -38,7 +41,9 @@ public struct DropDown: View {
             .buttonStyle(
                 InputStyle(
                     prefix: prefix,
-                    suffix: suffix,
+                    // Native: the iOS menu-picker glyph instead of a plain chevron.
+                    suffix: variant == .native && suffix == .chevronDown
+                        ? .sfSymbol("chevron.up.chevron.down", color: nil) : suffix,
                     sufixContent: sufixContent,
                     state: state,
                     message: message

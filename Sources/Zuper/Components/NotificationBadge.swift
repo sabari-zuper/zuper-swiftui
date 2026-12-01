@@ -1,7 +1,10 @@
 import SwiftUI
 
 /// Shows simple, non-interactive information in a circular badge.
+/// Native variant: the same system colours as ``Badge``, no outline.
 public struct NotificationBadge: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     public static let verticalPadding: CGFloat = 5
     public static let textSize: TextSize = .caption
@@ -11,21 +14,22 @@ public struct NotificationBadge: View {
 
     public var body: some View {
         if isEmpty == false {
+            let isNative = variant == .native
             HStack(spacing: 0) {
                 contentView
-                    .foregroundColor(Color(style.labelColor))
+                    .foregroundColor(Color(isNative ? style.nativeLabelColor : style.labelColor))
 
                 TextStrut(Self.textSize)
                     .padding(.vertical, Self.verticalPadding)
             }
             .frameWidthAtLeastHeight()
             .background(
-                style.background
+                (isNative ? AnyView(style.nativeBackground) : AnyView(style.background))
                     .clipShape(shape)
             )
             .overlay(
                 shape
-                    .strokeBorder(style.outlineColor, lineWidth: BorderWidth.thin)
+                    .strokeBorder(isNative ? .clear : style.outlineColor, lineWidth: BorderWidth.thin)
             )
             .fixedSize()
         }

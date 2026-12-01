@@ -49,9 +49,12 @@ public struct Toast: View {
 }
 
 /// Variant of Zuper `Toast` component with no gesture handling or queue management.
+/// Native variant: Liquid Glass on iOS 26 (as before); earlier iOS a `.regularMaterial` HUD with the
+/// label colour instead of the inverted dark capsule.
 public struct ToastContent: View {
 
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.zuperVariant) private var variant
 
     let description: String
     let iconContent: Icon.Content
@@ -77,6 +80,8 @@ public struct ToastContent: View {
     @ViewBuilder var background: some View {
         if #available(iOS 26.0, *) {
             Color.clear
+        } else if variant == .native {
+            Rectangle().fill(.regularMaterial).clipShape(shape)
         } else {
             backgroundColor
                 .clipShape(shape)
@@ -88,6 +93,7 @@ public struct ToastContent: View {
         if #available(iOS 26.0, *) {
             return .primary
         }
+        if variant == .native { return .primary }
         return colorScheme == .light ? .whiteNormal : .inkDark
     }
 

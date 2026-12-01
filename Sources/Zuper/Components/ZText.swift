@@ -5,9 +5,12 @@ import SwiftUI
 /// Can contain html formatted text that will be rendered as interactive ``TextLink`` layer.
 ///
 /// - Important: Component has fixed vertical size.
+/// Native variant: plain text uses the system text style (Apple's Dynamic Type curve); HTML text keeps
+/// its `UIFontMetrics` scaling. Colours become the semantic label colours, links the tint (``TextLink``).
 public struct ZText: View {
     
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
     
     let content: String
     let size: Size
@@ -66,17 +69,21 @@ public struct ZText: View {
                 SwiftUI.Text(attributedText)
             }
         } else {
-            return textContent {
+            let plain = textContent {
                 plainTextContent {
                     SwiftUI.Text(verbatim: content)
                 }
             }
-            .zuperFont(
-                size: size.value,
-                weight: weight,
-                style: size.textStyle,
-                sizeCategory: sizeCategory
-            )
+            if variant == .native, let font = size.nativeFont(weight: weight) {
+                return plain.font(font)
+            }
+            return plain
+                .zuperFont(
+                    size: size.value,
+                    weight: weight,
+                    style: size.textStyle,
+                    sizeCategory: sizeCategory
+                )
         }
     }
 
@@ -111,7 +118,7 @@ public struct ZText: View {
     }
 
     var foregroundColor: UIColor? {
-        color?.uiValue
+        variant == .native ? color?.nativeUIValue : color?.uiValue
     }
 
     var attributedText: NSAttributedString {

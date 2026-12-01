@@ -1,9 +1,14 @@
 import SwiftUI
 
 /// Prompts users to take or complete an action.
+/// Native variant: iOS 26 shows the existing Liquid Glass alone (clear background, no extra shadow);
+/// earlier iOS uses the system grouped background. For a real system alert prefer `.alert` /
+/// `.confirmationDialog`.
 public struct Dialog: View {
 
     public static let shadowColor = Color.inkNormal
+
+    @Environment(\.zuperVariant) private var variant
 
    // let illustration: Illustration.Image
     let title: String
@@ -34,10 +39,7 @@ public struct Dialog: View {
         }
         .frame(maxWidth: Layout.readableMaxWidth / 2)
         .padding(.medium)
-        .background(Color.whiteDarker)
-        .clipShape(shape)
-        .cardGlassEffect()
-        .elevation(.modal, shape: .roundedRectangle(borderRadius: .large))
+        .modifier(DialogSurface(isNative: variant == .native, shape: shape))
         .padding(.xLarge)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.inkDark.opacity(0.45).edgesIgnoringSafeArea(.all))
@@ -232,5 +234,31 @@ struct DialogDynamicTypePreviews: PreviewProvider {
 
     @ViewBuilder static var content: some View {
         DialogPreviews.normal
+    }
+}
+
+/// `.zuper` keeps the exact 3.0.13 modifiers so its pixels match.
+private struct DialogSurface<S: InsettableShape>: ViewModifier {
+    let isNative: Bool
+    let shape: S
+
+    func body(content: Content) -> some View {
+        if isNative {
+            if #available(iOS 26, *) {
+                content
+                    .clipShape(shape)
+                    .cardGlassEffect()
+            } else {
+                content
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
+                    .clipShape(shape)
+            }
+        } else {
+            content
+                .background(Color.whiteDarker)
+                .clipShape(shape)
+                .cardGlassEffect()
+                .elevation(.modal, shape: .roundedRectangle(borderRadius: .large))
+        }
     }
 }
