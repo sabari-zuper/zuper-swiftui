@@ -34,13 +34,14 @@ let package = Package(
             name: "ZuperStorybook",
             dependencies: ["Zuper"]
         ),
-//        .testTarget(
-//            name: "SnapshotTests",
-//            dependencies: [
-//                "Zuper",
-//                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
-//                .product(name: "Equatable", package: "equatable")
-//            ]
-//        ),
+        // Every component's preview states in each variant (IOS-4997). See Tests/SnapshotTests/README.md.
+        .testTarget(
+            name: "SnapshotTests",
+            dependencies: [
+                "Zuper",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing")
+            ],
+            exclude: ["README.md", "__Snapshots__"]
+        ),
     ]
 )
