@@ -20,3 +20,4 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F13 | Docs | Remove or update the outdated pre-4.0.0 docs (SAFE_MIGRATION_STRATEGY.md and others). | — | Docs |
 | F14 | App | Native custom fields V2 (view-only) on every detail screen (ExecPlan EXEC-037, flag `ios_custom_fields_v2`). | 4.0.0 | Goal 2 |
 | F15 | Design system | `.zuper` Icon images do not grow with Dynamic Type (only the frame height scales, leaving empty space; 462 image calls). Fixed in `.native`; fixing `.zuper` changes existing screens at large text sizes. | Design decision | Review 5/33 |
+| F16 | App | Screens moving to `.native` should use `Separator()` instead of SwiftUI `Divider()` (166 calls in the app): on iOS 26+ `Divider()` is darker and thinner than the List separator. Migrate per screen when it goes native; optional lint. | Per screen | Review 6/33 |

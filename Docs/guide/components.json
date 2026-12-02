@@ -115,7 +115,7 @@
    "Don't give it a colour or thickness in native screens unless the design needs it: the default is the system line."
   ],
   "a11y": "Hidden from VoiceOver.",
-  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}\n\n// Labelled separator between alternatives\nSeparator(\"or\")",
   "snapshot": "Separator"
  },
  {
