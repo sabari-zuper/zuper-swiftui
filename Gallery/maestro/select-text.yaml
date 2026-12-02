@@ -1,0 +1,12 @@
+# Review 3/33: long-press a .textSelection Zuper Text. Launch first: xcrun simctl launch <sim> com.zuper.designsystem.gallery -audit Select -side zuper
+appId: com.zuper.designsystem.gallery
+---
+- extendedWaitUntil:
+    visible: "Zuper native 222"
+    timeout: 10000
+- longPressOn: "Zuper native 222"
+- waitForAnimationToEnd
+- takeScreenshot: menu-222
+- tapOn:
+    text: "Copy"
+    optional: true

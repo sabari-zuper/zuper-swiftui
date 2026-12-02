@@ -25,6 +25,7 @@ struct AuditPage: View {
             case ("Empty", _): ZuperEmpty()
             case ("Alert", "apple"): AppleAlert()
             case ("Alert", _): ZuperAlert()
+            case ("Select", _): SelectProbe()
             default: SwiftUI.Text("Unknown audit page")
             }
         }
@@ -348,5 +349,23 @@ private struct ZuperAlert: View {
         Dialog(title: "Allow notifications?", description: "Get alerts for new jobs.",
                buttons: .primaryAndSecondary(Zuper.Button.Content("Allow"), "Not Now"))
             .zuperVariant(.native)
+    }
+}
+
+// MARK: - Text selection (review 3/33)
+
+/// Long-press targets: Apple Text, Zuper Text (.native) and Zuper Text (.zuper) with `.textSelection(.enabled)`,
+/// and today's `ZText(isSelectable:)`.
+private struct SelectProbe: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 40) {
+            SwiftUI.Text("Apple value 111").font(.body).textSelection(.enabled)
+            Zuper.Text("Zuper native 222", size: .body).textSelection(.enabled).zuperVariant(.native)
+            Zuper.Text("Zuper default 333", size: .body).textSelection(.enabled)
+            ZText("ZText value 444", size: .body, isSelectable: true)
+        }
+        .padding(24)
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
