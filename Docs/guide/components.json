@@ -76,18 +76,18 @@
   "name": "Icon",
   "group": "Foundations",
   "summary": "SF Symbols and images sized to sit with text.",
-  "apple": "Image(systemName:) with a font, or Label.",
-  "native": "Scales with Apple's Dynamic Type curve (@ScaledMetric relative to .body), so icons stay in proportion with native text. Ink and status tokens become semantic / system colours.",
+  "apple": "Image(systemName:) with .font(textStyle) next to Text of the same style (or a Label).",
+  "native": "SF Symbols take the font of the size's text style (.compact caption, .default subheadline, .comfortable callout, .prominent title 3, .text / .heading / .label their own style): the same size and baseline as Image(systemName:).font(style) at every Dynamic Type size on iOS 27 / 26 / 17. .custom / .fontSize and custom images scale on that style's curve, width and height together. Ink and status tokens become semantic / system colours.",
   "use": [
    "Any SF Symbol next to text, in rows, buttons and badges."
   ],
   "apple_direct": "Inside a SwiftUI Label in a List, the system sizes the symbol; Icon is not needed.",
   "do": [
-   "Use SF Symbols for their meaning (HIG) and consistently across screens.",
-   "Hide decorative icons from VoiceOver."
+   "Pick the size by the text beside it: .default with .subheadline Text, .compact with .caption, .text(size) to match any Text.",
+   "Give custom images a size so they grow with Dynamic Type."
   ],
   "dont": [
-   "Don't use Image.zuperImage assets where an SF Symbol exists."
+   "Don't use .custom(points) for icons beside text: it doesn't follow the text style."
   ],
   "a11y": "Decorative by default; give meaningful icons a label.",
   "code": "Icon(sfSymbol: \"mappin.and.ellipse\", color: nil)",

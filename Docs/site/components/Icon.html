@@ -88,14 +88,14 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Foundations</span>
 <h1>Icon</h1><p class="lede">SF Symbols and images sized to sit with text.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>Image(systemName:) with a font, or Label.</dd>
-<dt>Native variant</dt><dd>Scales with Apple&#x27;s Dynamic Type curve (@ScaledMetric relative to .body), so icons stay in proportion with native text. Ink and status tokens become semantic / system colours.</dd>
+<dt>Apple equivalent</dt><dd>Image(systemName:) with .font(textStyle) next to Text of the same style (or a Label).</dd>
+<dt>Native variant</dt><dd>SF Symbols take the font of the size&#x27;s text style (.compact caption, .default subheadline, .comfortable callout, .prominent title 3, .text / .heading / .label their own style): the same size and baseline as Image(systemName:).font(style) at every Dynamic Type size on iOS 27 / 26 / 17. .custom / .fontSize and custom images scale on that style&#x27;s curve, width and height together. Ink and status tokens become semantic / system colours.</dd>
 <dt>Accessibility</dt><dd>Decorative by default; give meaningful icons a label.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Any SF Symbol next to text, in rows, buttons and badges.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a SwiftUI Label in a List, the system sizes the symbol; Icon is not needed.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use SF Symbols for their meaning (HIG) and consistently across screens.</li><li>Hide decorative icons from VoiceOver.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use Image.zuperImage assets where an SF Symbol exists.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pick the size by the text beside it: .default with .subheadline Text, .compact with .caption, .text(size) to match any Text.</li><li>Give custom images a size so they grow with Dynamic Type.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use .custom(points) for icons beside text: it doesn&#x27;t follow the text style.</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>Icon(sfSymbol: &quot;mappin.and.ellipse&quot;, color: nil)
 
@@ -106,4 +106,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>IconPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Icon.light.png" alt="Icon Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Icon.dark.png" alt="Icon Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Icon.accessibility.png" alt="Icon Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Icon.light.png" alt="Icon Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
-</main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/Icons-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Icons-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Icons-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Icons-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>
