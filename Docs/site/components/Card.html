@@ -86,20 +86,32 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Layout</span>
-<h1>Card</h1><p class="lede">Groups related content on a surface.</p>
+<h1>Card</h1><p class="lede">A grouped section: optional header, rows or content in a rounded box, optional footer.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>An inset-grouped List section (or GroupBox outside lists).</dd>
-<dt>Native variant</dt><dd>A native Card is an inset-grouped List section: the section corner radius (24 pt on iOS 26 / 27, 10 pt on iOS 17), no glass (content). It also acts as the Form section footer: messages from InputField / DropDown rows inside it show below the card in .footnote, like a Form footer. The deprecated .bordered renders as .grouped.</dd>
+<dt>Apple equivalent</dt><dd>A Section in List(.insetGrouped) / Form, with its header and footer.</dd>
+<dt>Native variant</dt><dd>Apple&#x27;s section, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (all gaps within 0.4 pt): section corner radius (24 pt on 26/27, 10 pt on 17), the system card colour, header .headline in secondary grey, as written, on iOS 26/27 (uppercase footnote on 17), footer footnote, both inset like the rows. The header sits inside the space between sections, as Apple&#x27;s does. .default content is inset like a row (20 / 16 / 20 pt, vertical 15 / 13 pt). White surface tokens become the system card colour. The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.</dd>
 <dt>Accessibility</dt><dd>Groups its children (.contain) for VoiceOver.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>A group of rows or details inside a ScrollView screen (e.g. a detail screen).</li><li>Use style .grouped on a systemGroupedBackground screen.</li></ul>
+<h2>When to use it</h2><ul><li>A group of rows (ListChoice, KeyValue, InputField, DropDown) with an optional title and note: one Card per group.</li><li>A paragraph or custom content in a grouped box: contentLayout .default().</li></ul>
 <h3>When to use the Apple control directly</h3><p>When the whole screen is a List / Form, use Section instead of Card.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put rows (ListChoice, KeyValue, InputField, DropDown) straight inside, separated by Separator, like List rows.</li><li>Space cards NativeMetrics.sectionSpacing (35 pt) apart, NativeMetrics.sectionMargin from the screen edge.</li><li>Pad custom rows with .zuperRowPadding() so they match system rows.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).</li><li>Rows go straight inside with contentLayout .fill (the header init&#x27;s default), separated by Separator().padding(.leading, NativeMetrics.rowInset).</li><li>Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write your own Text above or below a card for its title or note: use header: / footer:.</li><li>Don&#x27;t uppercase titles yourself: native does it only where iOS does (17).</li><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Card(contentLayout: .fill, style: .grouped) {
-    KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt shingle&quot;)
+<pre><code>ScrollView {
+    VStack(spacing: NativeMetrics.sectionSpacing) {
+        Card(header: &quot;Site Survey&quot;, footer: &quot;Measured on arrival.&quot;) {
+            KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt&quot;, layout: .horizontal).zuperRowPadding()
+            Separator().padding(.leading, NativeMetrics.rowInset)
+            KeyValue(&quot;Pitch&quot;, value: &quot;32°&quot;, layout: .horizontal).zuperRowPadding()
+        }
+        Card(header: &quot;Notes&quot;, contentLayout: .default()) {
+            Text(notes, size: .body)
+        }
+    }
+    .padding(.horizontal, NativeMetrics.sectionMargin)
 }
+.background(Color(uiColor: .systemGroupedBackground))
+.zuperVariant(.native)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -110,4 +122,4 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.light.png" alt="Card Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.dark.png" alt="Card Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.accessibility.png" alt="Card Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Card.light.png" alt="Card Zuper (default) · light" loading="lazy">Zuper (default) · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card_additions.light.png" loading="lazy">Native · new in 4.0.0</div></div>
 <h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
-from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/Sections-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

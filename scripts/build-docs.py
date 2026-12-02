@@ -18,7 +18,7 @@ MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")
 GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
-AUDIT = {"ListChoice": "List", "KeyValue": "List", "Separator": "List", "Switch": "List", "Card": "List", "InputField": "Form",
+AUDIT = {"ListChoice": "List", "KeyValue": "List", "Separator": "List", "Switch": "List", "Card": "Sections", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Controls", "ButtonLink": "Controls",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons"}
@@ -264,6 +264,9 @@ simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS
 <tr><td>Space between sections</td><td colspan="3">35 pt</td><td><code>sectionSpacing</code></td></tr>
 <tr><td>Row separator</td><td>1 px</td><td>1 pt</td><td>1 pt</td><td><code>separatorThickness</code> (colour <code>.separator</code>)</td></tr>
 <tr><td>Section corner radius</td><td>10 pt</td><td>24 pt</td><td>24 pt</td><td><code>sectionCornerRadius</code></td></tr>
+<tr><td>Section header</td><td>footnote, uppercase</td><td colspan="2">.headline, as written</td><td>Card(header:)</td></tr>
+<tr><td>Header → card / card → footer</td><td>6 / 8 pt</td><td>10 / 10 pt</td><td>10 / 8 pt</td><td><code>sectionHeaderSpacing</code>, <code>sectionFooterSpacing</code></td></tr>
+<tr><td>Free content inset (vertical)</td><td>13 pt</td><td colspan="2">15 pt</td><td><code>freeContentVerticalInset</code></td></tr>
 <tr><td>DisclosureGroup child indent</td><td colspan="3">20 pt</td><td><code>disclosureIndent</code></td></tr>
 <tr><td>Alert width / radius</td><td>270 pt / 14 pt</td><td>320 pt / ~35 pt</td><td>320 pt / ~38 pt</td><td>Dialog</td></tr></table>
 <h3>Building a screen</h3>
@@ -373,7 +376,7 @@ GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">4.0.0: the nat
 <li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
 pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>.</li>
-<li>Additive inits: <code>KeyValue(_:layout:value:)</code> with a view value and the new preview cases.</li></ul>
+<li>Additive inits: <code>Card(header:footer:…)</code> (Apple section header and footer); <code>KeyValue(_:layout:value:)</code> with a view value.</li></ul>
 <h2>Breaking changes</h2>
 <p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0).</p>
 <table><tr><th>Removed</th><th>Use instead</th></tr>

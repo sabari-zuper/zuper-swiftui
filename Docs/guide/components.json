@@ -143,24 +143,26 @@
  {
   "name": "Card",
   "group": "Layout",
-  "summary": "Groups related content on a surface.",
-  "apple": "An inset-grouped List section (or GroupBox outside lists).",
-  "native": "A native Card is an inset-grouped List section: the section corner radius (24 pt on iOS 26 / 27, 10 pt on iOS 17), no glass (content). It also acts as the Form section footer: messages from InputField / DropDown rows inside it show below the card in .footnote, like a Form footer. The deprecated .bordered renders as .grouped.",
+  "summary": "A grouped section: optional header, rows or content in a rounded box, optional footer.",
+  "apple": "A Section in List(.insetGrouped) / Form, with its header and footer.",
+  "native": "Apple's section, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (all gaps within 0.4 pt): section corner radius (24 pt on 26/27, 10 pt on 17), the system card colour, header .headline in secondary grey, as written, on iOS 26/27 (uppercase footnote on 17), footer footnote, both inset like the rows. The header sits inside the space between sections, as Apple's does. .default content is inset like a row (20 / 16 / 20 pt, vertical 15 / 13 pt). White surface tokens become the system card colour. The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.",
   "use": [
-   "A group of rows or details inside a ScrollView screen (e.g. a detail screen).",
-   "Use style .grouped on a systemGroupedBackground screen."
+   "A group of rows (ListChoice, KeyValue, InputField, DropDown) with an optional title and note: one Card per group.",
+   "A paragraph or custom content in a grouped box: contentLayout .default()."
   ],
   "apple_direct": "When the whole screen is a List / Form, use Section instead of Card.",
   "do": [
-   "Put rows (ListChoice, KeyValue, InputField, DropDown) straight inside, separated by Separator, like List rows.",
-   "Space cards NativeMetrics.sectionSpacing (35 pt) apart, NativeMetrics.sectionMargin from the screen edge.",
-   "Pad custom rows with .zuperRowPadding() so they match system rows."
+   "Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).",
+   "Rows go straight inside with contentLayout .fill (the header init's default), separated by Separator().padding(.leading, NativeMetrics.rowInset).",
+   "Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background."
   ],
   "dont": [
+   "Don't write your own Text above or below a card for its title or note: use header: / footer:.",
+   "Don't uppercase titles yourself: native does it only where iOS does (17).",
    "Don't apply glassEffect to a card (HIG: glass is for controls and navigation)."
   ],
   "a11y": "Groups its children (.contain) for VoiceOver.",
-  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Roof type\", value: \"Asphalt shingle\")\n}",
+  "code": "ScrollView {\n    VStack(spacing: NativeMetrics.sectionSpacing) {\n        Card(header: \"Site Survey\", footer: \"Measured on arrival.\") {\n            KeyValue(\"Roof type\", value: \"Asphalt\", layout: .horizontal).zuperRowPadding()\n            Separator().padding(.leading, NativeMetrics.rowInset)\n            KeyValue(\"Pitch\", value: \"32°\", layout: .horizontal).zuperRowPadding()\n        }\n        Card(header: \"Notes\", contentLayout: .default()) {\n            Text(notes, size: .body)\n        }\n    }\n    .padding(.horizontal, NativeMetrics.sectionMargin)\n}\n.background(Color(uiColor: .systemGroupedBackground))\n.zuperVariant(.native)",
   "snapshot": "Card",
   "extra": "Card_additions"
  },

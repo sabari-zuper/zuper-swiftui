@@ -26,6 +26,8 @@ struct AuditPage: View {
             case ("Alert", "apple"): AppleAlert()
             case ("Alert", _): ZuperAlert()
             case ("Select", _): SelectProbe()
+            case ("Sections", "apple"): AppleSections()
+            case ("Sections", _): ZuperSections()
             case ("Icons", "apple"): AppleIcons()
             case ("Icons", _): ZuperIcons()
             default: SwiftUI.Text("Unknown audit page")
@@ -416,5 +418,45 @@ private struct ZuperIcons: View {
         .padding(24).padding(.top, 40)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .zuperVariant(.native)
+    }
+}
+
+// MARK: - Sections (review 8/33): header, rows, footer, free content
+
+private let sectionText = "Roof inspected on site. Two shingles need replacing before the next storm season."
+
+private struct AppleSections: View {
+    var body: some View {
+        List {
+            Section {
+                LabeledContent("Roof type", value: "Asphalt")
+                LabeledContent("Pitch", value: "32°")
+            } header: {
+                SwiftUI.Text("Site Survey")
+            } footer: {
+                SwiftUI.Text("Measured by the technician on arrival.")
+            }
+            Section("Notes") {
+                SwiftUI.Text(sectionText)
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+}
+
+/// The Zuper equivalent today: a Text above the card as the header, rows in Card(.fill), a footnote
+/// below as the footer, and free text in Card(.default).
+private struct ZuperSections: View {
+    var body: some View {
+        ZuperScreen {
+            Card(header: "Site Survey", footer: "Measured by the technician on arrival.") {
+                KeyValue("Roof type", value: "Asphalt", layout: .horizontal).zuperRowPadding()
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                KeyValue("Pitch", value: "32°", layout: .horizontal).zuperRowPadding()
+            }
+            Card(header: "Notes", contentLayout: .default()) {
+                Zuper.Text(sectionText, size: .body)
+            }
+        }
     }
 }

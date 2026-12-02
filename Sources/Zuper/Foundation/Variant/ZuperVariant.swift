@@ -78,6 +78,30 @@ public enum NativeMetrics {
         return .hairline
     }
 
+    /// Section header and footer placement, measured against `List(.insetGrouped)` sections on 27.2 / 26.5 /
+    /// 17.5 (review 8/33). The header sits inside the space between sections (``sectionHeaderOverlap``), as
+    /// Apple's does, so cards keep ``sectionSpacing`` without extra room for the header.
+    public static var sectionHeaderSpacing: CGFloat {
+        if #available(iOS 26, *) { return 10 }
+        return 6
+    }
+    public static var sectionHeaderOverlap: CGFloat {
+        if #available(iOS 26, *) { return 19 }
+        return 6
+    }
+    public static var sectionFooterSpacing: CGFloat {
+        if #available(iOS 27, *) { return 8 }
+        if #available(iOS 26, *) { return 10 }
+        return 8
+    }
+
+    /// Vertical inset of free content (a paragraph) in a section, measured against a Text row in
+    /// `List(.insetGrouped)`: 15 pt on iOS 26+, 13 pt before.
+    public static var freeContentVerticalInset: CGFloat {
+        if #available(iOS 26, *) { return 15 }
+        return 13
+    }
+
     /// Indent of rows inside an expanded `DisclosureGroup`.
     public static let disclosureIndent: CGFloat = 20
 
