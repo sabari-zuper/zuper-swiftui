@@ -249,7 +249,7 @@ struct KeyValuePreviews: PreviewProvider {
             .padding(.medium)
     }
 
-    /// Cases added in 3.1.0 (IOS-4997): a custom value view in each layout.
+    /// Cases added in 4.0.0 (IOS-4997): a custom value view in each layout.
     static var additions: some View {
         VStack(alignment: .leading, spacing: .large) {
             KeyValue("Website") {

@@ -641,7 +641,7 @@ struct InputFieldPreviews: PreviewProvider {
             .padding(.medium)
     }
 
-    /// Cases added in 3.1.0 (IOS-4997): rows inside a grouped card, as native forms use them.
+    /// Cases added in 4.0.0 (IOS-4997): rows inside a grouped card, as native forms use them.
     static var additions: some View {
         VStack(alignment: .leading, spacing: .medium) {
             Card(contentLayout: .fill, style: .grouped) {

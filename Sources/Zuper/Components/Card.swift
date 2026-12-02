@@ -493,7 +493,7 @@ struct CardPreviews: PreviewProvider {
             .background(Color.screen)
     }
 
-    /// Cases added in 3.1.0 (IOS-4997): each style holding rows, on a grouped background.
+    /// Cases added in 4.0.0 (IOS-4997): each style holding rows, on a grouped background.
     static var additions: some View {
         VStack(spacing: .large) {
             Card(contentLayout: .fill, style: .grouped) {

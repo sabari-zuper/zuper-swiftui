@@ -110,7 +110,7 @@ private extension GalleryTests {
                 testName: String(testName.dropLast(2)),
                 line: line
             )
-            // A case added in 3.1.0 has no reference yet: snapshot-testing records it on first run.
+            // A case added in 4.0.0 has no reference yet: snapshot-testing records it on first run.
             if let failure, !isRecording(variant), !failure.contains("No reference was found") {
                 XCTFail("[\(variant) \(mode.rawValue)] \(failure)", file: file, line: line)
             }

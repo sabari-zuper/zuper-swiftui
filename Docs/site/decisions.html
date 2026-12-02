@@ -34,7 +34,7 @@ pre code{background:none;padding:0}
 .note{border-left:4px solid var(--accent);background:var(--code);padding:12px 16px;border-radius:8px;max-width:820px}
 table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:600}
 </style></head>
-<body><div class="wrap"><nav><div class="brand">Zuper Design System<small>iOS · native variant · 3.1.0</small></div>
+<body><div class="wrap"><nav><div class="brand">Zuper Design System<small>iOS · native variant · 4.0.0</small></div>
 <h4>Guide</h4>
 <a href="index.html">Introduction</a>
 <a href="getting-started.html">Getting started</a>
@@ -47,11 +47,11 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="testing.html">Testing</a>
 <a href="contributing.html">Adding or changing a component</a>
 <a class="on" href="decisions.html">Decisions</a>
+<a href="release-notes.html">Release notes</a>
 <h4>Foundations</h4>
 <a href="components/Text.html">Text</a>
 <a href="components/Heading.html">Heading</a>
 <a href="components/ZText.html">ZText</a>
-<a href="components/TextLink.html">TextLink</a>
 <a href="components/Icon.html">Icon</a>
 <a href="components/Separator.html">Separator</a>
 <a href="components/Illustration.html">Illustration</a>
@@ -100,6 +100,8 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <td>17 app calls; Text covers every parameter; 40 / 40 renders pixel-identical (iOS 27.2, 17.5). Warning now, removal after the app migrates.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>D2</td><td>ZText <code>isSelectable</code> is deprecated: copyable text is <code>Text</code> + <code>.textSelection(.enabled)</code>. ZText stays for text with a coloured part (required asterisk, highlighted name).</td>
 <td>App: 45 ZText calls, 30 copy, 11 required asterisk, 3 highlight, 1 plain. Verified on iOS 27.2 / 26.5 / 17.5: Zuper Text with .textSelection behaves exactly like Apple's Text; the old Copy bubble is misplaced on 17 / 26.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D3</td><td>TextLink and every link parameter are removed; the release is 4.0.0. Links are SwiftUI <code>Text</code> with Markdown / <code>AttributedString</code>.</td>
+<td>0 uses in the app; TextLink was already deprecated; removing public API is a major version. Heading and isSelectable stay deprecated (the app still uses them).</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>

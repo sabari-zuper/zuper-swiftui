@@ -246,7 +246,7 @@ struct DropDownPreviews: PreviewProvider {
             .padding(.medium)
     }
 
-    /// Cases added in 3.1.0 (IOS-4997): picker rows inside a grouped card.
+    /// Cases added in 4.0.0 (IOS-4997): picker rows inside a grouped card.
     static var additions: some View {
         Card(contentLayout: .fill, style: .grouped) {
             DropDown("Priority", value: "High", placeholder: "Select")

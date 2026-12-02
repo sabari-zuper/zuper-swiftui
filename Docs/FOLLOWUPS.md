@@ -5,8 +5,8 @@ of all 33 components is done and the list is approved. Do not create the tickets
 
 | # | Area | Task | Depends on | From |
 |---|---|---|---|---|
-| F1 | App | Migrate the 17 `Heading(...)` calls to `Text(_:size:weight:)` + `.accessibilityAddTraits(.isHeader)`; Title 2 uses `.bold` (Apple's emphasized weight). | 3.1.0 bump | Review 2/33 (D1) |
-| F2 | App | Migrate the 31 ZText calls (30 copy, 1 plain) to `Text` (+ `.textSelection(.enabled)` for copy). | 3.1.0 bump | Review 3/33 (D2) |
+| F1 | App | Migrate the 17 `Heading(...)` calls to `Text(_:size:weight:)` + `.accessibilityAddTraits(.isHeader)`; Title 2 uses `.bold` (Apple's emphasized weight). | 4.0.0 bump | Review 2/33 (D1) |
+| F2 | App | Migrate the 31 ZText calls (30 copy, 1 plain) to `Text` (+ `.textSelection(.enabled)` for copy). | 4.0.0 bump | Review 3/33 (D2) |
 | F3 | Design system | Remove the deprecated `Heading` init after F1 ships. | F1 | D1 |
 | F4 | Design system | Remove the deprecated `ZText(isSelectable:)` overload and `SelectableLabelWrapper` after F2 ships. | F2 | D2 |
 | F5 | Design + design system | Decide how a required field looks in native (Apple forms rarely mark them) and whether Zuper `Text` accepts an `AttributedString`; then move the 14 formatted ZText calls (11 required asterisk, 3 highlight) and deprecate ZText. | — | Review 3/33 |
@@ -17,5 +17,5 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F10 | Design system | Verify the ListChoice / Tile press highlight (`systemGray4`) against a system List row. | — | M2 |
 | F11 | Design system | KeyValue `keySize` unused in `.zuper` (K1); `Color.separator` is opaque Cloud Normal, not `.separator` (C1). | — | K1, C1 |
 | F12 | CI | Run the snapshot gallery (`scripts/gallery.sh`) in CI on iOS 27 / 26 / 17. | — | Testing |
-| F13 | Docs | Remove or update the outdated pre-3.1.0 docs (SAFE_MIGRATION_STRATEGY.md and others). | — | Docs |
-| F14 | App | Native custom fields V2 (view-only) on every detail screen (ExecPlan EXEC-037, flag `ios_custom_fields_v2`). | 3.1.0 | Goal 2 |
+| F13 | Docs | Remove or update the outdated pre-4.0.0 docs (SAFE_MIGRATION_STRATEGY.md and others). | — | Docs |
+| F14 | App | Native custom fields V2 (view-only) on every detail screen (ExecPlan EXEC-037, flag `ios_custom_fields_v2`). | 4.0.0 | Goal 2 |

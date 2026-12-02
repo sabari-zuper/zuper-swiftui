@@ -65,7 +65,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 
 def nav(active, depth):
     up = "../" * depth
-    out = [f'<div class="brand">Zuper Design System<small>iOS · native variant · 3.1.0</small></div>', "<h4>Guide</h4>"]
+    out = [f'<div class="brand">Zuper Design System<small>iOS · native variant · 4.0.0</small></div>', "<h4>Guide</h4>"]
     for slug, title in PAGES:
         cls = ' class="on"' if active == slug else ""
         out.append(f'<a{cls} href="{up}{slug}.html">{title}</a>')
@@ -104,7 +104,7 @@ def component_page(c):
                         ("Zuper (default) · light", f"{SNAP}/iOS26/zuper/test_{c['snapshot']}.light.png")]):
         shots.append(f'<div class="shot"><img src="{path}" alt="{esc(n)} {esc(label)}" loading="lazy">{esc(label)}</div>')
     if c.get("extra"):
-        shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/native/test_{c["extra"]}.light.png" loading="lazy">Native · new in 3.1.0</div>')
+        shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/native/test_{c["extra"]}.light.png" loading="lazy">Native · new in 4.0.0</div>')
     real = ""
     if n in AUDIT:
         pairs = "".join(f'<div class="pair"><img src="../images/audit/{AUDIT[n]}-{o}-{m}.jpg" alt="{esc(t)}" loading="lazy">{esc(t)}: Apple (left) · Zuper .native (right)</div>'
@@ -147,7 +147,7 @@ GUIDE = {}
 PAGES = [("index", "Introduction"), ("getting-started", "Getting started"), ("variants", "Variants"),
          ("typography", "Typography"), ("color", "Color"), ("layout", "Layout and metrics"),
          ("liquid-glass", "Liquid Glass"), ("accessibility", "Accessibility"), ("testing", "Testing"),
-         ("contributing", "Adding or changing a component"), ("decisions", "Decisions")]
+         ("contributing", "Adding or changing a component"), ("decisions", "Decisions"), ("release-notes", "Release notes")]
 
 cards = lambda g: "".join(f'<a class="card" href="components/{c["name"]}.html"><b>{esc(c["name"])}</b><span>{esc(c["summary"])}</span></a>'
                           for c in COMPONENTS if c["group"] == g)
@@ -176,8 +176,9 @@ a feature flag, ship, then move the next.</p>
 {''.join(f'<h3>{g}</h3><div class="grid">{cards(g)}</div>' for g in GROUPS)}"""
 
 GUIDE["getting-started"] = """<h1>Getting started</h1><p class="lede">Turn a screen native in one line.</p>
-<h2>Add the package</h2><p>The app already depends on <code>zuper-swiftui</code> (<code>from: "3.0.0"</code>); 3.1.0 adds the variant
-without changing any existing API.</p>
+<h2>Add the package</h2><p>Depend on <code>zuper-swiftui</code> <code>from: "4.0.0"</code>. 4.0.0 adds the native variant; the
+default <code>.zuper</code> look is unchanged. It is a major version because unused link APIs were removed; see
+<a href="release-notes.html">Release notes</a>.</p>
 <h2>Opt a screen in</h2><pre><code>import Zuper
 
 struct CustomFieldsView: View {
@@ -344,11 +345,32 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>17 app calls; Text covers every parameter; 40 / 40 renders pixel-identical (iOS 27.2, 17.5). Warning now, removal after the app migrates.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>D2</td><td>ZText <code>isSelectable</code> is deprecated: copyable text is <code>Text</code> + <code>.textSelection(.enabled)</code>. ZText stays for text with a coloured part (required asterisk, highlighted name).</td>
 <td>App: 45 ZText calls, 30 copy, 11 required asterisk, 3 highlight, 1 plain. Verified on iOS 27.2 / 26.5 / 17.5: Zuper Text with .textSelection behaves exactly like Apple's Text; the old Copy bubble is misplaced on 17 / 26.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D3</td><td>TextLink and every link parameter are removed; the release is 4.0.0. Links are SwiftUI <code>Text</code> with Markdown / <code>AttributedString</code>.</td>
+<td>0 uses in the app; TextLink was already deprecated; removing public API is a major version. Heading and isSelectable stay deprecated (the app still uses them).</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
 <td>Changing the token moves every Zuper separator; native uses the system colour.</td><td>Follow-up</td></tr>
 </table>"""
+
+GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">4.0.0: the native variant.</p>
+<h2>New</h2><ul>
+<li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
+pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
+<li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>.</li>
+<li>Additive inits: <code>KeyValue(_:layout:value:)</code> with a view value and the new preview cases.</li></ul>
+<h2>Breaking changes</h2>
+<p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0).</p>
+<table><tr><th>Removed</th><th>Use instead</th></tr>
+<tr><td><code>TextLink</code>, <code>TextLinkView</code></td><td><code>Text</code> with Markdown / <code>AttributedString</code> links and <code>.environment(\\.openURL, …)</code></td></tr>
+<tr><td><code>linkColor</code> / <code>linkAction</code> on ZText, BadgeList, ListItem, Label.Style.text, FieldLabel;
+<code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr></table>
+<h2>Deprecated (removed in the next major)</h2>
+<table><tr><th>Deprecated</th><th>Use instead</th></tr>
+<tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>
+<tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr></table>
+<h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.0"</code> (Xcode project and <code>ZLiteHome/Package.swift</code>).</li>
+<li>Fix the deprecation warnings: 17 Heading and 30 isSelectable (as of 2 Dec 2026).</li></ol>"""
 
 (SITE / "components").mkdir(parents=True, exist_ok=True)
 for slug, title in PAGES:
