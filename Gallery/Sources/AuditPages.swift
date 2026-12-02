@@ -26,6 +26,8 @@ struct AuditPage: View {
             case ("Alert", "apple"): AppleAlert()
             case ("Alert", _): ZuperAlert()
             case ("Select", _): SelectProbe()
+            case ("Icons", "apple"): AppleIcons()
+            case ("Icons", _): ZuperIcons()
             default: SwiftUI.Text("Unknown audit page")
             }
         }
@@ -367,5 +369,52 @@ private struct SelectProbe: View {
         .padding(24)
         .padding(.top, 60)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+// MARK: - Icons (review 5/33)
+
+private let iconRows: [(String, Font, Icon.Size, TextSize)] = [
+    ("Compact · caption", .caption, .compact, .caption), ("Default · subheadline", .subheadline, .default, .subheadline),
+    ("Comfortable · callout", .callout, .comfortable, .callout), ("Prominent · title 3", .title3, .prominent, .title3)
+]
+
+private struct AppleIcons: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ForEach(iconRows, id: \.0) { name, font, _, _ in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "star.fill").font(font)
+                    SwiftUI.Text(name).font(font)
+                }
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "photo").font(.subheadline)
+                SwiftUI.Text("Image · subheadline").font(.subheadline)
+            }
+        }
+        .padding(24).padding(.top, 40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+private struct ZuperIcons: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ForEach(iconRows, id: \.0) { name, _, size, textSize in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Icon(sfSymbol: "star.fill", size: size)
+                    Zuper.Text(name, size: textSize)
+                }
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                // A custom image (here a rendered symbol) through Icon(image:): it must grow with the text.
+                Icon(image: Image(systemName: "photo"), size: .default)
+                Zuper.Text("Image · subheadline", size: .subheadline)
+            }
+        }
+        .padding(24).padding(.top, 40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .zuperVariant(.native)
     }
 }
