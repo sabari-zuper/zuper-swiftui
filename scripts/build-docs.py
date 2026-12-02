@@ -208,6 +208,18 @@ extension View { func zuperVariant(_ variant: ZuperVariant) -> some View }</code
 <p>Each component reads <code>@Environment(\\.zuperVariant)</code> and draws its native body when it is <code>.native</code>. This is the
 same mechanism SwiftUI uses for <code>.labeledContentStyle</code> and <code>.disclosureGroupStyle</code>: set once, every
 descendant follows.</p>
+<h2>Where to apply it</h2>
+<p>It is a normal SwiftUI modifier: it applies to the view you attach it to and everything inside.</p>
+<table><tr><th>Attached to</th><th>What becomes native</th><th>Use it for</th></tr>
+<tr><td>One component: <code>Separator().zuperVariant(.native)</code></td><td>Only that component</td><td>Trying one component; a self-contained element (Dialog, EmptyState)</td></tr>
+<tr><td>A card: <code>Card { … }.zuperVariant(.native)</code></td><td>The card and its rows</td><td>One section of a screen (e.g. custom fields)</td></tr>
+<tr><td>A screen's root view</td><td>The whole screen</td><td>The normal case: one screen at a time, behind a flag</td></tr></table>
+<p>Keep neighbours in the same variant: a native separator between Zuper rows looks unfinished. Sheets and pushed screens: set it on
+their root too. Inside a native screen, <code>.zuperVariant(.zuper)</code> keeps one part in the old look (the innermost value wins).</p>
+<h2>Later: native by default</h2>
+<p>Once most screens are native, one line makes it the default (<code>@Entry var zuperVariant: ZuperVariant = .native</code>, a major
+version). Screens that still need the old look set <code>.zuperVariant(.zuper)</code>; when none do, the Zuper code paths and the
+variant are removed (follow-up F17).</p>
 <div class="note">The <code>.zuper</code> body is never touched by native work. Where a component needed different modifiers
 (Alert, Dialog, InputField, TileGroup), the Zuper path keeps the exact 3.0.13 modifiers in a small private
 <code>ViewModifier</code>, and the snapshot test proves the pixels did not move.</div>"""
