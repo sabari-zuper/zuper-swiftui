@@ -20,7 +20,7 @@ public struct EmptyState: View {
                 SwiftUI.Label {
                     SwiftUI.Text(title)
                 } icon: {
-                    Illustration(imgName, bundle: bundle, layout: layout)
+                    IllustrationImage(name: imgName, bundle: bundle, layout: layout)
                 }
             } description: {
                 if description.isEmpty == false {
@@ -36,7 +36,7 @@ public struct EmptyState: View {
 
     private var zuperBody: some View {
         VStack(spacing: .medium) {
-            Illustration(imgName, bundle: bundle, layout: layout)
+            IllustrationImage(name: imgName, bundle: bundle, layout: layout)
                 .padding(.top, .large)
         
             texts

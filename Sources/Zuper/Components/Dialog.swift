@@ -49,7 +49,7 @@ public struct Dialog: View {
 
     @ViewBuilder private var nativeIllustration: some View {
         if imgName.isEmpty == false {
-            Illustration(imgName, bundle: bundle, layout: layout)
+            IllustrationImage(name: imgName, bundle: bundle, layout: layout)
                 .frame(maxWidth: .infinity)
         }
     }
@@ -164,7 +164,7 @@ public struct Dialog: View {
 
     private var zuperBody: some View {
         VStack(alignment: alignment, spacing: .medium) {
-            Illustration(imgName, bundle: bundle, layout: layout)
+            IllustrationImage(name: imgName, bundle: bundle, layout: layout)
                 .padding(.top, .medium)
 
             VStack(alignment: alignment, spacing: .xSmall) {

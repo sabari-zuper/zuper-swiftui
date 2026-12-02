@@ -23,7 +23,7 @@ struct StorybookIllustrations {
     @ViewBuilder static func illustration(index: Int, filter: String) -> some View {
         if let illustration = illustrationImage(index: index, filter: filter) {
             VStack(spacing: .xxSmall) {
-                Illustration(illustration, bundle: .current, layout: .resizeable)
+                Image(illustration, bundle: .current).resizable().scaledToFit()
                     .frame(height: 150)
                 ZText(String(describing: illustration).titleCased, size: .small, color: .inkNormal).textSelection(.enabled)
             }

@@ -360,6 +360,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>App: 45 ZText calls, 30 copy, 11 required asterisk, 3 highlight, 1 plain. Verified on iOS 27.2 / 26.5 / 17.5: Zuper Text with .textSelection behaves exactly like Apple's Text; the old Copy bubble is misplaced on 17 / 26.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>D3</td><td>TextLink and every link parameter are removed; the release is 4.0.0. Links are SwiftUI <code>Text</code> with Markdown / <code>AttributedString</code>.</td>
 <td>0 uses in the app; TextLink was already deprecated; removing public API is a major version. Heading and isSelectable stay deprecated (the app still uses them).</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D4</td><td>Illustration is deprecated: SwiftUI <code>Image</code>. EmptyState and Dialog keep <code>imgName:</code> and draw it with Image internally.</td>
+<td>Apple has no illustration control. 4 direct calls in the app; 197 indirect (EmptyState 190, Dialog 7) unchanged. Gallery pixel-identical.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -381,9 +383,10 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>
-<tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr></table>
+<tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr>
+<tr><td><code>Illustration(_:bundle:layout:)</code></td><td><code>Image(name, bundle:).resizable().scaledToFit()</code> (+ <code>.frame(maxHeight:)</code>). EmptyState / Dialog <code>imgName:</code> unchanged.</td></tr></table>
 <h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.0"</code> (Xcode project and <code>ZLiteHome/Package.swift</code>).</li>
-<li>Fix the deprecation warnings: 17 Heading and 30 isSelectable (as of 2 Dec 2026).</li></ol>"""
+<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration (as of 2 Dec 2026).</li></ol>"""
 
 (SITE / "components").mkdir(parents=True, exist_ok=True)
 for slug, title in PAGES:

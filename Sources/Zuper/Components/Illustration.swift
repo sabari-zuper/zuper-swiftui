@@ -4,13 +4,26 @@ import SwiftUI
 /// - Important: The component expands horizontally to infinity in case of `frame` layout, unless prevented by `idealSize` modifier.
 public struct Illustration: View {
 
-    @Environment(\.idealSize) var idealSize
-
     let name: String
     let bundle: Bundle
     let layout: Layout
 
     public var body: some View {
+        IllustrationImage(name: name, bundle: bundle, layout: layout)
+    }
+}
+
+/// The drawing behind ``Illustration``, ``EmptyState`` and ``Dialog``: a SwiftUI `Image`, resizable and scaled to
+/// fit, in one of the ``Illustration/Layout``s. Internal so the package draws images without the deprecated init.
+struct IllustrationImage: View {
+
+    @Environment(\.idealSize) var idealSize
+
+    let name: String
+    let bundle: Bundle
+    let layout: Illustration.Layout
+
+    var body: some View {
         if name.isEmpty == false {
             switch layout {
                 case .frame(let maxHeight, let alignment):
@@ -25,14 +38,14 @@ public struct Illustration: View {
             }
         }
     }
-    
+
     @ViewBuilder var resizeableImage: some View {
         image
             .resizable()
             .scaledToFit()
     }
-    
-    @ViewBuilder var image: SwiftUI.Image {
+
+    var image: SwiftUI.Image {
         SwiftUI.Image(name, bundle: bundle)
     }
 }
@@ -47,6 +60,7 @@ public extension Illustration {
     ///     - bundle: The bundle to search for the image resource and localization.
     ///     - layout: Layout behavior of illustration content.
     ///     By default, a `frame` layout is used to automatically resize the illustration and center it horizontally.
+    @available(*, deprecated, message: "Use SwiftUI Image: Image(name, bundle: bundle).resizable().scaledToFit() (+ .frame(maxHeight:) for .frame layouts). EmptyState / Dialog imgName are unchanged.")
     init(
         _ name: String,
         bundle: Bundle,
@@ -95,26 +109,26 @@ struct IllustrationPreviews: PreviewProvider {
     
     static var standalone: some View {
         VStack {
-            Illustration("ic_mobileapp", bundle: .current, layout: .frame())
+            IllustrationImage(name: "ic_mobileapp", bundle: .current, layout: .frame())
         }
     }
     
     static var intrinsic: some View {
-        Illustration("ic_time", bundle: .current, layout: .intrinsic)
+        IllustrationImage(name: "ic_time", bundle: .current, layout: .intrinsic)
             .previewDisplayName("Intrinsic size")
     }
 
     static var customResource: some View {
-        Illustration("ic_time", bundle: .current, layout: .intrinsic)
+        IllustrationImage(name: "ic_time", bundle: .current, layout: .intrinsic)
             .previewDisplayName("Custom image resource")
     }
     
     static var stackSmallerWidth: some View {
         VStack(spacing: .medium) {
-            Illustration("ic_time", bundle: .current)
+            IllustrationImage(name: "ic_time", bundle: .current, layout: .frame())
                 .border(Color.cloudNormal)
             
-            Illustration("ic_time", bundle: .current)
+            IllustrationImage(name: "ic_time", bundle: .current, layout: .frame())
                 .border(Color.cloudNormal)
         }
         .frame(width: 150)
@@ -124,32 +138,32 @@ struct IllustrationPreviews: PreviewProvider {
     static var snapshot: some View {
         VStack(alignment: .leading, spacing: .medium) {
             Card(showBorder: false) {
-                Illustration("ic_time", bundle: .current)
+                IllustrationImage(name: "ic_time", bundle: .current, layout: .frame())
                     .border(Color.cloudNormal)
             }
 
             Card(showBorder: false) {
                 VStack {
                     Text("Frame - Center (default)", size: .small)
-                    Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 80))
+                    IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 80))
                         .border(Color.cloudNormal)
                 }
 
                 VStack {
                     Text("Frame - Leading", size: .small)
-                    Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 80, alignment: .leading))
+                    IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 80, alignment: .leading))
                         .border(Color.cloudNormal)
                 }
 
                 VStack {
                     Text("Frame - Trailing", size: .small)
-                    Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 80, alignment: .trailing))
+                    IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 80, alignment: .trailing))
                         .border(Color.cloudNormal)
                 }
 
                 VStack {
                     Text("Resizeable", size: .small)
-                    Illustration("ic_time", bundle: .current, layout: .resizeable)
+                    IllustrationImage(name: "ic_time", bundle: .current, layout: .resizeable)
                         .frame(height: 80)
                         .border(Color.cloudNormal)
                 }
@@ -159,26 +173,26 @@ struct IllustrationPreviews: PreviewProvider {
                 HStack {
                     VStack(alignment: .leading) {
                         Text("Leading", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 30, alignment: .leading))
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 30, alignment: .leading))
                             .border(Color.cloudNormal)
                     }
 
                     VStack(alignment: .leading) {
                         Text("Center", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 30))
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 30))
                             .border(Color.cloudNormal)
                     }
 
                     VStack(alignment: .leading) {
                         Text("Resizeable", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .resizeable)
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .resizeable)
                             .frame(height: 30)
                             .border(Color.cloudNormal)
                     }
 
                     VStack(alignment: .leading) {
                         Text("Trailing", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .frame(maxHeight: 30, alignment: .trailing))
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .frame(maxHeight: 30, alignment: .trailing))
                             .border(Color.cloudNormal)
                     }
                 }
@@ -188,14 +202,14 @@ struct IllustrationPreviews: PreviewProvider {
                 HStack(alignment: .top, spacing: .medium) {
                     VStack(alignment: .leading) {
                         Text("Width = 80", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .resizeable)
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .resizeable)
                             .frame(width: 80)
                             .border(Color.cloudNormal)
                     }
 
                     VStack(alignment: .leading) {
                         Text("Height = 80", size: .small)
-                        Illustration("ic_time", bundle: .current, layout: .resizeable)
+                        IllustrationImage(name: "ic_time", bundle: .current, layout: .resizeable)
                             .frame(height: 80)
                             .border(Color.cloudNormal)
                     }
@@ -203,7 +217,7 @@ struct IllustrationPreviews: PreviewProvider {
 
                 VStack(alignment: .leading) {
                     Text("Width = 80, Height = 80", size: .small)
-                    Illustration("ic_time", bundle: .current, layout: .resizeable)
+                    IllustrationImage(name: "ic_time", bundle: .current, layout: .resizeable)
                         .frame(width: 80, height: 80)
                         .border(Color.cloudNormal)
                 }

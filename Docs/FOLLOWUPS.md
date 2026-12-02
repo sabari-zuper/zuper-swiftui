@@ -7,7 +7,7 @@ of all 33 components is done and the list is approved. Do not create the tickets
 |---|---|---|---|---|
 | F1 | App | Migrate the 17 `Heading(...)` calls to `Text(_:size:weight:)` + `.accessibilityAddTraits(.isHeader)`; Title 2 uses `.bold` (Apple's emphasized weight). | 4.0.0 bump | Review 2/33 (D1) |
 | F2 | App | Migrate the 31 ZText calls (30 copy, 1 plain) to `Text` (+ `.textSelection(.enabled)` for copy). | 4.0.0 bump | Review 3/33 (D2) |
-| F3 | Design system | Remove the deprecated `Heading` init after F1 ships. | F1 | D1 |
+| F3 | Design system | Remove the deprecated `Heading` init after F1 ships, and the `Illustration` init after F18. | F1, F18 | D1, D4 |
 | F4 | Design system | Remove the deprecated `ZText(isSelectable:)` overload and `SelectableLabelWrapper` after F2 ships. | F2 | D2 |
 | F5 | Design + design system | Decide how a required field looks in native (Apple forms rarely mark them) and whether Zuper `Text` accepts an `AttributedString`; then move the 14 formatted ZText calls (11 required asterisk, 3 highlight) and deprecate ZText. | — | Review 3/33 |
 | F6 | QA | Confirm long-press Copy with `.textSelection(.enabled)` on a real iOS 17 device (simulator clipboard stayed empty for Apple's own Text too). | — | Review 3/33 |
@@ -22,3 +22,5 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F15 | Design system | `.zuper` Icon images do not grow with Dynamic Type (only the frame height scales, leaving empty space; 462 image calls). Fixed in `.native`; fixing `.zuper` changes existing screens at large text sizes. | Design decision | Review 5/33 |
 | F16 | App | Screens moving to `.native` should use `Separator()` instead of SwiftUI `Divider()` (166 calls in the app): on iOS 26+ `Divider()` is darker and thinner than the List separator. Migrate per screen when it goes native; optional lint. | Per screen | Review 6/33 |
 | F17 | Design system | Make `.native` the default variant (`@Entry var zuperVariant = .native`, a major version, e.g. 5.0.0) once most screens are native; screens still needing the old look set `.zuperVariant(.zuper)`. Then remove the `.zuper` code paths and the variant. | Most screens native | Review 6/33 |
+| F18 | App | Migrate the 4 direct `Illustration(...)` calls (AddProposalOptionView, CustomDocumentImportView, ForgotPassword, ResetPassword) to SwiftUI `Image`. | 4.0.0 bump | Review 7/33 (D4) |
+| F19 | Design | Native empty states and alerts without artwork, as Apple: map the 20 EmptyState images (113 `emptyPlaceholder`, 29 `errorPlaceholder`, …) to SF Symbols per screen; decide on the success illustration in 7 Dialogs. | EmptyState / Dialog review | Review 7/33 |

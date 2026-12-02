@@ -156,13 +156,13 @@ struct ScreenLayoutModifierPreviews: PreviewProvider {
     static var snapshot: some View {
         VStack(alignment: .leading, spacing: .medium) {
             Alert(AlertPreviews.title, description: AlertPreviews.description, icon: gridIcon, buttons: AlertPreviews.primaryAndSecondaryConfiguration) {
-                Illustration("ic_time", bundle: .current)
+                IllustrationImage(name: "ic_time", bundle: .current, layout: .frame())
                     .padding(.horizontal, .xxLarge)
             }
 
             Text(TextPreviews.multilineFormattedText)
 
-            Illustration("ic_time", bundle: .current)
+            IllustrationImage(name: "ic_time", bundle: .current, layout: .frame())
                 .padding(.horizontal, .xxLarge)
 
             Button("Button", icon: gridIcon)

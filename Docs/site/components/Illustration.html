@@ -86,18 +86,29 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Foundations</span>
-<h1>Illustration</h1><p class="lede">Large spot illustrations for empty and onboarding states.</p>
+<h1>Illustration</h1><p class="lede">Deprecated in 4.0.0: use SwiftUI Image. Brand artwork, resizable, scaled to fit.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>No direct counterpart (asset images).</dd>
-<dt>Native variant</dt><dd>Unchanged: illustrations are brand artwork.</dd>
+<dt>Apple equivalent</dt><dd>None: SwiftUI Image(name, bundle:).resizable().scaledToFit(). Apple&#x27;s empty states use a large SF Symbol (ContentUnavailableView); alerts have no image.</dd>
+<dt>Native variant</dt><dd>Same in both variants (artwork has no native form). The init is deprecated; EmptyState and Dialog keep imgName: and draw it with Image internally (pixel-identical).</dd>
 <dt>Accessibility</dt><dd>Decorative; hidden from VoiceOver.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>Empty states, dialogs, onboarding.</li></ul>
+<h2>When to use it</h2><ul><li>Existing code only. New code: SwiftUI Image (below). In EmptyState / Dialog keep passing imgName:.</li></ul>
 <h3>When to use the Apple control directly</h3><p>For a symbol-sized image, use an SF Symbol instead.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pair with a short title and description (EmptyState does).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use illustrations as decoration in dense screens.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Migrate .frame(maxHeight: h): Image(name, bundle: bundle).resizable().scaledToFit().frame(maxHeight: h).frame(maxWidth: .infinity).</li><li>Migrate .resizeable: Image(…).resizable().scaledToFit(); .intrinsic: Image(…).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write new Illustration calls (deprecated).</li><li>Don&#x27;t put artwork in a native alert: Apple&#x27;s alerts have no image.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Illustration(&quot;no-results&quot;, bundle: .main, layout: .frame(maxHeight: 120))
+<pre><code>// Before (deprecated)
+Illustration(&quot;forgot-password&quot;, bundle: .module, layout: .frame(maxHeight: 120))
+
+// After
+Image(&quot;forgot-password&quot;, bundle: .module)
+    .resizable()
+    .scaledToFit()
+    .frame(maxHeight: 120)
+    .frame(maxWidth: .infinity)
+
+// EmptyState / Dialog: unchanged
+EmptyState(&quot;No jobs today&quot;, description: &quot;New jobs appear here.&quot;, imgName: &quot;emptyPlaceholder&quot;, bundle: .module)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
