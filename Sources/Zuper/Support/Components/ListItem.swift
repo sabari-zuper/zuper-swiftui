@@ -12,7 +12,6 @@ public struct ListItem: View {
     let size: TextSize
     let spacing: CGFloat
     let style: ListItem.Style
-    let linkAction: TextLink.Action
 
     public var body: some View {
         Label(
@@ -40,8 +39,7 @@ public extension ListItem {
         size: TextSize = .subheadline,
         iconSize: Icon.Size? = nil,
         spacing: CGFloat = .xxSmall,
-        style: ListItem.Style = .primary,
-        linkAction: @escaping TextLink.Action = { _, _ in }
+        style: ListItem.Style = .primary
     ) {
         self.text = text
         self.iconContent = icon
@@ -49,7 +47,6 @@ public extension ListItem {
         self.iconSize = iconSize
         self.spacing = spacing
         self.style = style
-        self.linkAction = linkAction
     }
 
     /// Creates Zuper ListItem component with default appearance, using the `circleSmall` icon.
@@ -57,8 +54,7 @@ public extension ListItem {
         _ text: String = "",
         size: TextSize = .subheadline,
         spacing: CGFloat = .xSmall,
-        style: ListItem.Style = .primary,
-        linkAction: @escaping TextLink.Action = { _, _ in }
+        style: ListItem.Style = .primary
     ) {
         self.init(
             text,
@@ -66,8 +62,7 @@ public extension ListItem {
             size: size,
             iconSize: .small,
             spacing: spacing,
-            style: style,
-            linkAction: linkAction
+            style: style
         )
     }
 }

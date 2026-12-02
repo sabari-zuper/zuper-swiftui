@@ -148,8 +148,6 @@ struct StorybookDetail: View {
             case (.`switch`, _):            StorybookSwitch.basic
             case (.tag, _):                 StorybookTag.basic
             case (.text, _):                StorybookText.basic
-            case (.textLink, 0):            StorybookTextLink.basic
-            case (.textLink, 1):            StorybookTextLink.live
             case (.tile, 0):                StorybookTile.basic
             case (.tile, 1):                StorybookTile.mix
             case (.tileGroup, _):           StorybookTileGroup.basic

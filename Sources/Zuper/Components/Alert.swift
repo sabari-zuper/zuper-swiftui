@@ -40,7 +40,6 @@ public struct Alert<Content: View>: View {
     let buttons: AlertButtons
     let status: Status
     let isSuppressed: Bool
-    let descriptionLinkAction: TextLink.Action
     let applyStatusColor: Bool
     @ViewBuilder let content: Content
 
@@ -56,7 +55,7 @@ public struct Alert<Content: View>: View {
                         Text(title, color: applyStatusColor ? .custom(isNative ? status.nativeUIColor : status.uiColor) : .inkDark,
                              weight: isNative ? .semibold : .bold)
                             .accessibility(.alertTitle)
-                        ZText(description, color: applyStatusColor ? .custom(status.uiColor) : .inkDark, linkColor: .secondary, linkAction: descriptionLinkAction)
+                        ZText(description, color: applyStatusColor ? .custom(status.uiColor) : .inkDark)
                             .accessibility(.alertDescription)
                     }
                 }
@@ -174,7 +173,6 @@ public extension Alert {
         status: Status = .info,
         isSuppressed: Bool = false,
         applyStatusColor: Bool = false,
-        descriptionLinkAction: @escaping TextLink.Action = { _, _ in },
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
@@ -183,7 +181,6 @@ public extension Alert {
         self.buttons = buttons
         self.status = status
         self.isSuppressed = isSuppressed
-        self.descriptionLinkAction = descriptionLinkAction
         self.content = content()
         self.applyStatusColor = applyStatusColor
     }
@@ -196,8 +193,7 @@ public extension Alert {
         buttons: AlertButtons = .none,
         status: Status = .info,
         isSuppressed: Bool = false,
-        applyStatusColor: Bool = false,
-        descriptionLinkAction: @escaping TextLink.Action = { _, _ in }
+        applyStatusColor: Bool = false
     ) where Content == EmptyView {
         self.init(
             title,
@@ -207,7 +203,6 @@ public extension Alert {
             status: status,
             isSuppressed: isSuppressed,
             applyStatusColor: applyStatusColor,
-            descriptionLinkAction: descriptionLinkAction,
             content: { EmptyView() }
             
         )

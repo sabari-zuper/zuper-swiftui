@@ -2,11 +2,11 @@ import SwiftUI
 
 /// Renders text blocks in styles to fit the purpose.
 ///
-/// Can contain html formatted text that will be rendered as interactive ``TextLink`` layer.
+/// Can contain html formatted text (`<strong>`, `<u>`, `<ref>`).
 ///
 /// - Important: Component has fixed vertical size.
 /// Native variant: plain text uses the system text style (Apple's Dynamic Type curve); HTML text keeps
-/// its `UIFontMetrics` scaling. Colours become the semantic label colours, links the tint (``TextLink``).
+/// its `UIFontMetrics` scaling. Colours become the semantic label colours, links the tint.
 public struct ZText: View {
     
     @Environment(\.sizeCategory) var sizeCategory
@@ -19,8 +19,6 @@ public struct ZText: View {
     let lineSpacing: CGFloat?
     let alignment: TextAlignment
     let accentColor: UIColor
-    let linkColor: TextLink.Color
-    let linkAction: TextLink.Action
     private(set) var isSelectable = false
     let kerning: CGFloat
     let strikethrough: Bool
@@ -32,22 +30,6 @@ public struct ZText: View {
                 .multilineTextAlignment(alignment)
                 .fixedSize(horizontal: false, vertical: true)
                 .overlay(selectableText)
-                .accessibility(removeTraits: showTextLinks ? .isStaticText : [])
-                .accessibility(hidden: showTextLinks)
-                .overlay(textLinks)
-        }
-    }
-
-    @ViewBuilder var textLinks: some View {
-        if showTextLinks {
-            GeometryReader { geometry in
-                TextLink(content: textLinkContent, bounds: geometry.size, color: linkColor) { url, text in
-                    HapticsProvider.sendHapticFeedback(.light(0.5))
-                    linkAction(url, text)
-                }
-                .accessibility(addTraits: .isLink)
-                .accessibility(label: .init(content))
-            }
         }
     }
 
@@ -102,21 +84,6 @@ public struct ZText: View {
         }
     }
 
-    var showTextLinks: Bool {
-        content.containsHtmlFormatting && content.containsTextLinks
-    }
-
-    var textLinkContent: NSAttributedString {
-        TagAttributedStringBuilder.all.attributedStringForLinks(
-            content,
-            fontSize: attributedTextScaledSize,
-            fontWeight: weight,
-            textStyle: size.uiTextStyle,
-            lineSpacing: lineSpacing,
-            alignment: alignment
-        )
-    }
-
     var foregroundColor: UIColor? {
         variant == .native ? color?.nativeUIValue : color?.uiValue
     }
@@ -129,7 +96,8 @@ public struct ZText: View {
             textStyle: size.uiTextStyle,
             lineSpacing: lineSpacing,
             color: foregroundColor,
-            linkColor: .clear,
+            // Links are drawn, not tappable (TextLink removed in 4.0.0): Zuper's link colour, the tint in native.
+            linkColor: variant == .native ? .tintColor : .productDark,
             accentColor: accentColor
         )
     }
@@ -154,15 +122,14 @@ public extension ZText {
     /// Creates Zuper Text component that displays a string literal.
     ///
     /// - Parameters:
-    ///   - content: String to display. Supports html formatting tags `<strong>`, `<u>`, `<ref>`, `<a href>` and `<applink>`.
+    ///   - content: String to display. Supports html formatting tags `<strong>`, `<u>` and `<ref>`; `<a href>` / `<applink>`
+    ///     are drawn in the link colour but are not tappable (use `Text` with Markdown and `openURL` for links).
     ///   - size: Font size.
     ///   - color: Font color. Can be set to `nil` and specified later using `.foregroundColor()` modifier.
     ///   - weight: Base font weight (overridable by formatting).
     ///   - lineSpacing: Distance in points between the bottom of one line fragment and the top of the next.
     ///   - alignment: Horizontal multi-line alignment.
     ///   - accentColor: Color for `<ref>` formatting tag.
-    ///   - linkColor: Color for `<a href>` and `<applink>` formatting tag.
-    ///   - linkAction: Handler for any detected TextLink tap action.
     ///   - kerning: Additional spacing between characters.
     ///   - strikethrough: Determines if strikethrough should be applied.
     init(
@@ -173,10 +140,8 @@ public extension ZText {
         lineSpacing: CGFloat? = nil,
         alignment: TextAlignment = .leading,
         accentColor: UIColor? = nil,
-        linkColor: TextLink.Color = .primary,
         strikethrough: Bool = false,
-        kerning: CGFloat = 0,
-        linkAction: @escaping TextLink.Action = { _, _ in }
+        kerning: CGFloat = 0
     ) {
         self.content = content
         self.size = size
@@ -185,10 +150,8 @@ public extension ZText {
         self.lineSpacing = lineSpacing
         self.alignment = alignment
         self.accentColor = accentColor ?? color?.uiValue ?? .inkDark
-        self.linkColor = linkColor
         self.strikethrough = strikethrough
         self.kerning = kerning
-        self.linkAction = linkAction
     }
 
     /// `isSelectable` is deprecated (IOS-4997 review 3/33): it overlays a UIKit label with the deprecated
@@ -203,15 +166,12 @@ public extension ZText {
         lineSpacing: CGFloat? = nil,
         alignment: TextAlignment = .leading,
         accentColor: UIColor? = nil,
-        linkColor: TextLink.Color = .primary,
         isSelectable: Bool,
         strikethrough: Bool = false,
-        kerning: CGFloat = 0,
-        linkAction: @escaping TextLink.Action = { _, _ in }
+        kerning: CGFloat = 0
     ) {
         self.init(content, size: size, color: color, weight: weight, lineSpacing: lineSpacing, alignment: alignment,
-                  accentColor: accentColor, linkColor: linkColor, strikethrough: strikethrough, kerning: kerning,
-                  linkAction: linkAction)
+                  accentColor: accentColor, strikethrough: strikethrough, kerning: kerning)
         self.isSelectable = isSelectable
     }
 }

@@ -47,7 +47,7 @@ public struct Label: View {
             case .heading(let style, let color):
                 Text(title, size: style.textSize, color: color?.textColor, weight: style.weight)
                     .accessibilityAddTraits(.isHeader)
-            case .text(let size, let weight, let color, _, _, _):
+            case .text(let size, let weight, let color, _):
                 Text(
                     title,
                     size: size,
@@ -91,9 +91,7 @@ public extension Label {
             _ size: TextSize = .subheadline,
             weight: Font.Weight = .regular,
             color: TextColor? = .inkDark,
-            accentColor: UIColor = .inkDark,
-            linkColor: TextLink.Color = .primary,
-            linkAction: TextLink.Action = { _, _ in }
+            accentColor: UIColor = .inkDark
         )
 
         /// 34 pts - Large Title
@@ -116,28 +114,28 @@ public extension Label {
         var size: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.size
-                case .text(let size, _, _, _, _, _):    return size.value
+                case .text(let size, _, _, _):    return size.value
             }
         }
 
         var textStyle: Font.TextStyle {
             switch self {
                 case .heading(let style, _):            return style.textStyle
-                case .text(let size, _, _, _, _, _):    return size.textStyle
+                case .text(let size, _, _, _):    return size.textStyle
             }
         }
         
         var iconSize: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.iconSize
-                case .text(let size, _, _, _, _, _):    return size.iconSize
+                case .text(let size, _, _, _):    return size.iconSize
             }
         }
         
         var lineHeight: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.lineHeight
-                case .text(let size, _, _, _, _, _):    return size.lineHeight
+                case .text(let size, _, _, _):    return size.lineHeight
             }
         }
         
@@ -148,7 +146,7 @@ public extension Label {
         var color: Color? {
             switch self {
                 case .heading(_ , let color):           return color?.value
-                case .text(_, _, let color, _, _, _):   return color?.value
+                case .text(_, _, let color, _):   return color?.value
             }
         }
     }

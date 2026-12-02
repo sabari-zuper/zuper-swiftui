@@ -10,7 +10,7 @@ public enum GalleryCatalog {
         "Alert", "Badge", "BadgeList", "Button", "ButtonLink", "Card", "Checkbox", "Collapse", "Dialog",
         "DropDown", "EmptyState", "Heading", "HorizontalScroll", "Icon", "Illustration", "InputField",
         "KeyValue", "ListChoice", "NotificationBadge", "Progress", "Radio", "Separator", "Skeleton", "Switch",
-        "Tabs", "Tag", "TextLink", "Tile", "TileGroup", "Timeline", "Toast", "ZText"
+        "Tabs", "Tag", "Tile", "TileGroup", "Timeline", "Toast", "ZText"
     ]
 
     /// The `snapshot` preview of `name` (the same states the snapshot gallery records).
@@ -43,7 +43,6 @@ public enum GalleryCatalog {
         case "Switch": SwitchPreviews.snapshot
         case "Tabs": TabsPreviews.snapshot
         case "Tag": TagPreviews.snapshot
-        case "TextLink": TextLinkPreviews.snapshot
         case "Tile": TilePreviews.snapshot
         case "TileGroup": TileGroupPreviews.snapshot
         case "Timeline": TimelinePreviews.snapshot

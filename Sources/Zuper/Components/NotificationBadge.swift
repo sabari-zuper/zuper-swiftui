@@ -42,8 +42,7 @@ public struct NotificationBadge: View {
                     text,
                     size: Self.textSize,
                     color: .none,
-                    weight: .medium,
-                    linkColor: .custom(style.labelColor)
+                    weight: .medium
                 )
                 .padding(.vertical, Self.verticalPadding)
             case .icon(let icon):
