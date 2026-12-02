@@ -283,7 +283,7 @@ allowed only when SwiftUI has no API; measure it, put it in <code>NativeMetrics<
 GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a human, and constants that aren't from an API.</p>
 <table><tr><th>ID</th><th>Decision</th><th>Why</th><th>Status</th></tr>
 <tr><td>N1</td><td>Checkbox and Radio use the iOS selection indicator (<code>checkmark.circle.fill</code> / <code>circle</code>).</td>
-<td>iOS has no checkbox or radio. Radio is used standalone in the app, so the off state must stay visible. Alternative: list-row checkmark only.</td><td>For review</td></tr>
+<td>iOS has no checkbox or radio; this is the iOS selection pattern (Reminders, Photos, Mail). Radio is used standalone in the app, so the off state stays visible.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>N2</td><td>InputField / DropDown: <code>tertiarySystemFill</code>, 12 pt continuous radius, no focus ring, red / orange outline only with an error / warning message.</td>
 <td>Standalone iOS fields are filled, without a focus ring; the error keeps its message so it is never colour alone. The 12 pt radius is a design choice (unverified against a system value).</td><td>For review</td></tr>
 <tr><td>M1</td><td>Section corner radius 24 pt (iOS 26) / 10 pt (iOS 17).</td><td>Measured from Settings on the 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>

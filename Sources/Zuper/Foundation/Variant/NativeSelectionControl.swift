@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Native variant of ``Checkbox`` and ``Radio`` (IOS-4997, decision N1). iOS has no checkbox or radio
+/// Native variant of ``Checkbox`` and ``Radio`` (IOS-4997, decision N1, approved 2 Dec 2026). iOS has no checkbox or radio
 /// control; its selection indicator (Reminders, Photos, Mail) is `checkmark.circle.fill` in the tint when
 /// on and `circle` when off. The label is `.body`; a description is `.footnote` secondary.
 struct NativeSelectionControl: View {

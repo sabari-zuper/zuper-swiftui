@@ -383,7 +383,7 @@
     "group": "Controls",
     "summary": "Pick any number of options.",
     "apple": "iOS has no checkbox; the selection indicator (Reminders, Photos, Mail) is checkmark.circle.fill / circle.",
-    "native": "Decision N1: checkmark.circle.fill in the tint when on, circle (tertiary) when off; .body label, .footnote description.",
+    "native": "Decision N1 (approved): checkmark.circle.fill in the tint when on, circle (tertiary) when off; .body label, .footnote description.",
     "use": [
       "Multi-select lists and consent options."
     ],
@@ -403,7 +403,7 @@
     "group": "Controls",
     "summary": "Pick exactly one option from a group.",
     "apple": "Picker (.inline in a Form) or a list with a checkmark on the selected row.",
-    "native": "Decision N1: the same selection indicator as Checkbox (off state visible, because Radio is used standalone).",
+    "native": "Decision N1 (approved): the same selection indicator as Checkbox (off state visible, because Radio is used standalone).",
     "use": [
       "A short set of mutually exclusive options shown together."
     ],
