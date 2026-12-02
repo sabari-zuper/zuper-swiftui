@@ -12,11 +12,15 @@
   "apple_direct": "Inside a SwiftUI List/Form that already sets fonts (e.g. a Section header), plain SwiftUI.Text is fine; everywhere else use Zuper Text so the variant applies.",
   "do": [
    "Use .primary for content, .secondary for supporting text, .tertiary for placeholders.",
-   "Let text wrap; never truncate a value the user needs."
+   "Let text wrap; never truncate a value the user needs.",
+   "Always pass size: (the default is .subheadline, 15 pt; Apple's Text defaults to .body).",
+   "Style with size:, weight: and color:. Long text wraps instead of truncating (HIG: minimise truncation)."
   ],
   "dont": [
    "Don't use .custom(size) for normal UI: it keeps the Zuper scaling in .native.",
-   "Don't hard-code colours like .black or Color(hex:)."
+   "Don't hard-code colours like .black or Color(hex:).",
+   "Don't add .font(...) or .foregroundColor(...) to a Zuper Text: the component sets its own, so they are ignored.",
+   "Don't use SwiftUI.Text in app screens: it bypasses Zuper and never follows the variant."
   ],
   "a11y": "Scales with Dynamic Type up to AX5. Semantic colours keep contrast in dark mode and with Increase Contrast.",
   "code": "Text(\"Roof type\", size: .subheadline, color: .secondary)\nText(\"Asphalt shingle\", size: .body)",
