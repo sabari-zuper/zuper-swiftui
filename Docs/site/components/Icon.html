@@ -95,9 +95,23 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h2>When to use it</h2><ul><li>Any SF Symbol next to text, in rows, buttons and badges.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a SwiftUI Label in a List, the system sizes the symbol; Icon is not needed.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pick the size by the text beside it: .default with .subheadline Text, .compact with .caption, .text(size) to match any Text.</li><li>Give custom images a size so they grow with Dynamic Type.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use .custom(points) for icons beside text: it doesn&#x27;t follow the text style.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pick the size by the text beside it: .compact with .caption, .default with .subheadline (the Text default), .comfortable with .callout, .prominent with .title3, .text(size) for any other Text.</li><li>Put icon and text in an HStack(alignment: .firstTextBaseline): the symbol then sits on the text baseline, as Apple&#x27;s does.</li><li>Use color: nil to inherit the colour from outside (.foregroundColor on the parent). Ink colours become the label colours in native, status colours the system colours.</li><li>Give custom images (Icon(image:)) a size: in native they grow with Dynamic Type.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use .custom(points) for icons beside text: it doesn&#x27;t follow the text style. Use .text(size).</li><li>Don&#x27;t add .font(...) to an Icon: it sets its own font, so the modifier is ignored.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Icon(sfSymbol: &quot;mappin.and.ellipse&quot;, color: nil)
+<pre><code>// Icon beside text: same style, aligned on the baseline
+HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
+    Icon(sfSymbol: &quot;calendar&quot;, size: .default)          // .subheadline
+    Text(&quot;Dec 4, 2026&quot;, size: .subheadline)
+}
+
+// Any text size
+Icon(sfSymbol: &quot;mappin.and.ellipse&quot;, size: .text(.body))
+
+// Colour: status colour, or inherited
+Icon(sfSymbol: &quot;checkmark.circle.fill&quot;, color: .greenNormal)
+Icon(sfSymbol: &quot;info.circle&quot;, color: nil)
+
+// Custom image: grows with Dynamic Type in native
+Icon(image: Image(&quot;job-type-roof&quot;), size: .default)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

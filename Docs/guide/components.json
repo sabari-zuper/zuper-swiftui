@@ -83,14 +83,17 @@
   ],
   "apple_direct": "Inside a SwiftUI Label in a List, the system sizes the symbol; Icon is not needed.",
   "do": [
-   "Pick the size by the text beside it: .default with .subheadline Text, .compact with .caption, .text(size) to match any Text.",
-   "Give custom images a size so they grow with Dynamic Type."
+   "Pick the size by the text beside it: .compact with .caption, .default with .subheadline (the Text default), .comfortable with .callout, .prominent with .title3, .text(size) for any other Text.",
+   "Put icon and text in an HStack(alignment: .firstTextBaseline): the symbol then sits on the text baseline, as Apple's does.",
+   "Use color: nil to inherit the colour from outside (.foregroundColor on the parent). Ink colours become the label colours in native, status colours the system colours.",
+   "Give custom images (Icon(image:)) a size: in native they grow with Dynamic Type."
   ],
   "dont": [
-   "Don't use .custom(points) for icons beside text: it doesn't follow the text style."
+   "Don't use .custom(points) for icons beside text: it doesn't follow the text style. Use .text(size).",
+   "Don't add .font(...) to an Icon: it sets its own font, so the modifier is ignored."
   ],
   "a11y": "Decorative by default; give meaningful icons a label.",
-  "code": "Icon(sfSymbol: \"mappin.and.ellipse\", color: nil)",
+  "code": "// Icon beside text: same style, aligned on the baseline\nHStack(alignment: .firstTextBaseline, spacing: .xSmall) {\n    Icon(sfSymbol: \"calendar\", size: .default)          // .subheadline\n    Text(\"Dec 4, 2026\", size: .subheadline)\n}\n\n// Any text size\nIcon(sfSymbol: \"mappin.and.ellipse\", size: .text(.body))\n\n// Colour: status colour, or inherited\nIcon(sfSymbol: \"checkmark.circle.fill\", color: .greenNormal)\nIcon(sfSymbol: \"info.circle\", color: nil)\n\n// Custom image: grows with Dynamic Type in native\nIcon(image: Image(\"job-type-roof\"), size: .default)",
   "snapshot": "Icon"
  },
  {
