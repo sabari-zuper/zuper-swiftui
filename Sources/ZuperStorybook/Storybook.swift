@@ -70,7 +70,7 @@ public struct Storybook: View {
 
     @ViewBuilder var foundation: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
-            Heading("Foundation", style: .h1)
+            Text("Foundation", size: .largeTitle, weight: .bold)
                 .padding(.vertical, .small)
                 .padding(.horizontal, .medium)
             tileStack(items: Self.foundationItems)
@@ -79,7 +79,7 @@ public struct Storybook: View {
 
     @ViewBuilder var components: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
-            Heading("Components", style: .h1)
+            Text("Components", size: .largeTitle, weight: .bold)
                 .padding(.vertical, .small)
                 .padding(.horizontal, .medium)
             tileStack(items: Self.componentItems)

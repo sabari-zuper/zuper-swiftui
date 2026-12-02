@@ -340,6 +340,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <tr><td>M1</td><td>List metrics: section radius, row height, insets, margins, spacing, disclosure indent, alert size (see <a href="layout.html">Layout and metrics</a>).</td><td>Measured from Apple's List, Form and .alert on the 27.2 / 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
 <tr><td>M2</td><td>ListChoice / Tile press highlight <code>systemGray4</code>.</td><td>Close to a selected List row; exact shade unverified.</td><td>Unverified</td></tr>
 <tr><td>M3</td><td>Switch tint system green set explicitly.</td><td>The app's global black tint would colour the switch (same as IOS-4937 D2).</td><td>Done</td></tr>
+<tr><td>D1</td><td>Heading is deprecated: Text + <code>.accessibilityAddTraits(.isHeader)</code>, as SwiftUI does. Heading's body is now that Text.</td>
+<td>17 app calls; Text covers every parameter; 40 / 40 renders pixel-identical (iOS 27.2, 17.5). Warning now, removal after the app migrates.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>

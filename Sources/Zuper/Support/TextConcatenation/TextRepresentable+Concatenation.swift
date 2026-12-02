@@ -14,6 +14,7 @@ import SwiftUI
     ConcatenatedText(left) + ConcatenatedText(right)
 }
 
+@available(*, deprecated)
 struct TextConcatenationPreviews: PreviewProvider {
 
     static var previews: some View {

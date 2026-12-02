@@ -7,14 +7,15 @@
   "native": "System text styles (Apple's Dynamic Type curve, leading, tracking, hyphenation) and .label / .secondaryLabel / .tertiaryLabel. .headline is semibold when no weight is given.",
   "use": [
    "Any text in app UI: titles, labels, values, captions.",
-   "Choose the size by role (TextSize mirrors Apple's text styles), never by point size."
+   "Choose the size by role (TextSize mirrors Apple's text styles), never by point size.",
+   "Titles too: Text(title, size: .title2, weight: .bold).accessibilityAddTraits(.isHeader) (replaces Heading)."
   ],
   "apple_direct": "Inside a SwiftUI List/Form that already sets fonts (e.g. a Section header), plain SwiftUI.Text is fine; everywhere else use Zuper Text so the variant applies.",
   "do": [
    "Use .primary for content, .secondary for supporting text, .tertiary for placeholders.",
    "Let text wrap; never truncate a value the user needs.",
    "Always pass size: (the default is .subheadline, 15 pt; Apple's Text defaults to .body).",
-   "Style with size:, weight: and color:. Long text wraps instead of truncating (HIG: minimise truncation)."
+   "Style with size:, weight: and color:."
   ],
   "dont": [
    "Don't use .custom(size) for normal UI: it keeps the Zuper scaling in .native.",
@@ -23,29 +24,29 @@
    "Don't use SwiftUI.Text in app screens: it bypasses Zuper and never follows the variant."
   ],
   "a11y": "Scales with Dynamic Type up to AX5. Semantic colours keep contrast in dark mode and with Increase Contrast.",
-  "code": "Text(\"Roof type\", size: .subheadline, color: .secondary)\nText(\"Asphalt shingle\", size: .body)",
+  "code": "Text(\"Roof type\", size: .subheadline, color: .secondary)\nText(\"Asphalt shingle\", size: .body)\n\n// A section title (replaces Heading)\nText(\"Site Survey\", size: .headline, weight: .semibold)\n    .accessibilityAddTraits(.isHeader)",
   "snapshot": "Text"
  },
  {
   "name": "Heading",
   "group": "Foundations",
-  "summary": "Screen and section titles.",
-  "apple": "SwiftUI Text with .largeTitle / .title / .title2 / .title3 / .headline.",
-  "native": "System title styles and the semantic label colour.",
+  "summary": "Deprecated in 3.1.0: use Text with the header trait. Screen and section titles.",
+  "apple": "SwiftUI has no Heading: a Text in a title style with .accessibilityAddTraits(.isHeader). Apple's emphasized weights: Large Title, Title, Title 2 bold; Title 3, Headline semibold.",
+  "native": "Heading is now a Text in the style's size and weight plus the .isHeader trait (pixel-identical to 3.0.13 in both variants). Its init is deprecated; it will be removed once the app has migrated.",
   "use": [
-   "A title that names a screen or a group of content.",
-   "Adds the .isHeader accessibility trait for VoiceOver navigation."
+   "Existing code only. New code: Text(_:size:weight:) + .accessibilityAddTraits(.isHeader)."
   ],
   "apple_direct": "Navigation titles use .navigationTitle, not Heading.",
   "do": [
-   "One largeTitle per screen at most.",
-   "Use .headline for card and section titles."
+   "Migrate: Heading(t, style: .headline) becomes Text(t, size: .headline, weight: .semibold).accessibilityAddTraits(.isHeader).",
+   "Use the emphasized weight: .bold for largeTitle, title, title2; .semibold for title3, headline."
   ],
   "dont": [
-   "Don't use Heading for body text: VoiceOver lists every Heading as a header."
+   "Don't write new Heading calls (deprecated).",
+   "Don't add .font(...) to it: the component sets its own font."
   ],
   "a11y": "Header trait for the VoiceOver rotor; scales with Dynamic Type.",
-  "code": "Heading(\"Site Survey\", style: .headline)",
+  "code": "// Before (deprecated)\nHeading(\"Site Survey\", style: .headline)\n\n// After\nText(\"Site Survey\", size: .headline, weight: .semibold)\n    .accessibilityAddTraits(.isHeader)",
   "snapshot": "Heading"
  },
  {

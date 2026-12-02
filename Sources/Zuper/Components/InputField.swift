@@ -528,7 +528,7 @@ struct InputFieldPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Input Field", style: .h2)
+            Text("Zuper Input Field", size: .title, weight: .bold)
             
             InputField(label + " prefix icon",value: .constant(""),prefix: gridIcon, prefixContent: "USD", placeholder: "placeholder", message: .none, style: .default)
             
@@ -702,7 +702,7 @@ struct InputFieldLivePreviews: PreviewProvider {
         var body: some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: .medium) {
-                    Heading("Heading", style: .h2)
+                    Text("Heading", size: .title, weight: .bold)
 
                     Text("Some text, but also very long and multi-line to test that it works.")
 
@@ -775,7 +775,7 @@ struct InputFieldLivePreviews: PreviewProvider {
     static var securedWrapper: some View {
         StateWrapper(initialState: "textfield-should-respect-long-password-and-screen-bounds-1234567890") { state in
             VStack(alignment: .leading, spacing: .medium) {
-                Heading("Secured TextField with long init value", style: .h2)
+                Text("Secured TextField with long init value", size: .title, weight: .bold)
 
                 InputField(
                     value: state,

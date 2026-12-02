@@ -51,7 +51,8 @@ public struct TimelineItem<Footer: View>: View {
         if label == "" {
             badge
         } else {
-            Heading(label, style: .title5, color: .custom(type.textColor))
+            Text(label, size: .headline, color: .custom(type.textColor), weight: .semibold)
+                .accessibilityAddTraits(.isHeader)
         }
 
         Text(sublabel, size: .small, color: .custom(type.textColor))

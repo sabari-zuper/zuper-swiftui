@@ -162,7 +162,7 @@ struct DropDownPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Dropdown Field", style: .h2)
+            Text("Zuper Dropdown Field", size: .title, weight: .bold)
             DropDown("Dropdown with label", value: InputFieldPreviews.value)
             DropDown("",prefix: gridIcon, value: nil, placeholder: "Placeholder")
             DropDown("Date picker dropdown", prefix: .none, value: nil, placeholder: "Placeholder", suffix: .datePicker)
@@ -272,7 +272,7 @@ struct SelectLivePreviews: PreviewProvider {
             NavigationView {
                 ScrollView {
                     VStack(alignment: .leading, spacing: .xxSmall) {
-                        Heading("Some content", style: .h3)
+                        Text("Some content", size: .title2, weight: .semibold)
                         Text("Very long and multi-line follow-up text to test that it still all works correctly.")
 
                         DropDown(
@@ -287,7 +287,7 @@ struct SelectLivePreviews: PreviewProvider {
                         }
                         .padding(.vertical, .medium)
 
-                        Heading("Some content", style: .h3)
+                        Text("Some content", size: .title2, weight: .semibold)
                         Text("Very long and multi-line follow-up text to test that it still all works correctly.")
                     }
                 }

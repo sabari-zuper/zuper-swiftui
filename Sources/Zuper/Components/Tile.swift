@@ -127,7 +127,8 @@ public struct Tile<Content: View>: View {
                     .accessibility(.tileIcon)
 
                 VStack(alignment: .labelTextLeading, spacing: .xxSmall) {
-                    Heading(title, style: titleStyle)
+                    Text(title, size: titleStyle.textSize, weight: titleStyle.weight)
+                        .accessibilityAddTraits(.isHeader)
                         .accessibility(.tileTitle)
                     Text(description, color: .inkNormal)
                         .accessibility(.tileDescription)

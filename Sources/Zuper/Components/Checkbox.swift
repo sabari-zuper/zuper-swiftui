@@ -224,7 +224,7 @@ struct CheckboxPreviews: PreviewProvider {
 
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Checkbox", style: .h2)
+            Text("Zuper Checkbox", size: .title, weight: .bold)
             Checkbox("Checkbox unchecked", state: .normal, isChecked: false)
             Checkbox("Checkbox checked", state: .normal, isChecked: true)
             Checkbox("Disable Checkbox checked", state: .disabled, isChecked: false)

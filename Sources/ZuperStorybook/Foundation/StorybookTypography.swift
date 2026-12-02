@@ -118,7 +118,7 @@ struct StorybookTypography {
 
     @ViewBuilder static func heading(_ content: String, style: Heading.Style) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: .small) {
-            Heading(content, style: style)
+            Text(content, size: style.textSize, weight: style.weight)
             Spacer()
             Text("\(Int(style.size))/\(Int(style.lineHeight))", color: .inkNormal, weight: .medium)
         }

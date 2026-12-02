@@ -80,7 +80,7 @@ struct StorybookDetail: View {
          //   case (.illustrations, _):       StorybookIllustrations.storybook(filter: filter)
             case (.typography, 0):          StorybookTypography.storybook
             case (.typography, 1):          StorybookTypography.storybookHeading
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 
@@ -118,11 +118,11 @@ struct StorybookDetail: View {
                     StorybookKeyValue.basic
                 } else {
                     VStack {
-                        Heading("KeyValue requires iOS 16+", style: .h3)
+                        Text("KeyValue requires iOS 16+", size: .title2, weight: .semibold)
                         Text("This component uses native LabeledContent", size: .small, color: .inkNormal)
                     }.padding(.large)
                 }
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 
@@ -157,7 +157,7 @@ struct StorybookDetail: View {
 //            case (.timeline, 1):            StorybookTimeline.mix
             case (.toast, 0):               StorybookToast.basic
             case (.toast, 1):               StorybookToast.live
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 

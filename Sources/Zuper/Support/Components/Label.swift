@@ -45,7 +45,8 @@ public struct Label: View {
     @ViewBuilder var titleView: some View {
         switch style {
             case .heading(let style, let color):
-                Heading(title, style: style, color: color)
+                Text(title, size: style.textSize, color: color?.textColor, weight: style.weight)
+                    .accessibilityAddTraits(.isHeader)
             case .text(let size, let weight, let color, _, _, _):
                 Text(
                     title,
@@ -198,7 +199,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .leading, spacing: 0) {
-                Heading("leading alignment", style: .title5)
+                Text("leading alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -207,7 +208,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .labelTextLeading, spacing: 0) {
-                Heading("labelTextLeading alignment", style: .title5)
+                Text("labelTextLeading alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -216,7 +217,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .labelIconCenter, spacing: 0) {
-                Heading("labelIconCenter alignment", style: .title5)
+                Text("labelIconCenter alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -245,7 +246,7 @@ struct LabelPreviews: PreviewProvider {
             Icon(content: gridIcon, size: .label(.title2))
 
             VStack(alignment: .leading, spacing: .xSmall) {
-                Heading("Label with long multiline text", style: .h2)
+                Text("Label with long multiline text", size: .title, weight: .bold)
                 Text("Description very very very very verylong multiline text", color: .inkNormal)
                 contentPlaceholder
             }

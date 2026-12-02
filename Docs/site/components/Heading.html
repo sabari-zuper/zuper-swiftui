@@ -86,18 +86,23 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Foundations</span>
-<h1>Heading</h1><p class="lede">Screen and section titles.</p>
+<h1>Heading</h1><p class="lede">Deprecated in 3.1.0: use Text with the header trait. Screen and section titles.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>SwiftUI Text with .largeTitle / .title / .title2 / .title3 / .headline.</dd>
-<dt>Native variant</dt><dd>System title styles and the semantic label colour.</dd>
+<dt>Apple equivalent</dt><dd>SwiftUI has no Heading: a Text in a title style with .accessibilityAddTraits(.isHeader). Apple&#x27;s emphasized weights: Large Title, Title, Title 2 bold; Title 3, Headline semibold.</dd>
+<dt>Native variant</dt><dd>Heading is now a Text in the style&#x27;s size and weight plus the .isHeader trait (pixel-identical to 3.0.13 in both variants). Its init is deprecated; it will be removed once the app has migrated.</dd>
 <dt>Accessibility</dt><dd>Header trait for the VoiceOver rotor; scales with Dynamic Type.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>A title that names a screen or a group of content.</li><li>Adds the .isHeader accessibility trait for VoiceOver navigation.</li></ul>
+<h2>When to use it</h2><ul><li>Existing code only. New code: Text(_:size:weight:) + .accessibilityAddTraits(.isHeader).</li></ul>
 <h3>When to use the Apple control directly</h3><p>Navigation titles use .navigationTitle, not Heading.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>One largeTitle per screen at most.</li><li>Use .headline for card and section titles.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use Heading for body text: VoiceOver lists every Heading as a header.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Migrate: Heading(t, style: .headline) becomes Text(t, size: .headline, weight: .semibold).accessibilityAddTraits(.isHeader).</li><li>Use the emphasized weight: .bold for largeTitle, title, title2; .semibold for title3, headline.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write new Heading calls (deprecated).</li><li>Don&#x27;t add .font(...) to it: the component sets its own font.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Heading(&quot;Site Survey&quot;, style: .headline)
+<pre><code>// Before (deprecated)
+Heading(&quot;Site Survey&quot;, style: .headline)
+
+// After
+Text(&quot;Site Survey&quot;, size: .headline, weight: .semibold)
+    .accessibilityAddTraits(.isHeader)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

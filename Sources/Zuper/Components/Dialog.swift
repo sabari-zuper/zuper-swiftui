@@ -168,7 +168,8 @@ public struct Dialog: View {
                 .padding(.top, .medium)
 
             VStack(alignment: alignment, spacing: .xSmall) {
-                Heading(title, style: .headline, alignment: .init(alignment))
+                Text(title, size: .headline, weight: .semibold, alignment: .init(alignment))
+                    .accessibilityAddTraits(.isHeader)
                     .accessibility(.dialogTitle)
 
                 Text(description, color: .inkNormal, alignment: .init(alignment))

@@ -45,7 +45,7 @@ struct ScreenLayoutHorizontalPaddingModifierPreviews: PreviewProvider {
 
     static func content(padding: ScreenLayoutPadding) -> some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Heading", style: .h1)
+            Text("Heading", size: .largeTitle, weight: .bold)
 
             Card(contentLayout: .fill) {
                 ListChoice("ListChoice")

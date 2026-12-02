@@ -149,7 +149,7 @@ struct SwitchPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Switch", style: .h2)
+            Text("Zuper Switch", size: .title, weight: .bold)
             Switch(isOn: .constant(true), isEnabled: true)
             Switch(isOn: .constant(false), isEnabled: true)
             

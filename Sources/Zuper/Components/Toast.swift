@@ -251,7 +251,7 @@ struct ToastPreviews: PreviewProvider {
 
     static var storybookLive: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Toast enabled screen", style: .h2)
+            Text("Toast enabled screen", size: .title, weight: .bold)
 
             Spacer()
 

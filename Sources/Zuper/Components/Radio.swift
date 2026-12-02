@@ -214,7 +214,7 @@ struct RadioPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Radio", style: .h2)
+            Text("Zuper Radio", size: .title, weight: .bold)
             Radio("Radio unchecked", state: .normal, isChecked: false)
             Radio("Radio checked", state: .normal, isChecked: true)
             Radio("Disable Radio checked", state: .disabled, isChecked: false)

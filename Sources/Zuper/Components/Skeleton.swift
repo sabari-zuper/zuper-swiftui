@@ -183,7 +183,7 @@ struct SkeletonPreviews: PreviewProvider {
 
     static var livePreview: some View {
         VStack(spacing: .large) {
-            Heading("Loading...", style: .h3)
+            Text("Loading...", size: .title2, weight: .semibold)
             content()
         }
     }

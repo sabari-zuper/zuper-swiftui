@@ -49,7 +49,8 @@ public struct EmptyState: View {
     @ViewBuilder var texts: some View {
         if title.isEmpty == false || description.isEmpty == false {
             VStack(spacing: .xSmall) {
-                Heading(title, style: .headline, alignment: .center)
+                Text(title, size: .headline, weight: .semibold, alignment: .center)
+                    .accessibilityAddTraits(.isHeader)
                     .accessibility(.emptyStateTitle)
                 Text(description, color: .inkNormal, alignment: .center)
                     .accessibility(.emptyStateDescription)
