@@ -15,6 +15,8 @@ struct NativeFormRow<Field: View>: View {
     @ViewBuilder let field: Field
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.isInNativeSection) private var isInSection
+    @ScaledMetric(relativeTo: .body) private var scaledPadding = NativeMetrics.rowVerticalPadding
 
     /// Narrowest useful field; below this the label moves above the field.
     private let minimumFieldWidth: CGFloat = 120
@@ -23,16 +25,23 @@ struct NativeFormRow<Field: View>: View {
         VStack(alignment: .leading, spacing: .xSmall) {
             row
                 .padding(.horizontal, NativeMetrics.rowInset)
-                .padding(.vertical, NativeMetrics.rowVerticalPadding)
+                .padding(.vertical, NativeMetrics.rowVerticalPadding(scaled: scaledPadding))
                 .frame(minHeight: NativeMetrics.rowMinHeight)
                 .opacity(isDisabled ? 0.4 : 1)
-            if let message, message.isEmpty == false {
+                .preference(key: NativeSectionFooter.Key.self, value: sectionFooter)
+            if let message, message.isEmpty == false, isInSection == false {
                 Text(message.description, size: .footnote, color: .custom(message.nativeUIColor))
                     .padding(.horizontal, NativeMetrics.rowInset)
                     .padding(.bottom, .small)
                     .accessibility(.fieldMessage)
             }
         }
+    }
+
+    /// Inside a native ``Card`` the message is the section footer, drawn by the card below itself.
+    private var sectionFooter: [NativeSectionFooter] {
+        guard isInSection, let message, message.isEmpty == false else { return [] }
+        return [NativeSectionFooter(text: message.description, color: message.nativeUIColor)]
     }
 
     @ViewBuilder private var row: some View {
@@ -61,4 +70,22 @@ struct NativeFormRow<Field: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
+
+/// A row message a native ``Card`` shows below itself, as a `Form` section footer.
+struct NativeSectionFooter: Equatable {
+    let text: String
+    let color: UIColor
+
+    struct Key: PreferenceKey {
+        static let defaultValue: [NativeSectionFooter] = []
+        static func reduce(value: inout [NativeSectionFooter], nextValue: () -> [NativeSectionFooter]) {
+            value += nextValue()
+        }
+    }
+}
+
+extension EnvironmentValues {
+    /// Set by a native ``Card`` so its form rows hand their messages to it.
+    @Entry var isInNativeSection = false
 }

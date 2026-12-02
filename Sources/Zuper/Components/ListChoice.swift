@@ -57,6 +57,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     public let verticalPadding: CGFloat = .small + 1/3   // Results in ±45 height at normal text size
 
+    @ScaledMetric(relativeTo: .body) private var scaledRowPadding = NativeMetrics.rowVerticalPadding
     @Environment(\.idealSize) var idealSize
     @Environment(\.zuperVariant) private var variant
 
@@ -175,7 +176,9 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     /// Row insets: the measured system list-row metrics in `.native` (``NativeMetrics``), Zuper's otherwise.
     private var rowInset: CGFloat { isNative ? NativeMetrics.rowInset : .medium }
-    private var rowVerticalPadding: CGFloat { isNative ? NativeMetrics.rowVerticalPadding : verticalPadding }
+    private var rowVerticalPadding: CGFloat {
+        isNative ? NativeMetrics.rowVerticalPadding(scaled: scaledRowPadding) : verticalPadding
+    }
 
     /// Native: a list row title is `.body` regular; explicit sizes and weights (e.g. a `.headline`
     /// card title) are kept.

@@ -74,7 +74,7 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                     .textContentType(textContent)
                     .keyboardType(keyboard)
                     .font(.body)
-                    .background(textFieldPlaceholder, alignment: .leading)
+                    .background(nativePlaceholder, alignment: .leading)
                     .disabled(state == .disabled)
                     .focused($inputFocus)
                     .accessibility(.inputValue)
@@ -182,6 +182,13 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                 }
             case .formatter(let formatter):
                 TextField("", value: $value, formatter: formatter)
+        }
+    }
+
+    /// As a `TextField` prompt: `.body` in the system placeholder colour.
+    @ViewBuilder private var nativePlaceholder: some View {
+        if showPlaceholder {
+            Text(placeholder, size: .body, color: .custom(.placeholderText))
         }
     }
 

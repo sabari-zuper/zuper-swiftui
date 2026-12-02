@@ -29,16 +29,34 @@ public struct Dialog: View {
         }
     }
 
-    /// Native: laid out like the system alert measured on iOS 26 / 27 (audit): 320 pt wide, leading
-    /// `.headline` title and `.subheadline` secondary message inset 30 pt, buttons side by side with equal
-    /// widths (three stack vertically), 16 pt button insets, the system alert corner radius, Liquid Glass on
-    /// iOS 26+ (the regular material before). Zuper's optional illustration stays on top.
-    private var nativeBody: some View {
-        VStack(alignment: .leading, spacing: .large) {
-            if imgName.isEmpty == false {
-                Illustration(imgName, bundle: bundle, layout: layout)
-                    .frame(maxWidth: .infinity)
+    /// Native: the system alert, measured on iOS 17.5 / 26.5 / 27.2 (audit). iOS 26+: 320 pt Liquid Glass
+    /// panel, leading `.headline` title and `.subheadline` message, grey capsule buttons side by side
+    /// (stacked at accessibility sizes or with three). Before iOS 26: the 270 pt centred alert with
+    /// hairline-separated text buttons. Destructive actions use red text, as `role: .destructive`.
+    /// Zuper's optional illustration stays on top.
+    @ViewBuilder private var nativeBody: some View {
+        Group {
+            if #available(iOS 26, *) {
+                modernAlert
+            } else {
+                legacyAlert
             }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.opacity(0.2).ignoresSafeArea())
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private var nativeIllustration: some View {
+        if imgName.isEmpty == false {
+            Illustration(imgName, bundle: bundle, layout: layout)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var modernAlert: some View {
+        VStack(alignment: .leading, spacing: .large) {
+            nativeIllustration
             VStack(alignment: .leading, spacing: .xxSmall) {
                 Text(title, size: .headline, color: .primary)
                     .accessibility(.dialogTitle)
@@ -46,43 +64,102 @@ public struct Dialog: View {
                     .accessibility(.dialogDescription)
             }
             .padding(.horizontal, 14)
-            nativeButtons
+            modernButtons
         }
         .padding(.top, .large)
         .padding([.horizontal, .bottom], .medium)
         .frame(width: NativeMetrics.alertWidth)
         .modifier(NativeAlertSurface())
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.opacity(0.2).ignoresSafeArea())
-        .accessibilityElement(children: .contain)
     }
 
-    @ViewBuilder private var nativeButtons: some View {
+    /// The primary action's style: grey like every alert button, red text when destructive.
+    private var primaryNativeStyle: Button.Style {
+        style == .destructive ? .status(.critical, subtle: true) : .neutral
+    }
+
+    @ViewBuilder private var modernButtons: some View {
         switch buttonConfiguration {
         case .primary(let primary):
-            Button(primary.label, style: style.buttonStyle, action: primary.action)
+            Button(primary.label, style: primaryNativeStyle, action: primary.action)
         case .primaryAndSecondary(let primary, let secondary):
-            // System alerts put the cancel-like action first and the preferred one last; the cancel-like
-            // one is grey with label-coloured text (`.neutral`). At accessibility sizes they stack, the
-            // preferred one on top.
+            // Cancel-like action first, preferred last; stacked (preferred on top) at accessibility sizes.
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(spacing: .xSmall) {
-                    Button(primary.label, style: style.buttonStyle, action: primary.action)
+                    Button(primary.label, style: primaryNativeStyle, action: primary.action)
                     Button(secondary.label, style: .neutral, action: secondary.action)
                 }
             } else {
                 HStack(spacing: .xSmall) {
                     Button(secondary.label, style: .neutral, action: secondary.action)
-                    Button(primary.label, style: style.buttonStyle, action: primary.action)
+                    Button(primary.label, style: primaryNativeStyle, action: primary.action)
                 }
             }
         case .primarySecondaryAndTertiary(let primary, let secondary, let tertiary):
             VStack(spacing: .xSmall) {
-                Button(primary.label, style: style.buttonStyle, action: primary.action)
+                Button(primary.label, style: primaryNativeStyle, action: primary.action)
                 Button(secondary.label, style: .neutral, action: secondary.action)
                 Button(tertiary.label, style: .neutral, action: tertiary.action)
             }
         }
+    }
+
+    private var legacyAlert: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: .xxSmall) {
+                nativeIllustration
+                Text(title, size: .headline, color: .primary, alignment: .center)
+                    .accessibility(.dialogTitle)
+                Text(description, size: .footnote, color: .primary, alignment: .center)
+                    .accessibility(.dialogDescription)
+            }
+            .padding(.horizontal, .medium)
+            .padding(.vertical, 20)
+            SwiftUI.Divider()
+            legacyButtons
+        }
+        .frame(width: 270)
+        .modifier(NativeAlertSurface())
+    }
+
+    @ViewBuilder private var legacyButtons: some View {
+        switch buttonConfiguration {
+        case .primary(let primary):
+            legacyButton(primary, isCancel: false)
+        case .primaryAndSecondary(let primary, let secondary):
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 0) {
+                    legacyButton(primary, isCancel: false)
+                    SwiftUI.Divider()
+                    legacyButton(secondary, isCancel: true)
+                }
+            } else {
+                HStack(spacing: 0) {
+                    legacyButton(secondary, isCancel: true)
+                    SwiftUI.Divider()
+                    legacyButton(primary, isCancel: false)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        case .primarySecondaryAndTertiary(let primary, let secondary, let tertiary):
+            VStack(spacing: 0) {
+                legacyButton(primary, isCancel: false)
+                SwiftUI.Divider()
+                legacyButton(secondary, isCancel: false)
+                SwiftUI.Divider()
+                legacyButton(tertiary, isCancel: true)
+            }
+        }
+    }
+
+    /// A pre-iOS 26 alert button: tinted text, the cancel-like one semibold, destructive in red.
+    private func legacyButton(_ content: Button.Content, isCancel: Bool) -> some View {
+        SwiftUI.Button(action: content.action) {
+            SwiftUI.Text(content.label)
+                .fontWeight(isCancel ? .semibold : .regular)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .foregroundStyle(style == .destructive && isCancel == false ? SwiftUI.Color.red : .accentColor)
     }
 
     private var zuperBody: some View {

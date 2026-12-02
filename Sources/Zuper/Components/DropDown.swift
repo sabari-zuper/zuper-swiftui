@@ -41,7 +41,8 @@ public struct DropDown: View {
                     }
                     // Trailing value beside the label; leading under it at accessibility sizes, as a Picker.
                     if label.isEmpty == false, dynamicTypeSize.isAccessibilitySize == false { Spacer(minLength: 0) }
-                    Text(value ?? placeholder, size: .body, color: value == nil ? .tertiary : .secondary)
+                    // As a menu Picker: the value in the tint colour, the placeholder tertiary.
+                    Text(value ?? placeholder, size: .body, color: value == nil ? .tertiary : .custom(.tintColor))
                         .lineLimit(1)
                         .accessibility(.inputValue)
                     if label.isEmpty { Spacer(minLength: 0) }
@@ -50,7 +51,7 @@ public struct DropDown: View {
                     }
                     Image(systemName: suffix == .chevronDown ? "chevron.up.chevron.down" : "chevron.right")
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(suffix == .chevronDown && value != nil ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                         .accessibilityHidden(true)
                     if label.isEmpty == false, dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
                 }

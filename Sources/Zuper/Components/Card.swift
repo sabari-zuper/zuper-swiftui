@@ -95,7 +95,27 @@ public struct Card<Content: View>: View {
     let showBorder: Bool
     let backgroundColor: Color?
 
+    @State private var nativeFooters: [NativeSectionFooter] = []
+
     public var body: some View {
+        if variant == .native {
+            // A native card is a Form section: row messages show below it as the section footer.
+            VStack(alignment: .leading, spacing: 7) {
+                surface
+                    .environment(\.isInNativeSection, true)
+                    .onPreferenceChange(NativeSectionFooter.Key.self) { nativeFooters = $0 }
+                ForEach(nativeFooters.indices, id: \.self) { index in
+                    Text(nativeFooters[index].text, size: .footnote, color: .custom(nativeFooters[index].color))
+                        .padding(.horizontal, NativeMetrics.rowInset)
+                        .accessibility(.fieldMessage)
+                }
+            }
+        } else {
+            surface
+        }
+    }
+
+    private var surface: some View {
         VStack(alignment: contentAlignment, spacing: contentSpacing) {
             content
         }

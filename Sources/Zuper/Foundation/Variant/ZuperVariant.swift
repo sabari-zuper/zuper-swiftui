@@ -64,6 +64,13 @@ public enum NativeMetrics {
     /// than ``rowMinHeight``.
     public static let rowVerticalPadding: CGFloat = 11
 
+    /// The row margin at the current text size: system rows grow theirs at about a third of the Dynamic Type
+    /// rate (measured at accessibility XL, iOS 26 / 27). Pass a `@ScaledMetric(relativeTo: .body)` of
+    /// ``rowVerticalPadding``.
+    public static func rowVerticalPadding(scaled: CGFloat) -> CGFloat {
+        rowVerticalPadding + (scaled - rowVerticalPadding) / 3
+    }
+
     /// Indent of rows inside an expanded `DisclosureGroup`.
     public static let disclosureIndent: CGFloat = 20
 
@@ -87,12 +94,14 @@ public extension View {
 
 private struct RowPadding: ViewModifier {
     @Environment(\.zuperVariant) private var variant
+    /// Grows with Dynamic Type like a system row's margins.
+    @ScaledMetric(relativeTo: .body) private var scaledPadding = NativeMetrics.rowVerticalPadding
 
     func body(content: Content) -> some View {
         if variant == .native {
             content
                 .padding(.horizontal, NativeMetrics.rowInset)
-                .padding(.vertical, NativeMetrics.rowVerticalPadding)
+                .padding(.vertical, NativeMetrics.rowVerticalPadding(scaled: scaledPadding))
                 .frame(minHeight: NativeMetrics.rowMinHeight)
         } else {
             content
