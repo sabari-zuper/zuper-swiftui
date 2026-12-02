@@ -21,6 +21,49 @@ public struct DropDown: View {
     let action: () -> Void
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    /// Native: a picker row like Calendar's Repeat / Alert: label left, value right in secondary colour,
+    /// then `chevron.up.chevron.down`. The whole row is the button.
+    private var nativeBody: some View {
+        SwiftUI.Button(action: action) {
+            NativeFormRow(label: label, message: message, isDisabled: state == .disabled) {
+                HStack(spacing: .xSmall) {
+                    if prefix.isEmpty == false {
+                        Icon(content: prefix, size: .default)
+                            .foregroundColor(Color(uiColor: .secondaryLabel))
+                    }
+                    if label.isEmpty == false { Spacer(minLength: 0) }
+                    Text(value ?? placeholder, size: .body, color: value == nil ? .tertiary : .secondary)
+                        .lineLimit(1)
+                        .accessibility(.inputValue)
+                    if label.isEmpty { Spacer(minLength: 0) }
+                    if let sufixContent, sufixContent.isEmpty == false {
+                        Text(sufixContent, size: .body, color: .secondary)
+                    }
+                    Image(systemName: suffix == .chevronDown ? "chevron.up.chevron.down" : "chevron.right")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibility(label: .init(label))
+        .accessibility(value: .init(value ?? ""))
+        .accessibility(hint: .init(messageDescription.isEmpty ? placeholder : messageDescription))
+        .accessibility(addTraits: .isButton)
+        .disabled(state == .disabled)
+    }
+
+    private var zuperBody: some View {
         FieldWrapper(
             label,
             labelAccentColor: labelAccentColor,
@@ -41,9 +84,7 @@ public struct DropDown: View {
             .buttonStyle(
                 InputStyle(
                     prefix: prefix,
-                    // Native: the iOS menu-picker glyph instead of a plain chevron.
-                    suffix: variant == .native && suffix == .chevronDown
-                        ? .sfSymbol("chevron.up.chevron.down", color: nil) : suffix,
+                    suffix: suffix,
                     sufixContent: sufixContent,
                     state: state,
                     message: message
@@ -199,6 +240,18 @@ struct DropDownPreviews: PreviewProvider {
     static var snapshot: some View {
         storybook
             .padding(.medium)
+    }
+
+    /// Cases added in 3.1.0 (IOS-4997): picker rows inside a grouped card.
+    static var additions: some View {
+        Card(contentLayout: .fill, style: .grouped) {
+            DropDown("Priority", value: "High", placeholder: "Select")
+            Separator().padding(.leading, .medium)
+            DropDown("Due date", value: "Dec 4, 2026", placeholder: "Select")
+            Separator().padding(.leading, .medium)
+            DropDown("Team", value: nil, placeholder: "Select")
+        }
+        .padding(.medium)
     }
 }
 

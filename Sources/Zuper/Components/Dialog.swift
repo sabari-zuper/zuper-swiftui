@@ -21,6 +21,62 @@ public struct Dialog: View {
     let layout: Illustration.Layout
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    /// Native: laid out like the system alert measured on iOS 26 / 27 (audit): 320 pt wide, leading
+    /// `.headline` title and `.subheadline` secondary message inset 30 pt, buttons side by side with equal
+    /// widths (three stack vertically), 16 pt button insets, the system alert corner radius, Liquid Glass on
+    /// iOS 26+ (the regular material before). Zuper's optional illustration stays on top.
+    private var nativeBody: some View {
+        VStack(alignment: .leading, spacing: .large) {
+            if imgName.isEmpty == false {
+                Illustration(imgName, bundle: bundle, layout: layout)
+                    .frame(maxWidth: .infinity)
+            }
+            VStack(alignment: .leading, spacing: .xxSmall) {
+                Text(title, size: .headline, color: .primary)
+                    .accessibility(.dialogTitle)
+                Text(description, size: .subheadline, color: .secondary)
+                    .accessibility(.dialogDescription)
+            }
+            .padding(.horizontal, 14)
+            nativeButtons
+        }
+        .padding(.top, .large)
+        .padding([.horizontal, .bottom], .medium)
+        .frame(width: NativeMetrics.alertWidth)
+        .modifier(NativeAlertSurface())
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.opacity(0.2).ignoresSafeArea())
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private var nativeButtons: some View {
+        switch buttonConfiguration {
+        case .primary(let primary):
+            Button(primary.label, style: style.buttonStyle, action: primary.action)
+        case .primaryAndSecondary(let primary, let secondary):
+            // System alerts put the cancel-like action first and the preferred one last; the cancel-like
+            // one is grey with label-coloured text (`.neutral`).
+            HStack(spacing: .xSmall) {
+                Button(secondary.label, style: .neutral, action: secondary.action)
+                Button(primary.label, style: style.buttonStyle, action: primary.action)
+            }
+        case .primarySecondaryAndTertiary(let primary, let secondary, let tertiary):
+            VStack(spacing: .xSmall) {
+                Button(primary.label, style: style.buttonStyle, action: primary.action)
+                Button(secondary.label, style: .neutral, action: secondary.action)
+                Button(tertiary.label, style: .neutral, action: tertiary.action)
+            }
+        }
+    }
+
+    private var zuperBody: some View {
         VStack(alignment: alignment, spacing: .medium) {
             Illustration(imgName, bundle: bundle, layout: layout)
                 .padding(.top, .medium)
@@ -39,7 +95,7 @@ public struct Dialog: View {
         }
         .frame(maxWidth: Layout.readableMaxWidth / 2)
         .padding(.medium)
-        .modifier(DialogSurface(isNative: variant == .native, shape: shape))
+        .modifier(DialogSurface(shape: shape))
         .padding(.xLarge)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.inkDark.opacity(0.45).edgesIgnoringSafeArea(.all))
@@ -239,26 +295,26 @@ struct DialogDynamicTypePreviews: PreviewProvider {
 
 /// `.zuper` keeps the exact 3.0.13 modifiers so its pixels match.
 private struct DialogSurface<S: InsettableShape>: ViewModifier {
-    let isNative: Bool
     let shape: S
 
     func body(content: Content) -> some View {
-        if isNative {
-            if #available(iOS 26, *) {
-                content
-                    .clipShape(shape)
-                    .cardGlassEffect()
-            } else {
-                content
-                    .background(Color(uiColor: .secondarySystemGroupedBackground))
-                    .clipShape(shape)
-            }
+        content
+            .background(Color.whiteDarker)
+            .clipShape(shape)
+            .cardGlassEffect()
+            .elevation(.modal, shape: .roundedRectangle(borderRadius: .large))
+    }
+}
+
+/// The system alert surface: Liquid Glass with the system alert radius on iOS 26+, the regular material
+/// before (iOS 17 alert radius 14 pt).
+private struct NativeAlertSurface: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular, in: .rect(cornerRadius: NativeMetrics.alertCornerRadius))
         } else {
-            content
-                .background(Color.whiteDarker)
-                .clipShape(shape)
-                .cardGlassEffect()
-                .elevation(.modal, shape: .roundedRectangle(borderRadius: .large))
+            content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: NativeMetrics.alertCornerRadius,
+                                                                       style: .continuous))
         }
     }
 }

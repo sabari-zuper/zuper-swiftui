@@ -19,6 +19,8 @@ public struct Collapse<Header: View, Content: View>: View {
     @Environment(\.zuperVariant) private var variant
 
     private let headerVerticalPadding: CGFloat
+    /// The title of a titled Collapse, so the native variant can draw it in the `.body` style.
+    private var title: String? = nil
     private let showSeparator: Bool
     private let isExpanded: Binding<Bool>?
     @ViewBuilder private let content: Content
@@ -34,13 +36,29 @@ public struct Collapse<Header: View, Content: View>: View {
 
     private var nativeBody: some View {
         BindingSource(isExpanded, fallbackInitialValue: false) { $isExpanded in
+            // Measured against `DisclosureGroup` in an inset-grouped List (iOS 26 / 27): `.body` title,
+            // system row height, child rows indented 20 pt.
             DisclosureGroup(isExpanded: $isExpanded) {
-                content
-                    .padding(.vertical, .small)
+                VStack(alignment: .leading, spacing: 0) {
+                    // The header separator a List draws under an expanded DisclosureGroup.
+                    Separator()
+                    content
+                        .padding(.leading, NativeMetrics.disclosureIndent)
+                }
             } label: {
-                header
-                    .accessibility(.collapseHeader)
-                    .padding(.vertical, headerVerticalPadding)
+                Group {
+                    if let title {
+                        Text(title, size: .body, color: .primary)
+                    } else {
+                        header
+                    }
+                }
+                .accessibility(.collapseHeader)
+                // DisclosureGroup's default style adds its own label padding outside a List (measured
+                // ~8 pt), so the header asks for that much less to land on the system row height.
+                // ponytail: measured offset; re-check with scripts/audit-capture.sh on new iOS versions.
+                .padding(.vertical, NativeMetrics.rowVerticalPadding - 4)
+                .frame(minHeight: NativeMetrics.rowMinHeight - 8)
             }
             .overlay(separator, alignment: .bottom)
         }
@@ -117,6 +135,7 @@ public extension Collapse where Header == Text {
     init(_ title: String, isExpanded: Binding<Bool>, showSeparator: Bool = true,  @ViewBuilder content: () -> Content) {
         self.header = Text(title)
         self.headerVerticalPadding = .small
+        self.title = title
         self.content = content()
         self.showSeparator = showSeparator
         self.isExpanded = isExpanded
@@ -126,6 +145,7 @@ public extension Collapse where Header == Text {
     init(_ title: String, showSeparator: Bool = true, @ViewBuilder content: () -> Content) {
         self.header = Text(title)
         self.headerVerticalPadding = .small
+        self.title = title
         self.content = content()
         self.showSeparator = showSeparator
         self.isExpanded = nil

@@ -106,7 +106,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is leading
             if position == .leading {
                 disclosureView
-                    .padding(.leading, .medium)
+                    .padding(.leading, rowInset)
                     .padding(.vertical, .small)
                     .disabled(true)
             }
@@ -117,13 +117,13 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is trailing
             if position == .trailing {
                 disclosureView
-                    .padding(.horizontal, .medium)
+                    .padding(.horizontal, rowInset)
                     .padding(.vertical, .small)
                     .disabled(true)
             }
         }
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
-        .frame(minHeight: isNative ? 44 : nil)
+        .frame(minHeight: isNative ? NativeMetrics.rowMinHeight : nil)
         .overlay(separator, alignment: .bottom)
     }
     
@@ -138,11 +138,11 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 }
 
                 TextStrut(.callout)
-                    .padding(.vertical, verticalPadding)
+                    .padding(.vertical, rowVerticalPadding)
 
                 headerContent
-                    .padding(.leading, isHeaderEmpty ? .medium : 0)
-                    .padding(.trailing, disclosure == .none ? .medium : 0)
+                    .padding(.leading, isHeaderEmpty ? rowInset : 0)
+                    .padding(.trailing, disclosure == .none ? rowInset : 0)
                     .accessibility(.listChoiceValue)
             }
         }
@@ -168,10 +168,14 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                     }
                 }
             }
-            .padding(.leading, .medium)
-            .padding(.vertical, verticalPadding)
+            .padding(.leading, rowInset)
+            .padding(.vertical, rowVerticalPadding)
         }
     }
+
+    /// Row insets: the measured system list-row metrics in `.native` (``NativeMetrics``), Zuper's otherwise.
+    private var rowInset: CGFloat { isNative ? NativeMetrics.rowInset : .medium }
+    private var rowVerticalPadding: CGFloat { isNative ? NativeMetrics.rowVerticalPadding : verticalPadding }
 
     /// Native: a list row title is `.body` regular; explicit sizes and weights (e.g. a `.headline`
     /// card title) are kept.
@@ -214,10 +218,12 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 EmptyView()
             case .disclosure(let color):
                 if isNative {
-                    // The system disclosure indicator.
+                    // The system disclosure indicator; 2 pt in from the row inset, where the system draws
+                    // it (audit, iOS 26 / 27).
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
+                        .padding(.trailing, 2)
                         .accessibilityHidden(true)
                 } else {
                     icon("chevron.right", color: color)
@@ -257,24 +263,24 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         if isHeaderEmpty {
             // When there's custom content but no header, add medium padding
             if !isCustomContentEmpty || !isCustomHeaderEmpty {
-                return .medium
+                return rowInset
             }
             return 0
         }
 
         if iconContent.isEmpty {
-            return .medium
+            return rowInset
         }
 
         // Separator starts where the title starts: leading padding + icon column + spacing. Same for
         // icons with and without a background, now that both use the fixed column.
-        return .medium + iconBackgroundSize.value + .xSmall
+        return rowInset + iconBackgroundSize.value + .xSmall
     }
     
     var separatorTrailingPadding: CGFloat {
         // Add trailing padding when there's a disclosure view
         if disclosure != .none {
-            return .medium
+            return rowInset
         }
         return 0
     }

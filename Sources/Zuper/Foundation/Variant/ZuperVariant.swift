@@ -23,14 +23,82 @@ public extension EnvironmentValues {
     @Entry var zuperVariant: ZuperVariant = .zuper
 }
 
-/// System values the native variant shares across components.
-enum NativeMetrics {
-    /// Corner radius of an inset-grouped `List` section, measured on the simulators (IOS-4997): 24 pt on
-    /// iOS 26.5, 10 pt on iOS 17.5. SwiftUI exposes no API for it.
-    /// ponytail: measured constant; re-measure when a new iOS changes list sections.
-    static var sectionCornerRadius: CGFloat {
+/// System list and alert metrics the native variant uses where SwiftUI has no API for them, measured from
+/// Apple's own `List(.insetGrouped)`, `Form` and `.alert` on the iOS 17.5, 26.5 and 27.2 simulators
+/// (IOS-4997 native audit). Rows built from these match a system list row pixel for pixel.
+/// ponytail: measured constants; re-run the audit (`scripts/audit-capture.sh`) on every new iOS.
+public enum NativeMetrics {
+
+    /// Corner radius of an inset-grouped section: 24 pt on iOS 26+, 10 pt before.
+    public static var sectionCornerRadius: CGFloat {
         if #available(iOS 26, *) { return 24 }
         return 10
+    }
+
+    /// Side margin of an inset-grouped section from the screen edge: 16 pt on iOS 26+, 20 pt before.
+    public static var sectionMargin: CGFloat {
+        if #available(iOS 26, *) { return 16 }
+        return 20
+    }
+
+    /// Vertical space between two sections.
+    public static let sectionSpacing: CGFloat = 35
+
+    /// Leading (and trailing) inset of row content inside a section: 20 pt on iOS 27+, 16 pt on iOS 26,
+    /// 20 pt before.
+    public static var rowInset: CGFloat {
+        if #available(iOS 27, *) { return 20 }
+        if #available(iOS 26, *) { return 16 }
+        return 20
+    }
+
+    /// Minimum height of a list row: 52 pt on iOS 27, 56 pt on iOS 26, 44 pt before. Rows grow past it
+    /// with their content (Dynamic Type), like system rows.
+    public static var rowMinHeight: CGFloat {
+        if #available(iOS 27, *) { return 52 }
+        if #available(iOS 26, *) { return 56 }
+        return 44
+    }
+
+    /// Vertical layout margin of a list row (UIKit's 11 pt): the space kept around content that is taller
+    /// than ``rowMinHeight``.
+    public static let rowVerticalPadding: CGFloat = 11
+
+    /// Indent of rows inside an expanded `DisclosureGroup`.
+    public static let disclosureIndent: CGFloat = 20
+
+    /// System alert: 320 pt wide; corner radius about 38 pt on iOS 27, 35 pt on iOS 26, 14 pt before.
+    static let alertWidth: CGFloat = 320
+    static var alertCornerRadius: CGFloat {
+        if #available(iOS 27, *) { return 38 }
+        if #available(iOS 26, *) { return 35 }
+        return 14
+    }
+}
+
+public extension View {
+    /// Pads row content the way a system list row is padded in the current variant: the system row
+    /// insets in `.native` (``NativeMetrics``), the Zuper row padding otherwise. Use it for rows you
+    /// build from ``KeyValue``, ``Text`` or your own content inside a ``Card``.
+    func zuperRowPadding() -> some View {
+        modifier(RowPadding())
+    }
+}
+
+private struct RowPadding: ViewModifier {
+    @Environment(\.zuperVariant) private var variant
+
+    func body(content: Content) -> some View {
+        if variant == .native {
+            content
+                .padding(.horizontal, NativeMetrics.rowInset)
+                .padding(.vertical, NativeMetrics.rowVerticalPadding)
+                .frame(minHeight: NativeMetrics.rowMinHeight)
+        } else {
+            content
+                .padding(.horizontal, .medium)
+                .padding(.vertical, .small)
+        }
     }
 }
 

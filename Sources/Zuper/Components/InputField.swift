@@ -51,6 +51,57 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
     private let mode: Mode
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    /// Native: a form row (``NativeFormRow``): label left, field right; the same text field, prefix /
+    /// suffix, secure toggle and message as the Zuper body.
+    private var nativeBody: some View {
+        NativeFormRow(label: label, message: message, isDisabled: state == .disabled) {
+            HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
+                if prefix.isEmpty == false {
+                    Icon(content: prefix, size: .default)
+                        .foregroundColor(Color(uiColor: .secondaryLabel))
+                }
+                input
+                    .textFieldStyle(.plain)
+                    .autocapitalization(effectiveAutocapitalization)
+                    .disableAutocorrection(isAutocompleteEnabled == false)
+                    .textContentType(textContent)
+                    .keyboardType(keyboard)
+                    .font(.body)
+                    .background(textFieldPlaceholder, alignment: .leading)
+                    .disabled(state == .disabled)
+                    .focused($inputFocus)
+                    .accessibility(.inputValue)
+                sufixContentLabel
+                if suffix.isEmpty == false {
+                    Icon(content: suffix, size: .default)
+                        .foregroundColor(suffixColor ?? Color(uiColor: .tertiaryLabel))
+                        .onTapGesture { suffixAction?() }
+                        .accessibility(addTraits: suffixAction == nil ? [] : .isButton)
+                }
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isEditing = true
+            inputFocus = true
+        }
+        .onChange(of: inputFocus) { isFocused in
+            isEditing = isFocused
+        }
+        .accessibilityElement(children: .contain)
+        .accessibility(label: .init(label))
+        .accessibility(value: .init(value.description))
+        .accessibility(hint: .init(messageDescription.isEmpty ? placeholder : messageDescription))
+    }
+
+    private var zuperBody: some View {
         FieldWrapper(
             fieldLabel,
             labelAccentColor: labelAccentColor,
@@ -75,8 +126,8 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                         .disableAutocorrection(isAutocompleteEnabled == false)
                         .textContentType(textContent)
                         .keyboardType(keyboard)
-                        .modifier(InputFieldFont(isNative: variant == .native))
-                        .accentColor(variant == .native ? nil : .indicoNormal)
+                        .zuperFont(size: TextSize.body.value, style: .body)
+                        .accentColor(.indicoNormal)
                         .background(textFieldPlaceholder, alignment: .leading)
                         .disabled(state == .disabled)
                         .focused($inputFocus)
@@ -582,6 +633,28 @@ struct InputFieldPreviews: PreviewProvider {
         storybookPassword
             .padding(.medium)
     }
+
+    /// Cases added in 3.1.0 (IOS-4997): rows inside a grouped card, as native forms use them.
+    static var additions: some View {
+        VStack(alignment: .leading, spacing: .medium) {
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField("Name", value: .constant("Priya Raman"), placeholder: "Required")
+                Separator().padding(.leading, .medium)
+                InputField("Email", value: .constant("priya@"), placeholder: "name@company.com",
+                           message: .error("Enter a valid email address."))
+                Separator().padding(.leading, .medium)
+                InputField("Phone", value: .constant(""), placeholder: "Optional")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField(value: .constant(""), placeholder: "Job title")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField("Access instructions for the field technician", value: .constant("Use the side gate"),
+                           placeholder: "Optional")
+            }
+        }
+        .padding(.medium)
+    }
 }
 
 struct InputFieldLivePreviews: PreviewProvider {
@@ -744,16 +817,3 @@ struct InputFieldDynamicTypePreviews: PreviewProvider {
     }
 }
 
-/// Native: the system `.body` style. `.zuper` keeps exactly the 3.0.13 `zuperFont` (a `.font(nil)` would
-/// reset it and change the accessibility sizes).
-private struct InputFieldFont: ViewModifier {
-    let isNative: Bool
-
-    func body(content: Content) -> some View {
-        if isNative {
-            content.font(.body)
-        } else {
-            content.zuperFont(size: TextSize.body.value, style: .body)
-        }
-    }
-}

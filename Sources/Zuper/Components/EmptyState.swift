@@ -16,9 +16,11 @@ public struct EmptyState: View {
     public var body: some View {
         if variant == .native, #available(iOS 17, *) {
             ContentUnavailableView {
-                VStack(spacing: .medium) {
-                    Illustration(imgName, bundle: bundle, layout: layout)
+                // A Label, so the system styles the title (bold) and places the image, as Apple's own.
+                SwiftUI.Label {
                     SwiftUI.Text(title)
+                } icon: {
+                    Illustration(imgName, bundle: bundle, layout: layout)
                 }
             } description: {
                 if description.isEmpty == false {

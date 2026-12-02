@@ -23,6 +23,7 @@ public struct Tabs<Content: View>: View {
 
     @Environment(\.sizeCategory) var sizeCategory
     @Environment(\.zuperVariant) private var variant
+    @State private var nativeLabels: [String] = []
     @Binding var selectedIndex: Int
 
     let underlineHeight: CGFloat = .xxxSmall
@@ -38,20 +39,28 @@ public struct Tabs<Content: View>: View {
         }
     }
 
-    /// The hidden tabs only publish their labels; the segmented control draws them.
+    /// The tabs only publish their labels (hidden, zero height); the segmented control draws them at
+    /// its own system size and full width, as `Picker(.segmented)` does (audit, iOS 26 / 27).
     private var nativeBody: some View {
-        HStack(spacing: 0) { content }
-            .fixedSize(horizontal: false, vertical: true)
-            .hidden()
-            .overlayPreferenceValue(Tab.PreferenceKey.self) { preferences in
-                Picker("", selection: $selectedIndex) {
-                    ForEach(preferences.indices, id: \.self) { index in
-                        SwiftUI.Text(preferences[index].label).tag(index)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
+        Picker("", selection: $selectedIndex) {
+            ForEach(nativeLabels.indices, id: \.self) { index in
+                SwiftUI.Text(nativeLabels[index]).tag(index)
             }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .background(
+            HStack(spacing: 0) { content }
+                .hidden()
+                .frame(height: 0)
+                .clipped()
+        )
+        .backgroundPreferenceValue(Tab.PreferenceKey.self) { preferences in
+            let labels = preferences.map(\.label)
+            Color.clear
+                .onAppear { nativeLabels = labels }
+                .onChange(of: labels) { nativeLabels = $0 }
+        }
     }
 
     private var zuperBody: some View {

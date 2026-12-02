@@ -1,0 +1,350 @@
+import SwiftUI
+import Zuper
+
+/// Native audit (IOS-4997): the same content built with pure Apple SwiftUI ("apple") and with Zuper in
+/// `.native` ("zuper"), so screenshots can be measured against each other on iOS 26 / 27.
+/// Launch: `-audit <Page> -side apple|zuper`.
+struct AuditPage: View {
+    let page: String
+    let side: String
+
+    var body: some View {
+        Group {
+            switch (page, side) {
+            case ("List", "apple"): AppleList()
+            case ("List", _): ZuperList()
+            case ("Form", "apple"): AppleForm()
+            case ("Form", _): ZuperForm()
+            case ("Disclosure", "apple"): AppleDisclosure()
+            case ("Disclosure", _): ZuperDisclosure()
+            case ("Controls", "apple"): AppleControls()
+            case ("Controls", _): ZuperControls()
+            case ("Text", "apple"): AppleText()
+            case ("Text", _): ZuperText()
+            case ("Empty", "apple"): AppleEmpty()
+            case ("Empty", _): ZuperEmpty()
+            case ("Alert", "apple"): AppleAlert()
+            case ("Alert", _): ZuperAlert()
+            default: SwiftUI.Text("Unknown audit page")
+            }
+        }
+        .accessibilityIdentifier("audit-\(page)-\(side)")
+    }
+}
+
+// MARK: - Shared content
+
+private let rows = ["General", "Accessibility", "Notifications"]
+private let symbols = ["gear", "accessibility", "bell.badge"]
+private let tiles: [Color] = [.gray, .blue, .red]
+
+/// Zuper screens are a ScrollView of grouped cards on the grouped background.
+private struct ZuperScreen<Content: View>: View {
+    @ViewBuilder let content: Content
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: NativeMetrics.sectionSpacing) { content }
+                .padding(.horizontal, NativeMetrics.sectionMargin)
+                .padding(.top, NativeMetrics.sectionSpacing)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .zuperVariant(.native)
+    }
+}
+
+// MARK: - List rows: ListChoice / KeyValue / Separator / Card vs List(.insetGrouped)
+
+private struct AppleList: View {
+    @State private var on = true
+    @State private var repeatValue = "Never"
+    var body: some View {
+        List {
+            Section {
+                ForEach(0..<3) { i in
+                    NavigationLink { EmptyView() } label: { SwiftUI.Text(rows[i]) }
+                }
+            }
+            Section {
+                ForEach(0..<3) { i in
+                    NavigationLink { EmptyView() } label: {
+                        SwiftUI.Label {
+                            SwiftUI.Text(rows[i])
+                        } icon: {
+                            Image(systemName: symbols[i]).foregroundStyle(.white)
+                                .frame(width: 30, height: 30)
+                                .background(tiles[i], in: RoundedRectangle(cornerRadius: 7.5, style: .continuous))
+                        }
+                    }
+                }
+            }
+            Section {
+                LabeledContent("Version", value: "26.5")
+                LabeledContent("Model", value: "iPhone 17 Pro")
+                Toggle("Airplane Mode", isOn: $on)
+                Picker("Repeat", selection: $repeatValue) {
+                    ForEach(["Never", "Daily", "Weekly"], id: \.self) { SwiftUI.Text($0) }
+                }
+                .pickerStyle(.menu)
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+}
+
+private struct ZuperList: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                ForEach(0..<3) { i in
+                    ListChoice(rows[i], showSeparator: i < 2)
+                }
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                ForEach(0..<3) { i in
+                    ListChoice(rows[i], icon: .sfSymbol(symbols[i]), iconBackgroundColor: tiles[i], showSeparator: i < 2)
+                }
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                KeyValue("Version", value: "26.5", layout: .horizontal).zuperRowPadding()
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                KeyValue("Model", value: "iPhone 17 Pro", layout: .horizontal).zuperRowPadding()
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                HStack {
+                    Zuper.Text("Airplane Mode", size: .body)
+                    Spacer()
+                    Switch(isOn: .constant(true))
+                }
+                .zuperRowPadding()
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                DropDown("Repeat", value: "Never", placeholder: "Select")
+            }
+        }
+    }
+}
+
+// MARK: - Form: InputField / DropDown vs Form rows
+
+private struct AppleForm: View {
+    @State private var name = "Priya Raman"
+    @State private var email = "priya@"
+    @State private var phone = ""
+    @State private var title = ""
+    @State private var priority = "High"
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent("Name") { TextField("Required", text: $name) }
+                LabeledContent("Email") { TextField("name@company.com", text: $email) }
+                LabeledContent("Phone") { TextField("Optional", text: $phone) }
+            } footer: {
+                SwiftUI.Text("Enter a valid email address.").foregroundStyle(.red)
+            }
+            Section { TextField("Job title", text: $title) }
+            Section {
+                Picker("Priority", selection: $priority) {
+                    ForEach(["Low", "High"], id: \.self) { SwiftUI.Text($0) }
+                }
+                .pickerStyle(.menu)
+            }
+        }
+    }
+}
+
+private struct ZuperForm: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField("Name", value: .constant("Priya Raman"), placeholder: "Required")
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                InputField("Email", value: .constant("priya@"), placeholder: "name@company.com")
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                InputField("Phone", value: .constant(""), placeholder: "Optional",
+                           message: .error("Enter a valid email address."))
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField(value: .constant(""), placeholder: "Job title")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                DropDown("Priority", value: "High", placeholder: "Select")
+            }
+        }
+    }
+}
+
+// MARK: - Disclosure: Collapse vs DisclosureGroup
+
+private struct AppleDisclosure: View {
+    @State private var open = true
+    @State private var closed = false
+    var body: some View {
+        List {
+            Section {
+                DisclosureGroup("Site Survey", isExpanded: $open) {
+                    LabeledContent("Roof type", value: "Asphalt")
+                    LabeledContent("Pitch", value: "32°")
+                }
+            }
+            Section {
+                DisclosureGroup("Billing", isExpanded: $closed) { SwiftUI.Text("x") }
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+}
+
+private struct ZuperDisclosure: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                Collapse("Site Survey", isExpanded: .constant(true), showSeparator: false) {
+                    KeyValue("Roof type", value: "Asphalt", layout: .horizontal)
+                        .frame(minHeight: NativeMetrics.rowMinHeight)
+                    Separator()
+                    KeyValue("Pitch", value: "32°", layout: .horizontal)
+                        .frame(minHeight: NativeMetrics.rowMinHeight)
+                }
+                .padding(.horizontal, NativeMetrics.rowInset)
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                Collapse("Billing", isExpanded: .constant(false), showSeparator: false) { EmptyView() }
+                    .padding(.horizontal, NativeMetrics.rowInset)
+            }
+        }
+    }
+}
+
+// MARK: - Controls: Button / ButtonLink / Switch / Tabs / Progress / Checkbox
+
+private struct AppleControls: View {
+    @State private var tab = 1
+    @State private var on = true
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                SwiftUI.Button("Primary") {}.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+                SwiftUI.Button { } label: { SwiftUI.Text("Primary").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
+                SwiftUI.Button { } label: { SwiftUI.Text("Secondary").frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).controlSize(.large).buttonBorderShape(.capsule)
+                SwiftUI.Button { } label: { SwiftUI.Text("Small").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent).controlSize(.small).buttonBorderShape(.capsule)
+                SwiftUI.Button("Text button") {}.buttonStyle(.borderless)
+                Toggle("", isOn: $on).labelsHidden().tint(.green)
+                Picker("", selection: $tab) {
+                    SwiftUI.Text("One").tag(0); SwiftUI.Text("Two").tag(1); SwiftUI.Text("Three").tag(2)
+                }
+                .pickerStyle(.segmented)
+                ProgressView(value: 0.6)
+                HStack {
+                    Image(systemName: "checkmark.circle.fill").font(.title3).foregroundStyle(.tint)
+                    SwiftUI.Text("Selected")
+                    Spacer()
+                }
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+private struct ZuperControls: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                Zuper.Button("Primary", style: .primary) {}
+                Zuper.Button("Primary", style: .primary) {}
+                Zuper.Button("Secondary", style: .secondary) {}
+                Zuper.Button("Small", style: .primary, size: .small) {}
+                ButtonLink("Text button") {}
+                Switch(isOn: .constant(true))
+                Tabs(selectedIndex: .constant(1)) {
+                    Tab("One"); Tab("Two"); Tab("Three")
+                }
+                Zuper.Progress(0.6)
+                Checkbox("Selected", isChecked: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .zuperVariant(.native)
+    }
+}
+
+// MARK: - Text styles
+
+private let styles: [(String, Font, TextSize)] = [
+    ("Large Title", .largeTitle, .largeTitle), ("Title", .title, .title), ("Title 2", .title2, .title2),
+    ("Title 3", .title3, .title3), ("Headline", .headline, .headline), ("Body", .body, .body),
+    ("Callout", .callout, .callout), ("Subheadline", .subheadline, .subheadline), ("Footnote", .footnote, .footnote),
+    ("Caption", .caption, .caption), ("Caption 2", .caption2, .caption2)
+]
+
+private struct AppleText: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(styles, id: \.0) { name, font, _ in
+                HStack { SwiftUI.Text(name).font(font); SwiftUI.Text("secondary").font(font).foregroundStyle(.secondary) }
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(uiColor: .systemBackground))
+    }
+}
+
+private struct ZuperText: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(styles, id: \.0) { name, _, size in
+                HStack { Zuper.Text(name, size: size, color: .primary); Zuper.Text("secondary", size: size, color: .secondary) }
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(uiColor: .systemBackground))
+        .zuperVariant(.native)
+    }
+}
+
+// MARK: - Empty state
+
+private struct AppleEmpty: View {
+    var body: some View {
+        ContentUnavailableView {
+            SwiftUI.Label("No jobs today", systemImage: "calendar")
+        } description: {
+            SwiftUI.Text("New jobs appear here.")
+        } actions: {
+            SwiftUI.Button("Create job") {}.buttonStyle(.borderedProminent)
+        }
+    }
+}
+
+private struct ZuperEmpty: View {
+    var body: some View {
+        EmptyState("No jobs today", description: "New jobs appear here.", action: .button("Create job"))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .zuperVariant(.native)
+    }
+}
+
+// MARK: - Alert / Dialog
+
+private struct AppleAlert: View {
+    var body: some View {
+        Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
+            .alert("Allow notifications?", isPresented: .constant(true)) {
+                SwiftUI.Button("Allow") {}
+                SwiftUI.Button("Not Now", role: .cancel) {}
+            } message: {
+                SwiftUI.Text("Get alerts for new jobs.")
+            }
+    }
+}
+
+private struct ZuperAlert: View {
+    var body: some View {
+        Dialog(title: "Allow notifications?", description: "Get alerts for new jobs.",
+               buttons: .primaryAndSecondary(Zuper.Button.Content("Allow"), "Not Now"))
+            .zuperVariant(.native)
+    }
+}

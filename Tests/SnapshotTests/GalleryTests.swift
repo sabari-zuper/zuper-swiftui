@@ -24,12 +24,14 @@ final class GalleryTests: XCTestCase {
     func test_Collapse() { gallery(CollapsePreviews.snapshot) }
     func test_Dialog() { gallery(DialogPreviews.snapshot) }
     func test_DropDown() { gallery(DropDownPreviews.snapshot) }
+    func test_DropDown_additions() { gallery(DropDownPreviews.additions) }
     func test_EmptyState() { gallery(EmptyStatePreviews.snapshot) }
     func test_Heading() { gallery(HeadingPreviews.snapshot) }
     func test_HorizontalScroll() { gallery(HorizontalScrollPreviews.snapshot) }
     func test_Icon() { gallery(IconPreviews.snapshot) }
     func test_Illustration() { gallery(IllustrationPreviews.snapshot) }
     func test_InputField() { gallery(InputFieldPreviews.snapshot) }
+    func test_InputField_additions() { gallery(InputFieldPreviews.additions) }
     func test_KeyValue() { gallery(KeyValuePreviews.snapshot) }
     func test_KeyValue_additions() { gallery(KeyValuePreviews.additions) }
     func test_ListChoice() { gallery(ListChoicePreviews.snapshot) }

@@ -2,10 +2,11 @@ import SwiftUI
 
 /// Displays a single important action a user can take.
 ///
-/// Native variant (iOS 26 HIG): Liquid Glass button styles: `.glassProminent` for primary, prominent,
-/// destructive (`role: .destructive`) and status; `.glass` for secondary, neutral and subtle status.
-/// Capsule shape, system control sizes, no forced haptics. Before iOS 26: `.borderedProminent` /
-/// `.bordered`.
+/// Native variant: the system content-layer button styles, `.borderedProminent` for primary, prominent,
+/// destructive (`role: .destructive`) and status, `.bordered` for secondary, neutral and subtle status;
+/// capsule shape, system control sizes, no forced haptics. Not Liquid Glass: the HIG (Materials, Sep 2025)
+/// says "Don't use Liquid Glass in the content layer", and Apple's own content buttons (Contacts "Add
+/// Photo", iOS 26 / 27) are bordered. System toolbars and sheets apply glass to their own controls.
 ///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct Button: View {
@@ -23,7 +24,9 @@ public struct Button: View {
     public var body: some View {
         if variant == .native {
             nativeStyled(nativeButton, prominent: style.isNativeProminent)
-                .controlSize(size == .small ? .small : .large)
+                // Audit (iOS 26 / 27): system buttons use the system label font; full-width buttons are
+                // `.large`, buttons that hug their label (`.idealSize()`, e.g. in an empty state) `.regular`.
+                .controlSize(size == .small ? .small : idealSize.horizontal == true ? .regular : .large)
                 .buttonBorderShape(.capsule)
                 .tint(style.nativeTint)
         } else {
@@ -37,7 +40,6 @@ public struct Button: View {
                 Icon(content: iconContent, size: iconSize)
                 if label.isEmpty == false {
                     SwiftUI.Text(label)
-                        .font((size == .small ? Font.subheadline : .body).weight(.semibold))
                 }
                 Icon(content: disclosureIconContent, size: iconSize)
             }
@@ -47,11 +49,7 @@ public struct Button: View {
 
     @ViewBuilder
     private func nativeStyled(_ button: some View, prominent: Bool) -> some View {
-        if #available(iOS 26, *) {
-            if prominent { button.buttonStyle(.glassProminent) } else { button.buttonStyle(.glass) }
-        } else {
-            if prominent { button.buttonStyle(.borderedProminent) } else { button.buttonStyle(.bordered) }
-        }
+        if prominent { button.buttonStyle(.borderedProminent) } else { button.buttonStyle(.bordered) }
     }
 
     private var zuperBody: some View {

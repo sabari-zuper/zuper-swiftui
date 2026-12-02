@@ -10,12 +10,16 @@ import Zuper
 struct GalleryApp: App {
 
     private let component = UserDefaults.standard.string(forKey: "component")
+    private let audit = UserDefaults.standard.string(forKey: "audit")
+    private let side = UserDefaults.standard.string(forKey: "side") ?? "zuper"
     private let variant: ZuperVariant = UserDefaults.standard.string(forKey: "variant") == "native" ? .native : .zuper
 
     var body: some Scene {
         WindowGroup {
             Group {
-                if let component {
+                if let audit {
+                    NavigationStack { AuditPage(page: audit, side: side) }
+                } else if let component {
                     ComponentPage(name: component)
                 } else {
                     NavigationStack {
