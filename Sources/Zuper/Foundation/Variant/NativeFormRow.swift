@@ -54,8 +54,9 @@ struct NativeFormRow<Field: View>: View {
     }
 
     private var stacked: some View {
+        // As a system Form row at accessibility sizes: label in `.body` primary, the field below it.
         VStack(alignment: .leading, spacing: .xxxSmall) {
-            Text(label, size: .subheadline, color: .secondary)
+            Text(label, size: .body, color: .primary)
             field
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -9,6 +9,7 @@ public struct Dialog: View {
     public static let shadowColor = Color.inkNormal
 
     @Environment(\.zuperVariant) private var variant
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
    // let illustration: Illustration.Image
     let title: String
@@ -62,10 +63,18 @@ public struct Dialog: View {
             Button(primary.label, style: style.buttonStyle, action: primary.action)
         case .primaryAndSecondary(let primary, let secondary):
             // System alerts put the cancel-like action first and the preferred one last; the cancel-like
-            // one is grey with label-coloured text (`.neutral`).
-            HStack(spacing: .xSmall) {
-                Button(secondary.label, style: .neutral, action: secondary.action)
-                Button(primary.label, style: style.buttonStyle, action: primary.action)
+            // one is grey with label-coloured text (`.neutral`). At accessibility sizes they stack, the
+            // preferred one on top.
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: .xSmall) {
+                    Button(primary.label, style: style.buttonStyle, action: primary.action)
+                    Button(secondary.label, style: .neutral, action: secondary.action)
+                }
+            } else {
+                HStack(spacing: .xSmall) {
+                    Button(secondary.label, style: .neutral, action: secondary.action)
+                    Button(primary.label, style: style.buttonStyle, action: primary.action)
+                }
             }
         case .primarySecondaryAndTertiary(let primary, let secondary, let tertiary):
             VStack(spacing: .xSmall) {

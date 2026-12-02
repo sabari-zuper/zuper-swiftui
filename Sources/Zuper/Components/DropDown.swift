@@ -4,6 +4,7 @@ import SwiftUI
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct DropDown: View {
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.zuperVariant) private var variant
 
 
@@ -38,7 +39,8 @@ public struct DropDown: View {
                         Icon(content: prefix, size: .default)
                             .foregroundColor(Color(uiColor: .secondaryLabel))
                     }
-                    if label.isEmpty == false { Spacer(minLength: 0) }
+                    // Trailing value beside the label; leading under it at accessibility sizes, as a Picker.
+                    if label.isEmpty == false, dynamicTypeSize.isAccessibilitySize == false { Spacer(minLength: 0) }
                     Text(value ?? placeholder, size: .body, color: value == nil ? .tertiary : .secondary)
                         .lineLimit(1)
                         .accessibility(.inputValue)
@@ -50,6 +52,7 @@ public struct DropDown: View {
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
+                    if label.isEmpty == false, dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
                 }
             }
             .contentShape(Rectangle())

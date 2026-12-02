@@ -198,9 +198,11 @@ private struct ZuperDisclosure: View {
             Card(contentLayout: .fill, style: .grouped) {
                 Collapse("Site Survey", isExpanded: .constant(true), showSeparator: false) {
                     KeyValue("Roof type", value: "Asphalt", layout: .horizontal)
+                        .padding(.vertical, NativeMetrics.rowVerticalPadding)
                         .frame(minHeight: NativeMetrics.rowMinHeight)
                     Separator()
                     KeyValue("Pitch", value: "32°", layout: .horizontal)
+                        .padding(.vertical, NativeMetrics.rowVerticalPadding)
                         .frame(minHeight: NativeMetrics.rowMinHeight)
                 }
                 .padding(.horizontal, NativeMetrics.rowInset)
