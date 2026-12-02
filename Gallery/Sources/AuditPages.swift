@@ -362,7 +362,7 @@ private struct SelectProbe: View {
             SwiftUI.Text("Apple value 111").font(.body).textSelection(.enabled)
             Zuper.Text("Zuper native 222", size: .body).textSelection(.enabled).zuperVariant(.native)
             Zuper.Text("Zuper default 333", size: .body).textSelection(.enabled)
-            ZText("ZText value 444", size: .body, isSelectable: true)
+            ZText("ZText value 444", size: .body, isSelectable: true) // deprecated on purpose: the old behaviour
         }
         .padding(24)
         .padding(.top, 60)

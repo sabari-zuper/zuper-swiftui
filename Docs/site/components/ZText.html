@@ -86,18 +86,24 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Foundations</span>
-<h1>ZText</h1><p class="lede">Rich text: HTML tags (&lt;b&gt;, &lt;u&gt;, links), selectable text, strikethrough.</p>
+<h1>ZText</h1><p class="lede">Text with a coloured part: a red required asterisk (&lt;ref&gt;*&lt;/ref&gt;) or a highlighted name. Everything else is Text.</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>SwiftUI Text with AttributedString / Markdown.</dd>
 <dt>Native variant</dt><dd>Plain text uses system text styles; HTML keeps UIFontMetrics scaling (Apple&#x27;s curve); semantic label colours; links take the tint (via TextLink).</dd>
 <dt>Accessibility</dt><dd>Links are exposed as links; selectable text supports Copy.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>Server content with simple HTML formatting or links.</li><li>Text the user must be able to select and copy.</li></ul>
-<h3>When to use the Apple control directly</h3><p>For plain strings use Text: ZText measures and lays out more.</p>
+<h2>When to use it</h2><ul><li>A title with the required asterisk: title + mandatorySymbol with accentColor: .redNormal.</li><li>A sentence with one highlighted part (&lt;ref&gt;…&lt;/ref&gt;), e.g. the active job in the time-log bar.</li></ul>
+<h3>When to use the Apple control directly</h3><p>Plain text, copyable or not: Text. Apple&#x27;s equivalent of ZText is a Text with an AttributedString.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use linkAction to route taps inside the app.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use ZText in long lists when Text would do (performance).</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Copyable text: add .textSelection(.enabled) (Apple&#x27;s menu; word selection, Look Up and Translate on iOS 27).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t pass isSelectable (deprecated in 3.1.0): its UIKit Copy bubble is misplaced on iOS 17 / 26.</li><li>Don&#x27;t use ZText for plain text: use Text.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>ZText(&quot;Read the &lt;a href=\&quot;https://zuper.co\&quot;&gt;guide&lt;/a&gt;&quot;, linkAction: { url, _ in open(url) })
+<pre><code>// Required field title
+ZText(dueDateText + &quot; &quot; + mandatorySymbol, weight: .medium, accentColor: .redNormal)
+
+// Copyable value: before (deprecated) and after
+ZText(value, weight: .medium, isSelectable: true)
+Text(value, weight: .medium)
+    .textSelection(.enabled)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

@@ -21,7 +21,7 @@ public struct ZText: View {
     let accentColor: UIColor
     let linkColor: TextLink.Color
     let linkAction: TextLink.Action
-    let isSelectable: Bool
+    private(set) var isSelectable = false
     let kerning: CGFloat
     let strikethrough: Bool
     
@@ -163,7 +163,6 @@ public extension ZText {
     ///   - accentColor: Color for `<ref>` formatting tag.
     ///   - linkColor: Color for `<a href>` and `<applink>` formatting tag.
     ///   - linkAction: Handler for any detected TextLink tap action.
-    ///   - isSelectable: Determines if text is copyable using long tap gesture.
     ///   - kerning: Additional spacing between characters.
     ///   - strikethrough: Determines if strikethrough should be applied.
     init(
@@ -175,7 +174,6 @@ public extension ZText {
         alignment: TextAlignment = .leading,
         accentColor: UIColor? = nil,
         linkColor: TextLink.Color = .primary,
-        isSelectable: Bool = false,
         strikethrough: Bool = false,
         kerning: CGFloat = 0,
         linkAction: @escaping TextLink.Action = { _, _ in }
@@ -188,10 +186,33 @@ public extension ZText {
         self.alignment = alignment
         self.accentColor = accentColor ?? color?.uiValue ?? .inkDark
         self.linkColor = linkColor
-        self.isSelectable = isSelectable
         self.strikethrough = strikethrough
         self.kerning = kerning
         self.linkAction = linkAction
+    }
+
+    /// `isSelectable` is deprecated (IOS-4997 review 3/33): it overlays a UIKit label with the deprecated
+    /// `UIMenuController`, whose Copy bubble is misplaced on iOS 17 / 26. SwiftUI's `.textSelection(.enabled)`
+    /// gives the system menu on every iOS (and word selection, Look Up, Translate on iOS 27).
+    @available(*, deprecated, message: "isSelectable is deprecated. Plain text: use Text(_:size:color:weight:).textSelection(.enabled). Text with <ref> formatting: drop isSelectable and add .textSelection(.enabled).")
+    init(
+        _ content: String,
+        size: Size = .subheadline,
+        color: Color? = .inkDark,
+        weight: Font.Weight = .regular,
+        lineSpacing: CGFloat? = nil,
+        alignment: TextAlignment = .leading,
+        accentColor: UIColor? = nil,
+        linkColor: TextLink.Color = .primary,
+        isSelectable: Bool,
+        strikethrough: Bool = false,
+        kerning: CGFloat = 0,
+        linkAction: @escaping TextLink.Action = { _, _ in }
+    ) {
+        self.init(content, size: size, color: color, weight: weight, lineSpacing: lineSpacing, alignment: alignment,
+                  accentColor: accentColor, linkColor: linkColor, strikethrough: strikethrough, kerning: kerning,
+                  linkAction: linkAction)
+        self.isSelectable = isSelectable
     }
 }
 
@@ -249,7 +270,7 @@ struct TextPreviews: PreviewProvider {
         VStack(alignment: .leading, spacing: .medium) {
             Group {
                 Text("Plain text with no formatting")
-                ZText("Selectable text (on long tap)", isSelectable: true)
+                Text("Selectable text (on long tap)").textSelection(.enabled)
                 ZText("Text <ref>*</ref>", accentColor: .redNormal)
                 Text("Text with strikethrough and kerning", strikethrough: true, kerning: 6)
             }

@@ -342,6 +342,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <tr><td>M3</td><td>Switch tint system green set explicitly.</td><td>The app's global black tint would colour the switch (same as IOS-4937 D2).</td><td>Done</td></tr>
 <tr><td>D1</td><td>Heading is deprecated: Text + <code>.accessibilityAddTraits(.isHeader)</code>, as SwiftUI does. Heading's body is now that Text.</td>
 <td>17 app calls; Text covers every parameter; 40 / 40 renders pixel-identical (iOS 27.2, 17.5). Warning now, removal after the app migrates.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D2</td><td>ZText <code>isSelectable</code> is deprecated: copyable text is <code>Text</code> + <code>.textSelection(.enabled)</code>. ZText stays for text with a coloured part (required asterisk, highlighted name).</td>
+<td>App: 45 ZText calls, 30 copy, 11 required asterisk, 3 highlight, 1 plain. Verified on iOS 27.2 / 26.5 / 17.5: Zuper Text with .textSelection behaves exactly like Apple's Text; the old Copy bubble is misplaced on 17 / 26.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>

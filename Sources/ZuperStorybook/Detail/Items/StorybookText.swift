@@ -10,7 +10,7 @@ struct StorybookText {
         VStack(alignment: .leading, spacing: .medium) {
             Group {
                 Text("Plain text with no formatting")
-                ZText("Selectable text (on long tap)", isSelectable: true)
+                ZText("Selectable text (on long tap)").textSelection(.enabled)
                 ZText("Text <u>formatted</u> <strong>and</strong> <ref>accented</ref>", accentColor: .orangeNormal)
                 ZText("Text with strikethrough and kerning", strikethrough: true, kerning: 6)
             }
