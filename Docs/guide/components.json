@@ -55,7 +55,7 @@
   "group": "Foundations",
   "summary": "Text with a coloured part: a red required asterisk (<ref>*</ref>) or a highlighted name. Everything else is Text.",
   "apple": "SwiftUI Text with AttributedString / Markdown.",
-  "native": "Plain text uses system text styles; HTML keeps UIFontMetrics scaling (Apple's curve); semantic label colours; links take the tint (via TextLink).",
+  "native": "Plain text uses the system text styles; HTML text keeps UIFontMetrics scaling (Apple's curve); semantic label colours; <ref> parts in the accent colour; <a href> drawn in the tint, not tappable (TextLink removed in 4.0.0).",
   "use": [
    "A title with the required asterisk: title + mandatorySymbol with accentColor: .redNormal.",
    "A sentence with one highlighted part (<ref>…</ref>), e.g. the active job in the time-log bar."
@@ -68,7 +68,7 @@
    "Don't pass isSelectable (deprecated in 4.0.0): its UIKit Copy bubble is misplaced on iOS 17 / 26.",
    "Don't use ZText for plain text: use Text."
   ],
-  "a11y": "Links are exposed as links; selectable text supports Copy.",
+  "a11y": "Read as one text. Copy: add .textSelection(.enabled) (the system menu; isSelectable is deprecated).",
   "code": "// Required field title\nZText(dueDateText + \" \" + mandatorySymbol, weight: .medium, accentColor: .redNormal)\n\n// Copyable value: before (deprecated) and after\nZText(value, weight: .medium, isSelectable: true)\nText(value, weight: .medium)\n    .textSelection(.enabled)",
   "snapshot": "ZText"
  },

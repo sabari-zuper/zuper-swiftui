@@ -89,8 +89,8 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h1>ZText</h1><p class="lede">Text with a coloured part: a red required asterisk (&lt;ref&gt;*&lt;/ref&gt;) or a highlighted name. Everything else is Text.</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>SwiftUI Text with AttributedString / Markdown.</dd>
-<dt>Native variant</dt><dd>Plain text uses system text styles; HTML keeps UIFontMetrics scaling (Apple&#x27;s curve); semantic label colours; links take the tint (via TextLink).</dd>
-<dt>Accessibility</dt><dd>Links are exposed as links; selectable text supports Copy.</dd>
+<dt>Native variant</dt><dd>Plain text uses the system text styles; HTML text keeps UIFontMetrics scaling (Apple&#x27;s curve); semantic label colours; &lt;ref&gt; parts in the accent colour; &lt;a href&gt; drawn in the tint, not tappable (TextLink removed in 4.0.0).</dd>
+<dt>Accessibility</dt><dd>Read as one text. Copy: add .textSelection(.enabled) (the system menu; isSelectable is deprecated).</dd>
 </dl>
 <h2>When to use it</h2><ul><li>A title with the required asterisk: title + mandatorySymbol with accentColor: .redNormal.</li><li>A sentence with one highlighted part (&lt;ref&gt;…&lt;/ref&gt;), e.g. the active job in the time-log bar.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Plain text, copyable or not: Text. Apple&#x27;s equivalent of ZText is a Text with an AttributedString.</p>
