@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -83,10 +84,32 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/Badge.html">Badge</a>
 <a href="components/NotificationBadge.html">NotificationBadge</a>
 <a href="components/BadgeList.html">BadgeList</a>
-<a href="components/Tag.html">Tag</a></nav><main><h1>Layout and metrics</h1><p class="lede">System metrics, plus one measured constant.</p>
-<ul><li>Tap targets at least 44 × 44 pt (ListChoice, ButtonLink buttons, Button, Tag).</li>
-<li>Row separators start where the text starts.</li>
-<li><b>Section corner radius</b>: SwiftUI has no API for the inset-grouped List section radius, so it was measured on the
-simulators: <b>24 pt on iOS 26.5</b>, <b>10 pt on iOS 17.5</b> (<code>NativeMetrics.sectionCornerRadius</code>). Card, Tile,
-TileGroup and Alert use it so they sit next to native lists without a seam.</li>
-<li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li></ul></main></div></body></html>
+<a href="components/Tag.html">Tag</a></nav><main><h1>Layout and metrics</h1><p class="lede">System metrics, measured where SwiftUI has no API.</p>
+<p>Zuper rows live in a <code>ScrollView</code> of <code>Card</code>s, not in a <code>List</code>, so the list metrics are not
+applied for free. They were measured from Apple's <code>List(.insetGrouped)</code>, <code>Form</code> and <code>.alert</code> on the
+simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS version.</p>
+<table><tr><th>Metric</th><th>iOS 17.5</th><th>iOS 26.5</th><th>iOS 27.2</th><th>API</th></tr>
+<tr><td>Row height (one line of .body)</td><td>44 pt</td><td>56 pt</td><td>52 pt</td><td><code>rowMinHeight</code></td></tr>
+<tr><td>Row text inset in a section</td><td>20 pt</td><td>16 pt</td><td>20 pt</td><td><code>rowInset</code></td></tr>
+<tr><td>Row vertical margin</td><td colspan="3">11 pt, growing at a third of the Dynamic Type rate</td><td><code>rowVerticalPadding</code></td></tr>
+<tr><td>Section side margin</td><td>20 pt</td><td>16 pt</td><td>16 pt</td><td><code>sectionMargin</code></td></tr>
+<tr><td>Space between sections</td><td colspan="3">35 pt</td><td><code>sectionSpacing</code></td></tr>
+<tr><td>Section corner radius</td><td>10 pt</td><td>24 pt</td><td>24 pt</td><td><code>sectionCornerRadius</code></td></tr>
+<tr><td>DisclosureGroup child indent</td><td colspan="3">20 pt</td><td><code>disclosureIndent</code></td></tr>
+<tr><td>Alert width / radius</td><td>270 pt / 14 pt</td><td>320 pt / ~35 pt</td><td>320 pt / ~38 pt</td><td>Dialog</td></tr></table>
+<h3>Building a screen</h3>
+<pre><code>ScrollView {
+    VStack(spacing: NativeMetrics.sectionSpacing) {
+        Card(contentLayout: .fill, style: .grouped) {
+            ListChoice("General", action: openGeneral)             // system row, no padding needed
+            KeyValue("Version", value: "26.5", layout: .horizontal)
+                .zuperRowPadding()                                 // custom row: system insets and height
+        }
+    }
+    .padding(.horizontal, NativeMetrics.sectionMargin)
+}
+.background(Color(uiColor: .systemGroupedBackground))
+.zuperVariant(.native)</code></pre>
+<ul><li>Tap targets at least 44 × 44 pt.</li><li>Row separators start where the text starts.</li>
+<li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li>
+<li>Re-measure on every new iOS: <code>scripts/audit-capture.sh &lt;sim&gt;</code>, then compare the Apple and Zuper screens.</li></ul></main></div></body></html>

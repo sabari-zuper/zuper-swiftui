@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -86,20 +87,22 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/Tag.html">Tag</a></nav><main><h1>Zuper Design System</h1>
 <p class="lede">One set of components for the Zuper iOS app that looks like Zuper today and like iOS itself when you ask it to.</p>
 <p>Every component has two variants. <b>Zuper</b> is the default and is unchanged from 3.0.13, so existing screens never move.
-<b>Native</b> renders with Apple's own controls, text styles, semantic colours and, on iOS 26, Liquid Glass, following the
-iOS 26 Human Interface Guidelines. A screen opts in with one line.</p>
+<b>Native</b> renders with Apple's own controls, text styles, semantic colours and metrics, and Liquid Glass where Apple uses
+it, following the iOS 26 / 27 Human Interface Guidelines. Each native component was compared side by side with Apple's own
+control on iOS 27.2, 26.5 and 17.5 and matches it within 1 pt. A screen opts in with one line.</p>
 <h2>Principles</h2>
 <h3>Native first</h3><p>Where Apple has a control, the native variant uses it: <code>Toggle</code>, <code>Picker</code>,
 <code>DisclosureGroup</code>, <code>LabeledContent</code>, <code>ProgressView</code>, <code>ContentUnavailableView</code>,
-the glass button styles. Where Apple has none (badges, toasts, timelines), the layout stays and everything else (fonts,
+the bordered button styles, the system alert layout. Where Apple has none (badges, toasts, timelines), the layout stays and everything else (fonts,
 colours, metrics) comes from the system.</p>
 <h3>Zuper is still the single entry point</h3><p>Screens use <code>Zuper.*</code> components, not raw SwiftUI controls, so a change
 in one place reaches every screen and the app keeps one vocabulary (CLAUDE.md rule 8). The native look is a variant of the
 component, not a fork of it.</p>
 <h3>No drift</h3><p>The native variant reads only system values: text styles, <code>.label</code>, <code>.separator</code>,
 system fills, system controls. When Apple changes iOS (as iOS 26 did with section headers and glass), native screens follow
-without a code change. The one exception, the list-section corner radius, is a measured constant and is listed under
-<a href="decisions.html">Decisions</a>.</p>
+without a code change. Where SwiftUI has no API (list row height and insets, section radius, alert size), the values are
+measured from Apple's own controls per iOS version, kept in <code>NativeMetrics</code> and listed under
+<a href="layout.html">Layout and metrics</a>.</p>
 <h3>Opt in, screen by screen</h3><p>Nothing changes until a screen sets <code>.zuperVariant(.native)</code>. Move a screen behind
 a feature flag, ship, then move the next.</p>
 <h2>Components</h2>

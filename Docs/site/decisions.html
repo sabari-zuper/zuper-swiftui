@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -87,9 +88,12 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <table><tr><th>ID</th><th>Decision</th><th>Why</th><th>Status</th></tr>
 <tr><td>N1</td><td>Checkbox and Radio use the iOS selection indicator (<code>checkmark.circle.fill</code> / <code>circle</code>).</td>
 <td>iOS has no checkbox or radio; this is the iOS selection pattern (Reminders, Photos, Mail). Radio is used standalone in the app, so the off state stays visible.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
-<tr><td>N2</td><td>InputField / DropDown: <code>tertiarySystemFill</code>, 12 pt continuous radius, no focus ring, red / orange outline only with an error / warning message.</td>
-<td>Standalone iOS fields are filled, without a focus ring; the error keeps its message so it is never colour alone. The 12 pt radius is a design choice (unverified against a system value).</td><td>For review</td></tr>
-<tr><td>M1</td><td>Section corner radius 24 pt (iOS 26) / 10 pt (iOS 17).</td><td>Measured from Settings on the 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
+<tr><td>N2</td><td>InputField / DropDown are Form rows (<code>LabeledContent</code> layout) inside a <code>Card(.grouped)</code>; messages are the section footer below the card.</td>
+<td>iOS forms (Contacts, Settings, Calendar) use label-and-field rows in sections, not boxed fields.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>N3</td><td>Native matches Apple everywhere, including the DropDown value in the tint colour (overrides the grey of IOS-4937) and grey alert buttons.</td>
+<td>"Same as Apple" (Sabari, 2 Dec 2026).</td><td>Approved</td></tr>
+<tr><td>N4</td><td>Button in content is bordered, not glass.</td><td>HIG Materials: no Liquid Glass in the content layer.</td><td>Done</td></tr>
+<tr><td>M1</td><td>List metrics: section radius, row height, insets, margins, spacing, disclosure indent, alert size (see <a href="layout.html">Layout and metrics</a>).</td><td>Measured from Apple's List, Form and .alert on the 27.2 / 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
 <tr><td>M2</td><td>ListChoice / Tile press highlight <code>systemGray4</code>.</td><td>Close to a selected List row; exact shade unverified.</td><td>Unverified</td></tr>
 <tr><td>M3</td><td>Switch tint system green set explicitly.</td><td>The app's global black tint would colour the switch (same as IOS-4937 D2).</td><td>Done</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>

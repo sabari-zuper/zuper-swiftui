@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -94,7 +95,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h2>When to use it</h2><ul><li>Details screens, custom fields, summaries.</li><li>Use the view-value init for links, lookups, phone numbers and files.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a SwiftUI Form, LabeledContent alone is fine.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use .vertical when labels or values can be long (user-defined data).</li><li>Show &quot;-&quot; (emptyValueText) for empty values, never a blank.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t squeeze long values into .horizontal.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use .vertical when labels or values can be long (user-defined data).</li><li>Show &quot;-&quot; (emptyValueText) for empty values, never a blank.</li><li>Inside a Card, pad .horizontal rows with .zuperRowPadding() so they are system row height.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t squeeze long values into .horizontal.</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>KeyValue(&quot;Survey date&quot;, value: &quot;Dec 4, 2026&quot;)
 KeyValue(&quot;Website&quot;) { Link(&quot;zuper.co&quot;, destination: url) }
@@ -106,4 +107,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>KeyValuePreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_KeyValue.light.png" alt="KeyValue Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_KeyValue.dark.png" alt="KeyValue Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_KeyValue.accessibility.png" alt="KeyValue Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_KeyValue.light.png" alt="KeyValue Zuper (default) · light" loading="lazy">Zuper (default) · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_KeyValue_additions.light.png" loading="lazy">Native · new in 3.1.0</div></div>
-</main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

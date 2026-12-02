@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -104,5 +105,7 @@ SomeScreen()
 <h2>Appearance</h2>
 <p>Each component's own preview states (<code>SwitchPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
-<div class="shots"><div class="shot"><img src="../images/maestro/Switch-native-light.png" loading="lazy">Native · light (iOS 26, device)</div><div class="shot"><img src="../images/maestro/Switch-native-dark.png" loading="lazy">Native · dark (iOS 26, device)</div><div class="shot"><img src="../images/maestro/Switch-native-accessibility.png" loading="lazy">Native · accessibility (iOS 26, device)</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS17/native/test_Switch.light.png" loading="lazy">Native · iOS 17 fallback</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Switch.light.png" loading="lazy">Zuper (default) · light</div></div>
-</main></div></body></html>
+<div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS17/native/test_Switch.light.png" loading="lazy">Native · iOS 17 fallback</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Switch.light.png" loading="lazy">Zuper (default) · light</div></div>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

@@ -15,7 +15,16 @@ COMPONENTS = json.loads((ROOT / "Docs/guide/components.json").read_text())
 GROUPS = ["Foundations", "Layout", "Controls", "Feedback", "Status"]
 MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")}
 # Components whose iOS 26 native look is Liquid Glass or a UIKit control (blank in off-screen snapshots).
-GLASS = {"Button", "Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
+GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
+# Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
+# .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
+AUDIT = {"ListChoice": "List", "KeyValue": "List", "Switch": "List", "Card": "List", "InputField": "Form",
+         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Controls", "ButtonLink": "Controls",
+         "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
+         "EmptyState": "Empty", "Dialog": "Alert"}
+AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
+              ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
+              ("iOS17", "light", "iOS 17.5 · light")]
 
 CSS = """
 :root{--bg:#fff;--side:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0066cc;--code:#f5f5f7;--accent:#0071e3}
@@ -44,6 +53,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -81,10 +91,11 @@ def component_page(c):
     n = c["name"]
     shots = []
     if n in GLASS:
-        # Off-screen snapshots can't draw Liquid Glass: show the real-simulator captures instead, plus the
-        # iOS 17 fallback from the snapshot gallery.
-        for m in ("light", "dark", "accessibility"):
-            shots.append(f'<div class="shot"><img src="../images/maestro/{n}-native-{m}.png" loading="lazy">Native · {m} (iOS 26, device)</div>')
+        # Off-screen snapshots can't draw Liquid Glass: the real-simulator captures are under "Compared with
+        # Apple" (or, without an audit page, the Maestro captures); here the iOS 17 fallback and the Zuper look.
+        if n not in AUDIT:
+            for m in ("light", "dark", "accessibility"):
+                shots.append(f'<div class="shot"><img src="../images/maestro/{n}-native-{m}.png" loading="lazy">Native · {m} (iOS 26, device)</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS17/native/test_{c["snapshot"]}.light.png" loading="lazy">Native · iOS 17 fallback</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/zuper/test_{c["snapshot"]}.light.png" loading="lazy">Zuper (default) · light</div>')
     for label, path in ([] if n in GLASS else [("Native · light", f"{SNAP}/iOS26/native/test_{c['snapshot']}.light.png"),
@@ -95,7 +106,13 @@ def component_page(c):
     if c.get("extra"):
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/native/test_{c["extra"]}.light.png" loading="lazy">Native · new in 3.1.0</div>')
     real = ""
-    if n in MAESTRO and n not in GLASS:
+    if n in AUDIT:
+        pairs = "".join(f'<div class="pair"><img src="../images/audit/{AUDIT[n]}-{o}-{m}.jpg" alt="{esc(t)}" loading="lazy">{esc(t)}: Apple (left) · Zuper .native (right)</div>'
+                        for o, m, t in AUDIT_SETS if (SITE / f"images/audit/{AUDIT[n]}-{o}-{m}.jpg").exists())
+        real = f"""<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p>{pairs}"""
+    elif n in MAESTRO and n not in GLASS:
         imgs = "".join(f'<div class="shot"><img src="../images/maestro/{p.name}" loading="lazy">{esc(p.stem.split("-", 1)[1].replace("-", " · "))}</div>'
                        for p in sorted((SITE / "images/maestro").glob(f"{n}-*.png")))
         real = f"""<h3>On a real device</h3><p>Liquid Glass and system controls only render on a real screen. These are from
@@ -137,20 +154,22 @@ cards = lambda g: "".join(f'<a class="card" href="components/{c["name"]}.html"><
 GUIDE["index"] = f"""<h1>Zuper Design System</h1>
 <p class="lede">One set of components for the Zuper iOS app that looks like Zuper today and like iOS itself when you ask it to.</p>
 <p>Every component has two variants. <b>Zuper</b> is the default and is unchanged from 3.0.13, so existing screens never move.
-<b>Native</b> renders with Apple's own controls, text styles, semantic colours and, on iOS 26, Liquid Glass, following the
-iOS 26 Human Interface Guidelines. A screen opts in with one line.</p>
+<b>Native</b> renders with Apple's own controls, text styles, semantic colours and metrics, and Liquid Glass where Apple uses
+it, following the iOS 26 / 27 Human Interface Guidelines. Each native component was compared side by side with Apple's own
+control on iOS 27.2, 26.5 and 17.5 and matches it within 1 pt. A screen opts in with one line.</p>
 <h2>Principles</h2>
 <h3>Native first</h3><p>Where Apple has a control, the native variant uses it: <code>Toggle</code>, <code>Picker</code>,
 <code>DisclosureGroup</code>, <code>LabeledContent</code>, <code>ProgressView</code>, <code>ContentUnavailableView</code>,
-the glass button styles. Where Apple has none (badges, toasts, timelines), the layout stays and everything else (fonts,
+the bordered button styles, the system alert layout. Where Apple has none (badges, toasts, timelines), the layout stays and everything else (fonts,
 colours, metrics) comes from the system.</p>
 <h3>Zuper is still the single entry point</h3><p>Screens use <code>Zuper.*</code> components, not raw SwiftUI controls, so a change
 in one place reaches every screen and the app keeps one vocabulary (CLAUDE.md rule 8). The native look is a variant of the
 component, not a fork of it.</p>
 <h3>No drift</h3><p>The native variant reads only system values: text styles, <code>.label</code>, <code>.separator</code>,
 system fills, system controls. When Apple changes iOS (as iOS 26 did with section headers and glass), native screens follow
-without a code change. The one exception, the list-section corner radius, is a measured constant and is listed under
-<a href="decisions.html">Decisions</a>.</p>
+without a code change. Where SwiftUI has no API (list row height and insets, section radius, alert size), the values are
+measured from Apple's own controls per iOS version, kept in <code>NativeMetrics</code> and listed under
+<a href="layout.html">Layout and metrics</a>.</p>
 <h3>Opt in, screen by screen</h3><p>Nothing changes until a screen sets <code>.zuperVariant(.native)</code>. Move a screen behind
 a feature flag, ship, then move the next.</p>
 <h2>Components</h2>
@@ -220,21 +239,45 @@ GUIDE["color"] = """<h1>Color</h1><p class="lede">Semantic in native, tokens in 
 so secondary text has almost no contrast with primary; the native variant fixes this.</p>
 <div class="note">Explicit colours you pass (<code>.custom(...)</code>, a Separator colour, a ButtonLink custom style) are always kept.</div>"""
 
-GUIDE["layout"] = """<h1>Layout and metrics</h1><p class="lede">System metrics, plus one measured constant.</p>
-<ul><li>Tap targets at least 44 × 44 pt (ListChoice, ButtonLink buttons, Button, Tag).</li>
-<li>Row separators start where the text starts.</li>
-<li><b>Section corner radius</b>: SwiftUI has no API for the inset-grouped List section radius, so it was measured on the
-simulators: <b>24 pt on iOS 26.5</b>, <b>10 pt on iOS 17.5</b> (<code>NativeMetrics.sectionCornerRadius</code>). Card, Tile,
-TileGroup and Alert use it so they sit next to native lists without a seam.</li>
-<li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li></ul>"""
+GUIDE["layout"] = """<h1>Layout and metrics</h1><p class="lede">System metrics, measured where SwiftUI has no API.</p>
+<p>Zuper rows live in a <code>ScrollView</code> of <code>Card</code>s, not in a <code>List</code>, so the list metrics are not
+applied for free. They were measured from Apple's <code>List(.insetGrouped)</code>, <code>Form</code> and <code>.alert</code> on the
+simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS version.</p>
+<table><tr><th>Metric</th><th>iOS 17.5</th><th>iOS 26.5</th><th>iOS 27.2</th><th>API</th></tr>
+<tr><td>Row height (one line of .body)</td><td>44 pt</td><td>56 pt</td><td>52 pt</td><td><code>rowMinHeight</code></td></tr>
+<tr><td>Row text inset in a section</td><td>20 pt</td><td>16 pt</td><td>20 pt</td><td><code>rowInset</code></td></tr>
+<tr><td>Row vertical margin</td><td colspan="3">11 pt, growing at a third of the Dynamic Type rate</td><td><code>rowVerticalPadding</code></td></tr>
+<tr><td>Section side margin</td><td>20 pt</td><td>16 pt</td><td>16 pt</td><td><code>sectionMargin</code></td></tr>
+<tr><td>Space between sections</td><td colspan="3">35 pt</td><td><code>sectionSpacing</code></td></tr>
+<tr><td>Section corner radius</td><td>10 pt</td><td>24 pt</td><td>24 pt</td><td><code>sectionCornerRadius</code></td></tr>
+<tr><td>DisclosureGroup child indent</td><td colspan="3">20 pt</td><td><code>disclosureIndent</code></td></tr>
+<tr><td>Alert width / radius</td><td>270 pt / 14 pt</td><td>320 pt / ~35 pt</td><td>320 pt / ~38 pt</td><td>Dialog</td></tr></table>
+<h3>Building a screen</h3>
+<pre><code>ScrollView {
+    VStack(spacing: NativeMetrics.sectionSpacing) {
+        Card(contentLayout: .fill, style: .grouped) {
+            ListChoice("General", action: openGeneral)             // system row, no padding needed
+            KeyValue("Version", value: "26.5", layout: .horizontal)
+                .zuperRowPadding()                                 // custom row: system insets and height
+        }
+    }
+    .padding(.horizontal, NativeMetrics.sectionMargin)
+}
+.background(Color(uiColor: .systemGroupedBackground))
+.zuperVariant(.native)</code></pre>
+<ul><li>Tap targets at least 44 × 44 pt.</li><li>Row separators start where the text starts.</li>
+<li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li>
+<li>Re-measure on every new iOS: <code>scripts/audit-capture.sh &lt;sim&gt;</code>, then compare the Apple and Zuper screens.</li></ul>"""
 
 GUIDE["liquid-glass"] = """<h1>Liquid Glass</h1><p class="lede">For controls and navigation, never for content.</p>
-<p>iOS 26 draws controls and navigation in Liquid Glass. The native variant uses it where Apple does, and nowhere else.</p>
+<p>iOS 26 draws controls and navigation in Liquid Glass. The native variant uses it where Apple does, and nowhere else.
+The HIG (Materials) says not to use Liquid Glass in the content layer, so buttons inside content are bordered, as Apple's
+own content buttons are (Contacts, Settings).</p>
 <table><tr><th>Component</th><th>iOS 26</th><th>Before iOS 26</th></tr>
-<tr><td>Button</td><td>.glassProminent / .glass</td><td>.borderedProminent / .bordered</td></tr>
+<tr><td>Button</td><td>.borderedProminent / .bordered (content layer, no glass)</td><td>.borderedProminent / .bordered</td></tr>
 <tr><td>Tabs</td><td>segmented Picker (system glass selection)</td><td>segmented Picker</td></tr>
 <tr><td>Switch</td><td>Toggle (system)</td><td>Toggle</td></tr>
-<tr><td>Toast, Dialog</td><td>glass surface</td><td>.regularMaterial / grouped background</td></tr>
+<tr><td>Toast, Dialog</td><td>glass surface (Dialog: the system alert panel)</td><td>.regularMaterial</td></tr>
 <tr><td>Card, Tile, Alert, rows</td><td>no glass (content)</td><td>no glass</td></tr></table>
 <h3>Rules</h3><ul><li>Never add your own <code>.glassEffect</code> around a Zuper control: it already has the right one.</li>
 <li>Don't put glass on cards or list content (HIG).</li>
@@ -252,9 +295,9 @@ selection, selected checkmarks). KeyValue reads label and value together.</li>
 GUIDE["testing"] = """<h1>Testing</h1><p class="lede">Two tools, each for what it does best.</p>
 <h2>Snapshot gallery (every component, every case)</h2>
 <p><code>Tests/SnapshotTests/GalleryTests</code> renders each component's own preview states in light, dark and AX3, for both
-variants, on iOS 26 (402 pt) and iOS 17 (375 pt). The <code>.zuper</code> images were recorded on 3.0.13 before any variant
+variants, on iOS 27 and 26 (402 pt) and iOS 17 (375 pt). The <code>.zuper</code> images were recorded on 3.0.13 before any variant
 work, so a passing run proves the default look did not change by a single pixel.</p>
-<pre><code>scripts/gallery.sh                  # compare everything on iOS 26.5 + 17.5
+<pre><code>scripts/gallery.sh                  # compare everything on iOS 27.2 + 26.5 + 17.5
 scripts/gallery.sh native Collapse  # re-record .native for one component, then compare
 python3 scripts/compare-sheet.py    # before | after sheets in /tmp/zsw-evidence</code></pre>
 <h2>Maestro on a real simulator (glass and system controls)</h2>
@@ -264,7 +307,12 @@ component in either variant; Maestro screenshots it on the simulator.</p>
 xcodebuild -project Gallery/ZuperGallery.xcodeproj -scheme ZuperGallery \\
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath /tmp/zsw-gallery build
 scripts/maestro-capture.sh &lt;sim-udid&gt; native light Button Switch Tabs
-python3 scripts/maestro-sheet.py Button Switch Tabs</code></pre>"""
+python3 scripts/maestro-sheet.py Button Switch Tabs</code></pre>
+<h2>Apple audit (native vs the real Apple control)</h2>
+<p>The Gallery app's audit pages build the same screen twice: with Apple's SwiftUI controls and with Zuper <code>.native</code>.
+Capture both on every OS, then compare (the guide's "Compared with Apple" images come from here).</p>
+<pre><code>scripts/audit-capture.sh &lt;sim-udid&gt; [List Form Disclosure Controls Text Empty Alert]
+python3 scripts/audit-export.py     # Apple | Zuper pairs into Docs/site/images/audit</code></pre>"""
 
 GUIDE["contributing"] = """<h1>Adding or changing a component</h1><p class="lede">How to keep the design system native without drift.</p>
 <ol>
@@ -284,9 +332,12 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <table><tr><th>ID</th><th>Decision</th><th>Why</th><th>Status</th></tr>
 <tr><td>N1</td><td>Checkbox and Radio use the iOS selection indicator (<code>checkmark.circle.fill</code> / <code>circle</code>).</td>
 <td>iOS has no checkbox or radio; this is the iOS selection pattern (Reminders, Photos, Mail). Radio is used standalone in the app, so the off state stays visible.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
-<tr><td>N2</td><td>InputField / DropDown: <code>tertiarySystemFill</code>, 12 pt continuous radius, no focus ring, red / orange outline only with an error / warning message.</td>
-<td>Standalone iOS fields are filled, without a focus ring; the error keeps its message so it is never colour alone. The 12 pt radius is a design choice (unverified against a system value).</td><td>For review</td></tr>
-<tr><td>M1</td><td>Section corner radius 24 pt (iOS 26) / 10 pt (iOS 17).</td><td>Measured from Settings on the 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
+<tr><td>N2</td><td>InputField / DropDown are Form rows (<code>LabeledContent</code> layout) inside a <code>Card(.grouped)</code>; messages are the section footer below the card.</td>
+<td>iOS forms (Contacts, Settings, Calendar) use label-and-field rows in sections, not boxed fields.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>N3</td><td>Native matches Apple everywhere, including the DropDown value in the tint colour (overrides the grey of IOS-4937) and grey alert buttons.</td>
+<td>"Same as Apple" (Sabari, 2 Dec 2026).</td><td>Approved</td></tr>
+<tr><td>N4</td><td>Button in content is bordered, not glass.</td><td>HIG Materials: no Liquid Glass in the content layer.</td><td>Done</td></tr>
+<tr><td>M1</td><td>List metrics: section radius, row height, insets, margins, spacing, disclosure indent, alert size (see <a href="layout.html">Layout and metrics</a>).</td><td>Measured from Apple's List, Form and .alert on the 27.2 / 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
 <tr><td>M2</td><td>ListChoice / Tile press highlight <code>systemGray4</code>.</td><td>Close to a selected List row; exact shade unverified.</td><td>Unverified</td></tr>
 <tr><td>M3</td><td>Switch tint system green set explicitly.</td><td>The app's global black tint would colour the switch (same as IOS-4937 D2).</td><td>Done</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>

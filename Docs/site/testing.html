@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -86,9 +87,9 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/Tag.html">Tag</a></nav><main><h1>Testing</h1><p class="lede">Two tools, each for what it does best.</p>
 <h2>Snapshot gallery (every component, every case)</h2>
 <p><code>Tests/SnapshotTests/GalleryTests</code> renders each component's own preview states in light, dark and AX3, for both
-variants, on iOS 26 (402 pt) and iOS 17 (375 pt). The <code>.zuper</code> images were recorded on 3.0.13 before any variant
+variants, on iOS 27 and 26 (402 pt) and iOS 17 (375 pt). The <code>.zuper</code> images were recorded on 3.0.13 before any variant
 work, so a passing run proves the default look did not change by a single pixel.</p>
-<pre><code>scripts/gallery.sh                  # compare everything on iOS 26.5 + 17.5
+<pre><code>scripts/gallery.sh                  # compare everything on iOS 27.2 + 26.5 + 17.5
 scripts/gallery.sh native Collapse  # re-record .native for one component, then compare
 python3 scripts/compare-sheet.py    # before | after sheets in /tmp/zsw-evidence</code></pre>
 <h2>Maestro on a real simulator (glass and system controls)</h2>
@@ -98,4 +99,9 @@ component in either variant; Maestro screenshots it on the simulator.</p>
 xcodebuild -project Gallery/ZuperGallery.xcodeproj -scheme ZuperGallery \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath /tmp/zsw-gallery build
 scripts/maestro-capture.sh &lt;sim-udid&gt; native light Button Switch Tabs
-python3 scripts/maestro-sheet.py Button Switch Tabs</code></pre></main></div></body></html>
+python3 scripts/maestro-sheet.py Button Switch Tabs</code></pre>
+<h2>Apple audit (native vs the real Apple control)</h2>
+<p>The Gallery app's audit pages build the same screen twice: with Apple's SwiftUI controls and with Zuper <code>.native</code>.
+Capture both on every OS, then compare (the guide's "Compared with Apple" images come from here).</p>
+<pre><code>scripts/audit-capture.sh &lt;sim-udid&gt; [List Form Disclosure Controls Text Empty Alert]
+python3 scripts/audit-export.py     # Apple | Zuper pairs into Docs/site/images/audit</code></pre></main></div></body></html>

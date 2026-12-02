@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -88,7 +89,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h1>DropDown</h1><p class="lede">A field that opens a picker (list, date, menu).</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>Picker(.menu) / DatePicker / Menu.</dd>
-<dt>Native variant</dt><dd>Decision N2 field chrome plus the iOS menu-picker glyph chevron.up.chevron.down.</dd>
+<dt>Native variant</dt><dd>Decision N2: a menu-Picker row: label in .body, the value in the tint colour with chevron.up.chevron.down (placeholder in tertiary), system row height. At accessibility sizes the value moves under the label. Messages show below the card as the section footer.</dd>
 <dt>Accessibility</dt><dd>Button trait; label and value read together.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Selecting from a list that opens elsewhere (sheet, picker screen).</li></ul>
@@ -96,7 +97,9 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h2>Best practices</h2>
 <div class="dd"><div class="do"><h4>Do</h4><ul><li>Show the current value, or a placeholder when empty.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use DropDown for free text.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>DropDown(&quot;Priority&quot;, value: priority?.title, placeholder: &quot;Select&quot;) { showPriorityPicker = true }
+<pre><code>Card(contentLayout: .fill, style: .grouped) {
+    DropDown(&quot;Priority&quot;, value: priority?.title, placeholder: &quot;Select&quot;) { showPriorityPicker = true }
+}
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -105,5 +108,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>DropDownPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_DropDown.light.png" alt="DropDown Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_DropDown.dark.png" alt="DropDown Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_DropDown.accessibility.png" alt="DropDown Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_DropDown.light.png" alt="DropDown Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
-<h3>On a real device</h3><p>Liquid Glass and system controls only render on a real screen. These are from
-the Gallery app on the iOS 26.5 simulator (Maestro).</p><div class="shots"><div class="shot"><img src="../images/maestro/DropDown-native-light.png" loading="lazy">native · light</div></div></main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/Form-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Form-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Form-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Form-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Form-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

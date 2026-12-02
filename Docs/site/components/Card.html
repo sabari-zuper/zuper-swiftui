@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -88,13 +89,13 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h1>Card</h1><p class="lede">Groups related content on a surface.</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>An inset-grouped List section (or GroupBox outside lists).</dd>
-<dt>Native variant</dt><dd>.grouped and .filled use the corner radius of an inset-grouped List section on the running iOS (measured: 24 pt on iOS 26, 10 pt on iOS 17). The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.</dd>
+<dt>Native variant</dt><dd>A native Card is an inset-grouped List section: the section corner radius (24 pt on iOS 26 / 27, 10 pt on iOS 17), no glass (content). It also acts as the Form section footer: messages from InputField / DropDown rows inside it show below the card in .footnote, like a Form footer. The deprecated .bordered renders as .grouped.</dd>
 <dt>Accessibility</dt><dd>Groups its children (.contain) for VoiceOver.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>A group of rows or details inside a ScrollView screen (e.g. a detail screen).</li><li>Use style .grouped on a systemGroupedBackground screen.</li></ul>
 <h3>When to use the Apple control directly</h3><p>When the whole screen is a List / Form, use Section instead of Card.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put a title row (ListChoice or Heading) at the top of the card.</li><li>Match sibling cards on the same screen.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put rows (ListChoice, KeyValue, InputField, DropDown) straight inside, separated by Separator, like List rows.</li><li>Space cards NativeMetrics.sectionSpacing (35 pt) apart, NativeMetrics.sectionMargin from the screen edge.</li><li>Pad custom rows with .zuperRowPadding() so they match system rows.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>Card(contentLayout: .fill, style: .grouped) {
     KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt shingle&quot;)
@@ -107,4 +108,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>CardPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.light.png" alt="Card Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.dark.png" alt="Card Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.accessibility.png" alt="Card Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Card.light.png" alt="Card Zuper (default) · light" loading="lazy">Zuper (default) · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card_additions.light.png" loading="lazy">Native · new in 3.1.0</div></div>
-</main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

@@ -26,6 +26,7 @@ pre code{background:none;padding:0}
 .dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
 .shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
 .shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
@@ -84,12 +85,14 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/NotificationBadge.html">NotificationBadge</a>
 <a href="components/BadgeList.html">BadgeList</a>
 <a href="components/Tag.html">Tag</a></nav><main><h1>Liquid Glass</h1><p class="lede">For controls and navigation, never for content.</p>
-<p>iOS 26 draws controls and navigation in Liquid Glass. The native variant uses it where Apple does, and nowhere else.</p>
+<p>iOS 26 draws controls and navigation in Liquid Glass. The native variant uses it where Apple does, and nowhere else.
+The HIG (Materials) says not to use Liquid Glass in the content layer, so buttons inside content are bordered, as Apple's
+own content buttons are (Contacts, Settings).</p>
 <table><tr><th>Component</th><th>iOS 26</th><th>Before iOS 26</th></tr>
-<tr><td>Button</td><td>.glassProminent / .glass</td><td>.borderedProminent / .bordered</td></tr>
+<tr><td>Button</td><td>.borderedProminent / .bordered (content layer, no glass)</td><td>.borderedProminent / .bordered</td></tr>
 <tr><td>Tabs</td><td>segmented Picker (system glass selection)</td><td>segmented Picker</td></tr>
 <tr><td>Switch</td><td>Toggle (system)</td><td>Toggle</td></tr>
-<tr><td>Toast, Dialog</td><td>glass surface</td><td>.regularMaterial / grouped background</td></tr>
+<tr><td>Toast, Dialog</td><td>glass surface (Dialog: the system alert panel)</td><td>.regularMaterial</td></tr>
 <tr><td>Card, Tile, Alert, rows</td><td>no glass (content)</td><td>no glass</td></tr></table>
 <h3>Rules</h3><ul><li>Never add your own <code>.glassEffect</code> around a Zuper control: it already has the right one.</li>
 <li>Don't put glass on cards or list content (HIG).</li>
