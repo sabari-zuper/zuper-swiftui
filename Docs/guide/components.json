@@ -100,21 +100,22 @@
   "name": "Separator",
   "group": "Foundations",
   "summary": "A line between rows or sections, optionally with a centred label.",
-  "apple": "SwiftUI Divider (system .separator colour, hairline).",
-  "native": "A plain separator is Divider. A labelled one keeps its layout with solid system-coloured lines (Apple has no labelled divider). An explicit colour or thickness is respected.",
+  "apple": "The separator a List / Form draws between rows (no public view). Divider() matches it only on iOS 17.",
+  "native": "The List row separator: .separator at 1 pt on iOS 26 / 27 and one pixel on iOS 17, the exact line Apple's List and Form draw (measured, light and dark). Not Divider(): on iOS 26+ Divider still draws the older, darker hairline. A labelled separator keeps its layout with the same line (Apple has no labelled divider). An explicit colour or thickness is respected.",
   "use": [
    "Between rows inside a Card or custom list.",
    "A labelled separator for \"or\" between alternatives."
   ],
   "apple_direct": "Inside a SwiftUI List, rows already have separators; don't add Separator.",
   "do": [
-   "Inset row separators to where the text starts (ListChoice does this)."
+   "Between rows in a Card, start the separator where the text starts: Separator().padding(.leading, NativeMetrics.rowInset) (after an icon, add the icon column)."
   ],
   "dont": [
-   "Don't pass a colour in .native unless you mean it: the default follows the system."
+   "Don't use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.",
+   "Don't give it a colour or thickness in native screens unless the design needs it: the default is the system line."
   ],
   "a11y": "Hidden from VoiceOver.",
-  "code": "Separator()\nSeparator(\"or\")",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}",
   "snapshot": "Separator"
  },
  {

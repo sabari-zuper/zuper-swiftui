@@ -18,7 +18,7 @@ MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")
 GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
-AUDIT = {"ListChoice": "List", "KeyValue": "List", "Switch": "List", "Card": "List", "InputField": "Form",
+AUDIT = {"ListChoice": "List", "KeyValue": "List", "Separator": "List", "Switch": "List", "Card": "List", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Controls", "ButtonLink": "Controls",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons"}
@@ -250,6 +250,7 @@ simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS
 <tr><td>Row vertical margin</td><td colspan="3">11 pt, growing at a third of the Dynamic Type rate</td><td><code>rowVerticalPadding</code></td></tr>
 <tr><td>Section side margin</td><td>20 pt</td><td>16 pt</td><td>16 pt</td><td><code>sectionMargin</code></td></tr>
 <tr><td>Space between sections</td><td colspan="3">35 pt</td><td><code>sectionSpacing</code></td></tr>
+<tr><td>Row separator</td><td>1 px</td><td>1 pt</td><td>1 pt</td><td><code>separatorThickness</code> (colour <code>.separator</code>)</td></tr>
 <tr><td>Section corner radius</td><td>10 pt</td><td>24 pt</td><td>24 pt</td><td><code>sectionCornerRadius</code></td></tr>
 <tr><td>DisclosureGroup child indent</td><td colspan="3">20 pt</td><td><code>disclosureIndent</code></td></tr>
 <tr><td>Alert width / radius</td><td>270 pt / 14 pt</td><td>320 pt / ~35 pt</td><td>320 pt / ~38 pt</td><td>Dialog</td></tr></table>

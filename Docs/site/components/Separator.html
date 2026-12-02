@@ -88,17 +88,20 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Foundations</span>
 <h1>Separator</h1><p class="lede">A line between rows or sections, optionally with a centred label.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>SwiftUI Divider (system .separator colour, hairline).</dd>
-<dt>Native variant</dt><dd>A plain separator is Divider. A labelled one keeps its layout with solid system-coloured lines (Apple has no labelled divider). An explicit colour or thickness is respected.</dd>
+<dt>Apple equivalent</dt><dd>The separator a List / Form draws between rows (no public view). Divider() matches it only on iOS 17.</dd>
+<dt>Native variant</dt><dd>The List row separator: .separator at 1 pt on iOS 26 / 27 and one pixel on iOS 17, the exact line Apple&#x27;s List and Form draw (measured, light and dark). Not Divider(): on iOS 26+ Divider still draws the older, darker hairline. A labelled separator keeps its layout with the same line (Apple has no labelled divider). An explicit colour or thickness is respected.</dd>
 <dt>Accessibility</dt><dd>Hidden from VoiceOver.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Between rows inside a Card or custom list.</li><li>A labelled separator for &quot;or&quot; between alternatives.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a SwiftUI List, rows already have separators; don&#x27;t add Separator.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Inset row separators to where the text starts (ListChoice does this).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t pass a colour in .native unless you mean it: the default follows the system.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Between rows in a Card, start the separator where the text starts: Separator().padding(.leading, NativeMetrics.rowInset) (after an icon, add the icon column).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.</li><li>Don&#x27;t give it a colour or thickness in native screens unless the design needs it: the default is the system line.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Separator()
-Separator(&quot;or&quot;)
+<pre><code>Card(contentLayout: .fill, style: .grouped) {
+    KeyValue(&quot;Version&quot;, value: &quot;26.5&quot;, layout: .horizontal).zuperRowPadding()
+    Separator().padding(.leading, NativeMetrics.rowInset)
+    KeyValue(&quot;Model&quot;, value: &quot;iPhone 17 Pro&quot;, layout: .horizontal).zuperRowPadding()
+}
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -107,4 +110,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>SeparatorPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Separator.light.png" alt="Separator Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Separator.dark.png" alt="Separator Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Separator.accessibility.png" alt="Separator Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Separator.light.png" alt="Separator Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
-</main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

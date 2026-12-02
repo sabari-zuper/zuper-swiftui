@@ -71,6 +71,13 @@ public enum NativeMetrics {
         rowVerticalPadding + (scaled - rowVerticalPadding) / 3
     }
 
+    /// Thickness of a List row separator: 1 pt on iOS 26+, one pixel before. Drawn in `.separator`, which is
+    /// exactly the List line on every version (measured on 27.2 / 26.5 / 17.5, light and dark).
+    public static var separatorThickness: CGFloat {
+        if #available(iOS 26, *) { return 1 }
+        return .hairline
+    }
+
     /// Indent of rows inside an expanded `DisclosureGroup`.
     public static let disclosureIndent: CGFloat = 20
 

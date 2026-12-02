@@ -19,17 +19,15 @@ public struct Separator: View {
     private var isNative: Bool { variant == .native }
     private var color: Color { customColor ?? (isNative ? Color(uiColor: .separator) : .cloudNormal) }
     private var thickness: CGFloat {
-        if isNative, case .default = thicknessOption { return .hairline }
+        if isNative, case .default = thicknessOption { return NativeMetrics.separatorThickness }
         return thicknessOption.value
     }
 
     public var body: some View {
         if label.isEmpty {
-            if isNative, customColor == nil, case .default = thicknessOption {
-                Divider()
-            } else {
-                line
-            }
+            // Native: a List row separator (`.separator` at the system thickness), not `Divider()`, which on
+            // iOS 26+ still draws the older, darker hairline (audit, review 6/33).
+            line
         } else {
             HStack(spacing: isNative ? .xSmall : .xxxSmall) {
                 if isNative { line } else { leadingLine }
