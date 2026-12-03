@@ -139,6 +139,7 @@ the Gallery app on the iOS 26.5 simulator (Maestro).</p><div class="shots">{imgs
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
     .zuperVariant(.native)</code></pre>
+{('<h2>Row kinds</h2><div class="pair"><img src="../' + c['figure'][0] + '" alt="' + esc(c['figure'][1]) + '">' + esc(c['figure'][1]) + '</div>') if c.get('figure') else ''}
 <h2>Appearance</h2>
 <p>Each component's own preview states (<code>{esc(c['snapshot'])}Previews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
