@@ -26,6 +26,7 @@ struct AuditPage: View {
             case ("Alert", "apple"): AppleAlert()
             case ("Alert", _): ZuperAlert()
             case ("Select", _): SelectProbe()
+            case ("Values", _): ZuperValues()
             case ("Sections", "apple"): AppleSections()
             case ("Sections", _): ZuperSections()
             case ("Icons", "apple"): AppleIcons()
@@ -456,6 +457,23 @@ private struct ZuperSections: View {
             }
             Card(header: "Notes", contentLayout: .default()) {
                 Zuper.Text(sectionText, size: .body)
+            }
+        }
+    }
+}
+
+// MARK: - Values (review 9/33): KeyValue vertical, measured against the Contacts app's field rows
+
+private struct ZuperValues: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                KeyValue("mobile", value: "88855 55512").zuperRowPadding()
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                KeyValue("home", value: "88855 51212").zuperRowPadding()
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                KeyValue("work", value: "John-Appleseed@mac.com").zuperRowPadding()
             }
         }
     }

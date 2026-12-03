@@ -176,23 +176,25 @@
   "name": "KeyValue",
   "group": "Layout",
   "summary": "A label and its value, read-only.",
-  "apple": "LabeledContent (built on it).",
-  "native": ".vertical is the Contacts pattern (secondary .subheadline label above a primary .body value). .horizontal is the system LabeledContent row (iOS Settings) and stacks at accessibility sizes. KeyValue(key) { view } takes any view as the value.",
+  "apple": ".vertical: the field rows of the Contacts app (small label above the value). .horizontal: LabeledContent in a List (iOS Settings).",
+  "native": ".vertical is a Contacts field row: secondary .subheadline label above a primary .body value, with Apple's spacing and row height (measured against Contacts on iOS 27.2 / 26.5 / 17.5: identical text sizes, label→value 19 / 22.7 / 26.3 pt and row pitch 68.7 / 75.7 / 76 pt, exact). .horizontal is the system LabeledContent row (iOS Settings) and stacks at accessibility sizes. KeyValue(key) { view } takes any view as the value.",
   "use": [
    "Details screens, custom fields, summaries.",
    "Use the view-value init for links, lookups, phone numbers and files."
   ],
   "apple_direct": "Inside a SwiftUI Form, LabeledContent alone is fine.",
   "do": [
-   "Use .vertical when labels or values can be long (user-defined data).",
-   "Show \"-\" (emptyValueText) for empty values, never a blank.",
-   "Inside a Card, pad .horizontal rows with .zuperRowPadding() so they are system row height."
+   "Use .vertical for user data (custom fields, addresses, emails): long labels and values wrap.",
+   "In a Card, one KeyValue per row with .zuperRowPadding() and a Separator between rows.",
+   "Show \"-\" for empty values, never a blank.",
+   "Make values copyable with .textSelection(.enabled) on a custom value: KeyValue(\"Email\") { Text(email, size: .body).textSelection(.enabled) }."
   ],
   "dont": [
-   "Don't squeeze long values into .horizontal."
+   "Don't squeeze long values into .horizontal.",
+   "Don't add your own spacing between key and value: native already uses Apple's."
   ],
   "a11y": "Text values are read as one element (\"label, value\"); custom values stay individually focusable.",
-  "code": "KeyValue(\"Survey date\", value: \"Dec 4, 2026\")\nKeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }",
+  "code": "Card(header: \"Contact\") {\n    KeyValue(\"mobile\", value: \"88855 55512\").zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n}\n\nKeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()   // Settings-style row",
   "snapshot": "KeyValue",
   "extra": "KeyValue_additions"
  },

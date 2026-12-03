@@ -102,6 +102,17 @@ public enum NativeMetrics {
         return 13
     }
 
+    /// A label-above-value field row, measured against the Contacts app's field rows on 27.2 / 26.5 / 17.5
+    /// (review 9/33): spacing between label and value, and extra vertical room on top of the row margin.
+    public static var fieldLabelSpacing: CGFloat {
+        if #available(iOS 26, *) { return 0 }
+        return 4
+    }
+    public static var fieldExtraVerticalPadding: CGFloat {
+        if #available(iOS 26, *) { return 3.5 }
+        return 2
+    }
+
     /// Indent of rows inside an expanded `DisclosureGroup`.
     public static let disclosureIndent: CGFloat = 20
 

@@ -96,9 +96,18 @@ struct ZuperKeyValueStyle: LabeledContentStyle {
         let layout = variant == .native && dynamicTypeSize.isAccessibilitySize ? .vertical : self.layout
         switch layout {
         case .vertical:
-            VStack(alignment: alignment, spacing: variant == .native ? .xxxSmall : .xxSmall) {
-                configuration.label
-                configuration.content
+            if variant == .native {
+                // As a Contacts field row: label above value, Apple's spacing and row height.
+                VStack(alignment: alignment, spacing: NativeMetrics.fieldLabelSpacing) {
+                    configuration.label
+                    configuration.content
+                }
+                .padding(.vertical, NativeMetrics.fieldExtraVerticalPadding)
+            } else {
+                VStack(alignment: alignment, spacing: .xxSmall) {
+                    configuration.label
+                    configuration.content
+                }
             }
         case .horizontal:
             HStack {
