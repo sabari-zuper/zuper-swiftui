@@ -21,6 +21,11 @@ public struct KeyValue: View {
     public var body: some View {
         if isEmpty {
             EmptyView()
+        } else if let customValue, isNative {
+            // Native: tappable values (Link, Button) are blue, as in Contacts and Settings: the system link
+            // colour, whatever the app's tint; the value keeps any colour it sets itself (review 9-10/33).
+            labeledContent(value: customValue.font(valueFont).tint(Color(uiColor: .link)))
+                .accessibilityElement(children: .combine)
         } else if let customValue {
             // Custom values can be interactive (links, buttons), so VoiceOver keeps them reachable.
             labeledContent(value: customValue.font(valueFont).foregroundStyle(valueStyle))
@@ -110,11 +115,20 @@ struct ZuperKeyValueStyle: LabeledContentStyle {
                 }
             }
         case .horizontal:
-            HStack {
-                configuration.label
-                Spacer()
-                configuration.content
-                    .foregroundStyle(.secondary)
+            if variant == .native {
+                // Native values colour themselves (secondary text, blue links).
+                HStack {
+                    configuration.label
+                    Spacer()
+                    configuration.content
+                }
+            } else {
+                HStack {
+                    configuration.label
+                    Spacer()
+                    configuration.content
+                        .foregroundStyle(.secondary)
+                }
             }
         }
     }

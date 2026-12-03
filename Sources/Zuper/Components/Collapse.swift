@@ -60,6 +60,7 @@ public struct Collapse<Header: View, Content: View>: View {
                 .padding(.vertical, NativeMetrics.rowVerticalPadding - 4)
                 .frame(minHeight: NativeMetrics.rowMinHeight - 8)
             }
+            .modifier(ListDisclosureChevron())
             .overlay(separator, alignment: .bottom)
         }
     }
@@ -241,6 +242,48 @@ extension Collapse {
 
         func backgroundColor(isPressed: Bool) -> Color {
             isPressed ? .inkNormal.opacity(0.06) : .clear
+        }
+    }
+}
+
+/// Before iOS 26 a `DisclosureGroup` outside a `List` draws a dimmed chevron; inside a List it is the solid tint
+/// colour. Native Collapse lives in cards, so on iOS 17 it draws the List chevron (review 10/33). iOS 26+ is the
+/// system style unchanged.
+private struct ListDisclosureChevron: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content
+        } else {
+            content.disclosureGroupStyle(ListChevronDisclosureStyle())
+        }
+    }
+}
+
+private struct ListChevronDisclosureStyle: DisclosureGroupStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SwiftUI.Button {
+                withAnimation { configuration.isExpanded.toggle() }
+            } label: {
+                HStack {
+                    configuration.label
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.body.weight(.semibold))
+                        .imageScale(.small)
+                        .foregroundStyle(.tint)
+                        .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
+                }
+                // Measured against DisclosureGroup in a List on iOS 17.5: header 44 pt.
+                .padding(.vertical, 2.7)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityValue(configuration.isExpanded ? "Expanded" : "Collapsed")
+            if configuration.isExpanded {
+                configuration.content
+            }
         }
     }
 }

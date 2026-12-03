@@ -88,18 +88,24 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Layout</span>
 <h1>Collapse</h1><p class="lede">Hides content until the user opens it.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>DisclosureGroup (built on it in .native).</dd>
-<dt>Native variant</dt><dd>SwiftUI DisclosureGroup: .body title, system row height, the separator under the header and children indented 20 pt, as a DisclosureGroup inside a List. VoiceOver expanded state, no press wash. Measured within 1 pt on iOS 26 / 27.</dd>
+<dt>Apple equivalent</dt><dd>DisclosureGroup, as inside a List / Form section.</dd>
+<dt>Native variant</dt><dd>SwiftUI DisclosureGroup with the List look, measured on iOS 27.2 / 26.5 / 17.5: .body title, system row height, the separator under the open header, child rows indented 20 pt, VoiceOver expanded / collapsed. iOS 26/27: the system chevron. iOS 17: the solid tint chevron a List draws (outside a List iOS 17 dims it).</dd>
 <dt>Accessibility</dt><dd>VoiceOver announces expanded / collapsed.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>Optional detail, long groups the user opens on demand (e.g. custom field groups).</li></ul>
-<h3>When to use the Apple control directly</h3><p>In a sidebar List, Section(isExpanded:) is the system pattern.</p>
+<h2>When to use it</h2><ul><li>A collapsible group of rows inside a Card (custom fields groups, associated items).</li><li>Inside a real SwiftUI List / Form, plain DisclosureGroup is fine: the List adds the spacing.</li></ul>
+<h3>When to use the Apple control directly</h3><p>Inside a SwiftUI List or Form, use DisclosureGroup directly. In a Card (ScrollView screens) use Collapse: a bare DisclosureGroup there loses the row height, separator and indent.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Name what is hidden in the header (HIG).</li><li>Keep the open state in a Binding if it should persist.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t hide essential information behind a collapse.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put Collapse inside a Card, padded with .padding(.horizontal, NativeMetrics.rowInset).</li><li>Name what is hidden in the title (HIG); keep the open state in a Binding if it should persist.</li><li>Offer Edit outside the header: a long-press menu on the header and a visible Edit button in the card (not a pencil in the header).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t build your own collapsible header (title + chevron): app views like CustomFieldCollapseView don&#x27;t follow .zuperVariant, Collapse does.</li><li>Don&#x27;t use a bare DisclosureGroup inside a Card on native screens.</li><li>Don&#x27;t hide essential information behind a collapse.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Collapse(&quot;Site Survey&quot;, isExpanded: $isOpen) {
-    KeyValue(&quot;Roof type&quot;, value: roof)
+<pre><code>Card(contentLayout: .fill, style: .grouped) {
+    Collapse(group.name, isExpanded: $isOpen) {
+        KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt&quot;).zuperRowPadding()
+        Separator()
+        KeyValue(&quot;Website&quot;) { Link(&quot;zuper.co&quot;, destination: url) }.zuperRowPadding()
+    }
+    .padding(.horizontal, NativeMetrics.rowInset)
 }
+.zuperVariant(.native)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

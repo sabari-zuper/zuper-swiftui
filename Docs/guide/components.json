@@ -187,7 +187,8 @@
    "Use .vertical for user data (custom fields, addresses, emails): long labels and values wrap.",
    "In a Card, one KeyValue per row with .zuperRowPadding() and a Separator between rows.",
    "Show \"-\" for empty values, never a blank.",
-   "Make values copyable with .textSelection(.enabled) on a custom value: KeyValue(\"Email\") { Text(email, size: .body).textSelection(.enabled) }."
+   "Tappable values (Link, phone, email) are blue in native: the system link colour, even when the app tint is black. Plain values are never blue.",
+   "Make values copyable with .textSelection(.enabled) on a custom value."
   ],
   "dont": [
    "Don't squeeze long values into .horizontal.",
@@ -202,21 +203,25 @@
   "name": "Collapse",
   "group": "Layout",
   "summary": "Hides content until the user opens it.",
-  "apple": "DisclosureGroup (built on it in .native).",
-  "native": "SwiftUI DisclosureGroup: .body title, system row height, the separator under the header and children indented 20 pt, as a DisclosureGroup inside a List. VoiceOver expanded state, no press wash. Measured within 1 pt on iOS 26 / 27.",
+  "apple": "DisclosureGroup, as inside a List / Form section.",
+  "native": "SwiftUI DisclosureGroup with the List look, measured on iOS 27.2 / 26.5 / 17.5: .body title, system row height, the separator under the open header, child rows indented 20 pt, VoiceOver expanded / collapsed. iOS 26/27: the system chevron. iOS 17: the solid tint chevron a List draws (outside a List iOS 17 dims it).",
   "use": [
-   "Optional detail, long groups the user opens on demand (e.g. custom field groups)."
+   "A collapsible group of rows inside a Card (custom fields groups, associated items).",
+   "Inside a real SwiftUI List / Form, plain DisclosureGroup is fine: the List adds the spacing."
   ],
-  "apple_direct": "In a sidebar List, Section(isExpanded:) is the system pattern.",
+  "apple_direct": "Inside a SwiftUI List or Form, use DisclosureGroup directly. In a Card (ScrollView screens) use Collapse: a bare DisclosureGroup there loses the row height, separator and indent.",
   "do": [
-   "Name what is hidden in the header (HIG).",
-   "Keep the open state in a Binding if it should persist."
+   "Put Collapse inside a Card, padded with .padding(.horizontal, NativeMetrics.rowInset).",
+   "Name what is hidden in the title (HIG); keep the open state in a Binding if it should persist.",
+   "Offer Edit outside the header: a long-press menu on the header and a visible Edit button in the card (not a pencil in the header)."
   ],
   "dont": [
+   "Don't build your own collapsible header (title + chevron): app views like CustomFieldCollapseView don't follow .zuperVariant, Collapse does.",
+   "Don't use a bare DisclosureGroup inside a Card on native screens.",
    "Don't hide essential information behind a collapse."
   ],
   "a11y": "VoiceOver announces expanded / collapsed.",
-  "code": "Collapse(\"Site Survey\", isExpanded: $isOpen) {\n    KeyValue(\"Roof type\", value: roof)\n}",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    Collapse(group.name, isExpanded: $isOpen) {\n        KeyValue(\"Roof type\", value: \"Asphalt\").zuperRowPadding()\n        Separator()\n        KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n    }\n    .padding(.horizontal, NativeMetrics.rowInset)\n}\n.zuperVariant(.native)",
   "snapshot": "Collapse"
  },
  {

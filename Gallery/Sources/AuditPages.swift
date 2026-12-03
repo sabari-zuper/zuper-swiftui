@@ -27,6 +27,9 @@ struct AuditPage: View {
             case ("Alert", _): ZuperAlert()
             case ("Select", _): SelectProbe()
             case ("Values", _): ZuperValues()
+            case ("DG", _): DisclosureProbe()
+            case ("CF", "apple"): CustomFieldsToday()
+            case ("CF", _): CustomFieldsNative()
             case ("Sections", "apple"): AppleSections()
             case ("Sections", _): ZuperSections()
             case ("Icons", "apple"): AppleIcons()
@@ -199,10 +202,12 @@ private struct AppleDisclosure: View {
 }
 
 private struct ZuperDisclosure: View {
+    @State private var open = true
+    @State private var closed = false
     var body: some View {
         ZuperScreen {
             Card(contentLayout: .fill, style: .grouped) {
-                Collapse("Site Survey", isExpanded: .constant(true), showSeparator: false) {
+                Collapse("Site Survey", isExpanded: $open, showSeparator: false) {
                     KeyValue("Roof type", value: "Asphalt", layout: .horizontal)
                         .padding(.vertical, NativeMetrics.rowVerticalPadding)
                         .frame(minHeight: NativeMetrics.rowMinHeight)
@@ -214,7 +219,7 @@ private struct ZuperDisclosure: View {
                 .padding(.horizontal, NativeMetrics.rowInset)
             }
             Card(contentLayout: .fill, style: .grouped) {
-                Collapse("Billing", isExpanded: .constant(false), showSeparator: false) { EmptyView() }
+                Collapse("Billing", isExpanded: $closed, showSeparator: false) { EmptyView() }
                     .padding(.horizontal, NativeMetrics.rowInset)
             }
         }
@@ -476,5 +481,99 @@ private struct ZuperValues: View {
                 KeyValue("work", value: "John-Appleseed@mac.com").zuperRowPadding()
             }
         }
+    }
+}
+
+// MARK: - Custom fields: today's CustomFieldCollapseView (rebuilt from its code) vs native Card + Collapse
+
+private let cfRows = [("Roof type", "Asphalt shingle"), ("Pitch", "32°"), ("Gutter guards", "Yes")]
+
+/// Rebuilt from ZCustomFields/CustomFieldCollapseView.swift + CustomFieldView (app): Card(.custom(0,0), .grouped),
+/// header callout medium + pencil + chevron.up (inkNormal), 16 pt padding, rows: subheadline inkNormal label,
+/// medium blue value.
+private struct CustomFieldsToday: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                group("Site Survey", expanded: true)
+                group("Billing", expanded: false)
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    func group(_ name: String, expanded: Bool) -> some View {
+        Card(contentLayout: .custom(padding: 0, spacing: 0), style: .grouped) {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Zuper.Text(name, size: .callout, weight: .medium)
+                    Spacer()
+                    Image(systemName: "pencil").font(.body).foregroundStyle(Color.inkNormal)
+                    Image(systemName: "chevron.up").font(.body).foregroundStyle(Color.inkNormal)
+                        .rotationEffect(.degrees(expanded ? 0 : 180))
+                }
+                .padding(.vertical, 16)
+                if expanded {
+                    Separator().padding(.bottom, 5)
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(cfRows, id: \.0) { label, value in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Zuper.Text(label, size: .subheadline, color: .inkNormal)
+                                Zuper.Text(value, color: .custom(.blueNormal), weight: .medium)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .padding(.bottom, 16)
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+}
+
+/// Custom fields V2 with Zuper components in .native: Card + Collapse (DisclosureGroup) + KeyValue rows.
+private struct CustomFieldsNative: View {
+    var body: some View {
+        ZuperScreen {
+            group("Site Survey", expanded: true)
+            group("Billing", expanded: false)
+        }
+    }
+
+    func group(_ name: String, expanded: Bool) -> some View {
+        Card(contentLayout: .fill, style: .grouped) {
+            Collapse(name, isExpanded: .constant(expanded), showSeparator: false) {
+                ForEach(Array(cfRows.enumerated()), id: \.offset) { index, row in
+                    KeyValue(row.0, value: row.1)
+                        .padding(.vertical, NativeMetrics.rowVerticalPadding)
+                    if index < cfRows.count - 1 { Separator() }
+                }
+            }
+            .padding(.horizontal, NativeMetrics.rowInset)
+        }
+    }
+}
+
+/// iOS 17 chevron colour probe (review 10/33).
+private struct DisclosureProbe: View {
+    @State private var a = true
+    @State private var b = true
+    @State private var c = true
+    var body: some View {
+        VStack(alignment: .leading, spacing: 40) {
+            DisclosureGroup("1 bare DisclosureGroup", isExpanded: $a) { SwiftUI.Text("child") }
+            Card(contentLayout: .fill, style: .grouped) {
+                DisclosureGroup("2 DisclosureGroup in Card", isExpanded: $b) { SwiftUI.Text("child") }
+                    .padding(.horizontal, 16)
+            }
+            .zuperVariant(.native)
+            Collapse("3 Collapse, no card", isExpanded: $c) { SwiftUI.Text("child") }
+                .zuperVariant(.native)
+        }
+        .padding(24).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(uiColor: .systemGroupedBackground))
     }
 }
