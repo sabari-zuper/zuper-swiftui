@@ -28,6 +28,8 @@ struct AuditPage: View {
             case ("Select", _): SelectProbe()
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
+            case ("Rows", "apple"): AppleRows()
+            case ("Rows", _): ZuperRows()
             case ("CF", "apple"): CustomFieldsToday()
             case ("CF", _): CustomFieldsNative()
             case ("Sections", "apple"): AppleSections()
@@ -575,5 +577,57 @@ private struct DisclosureProbe: View {
         .padding(24).padding(.top, 60)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+// MARK: - Rows (review 11/33): every kind of ListChoice row vs Apple's List row
+
+private struct AppleRows: View {
+    @State private var on = true
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    NavigationLink("General") { EmptyView() }
+                    NavigationLink { EmptyView() } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            SwiftUI.Text("Language")
+                            SwiftUI.Text("English (US)").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    }
+                    SwiftUI.Button("Sign Out") {}
+                }
+                Section {
+                    HStack { SwiftUI.Text("High"); Spacer(); Image(systemName: "checkmark").foregroundStyle(.tint).fontWeight(.semibold) }
+                    SwiftUI.Text("Low")
+                    Toggle("Notifications", isOn: $on)
+                    HStack {
+                        SwiftUI.Text("Products")
+                        Spacer()
+                        SwiftUI.Button { } label: { Image(systemName: "plus") }.buttonStyle(.bordered).controlSize(.small)
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+}
+
+private struct ZuperRows: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                ListChoice("General", disclosure: .disclosure())
+                ListChoice("Language", description: "English (US)", disclosure: .disclosure())
+                ListChoice("Sign Out", disclosure: .none, showSeparator: false)
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                ListChoice("High", disclosure: .radio(isChecked: true))
+                ListChoice("Low", disclosure: .radio(isChecked: false))
+                ListChoice("Notifications", disclosure: .switch(isOn: true))
+                ListChoice("Products", disclosure: .button(type: .add), showSeparator: false)
+            }
+        }
     }
 }

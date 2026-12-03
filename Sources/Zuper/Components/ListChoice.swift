@@ -109,7 +109,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 disclosureView
                     .padding(.leading, rowInset)
                     .padding(.vertical, .small)
-                    .disabled(true)
+                    .modifier(RowAccessory(isNative: isNative))
             }
             VStack(alignment: .leading, spacing: 0) {
                 header
@@ -120,7 +120,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 disclosureView
                     .padding(.horizontal, rowInset)
                     .padding(.vertical, .small)
-                    .disabled(true)
+                    .modifier(RowAccessory(isNative: isNative))
             }
         }
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
@@ -164,13 +164,16 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                     VStack(alignment: .labelTextLeading, spacing: .xxxSmall) {
                         Text(title, size: resolvedTitleSize, color: titleColor, weight: resolvedTitleWeight)
                             .accessibility(.listChoiceTitle)
-                        Text(description, size: .footnote, color: .inkNormal)
+                        // Native: Apple's secondary line in a List row is .subheadline (review 11/33).
+                        Text(description, size: isNative ? .subheadline : .footnote, color: .inkNormal)
                             .accessibility(.listChoiceDescription)
                     }
                 }
             }
             .padding(.leading, rowInset)
             .padding(.vertical, rowVerticalPadding)
+            // Apple gives a two-line row (title + secondary line) more margin (measured, review 11/33).
+            .padding(.vertical, isNative && description.isEmpty == false ? NativeMetrics.subtitleRowExtraPadding : 0)
         }
     }
 
@@ -873,5 +876,20 @@ struct ListChoiceDynamicTypePreviews: PreviewProvider {
         ListChoicePreviews.standalone
         ListChoice(ListChoicePreviews.title, disclosure: ListChoicePreviews.addButton)
         ListChoice(ListChoicePreviews.title, disclosure: ListChoicePreviews.uncheckedCheckbox)
+    }
+}
+
+/// The row's trailing / leading control is not tappable on its own: the row is. `.zuper` keeps 3.0.13's
+/// `.disabled(true)`, which also dims it; native only stops hit testing, so the control is drawn in full colour
+/// as in Apple's List rows (review 11/33).
+private struct RowAccessory: ViewModifier {
+    let isNative: Bool
+
+    func body(content: Content) -> some View {
+        if isNative {
+            content.allowsHitTesting(false)
+        } else {
+            content.disabled(true)
+        }
     }
 }

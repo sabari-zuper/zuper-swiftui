@@ -113,6 +113,12 @@ public enum NativeMetrics {
         return 2
     }
 
+    /// Extra vertical margin of a List row with a title and a secondary line, measured on 27.2 / 26.5 / 17.5.
+    public static var subtitleRowExtraPadding: CGFloat {
+        if #available(iOS 26, *) { return 4 }
+        return 2
+    }
+
     /// Indent of rows inside an expanded `DisclosureGroup`.
     public static let disclosureIndent: CGFloat = 20
 
