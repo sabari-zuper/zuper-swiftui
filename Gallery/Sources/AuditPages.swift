@@ -584,6 +584,7 @@ private struct DisclosureProbe: View {
 
 private struct AppleRows: View {
     @State private var on = true
+    @State private var priority = 0
     var body: some View {
         NavigationStack {
             List {
@@ -598,8 +599,14 @@ private struct AppleRows: View {
                     SwiftUI.Button("Sign Out") {}
                 }
                 Section {
-                    HStack { SwiftUI.Text("High"); Spacer(); Image(systemName: "checkmark").foregroundStyle(.tint).fontWeight(.semibold) }
-                    SwiftUI.Text("Low")
+                    Picker("Priority", selection: $priority) {
+                        SwiftUI.Text("High").tag(0)
+                        SwiftUI.Text("Low").tag(1)
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                }
+                Section {
                     Toggle("Notifications", isOn: $on)
                     HStack {
                         SwiftUI.Text("Products")
@@ -620,11 +627,13 @@ private struct ZuperRows: View {
             Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("General", disclosure: .disclosure())
                 ListChoice("Language", description: "English (US)", disclosure: .disclosure())
-                ListChoice("Sign Out", disclosure: .none, showSeparator: false)
+                ListChoice("Sign Out", titleColor: .custom(.systemBlue), disclosure: .none, showSeparator: false)
             }
             Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("High", disclosure: .radio(isChecked: true))
-                ListChoice("Low", disclosure: .radio(isChecked: false))
+                ListChoice("Low", disclosure: .radio(isChecked: false), showSeparator: false)
+            }
+            Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("Notifications", disclosure: .switch(isOn: true))
                 ListChoice("Products", disclosure: .button(type: .add), showSeparator: false)
             }

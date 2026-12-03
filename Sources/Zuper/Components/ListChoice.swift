@@ -242,7 +242,18 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             case .checkbox(let isChecked, let state):
                 Checkbox(state: state, isChecked: isChecked)
             case .radio(let isChecked, let state):
-                Radio(state: state, isChecked: isChecked)
+                if isNative {
+                    // Apple's pick-one list (Picker, .inline): a checkmark on the chosen row, nothing on the
+                    // others; blue whatever the app tint (review 11/33, decision N6).
+                    Image(systemName: "checkmark")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color(uiColor: .systemBlue))
+                        .padding(.trailing, 2.3)
+                        .opacity(isChecked ? 1 : 0)
+                        .accessibilityHidden(true)
+                } else {
+                    Radio(state: state, isChecked: isChecked)
+                }
             case .icon(let content):
                 Icon(content: content)
         case .switch(isEnabled: let isEnabled, isOn: let isOn):

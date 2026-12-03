@@ -86,18 +86,28 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Layout</span>
-<h1>ListChoice</h1><p class="lede">A tappable row: title, description, icon, and a trailing control or chevron.</p>
+<h1>ListChoice</h1><p class="lede">A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>A List row: Button / NavigationLink with a Label.</dd>
-<dt>Native variant</dt><dd>A system List row: .body title, row height 52 pt on iOS 27 / 56 pt on iOS 26 / 44 pt on iOS 17, text inset 20 / 16 / 20 pt, separator starting under the text, system chevron (chevron.right, tertiary), Settings-style icon tiles, system press highlight. Margins grow with Dynamic Type like a system row. Measured within 1 pt of List(.insetGrouped).</dd>
+<dt>Apple equivalent</dt><dd>A List row: NavigationLink (chevron), Button (action), Toggle, an inline Picker (checkmark), Label for icons.</dd>
+<dt>Native variant</dt><dd>A system List row, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Rows): .body title, .subheadline secondary description with Apple&#x27;s two-line row height (exact on 26/27), the system chevron, Settings-style icon tiles, row height and inset within 0.3 pt, separators under the text, system press highlight. Controls on the right are full colour. .radio is the checkmark of Apple&#x27;s pick-one list (system blue, nothing on unselected rows, VoiceOver &#x27;selected&#x27;); .checkbox keeps the selection circle (multi-select).</dd>
 <dt>Accessibility</dt><dd>One button element with title, value and description as hint.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Rows inside a Card that navigate or act.</li><li>Card titles (with titleSize: .headline and no disclosure).</li></ul>
-<h3>When to use the Apple control directly</h3><p>Inside a SwiftUI List, use NavigationLink / Button rows directly.</p>
+<h3>When to use the Apple control directly</h3><p>Inside a real SwiftUI List / Form, use NavigationLink, Button, Toggle and Picker directly; in a Card (ScrollView screens) use ListChoice.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use the chevron only for rows that drill in (HIG).</li><li>Keep titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use a chevron for actions that leave the app: use arrow.up.right.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Chevron (.disclosure) only for rows that open another screen (HIG).</li><li>.radio for pick-one lists (checkmark), .checkbox for pick-several.</li><li>A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).</li><li>Keep titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t colour info or menu rows blue: only actions.</li><li>Don&#x27;t use a chevron for actions that leave the app: use arrow.up.right.</li><li>Don&#x27;t put a tappable control (Button, Switch) inside the row expecting its own tap: the row is the tap target.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>ListChoice(&quot;Surveyor&quot;, description: &quot;Priya Raman&quot;, icon: .sfSymbol(&quot;person&quot;), action: openSurveyor)
+<pre><code>Card(contentLayout: .fill, style: .grouped) {
+    ListChoice(&quot;Language&quot;, description: &quot;English (US)&quot;, action: openLanguage)      // chevron by default
+    ListChoice(&quot;Notifications&quot;, disclosure: .switch(isOn: isOn), action: toggle)
+    ListChoice(&quot;Sign Out&quot;, titleColor: .custom(.systemBlue), disclosure: .none, showSeparator: false, action: signOut)
+}
+
+Card(header: &quot;Priority&quot;) {
+    ForEach(priorities) { p in
+        ListChoice(p.title, disclosure: .radio(isChecked: p == selected)) { selected = p }
+    }
+}
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -108,4 +118,4 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_ListChoice.light.png" alt="ListChoice Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_ListChoice.dark.png" alt="ListChoice Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_ListChoice.accessibility.png" alt="ListChoice Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_ListChoice.light.png" alt="ListChoice Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
 <h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
-from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/List-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/List-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/Rows-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Rows-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Rows-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Rows-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Rows-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>

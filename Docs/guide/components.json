@@ -187,7 +187,7 @@
    "Use .vertical for user data (custom fields, addresses, emails): long labels and values wrap.",
    "In a Card, one KeyValue per row with .zuperRowPadding() and a Separator between rows.",
    "Show \"-\" for empty values, never a blank.",
-   "Tappable values (Link, phone, email) are blue in native: the system link colour, even when the app tint is black. Plain values are never blue.",
+   "Tappable values (Link, phone, email) are blue in native: system blue, even when the app tint is black. Plain values are never blue.",
    "Make values copyable with .textSelection(.enabled) on a custom value."
   ],
   "dont": [
@@ -227,23 +227,27 @@
  {
   "name": "ListChoice",
   "group": "Layout",
-  "summary": "A tappable row: title, description, icon, and a trailing control or chevron.",
-  "apple": "A List row: Button / NavigationLink with a Label.",
-  "native": "A system List row: .body title, row height 52 pt on iOS 27 / 56 pt on iOS 26 / 44 pt on iOS 17, text inset 20 / 16 / 20 pt, separator starting under the text, system chevron (chevron.right, tertiary), Settings-style icon tiles, system press highlight. Margins grow with Dynamic Type like a system row. Measured within 1 pt of List(.insetGrouped).",
+  "summary": "A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).",
+  "apple": "A List row: NavigationLink (chevron), Button (action), Toggle, an inline Picker (checkmark), Label for icons.",
+  "native": "A system List row, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Rows): .body title, .subheadline secondary description with Apple's two-line row height (exact on 26/27), the system chevron, Settings-style icon tiles, row height and inset within 0.3 pt, separators under the text, system press highlight. Controls on the right are full colour. .radio is the checkmark of Apple's pick-one list (system blue, nothing on unselected rows, VoiceOver 'selected'); .checkbox keeps the selection circle (multi-select).",
   "use": [
    "Rows inside a Card that navigate or act.",
    "Card titles (with titleSize: .headline and no disclosure)."
   ],
-  "apple_direct": "Inside a SwiftUI List, use NavigationLink / Button rows directly.",
+  "apple_direct": "Inside a real SwiftUI List / Form, use NavigationLink, Button, Toggle and Picker directly; in a Card (ScrollView screens) use ListChoice.",
   "do": [
-   "Use the chevron only for rows that drill in (HIG).",
+   "Chevron (.disclosure) only for rows that open another screen (HIG).",
+   ".radio for pick-one lists (checkmark), .checkbox for pick-several.",
+   "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).",
    "Keep titles short; put detail in the description."
   ],
   "dont": [
-   "Don't use a chevron for actions that leave the app: use arrow.up.right."
+   "Don't colour info or menu rows blue: only actions.",
+   "Don't use a chevron for actions that leave the app: use arrow.up.right.",
+   "Don't put a tappable control (Button, Switch) inside the row expecting its own tap: the row is the tap target."
   ],
   "a11y": "One button element with title, value and description as hint.",
-  "code": "ListChoice(\"Surveyor\", description: \"Priya Raman\", icon: .sfSymbol(\"person\"), action: openSurveyor)",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    ListChoice(\"Language\", description: \"English (US)\", action: openLanguage)      // chevron by default\n    ListChoice(\"Notifications\", disclosure: .switch(isOn: isOn), action: toggle)\n    ListChoice(\"Sign Out\", titleColor: .custom(.systemBlue), disclosure: .none, showSeparator: false, action: signOut)\n}\n\nCard(header: \"Priority\") {\n    ForEach(priorities) { p in\n        ListChoice(p.title, disclosure: .radio(isChecked: p == selected)) { selected = p }\n    }\n}",
   "snapshot": "ListChoice"
  },
  {

@@ -23,8 +23,8 @@ public struct KeyValue: View {
             EmptyView()
         } else if let customValue, isNative {
             // Native: tappable values (Link, Button) are blue, as in Contacts and Settings: the system link
-            // colour, whatever the app's tint; the value keeps any colour it sets itself (review 9-10/33).
-            labeledContent(value: customValue.font(valueFont).tint(Color(uiColor: .link)))
+            // colour (system blue, as a Link with the default tint), whatever the app's tint; the value keeps any colour it sets itself (review 9-10/33).
+            labeledContent(value: customValue.font(valueFont).tint(Color(uiColor: .systemBlue)))
                 .accessibilityElement(children: .combine)
         } else if let customValue {
             // Custom values can be interactive (links, buttons), so VoiceOver keeps them reachable.
