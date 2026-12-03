@@ -112,6 +112,9 @@ def component_page(c):
         real = f"""<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
 from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p>{pairs}"""
+    elif c.get("apple_images"):
+        pairs = "".join(f'<div class="pair"><img src="../{src}" alt="{esc(t)}" loading="lazy">{esc(t)}</div>' for src, t in c["apple_images"])
+        real = f"""<h2>Compared with Apple</h2>{pairs}"""
     elif n in MAESTRO and n not in GLASS:
         imgs = "".join(f'<div class="shot"><img src="../images/maestro/{p.name}" loading="lazy">{esc(p.stem.split("-", 1)[1].replace("-", " · "))}</div>'
                        for p in sorted((SITE / "images/maestro").glob(f"{n}-*.png")))

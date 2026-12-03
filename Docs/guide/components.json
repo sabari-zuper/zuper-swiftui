@@ -70,7 +70,13 @@
   ],
   "a11y": "Read as one text. Copy: add .textSelection(.enabled) (the system menu; isSelectable is deprecated).",
   "code": "// Required field title\nZText(dueDateText + \" \" + mandatorySymbol, weight: .medium, accentColor: .redNormal)\n\n// Copyable value: before (deprecated) and after\nZText(value, weight: .medium, isSelectable: true)\nText(value, weight: .medium)\n    .textSelection(.enabled)",
-  "snapshot": "ZText"
+  "snapshot": "ZText",
+  "apple_images": [
+   [
+    "images/audit/Select-menus.jpg",
+    "Long-press copy, rows iOS 27.2 / 26.5 / 17.5. Columns: Apple Text, Zuper Text .native, Zuper Text .zuper (all .textSelection(.enabled)), old ZText(isSelectable:)."
+   ]
+  ]
  },
  {
   "name": "Icon",
