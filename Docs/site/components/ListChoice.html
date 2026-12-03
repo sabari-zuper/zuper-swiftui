@@ -89,13 +89,13 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h1>ListChoice</h1><p class="lede">A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>A List row: NavigationLink (chevron), Button (action), Toggle, an inline Picker (checkmark), Label for icons.</dd>
-<dt>Native variant</dt><dd>A system List row, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Rows): .body title, .subheadline secondary description with Apple&#x27;s two-line row height (exact on 26/27), the system chevron, Settings-style icon tiles, row height and inset within 0.3 pt, separators under the text, system press highlight. Controls on the right are full colour. .radio is the checkmark of Apple&#x27;s pick-one list (system blue, nothing on unselected rows, VoiceOver &#x27;selected&#x27;); .checkbox keeps the selection circle (multi-select).</dd>
+<dt>Native variant</dt><dd>A system List row, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Rows): .body title, .subheadline secondary description with Apple&#x27;s two-line row height (exact on 26/27), the system chevron, Settings-style icon tiles, row height and inset within 0.3 pt, separators under the text, system press highlight. Controls on the right are full colour. .radio and .checkbox are Apple&#x27;s option-list checkmark, a plain checkmark with no circle (inline Picker, Clock › Repeat): system blue on chosen rows, nothing on the others, VoiceOver &#x27;selected&#x27;. Standalone Checkbox / Radio keep the selection circle.</dd>
 <dt>Accessibility</dt><dd>One button element with title, value and description as hint.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Rows inside a Card that navigate or act.</li><li>Card titles (with titleSize: .headline and no disclosure).</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a real SwiftUI List / Form, use NavigationLink, Button, Toggle and Picker directly; in a Card (ScrollView screens) use ListChoice.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Chevron (.disclosure) only for rows that open another screen (HIG).</li><li>.radio for pick-one lists (checkmark), .checkbox for pick-several.</li><li>A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).</li><li>Keep titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t colour info or menu rows blue: only actions.</li><li>Don&#x27;t use a chevron for actions that leave the app: use arrow.up.right.</li><li>Don&#x27;t put a tappable control (Button, Switch) inside the row expecting its own tap: the row is the tap target.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Chevron (.disclosure) only for rows that open another screen (HIG).</li><li>.radio for pick-one, .checkbox for pick-several: both show a plain checkmark; for pick-several say so in the Card footer (&quot;Select all that apply&quot;).</li><li>A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).</li><li>Keep titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t colour info or menu rows blue: only actions.</li><li>Don&#x27;t use a chevron for actions that leave the app: use arrow.up.right.</li><li>Don&#x27;t put a tappable control (Button, Switch) inside the row expecting its own tap: the row is the tap target.</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>Card(contentLayout: .fill, style: .grouped) {
     ListChoice(&quot;Language&quot;, description: &quot;English (US)&quot;, action: openLanguage)      // chevron by default
@@ -106,6 +106,12 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 Card(header: &quot;Priority&quot;) {
     ForEach(priorities) { p in
         ListChoice(p.title, disclosure: .radio(isChecked: p == selected)) { selected = p }
+    }
+}
+
+Card(header: &quot;Repeat&quot;, footer: &quot;Select all that apply.&quot;) {
+    ForEach(days) { day in
+        ListChoice(day.name, disclosure: .checkbox(isChecked: selected.contains(day))) { toggle(day) }
     }
 }
 

@@ -240,17 +240,14 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             case .buttonLink(let label, let style):
                 ButtonLink(label, colorStyle: style)
             case .checkbox(let isChecked, let state):
-                Checkbox(state: state, isChecked: isChecked)
+                if isNative {
+                    nativeCheckmark(isChecked)
+                } else {
+                    Checkbox(state: state, isChecked: isChecked)
+                }
             case .radio(let isChecked, let state):
                 if isNative {
-                    // Apple's pick-one list (Picker, .inline): a checkmark on the chosen row, nothing on the
-                    // others; blue whatever the app tint (review 11/33, decision N6).
-                    Image(systemName: "checkmark")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Color(uiColor: .systemBlue))
-                        .padding(.trailing, 2.3)
-                        .opacity(isChecked ? 1 : 0)
-                        .accessibilityHidden(true)
+                    nativeCheckmark(isChecked)
                 } else {
                     Radio(state: state, isChecked: isChecked)
                 }
@@ -261,6 +258,18 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         }
     }
     
+    /// Apple's option-list checkmark (inline Picker, Clock › Repeat): a plain checkmark on chosen rows, nothing on
+    /// the others, for pick-one (.radio) and pick-several (.checkbox) alike; system blue whatever the app tint
+    /// (review 11/33, decision N6).
+    private func nativeCheckmark(_ isChecked: Bool) -> some View {
+        Image(systemName: "checkmark")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Color(uiColor: .systemBlue))
+            .padding(.trailing, 2.3)
+            .opacity(isChecked ? 1 : 0)
+            .accessibilityHidden(true)
+    }
+
     @ViewBuilder func disclosureButton(type: ListChoiceDisclosure.ButtonType) -> some View {
         switch type {
             case .add:      Button(icon("plus", color: nil).content, style: .secondary, size: .small).fixedSize()

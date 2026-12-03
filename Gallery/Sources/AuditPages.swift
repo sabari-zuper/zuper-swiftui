@@ -607,6 +607,19 @@ private struct AppleRows: View {
                     .labelsHidden()
                 }
                 Section {
+                    ForEach(["Every Monday", "Every Tuesday", "Every Wednesday"], id: \.self) { day in
+                        SwiftUI.Button { } label: {
+                            HStack {
+                                SwiftUI.Text(day).foregroundStyle(Color(uiColor: .label))
+                                Spacer()
+                                if day != "Every Tuesday" {
+                                    Image(systemName: "checkmark").fontWeight(.semibold)
+                                }
+                            }
+                        }
+                    }
+                }
+                Section {
                     Toggle("Notifications", isOn: $on)
                     HStack {
                         SwiftUI.Text("Products")
@@ -632,6 +645,11 @@ private struct ZuperRows: View {
             Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("High", disclosure: .radio(isChecked: true))
                 ListChoice("Low", disclosure: .radio(isChecked: false), showSeparator: false)
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                ListChoice("Every Monday", disclosure: .checkbox(isChecked: true))
+                ListChoice("Every Tuesday", disclosure: .checkbox(isChecked: false))
+                ListChoice("Every Wednesday", disclosure: .checkbox(isChecked: true), showSeparator: false)
             }
             Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("Notifications", disclosure: .switch(isOn: true))
