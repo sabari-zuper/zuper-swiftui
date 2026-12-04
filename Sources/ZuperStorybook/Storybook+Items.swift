@@ -34,7 +34,6 @@ extension Storybook {
         case emptyState
       //  case featureIcon
         case heading
-      //  case horizontalScroll
         case icon
         case illustration
         case inputField
@@ -89,7 +88,6 @@ extension Storybook {
                 case .dialog:               return ["Basic"]
                 case .emptyState:           return ["Basic"]
                 case .heading:              return ["Basic"]
-               // case .horizontalScroll:     return ["Basic"]
                 case .icon:                 return ["Basic", "Mix"]
                 case .illustration:         return ["Basic"]
                 case .inputField:           return ["Basic", "Inline", "Password", "Mix"]
@@ -132,7 +130,6 @@ extension Storybook {
                 case .dialog:               return "text.bubble.fill"
                 case .emptyState:           return "icloud.slash"
                 case .heading:              return "textformat.size.larger"
-             //   case .horizontalScroll:     return "rectangle.lefthalf.inset.filled.arrow.left"
                 case .icon:                 return "info.circle.fill"
                 case .illustration:         return "photo.on.rectangle.angled"
                 case .inputField:           return "rectangle.and.pencil.and.ellipsis"

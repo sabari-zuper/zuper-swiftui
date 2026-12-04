@@ -30,3 +30,4 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F23 | QA | **Before 4.0.0.** VoiceOver pass on a device for native screens: rows, "selected" checkmarks, "expanded / collapsed" Collapse, Card headers as headings, copyable text. | End of review | Verification status |
 | F24 | QA | iPad: native layouts (Card margins, rows, Dialog width) on iPad, portrait and landscape. | After 4.0.0 | Verification status |
 | F25 | Design system | iOS 17 rows (ListChoice, Collapse children) are about 2.5 pt taller than Apple's; iOS 26 / 27 match. | After 4.0.0 | Reviews 10–11/33 |
+| F26 | QA | **Before tagging 4.0.0.** Compile the whole Zuper app against the final branch in an isolated checkout (not a worktree other sessions build in): 0 Swift errors expected, warnings 17 Heading / 30 isSelectable / 4 Illustration. Last full compile passed after D5 (Tile); D6 (HorizontalScroll) was verified by 0 references. | Before tag | Review 14/33 |

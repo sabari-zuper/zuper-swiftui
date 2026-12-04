@@ -27,7 +27,6 @@ final class GalleryTests: XCTestCase {
     func test_DropDown_additions() { gallery(DropDownPreviews.additions) }
     func test_EmptyState() { gallery(EmptyStatePreviews.snapshot) }
     func test_Heading() { gallery(HeadingPreviews.snapshot) }
-    func test_HorizontalScroll() { gallery(HorizontalScrollPreviews.snapshot) }
     func test_Icon() { gallery(IconPreviews.snapshot) }
     func test_Illustration() { gallery(IllustrationPreviews.snapshot) }
     func test_InputField() { gallery(InputFieldPreviews.snapshot) }

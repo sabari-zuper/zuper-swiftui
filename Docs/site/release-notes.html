@@ -60,7 +60,6 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/KeyValue.html">KeyValue</a>
 <a href="components/Collapse.html">Collapse</a>
 <a href="components/ListChoice.html">ListChoice</a>
-<a href="components/HorizontalScroll.html">HorizontalScroll</a>
 <a href="components/Timeline.html">Timeline</a>
 <h4>Controls</h4>
 <a href="components/Button.html">Button</a>
@@ -94,7 +93,8 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <tr><td><code>TextLink</code>, <code>TextLinkView</code></td><td><code>Text</code> with Markdown / <code>AttributedString</code> links and <code>.environment(\.openURL, …)</code></td></tr>
 <tr><td><code>linkColor</code> / <code>linkAction</code> on ZText, BadgeList, ListItem, Label.Style.text, FieldLabel;
 <code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
-<tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr></table>
+<tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
+<tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>

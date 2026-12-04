@@ -255,26 +255,6 @@
   ]
  },
  {
-  "name": "HorizontalScroll",
-  "group": "Layout",
-  "summary": "A horizontally scrolling row of items.",
-  "apple": "ScrollView(.horizontal) (built on it).",
-  "native": "No variant code: it is already the system scroll view; its children go native.",
-  "use": [
-   "Carousels of cards, chips or thumbnails."
-  ],
-  "apple_direct": "For simple chips, a ScrollView(.horizontal) with HStack is equivalent.",
-  "do": [
-   "Let the next item peek so users know they can scroll."
-  ],
-  "dont": [
-   "Don't hide essential actions off-screen."
-  ],
-  "a11y": "VoiceOver swipes through items in order.",
-  "code": "HorizontalScroll(itemWidth: .ratio()) {\n    ForEach(items) { ItemCard(item: $0) }\n}",
-  "snapshot": "HorizontalScroll"
- },
- {
   "name": "Timeline",
   "group": "Layout",
   "summary": "Steps over time with past / present / future states.",

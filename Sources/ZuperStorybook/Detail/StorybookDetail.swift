@@ -159,7 +159,6 @@ struct StorybookDetail: View {
     var background: Color {
         switch(menuItem, selectedTab) {
             case (.card, _):                return .screen
-          //  case (.horizontalScroll, _):    return .screen
           //  case (.icons, _):               return .screen
            // case (.illustrations, _):       return .screen
             default:                        return .whiteNormal

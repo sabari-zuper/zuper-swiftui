@@ -8,7 +8,7 @@ public enum GalleryCatalog {
     /// Component names, in the order the Gallery lists them.
     public static let names: [String] = [
         "Alert", "Badge", "BadgeList", "Button", "ButtonLink", "Card", "Checkbox", "Collapse", "Dialog",
-        "DropDown", "EmptyState", "Heading", "HorizontalScroll", "Icon", "Illustration", "InputField",
+        "DropDown", "EmptyState", "Heading", "Icon", "Illustration", "InputField",
         "KeyValue", "ListChoice", "NotificationBadge", "Progress", "Radio", "Separator", "Skeleton", "Switch",
         "Tabs", "Tag", "Timeline", "Toast", "ZText"
     ]
@@ -29,7 +29,6 @@ public enum GalleryCatalog {
         case "DropDown": DropDownPreviews.snapshot
         case "EmptyState": EmptyStatePreviews.snapshot
         case "Heading": HeadingPreviews.snapshot
-        case "HorizontalScroll": HorizontalScrollPreviews.snapshot
         case "Icon": IconPreviews.snapshot
         case "Illustration": IllustrationPreviews.snapshot
         case "InputField": InputFieldPreviews.snapshot
