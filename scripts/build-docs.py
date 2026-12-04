@@ -336,6 +336,18 @@ Capture both on every OS, then compare (the guide's "Compared with Apple" images
 <pre><code>scripts/audit-capture.sh &lt;sim-udid&gt; [List Form Disclosure Controls Text Empty Alert]
 python3 scripts/audit-export.py     # Apple | Zuper pairs into Docs/site/images/audit</code></pre>"""
 
+GUIDE["testing"] += """
+<h2>Verification status</h2>
+<p>What "matches Apple" means so far, per check. Updated after each component review.</p>
+<table><tr><th>Status</th><th>What</th></tr>
+<tr><td>Identical</td><td>Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
+KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
+<tr><td>Within 1 pt</td><td>List / Form / Disclosure rows incl. accessibility sizes (iOS 26 / 27); Card header, footer, padding (0.4 pt).</td></tr>
+<tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); ListChoice add button "+" 2 pt smaller (fixed in the Button review).</td></tr>
+<tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
+<tr><td>Not compared yet</td><td>Tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24).</td></tr>
+<tr><td>Approximate reference</td><td>Two Apple references were rebuilt rather than taken from Apple's screen: the pick-several list and today's custom fields view.</td></tr></table>"""
+
 GUIDE["contributing"] = """<h1>Adding or changing a component</h1><p class="lede">How to keep the design system native without drift.</p>
 <ol>
 <li><b>Find Apple's equivalent first</b> (HIG and SwiftUI). If one exists, the native variant must be built on it.</li>
