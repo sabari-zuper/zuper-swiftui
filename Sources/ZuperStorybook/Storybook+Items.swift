@@ -64,8 +64,6 @@ extension Storybook {
         case tag
         case text
       //  case textarea
-        case tile
-        case tileGroup
        // case timeline
         case toast
        // case wizard
@@ -108,8 +106,6 @@ extension Storybook {
              //   case .tabs:                 return ["Basic", "Live"]
                 case .tag:                  return ["Basic"]
                 case .text:                 return ["Basic"]
-                case .tile:                 return ["Basic", "Mix"]
-                case .tileGroup:            return ["Basic"]
               //  case .timeline:             return ["Basic", "Mix"]
                 case .toast:                return ["Basic", "Live"]
                 default:                    return []
@@ -153,8 +149,6 @@ extension Storybook {
             //    case .tabs:                 return "menubar.rectangle"
                 case .tag:                  return "123.rectangle.fill"
                 case .text:                 return "text.alignleft"
-                case .tile:                 return "rectangle"
-                case .tileGroup:            return "rectangle.grid.2x2"
              //   case .timeline:             return "calendar.day.timeline.left"
                 case .toast:                return "ellipsis.rectangle.fill"
                 default:                    return ""

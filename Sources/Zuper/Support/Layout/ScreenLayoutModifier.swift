@@ -168,20 +168,10 @@ struct ScreenLayoutModifierPreviews: PreviewProvider {
             Button("Button", icon: gridIcon)
 
             Card() {
-                TileGroup {
-                    Tile("Tile 1")
-                    Tile("Tile 2")
-                }
-                Tile("Tile 3")
+                ListChoice("ListChoice 1")
+                ListChoice("ListChoice 2")
                 contentPlaceholder
             }
-
-            TileGroup {
-                Tile(TilePreviews.title, description: TilePreviews.description, icon: gridIcon)
-                Tile(TilePreviews.title, description: TilePreviews.description, icon: gridIcon)
-            }
-
-            Tile(TilePreviews.title, description: TilePreviews.description, icon: gridIcon)
 
             Card(contentLayout: .fill) {
                 ListChoice(ListChoicePreviews.title, value: ListChoicePreviews.value)

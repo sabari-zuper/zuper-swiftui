@@ -44,8 +44,6 @@ final class GalleryTests: XCTestCase {
     func test_Tabs() { gallery(TabsPreviews.snapshot) }
     func test_Tag() { gallery(TagPreviews.snapshot) }
     func test_Text() { gallery(TextGallery()) }
-    func test_Tile() { gallery(TilePreviews.snapshot) }
-    func test_TileGroup() { gallery(TileGroupPreviews.snapshot) }
     func test_Timeline() { gallery(TimelinePreviews.snapshot) }
     func test_Toast() { gallery(ToastPreviews.snapshot) }
     func test_ZText() { gallery(TextPreviews.snapshot) }

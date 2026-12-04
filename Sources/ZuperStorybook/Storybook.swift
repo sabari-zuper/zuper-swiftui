@@ -101,16 +101,20 @@ public struct Storybook: View {
     }
 
     @ViewBuilder func tile(_ item: Item) -> some View {
-        Tile(disclosure: .none, showBorder: item.tabs.isEmpty == false) {
+        SwiftUI.Button {
             selectedItem = item
-        } content: {
+        } label: {
             Label(
                 String(describing: item).titleCased,
                 icon: item.tabs.isEmpty ? .timelapse : .sfSymbol(item.sfSymbol),
                 style: .title5
             )
             .padding(.small)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.whiteDarker)
         }
+        .buttonStyle(.plain)
+        .tileBorder(item.tabs.isEmpty ? .none : .iOS)
         .environment(\.isElevationEnabled, item.tabs.isEmpty == false)
         .opacity(item.tabs.isEmpty ? 0.4 : 1)
         .disabled(item.tabs.isEmpty)

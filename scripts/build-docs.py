@@ -386,6 +386,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>Apple's apps don't put buttons in disclosure headers; Contacts shows plain values in the text colour and links in blue.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
 <tr><td>N6</td><td>ListChoice rows: .radio and .checkbox show Apple's plain checkmark, no circle (system blue on chosen rows, nothing otherwise); standalone Checkbox / Radio keep the circle; action rows pass a blue title (titleColor: .custom(.systemBlue)), info and menu rows stay in the text colour.</td>
 <td>Apple's inline Picker and List Button rows (measured exact on 27.2 / 26.5 / 17.5). Most of the app's 37 rows without a chevron are info / menu rows, so blue is opt-in.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
+<tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
+<td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -399,11 +401,12 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>.</li>
 <li>Additive inits: <code>Card(header:footer:…)</code> (Apple section header and footer); <code>KeyValue(_:layout:value:)</code> with a view value.</li></ul>
 <h2>Breaking changes</h2>
-<p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0).</p>
+<p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0 with 0 Swift errors).</p>
 <table><tr><th>Removed</th><th>Use instead</th></tr>
 <tr><td><code>TextLink</code>, <code>TextLinkView</code></td><td><code>Text</code> with Markdown / <code>AttributedString</code> links and <code>.environment(\\.openURL, …)</code></td></tr>
 <tr><td><code>linkColor</code> / <code>linkAction</code> on ZText, BadgeList, ListItem, Label.Style.text, FieldLabel;
-<code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr></table>
+<code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
+<tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr></table>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>

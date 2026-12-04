@@ -255,46 +255,6 @@
   ]
  },
  {
-  "name": "Tile",
-  "group": "Layout",
-  "summary": "A standalone actionable card with title, description and disclosure.",
-  "apple": "A row in an inset-grouped section.",
-  "native": "System grouped background, native section radius, no border or shadow, system disclosure indicator.",
-  "use": [
-   "A single navigation item on its own, outside a list."
-  ],
-  "apple_direct": "Several tiles together are a TileGroup (or a List section).",
-  "do": [
-   "Keep one action per tile."
-  ],
-  "dont": [
-   "Don't stack many single tiles: use TileGroup."
-  ],
-  "a11y": "One button element.",
-  "code": "Tile(\"Payment methods\", description: \"2 saved\", icon: .sfSymbol(\"creditcard\"), action: openPayments)",
-  "snapshot": "Tile"
- },
- {
-  "name": "TileGroup",
-  "group": "Layout",
-  "summary": "Tiles grouped into one surface with separators.",
-  "apple": "An inset-grouped List section.",
-  "native": "Native section radius, no shadow.",
-  "use": [
-   "A short menu of related destinations."
-  ],
-  "apple_direct": "If the whole screen is a menu, use a List with Sections.",
-  "do": [
-   "Group by meaning; keep groups short."
-  ],
-  "dont": [
-   "Don't nest TileGroups."
-  ],
-  "a11y": "Each tile is its own element.",
-  "code": "TileGroup {\n    Tile(\"Profile\", action: openProfile)\n    Tile(\"Settings\", action: openSettings)\n}",
-  "snapshot": "TileGroup"
- },
- {
   "name": "HorizontalScroll",
   "group": "Layout",
   "summary": "A horizontally scrolling row of items.",
