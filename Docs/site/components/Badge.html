@@ -85,14 +85,14 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Status</span>
 <h1>Badge</h1><p class="lede">A small label for status or category.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>No standalone badge (List .badge only).</dd>
-<dt>Native variant</dt><dd>System colours: status tint at 15% with the system colour, filled when inverted; no outline.</dd>
-<dt>Accessibility</dt><dd>Read as text.</dd>
+<dt>Apple equivalent</dt><dd>No public status-pill control (SwiftUI .badge() is a count on tabs and list rows). Apple draws status labels as tinted capsules.</dd>
+<dt>Native variant</dt><dd>A tinted capsule in system colours: status text on a 15 % tint of the status colour, or white on a solid fill (inverted). Status text and solid fills are shaded so they read at 4.5:1 or more (WCAG AA) in light and dark mode on every background: plain system colours on their own tint only reach 1.8-2.9:1 in light mode (measured, review 16/33). A unit test (BadgeContrastTests) keeps it that way.</dd>
+<dt>Accessibility</dt><dd>Text contrast at least 4.5:1 in light and dark (tested). Say the status in the label: the colour is never the only signal.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Job status, tags on rows, counts with text.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Counts on a List row or tab: .badge(n).</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use status styles for real statuses only.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t rely on colour alone: the label carries the meaning.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use .status(...) for record status; the label names it (&quot;Overdue&quot;, &quot;Accepted&quot;).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t pass raw system colours for status badges with .custom: they fail contrast in light mode.</li><li>Don&#x27;t use a Badge for counts on tabs or list rows: use SwiftUI .badge(n) (or NotificationBadge).</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>Badge(&quot;Scheduled&quot;, style: .status(.info))
 

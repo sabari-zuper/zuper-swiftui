@@ -9,7 +9,9 @@ MODE=${1:-compare}
 ONLY=${2:+/test_$2}
 IOS26=${IOS26_SIM:-0643310C-F055-4409-AE12-95212E51F3D4}
 IOS17=${IOS17_SIM:-5C1CA5CF-8AF3-44F8-BE4B-82C3A205E3B8}
-IOS27=${IOS27_SIM:-2A352EBB-025B-48E0-B9F7-AAA9F94BE562}
+# Dedicated snapshot simulators, English (US) only: a second preferred language such as Hindi makes iOS 27 use
+# taller line heights for all text, so a shared simulator can change every image (review 16/33).
+IOS27=${IOS27_SIM:-1F364EC0-7F81-4263-94D4-685AC49A8B9D}
 status=0
 run() {
   xcodebuild test -scheme Zuper-Package -destination "platform=iOS Simulator,id=$1" \

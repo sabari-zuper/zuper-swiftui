@@ -171,6 +171,45 @@ public extension Status {
         case .critical:     return .systemRed
         }
     }
+
+    /// Text on a 15 % tint of the status colour (badges): the system colour shaded until it reads at 4.5:1 or more
+    /// (WCAG AA) on the tint over a card, the grouped background or the plain background, in light and dark mode
+    /// (computed on iOS 27.2, review 16/33). Darker in light mode, lighter in dark mode, as Increase Contrast does.
+    var nativeTintedTextColor: UIColor {
+        let (light, dark): (CGFloat, CGFloat) = switch self {
+        case .info:     (0.29, 0.06)
+        case .success:  (0.43, 0.02)
+        case .warning:  (0.42, 0.02)
+        case .critical: (0.29, 0.10)
+        }
+        return UIColor { traits in
+            let base = self.nativeUIColor.resolvedColor(with: traits)
+            return traits.userInterfaceStyle == .dark ? base.mixed(with: .white, by: dark) : base.mixed(with: .black, by: light)
+        }
+    }
+
+    /// A solid status fill that white text reads on at 4.5:1 or more, light and dark (review 16/33).
+    var nativeSolidFillColor: UIColor {
+        let amount: CGFloat = switch self {
+        case .info:     0.19
+        case .success:  0.37
+        case .warning:  0.34
+        case .critical: 0.16
+        }
+        return UIColor { traits in self.nativeUIColor.resolvedColor(with: traits).mixed(with: .black, by: amount) }
+    }
+}
+
+extension UIColor {
+    /// Linear mix in sRGB: `amount` 0 keeps the colour, 1 gives `other`.
+    func mixed(with other: UIColor, by amount: CGFloat) -> UIColor {
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        other.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return UIColor(red: r1 + (r2 - r1) * amount, green: g1 + (g2 - g1) * amount,
+                       blue: b1 + (b2 - b1) * amount, alpha: a1)
+    }
 }
 
 public extension View {

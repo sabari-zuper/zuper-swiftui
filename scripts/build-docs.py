@@ -345,6 +345,7 @@ KeyValue field rows vs Contacts; ListChoice chevron and description rows and che
 <tr><td>Within 1 pt</td><td>List / Form / Disclosure rows incl. accessibility sizes (iOS 26 / 27); Card header, footer, padding (0.4 pt).</td></tr>
 <tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); ListChoice add button "+" 2 pt smaller (fixed in the Button review).</td></tr>
 <tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
+<tr><td>Snapshot environment</td><td>Snapshots run on dedicated simulators with English (US) only: a second preferred language (Hindi) made iOS 27 draw all text with taller line heights.</td></tr>
 <tr><td>Not compared yet</td><td>Tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24).</td></tr>
 <tr><td>Approximate reference</td><td>Two Apple references were rebuilt rather than taken from Apple's screen: the pick-several list and today's custom fields view.</td></tr></table>"""
 
@@ -390,6 +391,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
 <tr><td>D6</td><td>HorizontalScroll removed in 4.0.0: SwiftUI <code>ScrollView(.horizontal)</code>.</td>
 <td>0 uses in the app; the app already uses ScrollView(.horizontal) 96 times.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
+<tr><td>A1</td><td>Native status badges: text and solid fills shaded to 4.5:1 (WCAG AA) in light and dark; enforced by BadgeContrastTests.</td>
+<td>Plain system colours on their own 15 % tint measured 1.8-2.9:1 in light mode; .zuper badges are 1.0:1 for green / orange in dark mode (unchanged in .zuper, see F28).</td><td>Done</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>

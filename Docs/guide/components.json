@@ -565,19 +565,20 @@
   "name": "Badge",
   "group": "Status",
   "summary": "A small label for status or category.",
-  "apple": "No standalone badge (List .badge only).",
-  "native": "System colours: status tint at 15% with the system colour, filled when inverted; no outline.",
+  "apple": "No public status-pill control (SwiftUI .badge() is a count on tabs and list rows). Apple draws status labels as tinted capsules.",
+  "native": "A tinted capsule in system colours: status text on a 15 % tint of the status colour, or white on a solid fill (inverted). Status text and solid fills are shaded so they read at 4.5:1 or more (WCAG AA) in light and dark mode on every background: plain system colours on their own tint only reach 1.8-2.9:1 in light mode (measured, review 16/33). A unit test (BadgeContrastTests) keeps it that way.",
   "use": [
    "Job status, tags on rows, counts with text."
   ],
   "apple_direct": "Counts on a List row or tab: .badge(n).",
   "do": [
-   "Use status styles for real statuses only."
+   "Use .status(...) for record status; the label names it (\"Overdue\", \"Accepted\")."
   ],
   "dont": [
-   "Don't rely on colour alone: the label carries the meaning."
+   "Don't pass raw system colours for status badges with .custom: they fail contrast in light mode.",
+   "Don't use a Badge for counts on tabs or list rows: use SwiftUI .badge(n) (or NotificationBadge)."
   ],
-  "a11y": "Read as text.",
+  "a11y": "Text contrast at least 4.5:1 in light and dark (tested). Say the status in the label: the colour is never the only signal.",
   "code": "Badge(\"Scheduled\", style: .status(.info))",
   "snapshot": "Badge"
  },

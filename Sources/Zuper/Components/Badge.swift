@@ -4,7 +4,8 @@ import SwiftUI
 ///
 /// Badges are indicators of static information.
 /// They can be updated when a status changes, but they should not be actionable.
-/// Native variant: system colours (status tints at 15% behind the system colour, filled when inverted),
+/// Native variant: system colours (status tints at 15% behind the system colour, filled when inverted); status text
+/// and solid fills are shaded to read at 4.5:1 (WCAG AA) in light and dark mode,
 /// no outline. Apple has no standalone badge, so the capsule layout stays.
 public struct Badge: View {
 
@@ -115,7 +116,7 @@ public extension Badge {
             switch self {
                 case .light, .neutral:                      return .label
                 case .lightInverted:                        return .systemBackground
-                case .status(let status, false):            return status.nativeUIColor
+                case .status(let status, false):            return status.nativeTintedTextColor
                 case .status(_, true):                      return .white
                 case .custom(let labelColor, _, _):         return labelColor
             }
@@ -128,7 +129,7 @@ public extension Badge {
                 case .neutral:                              return Color(uiColor: .secondarySystemFill)
                 case .lightInverted:                        return Color(uiColor: .label)
                 case .status(let status, false):            return status.nativeColor.opacity(0.15)
-                case .status(let status, true):             return status.nativeColor
+                case .status(let status, true):             return Color(uiColor: status.nativeSolidFillColor)
                 case .custom(_, _, let backgroundColor):    return backgroundColor
             }
         }
