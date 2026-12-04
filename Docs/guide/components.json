@@ -250,7 +250,7 @@
   "code": "Card(contentLayout: .fill, style: .grouped) {\n    ListChoice(\"Language\", description: \"English (US)\", action: openLanguage)      // chevron by default\n    ListChoice(\"Notifications\", disclosure: .switch(isOn: isOn), action: toggle)\n    ListChoice(\"Sign Out\", titleColor: .custom(.systemBlue), disclosure: .none, showSeparator: false, action: signOut)\n}\n\nCard(header: \"Priority\") {\n    ForEach(priorities) { p in\n        ListChoice(p.title, disclosure: .radio(isChecked: p == selected)) { selected = p }\n    }\n}\n\nCard(header: \"Repeat\", footer: \"Select all that apply.\") {\n    ForEach(days) { day in\n        ListChoice(day.name, disclosure: .checkbox(isChecked: selected.contains(day))) { toggle(day) }\n    }\n}",
   "snapshot": "ListChoice",
   "figure": [
-   "images/audit/ListChoice-kinds.jpg",
+   "images/audit/ListChoice-kinds.png",
    "Every kind of ListChoice row in .native (iOS 27.2), with the parameter that makes it."
   ]
  },
