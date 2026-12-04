@@ -258,19 +258,20 @@
   "name": "Timeline",
   "group": "Layout",
   "summary": "Steps over time with past / present / future states.",
-  "apple": "No direct counterpart.",
+  "apple": "None: iOS has no timeline control (Apple builds order-tracking steps by hand). Native uses system status colours and text styles.",
   "native": "System status colours for the indicators; native text and icons.",
   "use": [
-   "Job progress, order tracking, status history."
+   "Status history of a record (quote / invoice status card, work order, material request)."
   ],
   "apple_direct": "-",
   "do": [
    "Keep step titles short; put detail in the description."
   ],
   "dont": [
-   "Don't rely on colour alone: each step has an icon and text."
+   "Don't rely on colour alone: each step has an icon and text.",
+   "Don't put interactive controls in a step's footer: the step is read as one element."
   ],
-  "a11y": "Read in order; state is in the text and icon.",
+  "a11y": "Each step is one VoiceOver element that says its state: \"Booked, January 3, … — Completed\" / \"Current step\" (\"failed\", \"needs attention\") / \"Upcoming\", because the indicator shows the state only by icon and colour. Titles are headers.",
   "code": "Timeline {\n    TimelineItem(\"Booked\", sublabel: \"Jan 3, 10:43\", type: .past, description: \"Job booked.\")\n    TimelineItem(\"On the way\", type: .present())\n}",
   "snapshot": "Timeline"
  },

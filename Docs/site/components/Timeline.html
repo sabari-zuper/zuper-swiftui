@@ -85,14 +85,14 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Layout</span>
 <h1>Timeline</h1><p class="lede">Steps over time with past / present / future states.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>No direct counterpart.</dd>
+<dt>Apple equivalent</dt><dd>None: iOS has no timeline control (Apple builds order-tracking steps by hand). Native uses system status colours and text styles.</dd>
 <dt>Native variant</dt><dd>System status colours for the indicators; native text and icons.</dd>
-<dt>Accessibility</dt><dd>Read in order; state is in the text and icon.</dd>
+<dt>Accessibility</dt><dd>Each step is one VoiceOver element that says its state: &quot;Booked, January 3, … — Completed&quot; / &quot;Current step&quot; (&quot;failed&quot;, &quot;needs attention&quot;) / &quot;Upcoming&quot;, because the indicator shows the state only by icon and colour. Titles are headers.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>Job progress, order tracking, status history.</li></ul>
+<h2>When to use it</h2><ul><li>Status history of a record (quote / invoice status card, work order, material request).</li></ul>
 <h3>When to use the Apple control directly</h3><p>-</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep step titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t rely on colour alone: each step has an icon and text.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep step titles short; put detail in the description.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t rely on colour alone: each step has an icon and text.</li><li>Don&#x27;t put interactive controls in a step&#x27;s footer: the step is read as one element.</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>Timeline {
     TimelineItem(&quot;Booked&quot;, sublabel: &quot;Jan 3, 10:43&quot;, type: .past, description: &quot;Job booked.&quot;)
