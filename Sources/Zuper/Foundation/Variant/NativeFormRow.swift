@@ -83,7 +83,8 @@ struct NativeFormRow<Field: View>: View {
 
     private var stacked: some View {
         // As a system Form row at accessibility sizes: label in `.body` primary, the field below it.
-        VStack(alignment: .leading, spacing: .xxxSmall) {
+        // Label to value 3.7 pt, as a stacked Form row at accessibility sizes (measured on 27.2 / 26.5, review 26/33).
+        VStack(alignment: .leading, spacing: 3.7) {
             labelText
             field
         }

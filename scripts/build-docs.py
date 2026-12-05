@@ -369,11 +369,11 @@ GUIDE["testing"] += """
 <table><tr><th>Status</th><th>What</th></tr>
 <tr><td>Identical</td><td>ButtonLink (text buttons, with the app's black tint); Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
 KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
-<tr><td>Within 1 pt</td><td>List, Rows, Form and Sections pages on iOS 27 / 26 / 17: every row height, separator position and gap between sections (most identical; iOS 17 form rows +0.6 pt); accessibility sizes on 26 / 27.</td></tr>
+<tr><td>Within 1 pt</td><td>List, Rows, Form and Sections pages on iOS 27 / 26 / 17: every row height, separator position and gap between sections (most identical; iOS 17 form rows +0.6 pt). InputField pixel-diffed on 27 / 26: light and dark identical except sub-pixel edges; accessibility sizes within 0.7 pt. iOS 17 accessibility differs on purpose (Apple's Form truncates on one line; ours stacks).</td></tr>
 <tr><td>Known difference</td><td>First card with a header at the top of a screen sits 17.4 pt lower than a List's first section (screen spacing, F20); iOS 27 ListChoice add-button row 52 vs 55 pt (hand-built Apple reference).</td></tr>
 <tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
 <tr><td>Snapshot environment</td><td>Snapshots run on dedicated simulators with English (US) only: a second preferred language (Hindi) made iOS 27 draw all text with taller line heights.</td></tr>
-<tr><td>Not compared yet</td><td>Tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24).</td></tr>
+<tr><td>Not compared yet</td><td>Interaction: typing, focus and the keyboard, show / hide password, suffix-icon taps, tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24). Required asterisk and prefix text have no Apple equivalent: checked visually only.</td></tr>
 <tr><td>Approximate reference</td><td>Two Apple references were rebuilt rather than taken from Apple's screen: the pick-several list and today's custom fields view.</td></tr></table>"""
 
 GUIDE["contributing"] = """<h1>Adding or changing a component</h1><p class="lede">How to keep the design system native without drift.</p>
