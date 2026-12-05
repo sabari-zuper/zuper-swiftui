@@ -28,6 +28,7 @@ struct AuditPage: View {
             case ("Select", _): SelectProbe()
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
+            case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
             case ("Buttons", "apple"): AppleButtons()
             case ("Buttons", _): ZuperButtons()
             case ("BL", "apple"): AppleLabels()

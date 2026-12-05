@@ -280,7 +280,7 @@
   "group": "Controls",
   "summary": "The primary actions on a screen.",
   "apple": "SwiftUI Button with .borderedProminent / .bordered (content-layer buttons; glass is for controls floating over content).",
-  "native": "Apple's content-layer buttons (HIG Materials: no Liquid Glass in content): .borderedProminent for primary, prominent, destructive (role: .destructive, red) and status; .bordered for secondary, neutral (label colour) and subtle status. Capsule, system label font, .large when full width, .regular when it hugs its label (.idealSize()), .small for small. SF Symbol icons take the button's font as in Apple's Label. Pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5, light, dark and accessibility sizes (Gallery -audit Buttons). No forced haptics.",
+  "native": "Apple's content-layer buttons (HIG Materials: no Liquid Glass in content), in the Zuper brand colour: .borderedProminent filled with Product Normal for primary and prominent (black with white text; white with black text in dark mode, the same colour as the .zuper primary button), .bordered for secondary and neutral (grey, label-colour text), red for destructive (role: .destructive), system colours for status. The brand colour is set by the component, so screens outside the app's tinted root don't turn Apple blue. Capsule, system label font, .large when full width, .regular when it hugs its label, .small for small; SF Symbol icons take the button's font. Shape, size, font and icons are pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Buttons; the Apple side shows Apple's default blue).",
   "use": [
    "One prominent action per view; secondary actions with .secondary."
   ],
@@ -293,7 +293,8 @@
   ],
   "dont": [
    "Don't put many prominent buttons in one view.",
-   "Don't add a glassEffect to a content button: glass is for controls floating over content."
+   "Don't add a glassEffect to a content button: glass is for controls floating over content.",
+   "Don't make buttons blue: blue is for tappable text (links, phone numbers, action rows)."
   ],
   "a11y": "At least 44 pt; label read as the button title.",
   "code": "Button(\"Send quote\", style: .primary) { send() }\nButton(\"Delete\", style: .destructive) { confirmDelete() }",

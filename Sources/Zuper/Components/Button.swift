@@ -54,6 +54,9 @@ public struct Button: View {
                 Icon(content: disclosureIconContent, size: iconSize)
             }
             .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity)
+            // Brand-filled buttons: Product Normal is white in dark mode, where the system style keeps white text,
+            // so the label takes the opposite colour (white on black, black on white).
+            .modifier(BrandFilledLabel(isOn: style.isNativeBrandFilled))
         }
     }
 
@@ -195,15 +198,25 @@ extension Button {
             }
         }
 
+        /// Filled with the brand colour (primary, prominent) in the native variant.
+        var isNativeBrandFilled: Bool {
+            switch self {
+            case .primary, .prominent:  return true
+            default:                    return false
+            }
+        }
+
         var isNativeDestructive: Bool {
             if case .destructive = self { return true }
             return false
         }
 
-        /// Native tint: `nil` keeps the app tint; status colours are system colours.
+        /// Native tint. Primary, prominent and secondary use Zuper's brand colour (Product Normal: black, white in dark
+        /// mode), the same colour as the `.zuper` primary button, so screens hosted outside the app's tinted root
+        /// don't fall back to Apple blue (`.tint(nil)` resets to blue, review 20/33). Status colours are system colours.
         var nativeTint: SwiftUI.Color? {
             switch self {
-            case .primary, .prominent, .secondary:  return nil
+            case .primary, .prominent, .secondary:  return .productNormal
             case .neutral:                          return .primary
             case .destructive:                      return .red
             case .status(.info, _):                 return .blue
@@ -549,4 +562,17 @@ public extension View {
    func disableMultiTap() -> some View {
     self.modifier(SingleTapButtonModifier())
   }
+}
+
+/// Opposite-colour label for brand-filled native buttons; other buttons keep the system style's colours.
+private struct BrandFilledLabel: ViewModifier {
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.foregroundStyle(Color(uiColor: .systemBackground))
+        } else {
+            content
+        }
+    }
 }
