@@ -372,17 +372,20 @@
   "name": "Radio",
   "group": "Controls",
   "summary": "Pick exactly one option from a group.",
-  "apple": "Picker (.inline in a Form) or a list with a checkmark on the selected row.",
-  "native": "Decision N1 (approved): the same selection indicator as Checkbox (off state visible, because Radio is used standalone).",
+  "apple": "iOS has no radio button. Apple's pick-one patterns: a plain tick in a list (Settings › Language, inline Picker), a segmented control for 2-3 options, a menu picker for many.",
+  "native": "Standalone: Apple's selection indicator, the same as Checkbox: a system blue tick in a filled circle when chosen, an empty circle when not (decisions N1, C2; a lone choice needs a visible off state). 21 pt, within 0.4 pt of Apple's selection circle on iOS 27.2 / 26.5 / 17.5. One vs several is shown by context, as in Apple's apps. VoiceOver 'selected'.",
   "use": [
-   "A short set of mutually exclusive options shown together."
+   "A short pick-one choice that stands alone in a form (\"All day\" / \"Custom time\").",
+   "A list of options: ListChoice with .radio (plain tick, like Settings). Two or three options side by side: Tabs (segmented). Many options in one row: DropDown (menu picker)."
   ],
   "apple_direct": "In a Form, Picker(.inline) is the system single-choice list.",
   "do": [
-   "Pre-select a sensible default."
+   "Prefer ListChoice .radio for lists of options, Tabs for 2-3 options.",
+   "Group the choices under a title (Card header) so it's clear only one can be picked."
   ],
   "dont": [
-   "Don't use radios for more than ~5 options: use a menu (DropDown)."
+   "Don't expect a dot-in-circle radio: iOS has none.",
+   "Don't recolour it: selection is system blue."
   ],
   "a11y": ".isSelected trait on the chosen option.",
   "code": "Radio(\"Whole quote\", isChecked: scope == .transaction) { scope = .transaction }",
