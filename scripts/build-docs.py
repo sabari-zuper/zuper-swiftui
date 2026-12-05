@@ -15,10 +15,12 @@ COMPONENTS = json.loads((ROOT / "Docs/guide/components.json").read_text())
 GROUPS = ["Foundations", "Layout", "Controls", "Feedback", "Status"]
 MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")}
 # Components whose iOS 26 native look is Liquid Glass or a UIKit control (blank in off-screen snapshots).
-GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
+# Drawn by UIKit even in .zuper (since S1): the snapshot gallery can't render them faithfully.
+REAL_ONLY = {"Switch"}
+GLASS = {"Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
-AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "List", "Card": "Sections", "InputField": "Form",
+AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL"}
@@ -90,7 +92,10 @@ def esc(s):
 def component_page(c):
     n = c["name"]
     shots = []
-    if n in GLASS:
+    if n in REAL_ONLY:
+        # UIKit-backed control: off-screen snapshots lose parts of it (the switch knob), so only real captures.
+        shots = []
+    elif n in GLASS:
         # Off-screen snapshots can't draw Liquid Glass: the real-simulator captures are under "Compared with
         # Apple" (or, without an audit page, the Maestro captures); here the iOS 17 fallback and the Zuper look.
         if n not in AUDIT:
@@ -98,7 +103,7 @@ def component_page(c):
                 shots.append(f'<div class="shot"><img src="../images/maestro/{n}-native-{m}.png" loading="lazy">Native · {m} (iOS 26, device)</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS17/native/test_{c["snapshot"]}.light.png" loading="lazy">Native · iOS 17 fallback</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/zuper/test_{c["snapshot"]}.light.png" loading="lazy">Zuper (default) · light</div>')
-    for label, path in ([] if n in GLASS else [("Native · light", f"{SNAP}/iOS26/native/test_{c['snapshot']}.light.png"),
+    for label, path in ([] if n in GLASS or n in REAL_ONLY else [("Native · light", f"{SNAP}/iOS26/native/test_{c['snapshot']}.light.png"),
                         ("Native · dark", f"{SNAP}/iOS26/native/test_{c['snapshot']}.dark.png"),
                         ("Native · accessibility", f"{SNAP}/iOS26/native/test_{c['snapshot']}.accessibility.png"),
                         ("Zuper (default) · light", f"{SNAP}/iOS26/zuper/test_{c['snapshot']}.light.png")]):
@@ -120,6 +125,15 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
                        for p in sorted((SITE / "images/maestro").glob(f"{n}-*.png")))
         real = f"""<h3>On a real device</h3><p>Liquid Glass and system controls only render on a real screen. These are from
 the Gallery app on the iOS 26.5 simulator (Maestro).</p><div class="shots">{imgs}</div>"""
+    if n in REAL_ONLY:
+        appearance = """<p class="note">This control is drawn by UIKit, which the off-screen snapshot gallery cannot render faithfully
+(the switch knob would be missing), so this page shows real simulator captures only, under Compared with Apple. Since 4.0.0 it is
+Apple's switch in both variants.</p>"""
+    else:
+        appearance = f"""<h2>Appearance</h2>
+<p>Each component's own preview states (<code>{esc(c['snapshot'])}Previews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
+The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unless the release notes list a change.</p>
+<div class="shots">{''.join(shots)}</div>"""
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     return page(n, f"""
 <span class="pill">{esc(c['group'])}</span>
@@ -140,10 +154,7 @@ the Gallery app on the iOS 26.5 simulator (Maestro).</p><div class="shots">{imgs
 SomeScreen()
     .zuperVariant(.native)</code></pre>
 {('<h2>Row kinds</h2><div class="pair"><img src="../' + c['figure'][0] + '" alt="' + esc(c['figure'][1]) + '">' + esc(c['figure'][1]) + '</div>') if c.get('figure') else ''}
-<h2>Appearance</h2>
-<p>Each component's own preview states (<code>{esc(c['snapshot'])}Previews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
-The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
-<div class="shots">{''.join(shots)}</div>
+{appearance}
 {real}""", n, depth=1)
 
 

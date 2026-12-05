@@ -29,6 +29,8 @@ struct AuditPage: View {
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
+            case ("Switches", "apple"): SwitchStates(native: false)
+            case ("Switches", _): SwitchStates(native: true)
             case ("Links", "apple"): AppleLinks()
             case ("Links", _): ZuperLinks()
             case ("Buttons", "apple"): AppleButtons()
@@ -775,5 +777,33 @@ private struct ZuperLinks: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .tint(.productNormal)      // the Zuper app's root tint
         .zuperVariant(.native)
+    }
+}
+
+// MARK: - Switches (review 22/33): on / off / disabled, real rendering (off-screen snapshots lose the knob)
+
+private struct SwitchStates: View {
+    let native: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            row("On", on: true, enabled: true)
+            row("Off", on: false, enabled: true)
+            row("On, disabled", on: true, enabled: false)
+            row("Off, disabled", on: false, enabled: false)
+        }
+        .padding(24).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    @ViewBuilder func row(_ title: String, on: Bool, enabled: Bool) -> some View {
+        HStack {
+            SwiftUI.Text(title)
+            Spacer()
+            if native {
+                Zuper.Switch(isOn: .constant(on), isEnabled: enabled, accessibilityLabel: title)
+            } else {
+                Toggle(title, isOn: .constant(on)).labelsHidden().disabled(!enabled)
+            }
+        }
     }
 }
