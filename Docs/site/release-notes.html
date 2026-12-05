@@ -80,8 +80,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h4>Status</h4>
 <a href="components/Badge.html">Badge</a>
 <a href="components/NotificationBadge.html">NotificationBadge</a>
-<a href="components/BadgeList.html">BadgeList</a>
-<a href="components/Tag.html">Tag</a></nav><main><h1>Release notes</h1><p class="lede">4.0.0: the native variant.</p>
+<a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Release notes</h1><p class="lede">4.0.0: the native variant.</p>
 <h2>New</h2><ul>
 <li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
 pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
@@ -94,6 +93,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <tr><td><code>linkColor</code> / <code>linkAction</code> on ZText, BadgeList, ListItem, Label.Style.text, FieldLabel;
 <code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
 <tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
+<tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>

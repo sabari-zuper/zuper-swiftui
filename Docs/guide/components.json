@@ -624,25 +624,5 @@
   "a11y": "Each item read in order.",
   "code": "BadgeList(\"Includes 2-year warranty\", style: .status(.success))",
   "snapshot": "BadgeList"
- },
- {
-  "name": "Tag",
-  "group": "Status",
-  "summary": "A selectable or removable chip (filters, selections).",
-  "apple": "No direct control; filter chips are capsule buttons.",
-  "native": "Capsule chip: selected = tint fill with white label; focused = tint at 15% with tint label; otherwise a system fill with the label colour; remove = xmark.circle.fill.",
-  "use": [
-   "Filter chips, selected items that can be removed."
-  ],
-  "apple_direct": "For a single choice among few options, use a segmented Picker.",
-  "do": [
-   "Keep tags to one or two words."
-  ],
-  "dont": [
-   "Don't wrap tags into many lines in a dense row."
-  ],
-  "a11y": "Button trait; selected state announced.",
-  "code": "Tag(\"Roofing\", style: .removable(action: removeRoofing), isSelected: true)",
-  "snapshot": "Tag"
  }
 ]

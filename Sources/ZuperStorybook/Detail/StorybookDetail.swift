@@ -146,7 +146,6 @@ struct StorybookDetail: View {
             case (.skeleton, 1):            StorybookSkeleton.atomic
          //   case (.socialButton, _):        StorybookSocialButton.basic
             case (.`switch`, _):            StorybookSwitch.basic
-            case (.tag, _):                 StorybookTag.basic
             case (.text, _):                StorybookText.basic
 //            case (.timeline, 0):            StorybookTimeline.basic
 //            case (.timeline, 1):            StorybookTimeline.mix

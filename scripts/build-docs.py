@@ -395,6 +395,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>Plain system colours on their own 15 % tint measured 1.8-2.9:1 in light mode; .zuper badges are 1.0:1 for green / orange in dark mode (unchanged in .zuper, see F28).</td><td>Done</td></tr>
 <tr><td>D7</td><td>NotificationBadge deprecated: Badge draws the same count (true circle for one digit).</td>
 <td>2 app calls (Messages list cards); Badge already measured 24 x 24 pt for one digit; one component for pills and counts.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
+<tr><td>D8</td><td>Tag, TagGroup, TagModel, CollectionView and isFadeIn removed in 4.0.0.</td>
+<td>0 uses in the app (CollectionView and isFadeIn only served TagGroup). Apple: Toggle with .button style.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -414,6 +416,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <tr><td><code>linkColor</code> / <code>linkAction</code> on ZText, BadgeList, ListItem, Label.Style.text, FieldLabel;
 <code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
 <tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
+<tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
