@@ -326,21 +326,24 @@
  {
   "name": "Switch",
   "group": "Controls",
-  "summary": "Turns a setting on or off.",
-  "apple": "Toggle (built on it in .native).",
-  "native": "Toggle with the label hidden, system green (set explicitly because an app-wide tint would recolour it).",
+  "summary": "Apple's green switch, in every variant.",
+  "apple": "SwiftUI Toggle (switch style).",
+  "native": "Apple's switch in both variants since 4.0.0 (decision S1): SwiftUI Toggle in system green, no other colours. The old blue capsule is gone (the app had already replaced it with its own ZSwitch). Identical to Apple's Toggle in colour and size (List and Rows comparisons).",
   "use": [
    "Binary settings that apply immediately."
   ],
   "apple_direct": "In a Form, Toggle(\"Label\", isOn:) with its own label is the system pattern.",
   "do": [
-   "Put the label on the leading side of the row."
+   "Put the switch at the trailing edge of a row with its title (or use ListChoice(disclosure: .switch(...))).",
+   "Pass accessibilityLabel: with the row's title.",
+   "Use it for settings that take effect immediately."
   ],
   "dont": [
-   "Don't use a switch for actions that need confirmation."
+   "Don't recolour the switch: it is always system green.",
+   "Don't use a switch for an action (use a Button) or for choosing between options (use a Picker / ListChoice checkmarks)."
   ],
-  "a11y": "Reads label and on / off state.",
-  "code": "Switch(isOn: $isSOSEnabled)",
+  "a11y": "Pass accessibilityLabel: (the row's title): the switch shows no text, so without it VoiceOver reads an unnamed switch. Inside ListChoice(.switch) the row's title names it.",
+  "code": "HStack {\n    Text(\"Enable surcharge\", size: .body)\n    Spacer()\n    Switch(isOn: $isOn, accessibilityLabel: \"Enable surcharge\")\n}\n\n// In a list row\nListChoice(\"Notifications\", disclosure: .switch(isOn: isOn), action: toggle)",
   "snapshot": "Switch"
  },
  {

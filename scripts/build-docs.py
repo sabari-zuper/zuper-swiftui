@@ -399,6 +399,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>0 uses in the app (CollectionView and isFadeIn only served TagGroup). Apple: Toggle with .button style.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>B1</td><td>Native buttons use the Zuper brand colour (Product Normal): primary black with white text, white with black text in dark mode; secondary and neutral grey with label-colour text; destructive red. Blue is only for tappable text. No extra .accent style for now (F31 if a screen needs it).</td>
 <td>The app tints its root with Product Normal; .tint(nil) reset native buttons to Apple blue and screens outside the root would be blue. Same colour as today's .zuper primary.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>S1</td><td>Switch is Apple's green Toggle in every variant (the blue capsule is removed), with an optional accessibilityLabel.</td>
+<td>The app had already replaced Zuper Switch with its own green ZSwitch (24 uses); only 1 call still drew the blue capsule. One switch everywhere; .zuper changes on purpose.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -420,6 +422,8 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
 <tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
+<h2>Changed look (both variants)</h2>
+<ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li></ul>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>

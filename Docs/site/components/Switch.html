@@ -82,18 +82,25 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/NotificationBadge.html">NotificationBadge</a>
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <span class="pill">Controls</span>
-<h1>Switch</h1><p class="lede">Turns a setting on or off.</p>
+<h1>Switch</h1><p class="lede">Apple&#x27;s green switch, in every variant.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>Toggle (built on it in .native).</dd>
-<dt>Native variant</dt><dd>Toggle with the label hidden, system green (set explicitly because an app-wide tint would recolour it).</dd>
-<dt>Accessibility</dt><dd>Reads label and on / off state.</dd>
+<dt>Apple equivalent</dt><dd>SwiftUI Toggle (switch style).</dd>
+<dt>Native variant</dt><dd>Apple&#x27;s switch in both variants since 4.0.0 (decision S1): SwiftUI Toggle in system green, no other colours. The old blue capsule is gone (the app had already replaced it with its own ZSwitch). Identical to Apple&#x27;s Toggle in colour and size (List and Rows comparisons).</dd>
+<dt>Accessibility</dt><dd>Pass accessibilityLabel: (the row&#x27;s title): the switch shows no text, so without it VoiceOver reads an unnamed switch. Inside ListChoice(.switch) the row&#x27;s title names it.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Binary settings that apply immediately.</li></ul>
 <h3>When to use the Apple control directly</h3><p>In a Form, Toggle(&quot;Label&quot;, isOn:) with its own label is the system pattern.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put the label on the leading side of the row.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use a switch for actions that need confirmation.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put the switch at the trailing edge of a row with its title (or use ListChoice(disclosure: .switch(...))).</li><li>Pass accessibilityLabel: with the row&#x27;s title.</li><li>Use it for settings that take effect immediately.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t recolour the switch: it is always system green.</li><li>Don&#x27;t use a switch for an action (use a Button) or for choosing between options (use a Picker / ListChoice checkmarks).</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Switch(isOn: $isSOSEnabled)
+<pre><code>HStack {
+    Text(&quot;Enable surcharge&quot;, size: .body)
+    Spacer()
+    Switch(isOn: $isOn, accessibilityLabel: &quot;Enable surcharge&quot;)
+}
+
+// In a list row
+ListChoice(&quot;Notifications&quot;, disclosure: .switch(isOn: isOn), action: toggle)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

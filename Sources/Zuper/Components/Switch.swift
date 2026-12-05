@@ -5,130 +5,30 @@ import SwiftUI
 /// Native variant: SwiftUI `Toggle` (label hidden) in system green, the iOS default. It is set
 /// explicitly because an app-wide tint (e.g. black) would otherwise colour the switch.
 public struct Switch: View {
-    
-    public static let size = CGSize(width: 50, height: 28)
-    public static let circleDiameter: CGFloat = 30
-    public static let dotDiameter: CGFloat = 10
-    
-    static let borderColor = Color(white: 0.2, opacity: 0.25)
-    static let animation = Animation.spring(response: 0.25, dampingFraction: 0.6)
-    
-    @Environment(\.sizeCategory) var sizeCategory
-    @Environment(\.colorScheme) var colorScheme
+
     @Binding private var isOn: Bool
-    
-    let hasIcon: Bool
     let isEnabled: Bool
-    
-    @Environment(\.zuperVariant) private var variant
+    let accessibilityLabel: String?
 
+    /// Apple's switch in every variant (review 22/33, decision S1): SwiftUI `Toggle` in system green, as the app
+    /// already uses everywhere (it had replaced the old blue capsule with its own ZSwitch). The label is hidden; pass
+    /// `accessibilityLabel` (the row's title) so VoiceOver doesn't read an unnamed switch.
     public var body: some View {
-        if variant == .native {
-            Toggle("", isOn: $isOn)
-                .labelsHidden()
-                .tint(Color(uiColor: .systemGreen))
-                .disabled(isEnabled == false)
-        } else {
-            zuperBody
-        }
-    }
-
-    private var zuperBody: some View {
-        capsule
-            .overlay(indicator)
-            .accessibility(addTraits: [.isButton])
-            .onTapGesture {
-                HapticsProvider.sendHapticFeedback(.light(0.5))
-                isOn.toggle()
-            }
+        Toggle(accessibilityLabel ?? "", isOn: $isOn)
+            .labelsHidden()
+            .tint(Color(uiColor: .systemGreen))
             .disabled(isEnabled == false)
     }
-    
-    @ViewBuilder var capsule: some View {
-        Capsule(style: .circular)
-            .frame(width: width, height: height)
-            .foregroundColor(tint)
-            .animation(Self.animation, value: isOn)
-    }
-    
-    @ViewBuilder var indicator: some View {
-        Circle()
-            .frame(width: circleDiameter, height: circleDiameter)
-            .foregroundColor(indicatorColor)
-            .elevation(
-                isEnabled ? .custom(opacity: 0.25, radius: 1.4, y: 1.2) : nil,
-                shape: .roundedRectangle(borderRadius: circleDiameter / 2)
-            )
-            .overlay(
-                Circle()
-                    .strokeBorder(Self.borderColor, lineWidth: BorderWidth.hairline)
-            )
-        //Comment for our Zuper syatem design
-        // .overlay(indicatorSymbol)
-            .offset(x: isOn ? width / 5 : -width / 5)
-            .animation(Self.animation, value: isOn)
-    }
-    
-    @ViewBuilder var indicatorSymbol: some View {
-        if hasIcon {
-            Icon(content:
-                    isOn ? .lock : .lockOpen,
-                 size: .custom(Icon.Size.small.value * sizeCategory.controlRatio)
-            )
-            .environment(\.sizeCategory, .large)
-        } else {
-            Circle()
-                .foregroundColor(tint)
-                .frame(width: dotDiameter, height: dotDiameter)
-        }
-    }
-    
-    var tint: Color {
-        (isOn ? .indicoNormal : capsuleBackgroundColor)
-            .opacity(isEnabled ? 1 : 0.5)
-    }
-    
-    var iconTint: Color {
-        (isOn ? Color.indicoNormal : Color.inkNormal)
-            .opacity(isEnabled ? 1 : 0.5)
-    }
-    
-    var capsuleBackgroundColor: Color {
-        colorScheme == .light ? .cloudDark : .cloudDark
-    }
-    
-    var indicatorColor: Color {
-        colorScheme == .light ? .whiteNormal : .cloudNormal
-    }
-    
-    var width: CGFloat {
-        Self.size.width * sizeCategory.controlRatio
-    }
-    
-    var height: CGFloat {
-        Self.size.height * sizeCategory.controlRatio
-    }
-    
-    var circleDiameter: CGFloat {
-        Self.circleDiameter * sizeCategory.controlRatio
-    }
-    
-    var dotDiameter: CGFloat {
-        Self.dotDiameter * sizeCategory.controlRatio
-    }
-    
-    /// Creates Zuper Switch component.
-    public init(isOn: Binding<Bool>, isEnabled: Bool = true) {
+
+    /// Creates a Zuper Switch: Apple's green switch.
+    /// - Parameters:
+    ///   - isOn: Two-way binding to the state.
+    ///   - isEnabled: When `false`, the switch dims and ignores taps.
+    ///   - accessibilityLabel: VoiceOver name (the row's title); the switch shows no text of its own.
+    public init(isOn: Binding<Bool>, isEnabled: Bool = true, accessibilityLabel: String? = nil) {
         self._isOn = isOn
-        self.hasIcon = false
         self.isEnabled = isEnabled
-    }
-    
-    /// Creates Zuper Switch component.
-    fileprivate init(isOn: Binding<Bool>, hasIcon: Bool = false, isEnabled: Bool = true) {
-        self._isOn = isOn
-        self.hasIcon = hasIcon
-        self.isEnabled = isEnabled
+        self.accessibilityLabel = accessibilityLabel
     }
 }
 
@@ -188,7 +88,7 @@ struct SwitchPreviews: PreviewProvider {
     
     static func switchView(isOn: Bool, hasIcon: Bool = false, isEnabled: Bool = true) -> some View {
         StateWrapper(initialState: isOn) { isOnState in
-            Switch(isOn: isOnState, hasIcon: hasIcon, isEnabled: isEnabled)
+            Switch(isOn: isOnState, isEnabled: isEnabled)
         }
     }
 }
