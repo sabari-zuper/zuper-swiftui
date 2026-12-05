@@ -41,5 +41,6 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F34 | App | Replace the app's own `ZSwitch` (ZComponents, 24 uses) with Zuper `Switch(isOn:isEnabled:accessibilityLabel:)` (same API, same look since S1) and delete ZSwitch. | 4.0.0 bump | Review 22/33 (S1) |
 | F35 | App | When a screen goes native, move Radio groups to Apple's pick-one patterns: a list of options → `ListChoice(.radio)` (plain tick), 2-3 options side by side → the segmented `Picker` (Tabs was removed, D9), many in one row → `DropDown`. Standalone `Radio` stays the blue tick-in-circle. | Per screen | Review 24/33 |
 | F36 | Design system | Accessibility XL (iOS 27) residuals in form rows, each ≤ 1.3 pt: stacked label-above-value rows +0.3 pt per row, error footer +1.3 pt, single-line field row +1.3 pt, DropDown menu chevron 1.3 pt smaller. Light / dark at the default size are identical. Tune `NativeFormRow` stacked spacing and the footer overlap at accessibility sizes. | — | Review 27/33 |
+| F37 | Design system | Alert has no dismiss: TipView draws a close button (✕) top-right. If screens need dismissible messages, add an optional `onDismiss:` that shows Apple's close button (additive). | When a screen needs it | Review 29/33 |
 
 > Decision P1 (5 Dec 2026): parity target is iOS 26 / 27. Small differences on iOS 17 / 18 are accepted; they are not follow-ups.

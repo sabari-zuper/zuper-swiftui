@@ -737,16 +737,60 @@
   },
   "Alert": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "see review",
-   "parity": "Not yet reviewed",
+   "reviewed": "29/33",
+   "uses": "~118 (critical 60, warning 40, info 18)",
+   "parity": "Within 0.3 pt of TipView (27 / 26)",
    "related": [
     "Toast",
     "Dialog"
    ],
-   "specs": [],
-   "voiceover": [],
-   "changelog": []
+   "specs": [
+    [
+     "Background",
+     "secondarySystemBackground, soft 1 pt rim, 24 pt radius (26 / 27)"
+    ],
+    [
+     "Padding",
+     "16 pt"
+    ],
+    [
+     "Icon",
+     "38 pt glyph, status colour, top of a 50 pt frame; fixed size"
+    ],
+    [
+     "Title",
+     "headline, label colour (status colour with applyStatusColor)"
+    ],
+    [
+     "Message",
+     "subheadline, secondary (status colour with applyStatusColor)"
+    ],
+    [
+     "Title to message",
+     "4 pt (27), 8 pt (26)"
+    ],
+    [
+     "Buttons",
+     "large semibold capsules, 10 pt apart, primary last; stacked primary first at accessibility sizes"
+    ],
+    [
+     "Accessibility sizes",
+     "icon above the text"
+    ],
+    [
+     "iOS 17",
+     "the same card (TipView there is a plain list style; accepted, P1)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Alert",
+     "title, message, then each button (\"Retry, button\")"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native laid out like TipKit's TipView (N8, review 29)."
+   ]
   },
   "Dialog": {
    "status": "Stable",

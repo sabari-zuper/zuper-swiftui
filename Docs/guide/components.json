@@ -471,20 +471,25 @@
   "name": "Alert",
   "group": "Feedback",
   "summary": "An inline message in the content (info, success, warning, critical).",
-  "apple": "No inline alert; system alerts are .alert / .confirmationDialog.",
-  "native": "Status-tinted system background (15%), no stroke, the inset-grouped section radius, label-coloured text, status-coloured icon, native buttons.",
+  "apple": "TipKit's TipView (iOS's inline message); errors next to a field are a red section footer.",
+  "native": "Decision N8: laid out like TipKit's TipView. A card in secondarySystemBackground with TipView's soft 1 pt rim and the section radius; a 38 pt status-coloured icon in a 50 pt frame; a .headline title over a secondary .subheadline message; buttons as large semibold capsules, primary last (first when stacked). At accessibility sizes the icon moves above the text and buttons stack. applyStatusColor keeps the text in the status colour shaded to 4.5:1 (A1). Measured on 27.2 / 26.5: card, icon, text and buttons within 0.3 pt in light and dark; TipView's close button is not drawn (Alert has no dismiss API), so Apple's text wraps a little earlier.",
   "use": [
-   "Persistent, contextual messages in a screen (\"Offline: changes will sync later\")."
+   "A message about the screen or a section that needs the user's attention: info, warning or critical (the app has 118).",
+   "A message that offers up to two actions (\"Retry\", \"Cancel\")."
   ],
-  "apple_direct": "Anything that needs a decision now: use .alert / .confirmationDialog.",
+  "apple_direct": "A message that blocks the task: SwiftUI .alert or .confirmationDialog. An error on one field: pass message: to the field, it becomes the card footer.",
   "do": [
-   "Lead with the outcome, keep it to one or two lines."
+   "Pass the status icon (info, warning, critical) so the status is visible without colour.",
+   "Keep the title short and the message to one or two sentences.",
+   "Put the primary action in primary: it is drawn last, on the right."
   ],
   "dont": [
-   "Don't stack several Alerts."
+   "Don't use Alert for a field error: use the field's message.",
+   "Don't add more than two actions.",
+   "Don't rely on applyStatusColor alone to show the status: keep the icon."
   ],
-  "a11y": "Grouped; icon + text, never colour alone.",
-  "code": "Alert(\"Offline\", description: \"Changes will sync when you're back online.\", status: .warning)",
+  "a11y": "Children stay separate: the title, message and each button are read in order. The icon is decorative; say the status in the title or message.",
+  "code": "Alert(\"Payment pending\", description: \"A previous payment is still processing.\",\n      icon: .sfSymbol(\"xmark.octagon.fill\"), buttons: .primaryAndSecondary(\"Retry\", \"Cancel\"), status: .critical)",
   "snapshot": "Alert"
  },
  {

@@ -25,7 +25,7 @@ GLASS = {"EmptyState", "Progress", "Alert", "Dialog"}
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
          "DropDown": "Picks", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
           "Progress": "Progress", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
-         "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL", "Radio": "Checks"}
+         "EmptyState": "Empty", "Dialog": "Alert", "Alert": "Inline", "Icon": "Icons", "BadgeList": "BL", "Radio": "Checks"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
               ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
               ("iOS17", "light", "iOS 17.5 · light")]
@@ -526,6 +526,7 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <tr><td>N6</td><td>ListChoice rows: .radio and .checkbox show Apple's plain checkmark, no circle (system blue on chosen rows, nothing otherwise); standalone Checkbox / Radio keep the circle; action rows pass a blue title (titleColor: .custom(.systemBlue)), info and menu rows stay in the text colour.</td>
 <td>Apple's inline Picker and List Button rows (measured exact on 27.2 / 26.5 / 17.5). Most of the app's 37 rows without a chevron are info / menu rows, so blue is opt-in.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
 <tr><td>N7</td><td>DropDown's trailing mark is Apple's affordance, never a custom arrow: <code>.chevronRight</code> = a navigation row (grey value, chevron.right, as NavigationLink); <code>.none</code> = no mark; anything else (<code>.chevronDown</code>, the app's dropdown or calendar image) = the menu picker's chevron.up.chevron.down with the value in the tint colour. A prefix icon sits before the value. The placeholder stays tertiary (Apple's Picker has none). Review 27/33.</td></tr>
+<tr><td>N8</td><td>Alert (inline message) is laid out like TipKit's TipView, iOS's inline message: card colour with a soft rim, a large status icon (the status is the icon, not a tinted box), headline title, secondary message, large semibold capsule buttons with the primary last. Chosen by Sabari over the tinted box, review 29/33.</td></tr>
 
 <tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
 <td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>

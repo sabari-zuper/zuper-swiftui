@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import Zuper
 
 /// Native audit (IOS-4997): the same content built with pure Apple SwiftUI ("apple") and with Zuper in
@@ -32,6 +33,8 @@ struct AuditPage: View {
             case ("FormCases", _): FormCases()
             case ("Picks", "apple"): ApplePicks()
             case ("Progress", _): ProgressStates(apple: side == "apple")
+            case ("Inline", "apple"): AppleInline()
+            case ("Inline", _): ZuperInline()
             case ("Picks", _): ZuperPicks()
             case ("Checks", "apple"): AppleSelection()
             case ("Checks", _): CheckStates()
@@ -864,6 +867,62 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - Inline message (review 29/33): Apple's nearest control is TipKit's TipView; errors are red section footers
+
+private struct InlineTip: Tip {
+    let id: String
+    let titleText: String
+    let messageText: String
+    let symbol: String
+    let tint: Color
+    let actionTitles: [String]
+    var title: SwiftUI.Text { SwiftUI.Text(titleText) }
+    var message: SwiftUI.Text? { SwiftUI.Text(messageText) }
+    var image: Image? { Image(systemName: symbol) }
+    var actions: [Action] { actionTitles.map { Action(title: $0) } }
+}
+
+private struct AppleInline: View {
+    init() {
+        try? Tips.resetDatastore()
+        try? Tips.configure([.displayFrequency(.immediate)])
+    }
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                TipView(InlineTip(id: "i", titleText: "Multi-trade proposal", messageText: "The first group is the primary trade.",
+                                  symbol: "info.circle.fill", tint: .blue, actionTitles: []))
+                TipView(InlineTip(id: "w", titleText: "Punch in first", messageText: "Punch in before you start this job.",
+                                  symbol: "exclamationmark.triangle.fill", tint: .orange, actionTitles: []))
+                    .tint(.orange)
+                TipView(InlineTip(id: "c", titleText: "Payment pending", messageText: "A previous payment is still processing.",
+                                  symbol: "xmark.octagon.fill", tint: .red, actionTitles: ["Retry", "Cancel"]))
+                    .tint(.red)
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+private struct ZuperInline: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                Zuper.Alert("Multi-trade proposal", description: "The first group is the primary trade.", icon: .infoCircle, status: .info)
+                Zuper.Alert("Punch in first", description: "Punch in before you start this job.", icon: .sfSymbol("exclamationmark.triangle.fill"), status: .warning)
+                Zuper.Alert("Payment pending", description: "A previous payment is still processing.", icon: .sfSymbol("xmark.octagon.fill"),
+                            buttons: .primaryAndSecondary("Retry", "Cancel"), status: .critical)
+                Zuper.Alert("Missing data", description: "Add a customer to continue.", icon: .sfSymbol("xmark.octagon.fill"), status: .critical,
+                            applyStatusColor: true)
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .zuperVariant(.native)
     }
 }
 

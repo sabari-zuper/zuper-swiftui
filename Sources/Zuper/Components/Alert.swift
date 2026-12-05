@@ -31,6 +31,10 @@ public struct Alert<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize
     @Environment(\.zuperVariant) private var variant
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// TipView's icon: a 38 pt glyph in a 50 pt frame, the same at every text size (measured on 27.2, review 29/33).
+    private let tipIconSize: CGFloat = 38
+    private let tipIconFrame: CGFloat = 50
 
     private var isNative: Bool { variant == .native }
 
@@ -44,6 +48,104 @@ public struct Alert<Content: View>: View {
     @ViewBuilder let content: Content
 
     public var body: some View {
+        if isNative { nativeBody } else { zuperBody }
+    }
+
+    /// Native: laid out like TipKit's `TipView`, iOS's inline message: a card in the system card colour, a large
+    /// status-coloured icon, a `.headline` title over a secondary `.subheadline` message, and large capsule
+    /// buttons with the primary action last (review 29/33).
+    private var nativeBody: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // At accessibility sizes the icon moves above the text, as TipView does.
+            let header = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: 6))
+            header {
+                if iconContent.isEmpty == false {
+                    nativeIcon
+                        .foregroundStyle(status.nativeColor)
+                        // Top-aligned in the frame as TipView (a triangle's top sits as high as a circle's): the
+                        // glyph's ink starts 6 pt down at 38 pt, its own frame adds the rest.
+                        .padding(.top, tipIconSize * 0.07)
+                        .frame(width: tipIconFrame, height: tipIconFrame, alignment: .top)
+                        .accessibility(.alertIcon)
+                }
+                if isHeaderEmpty == false {
+                    VStack(alignment: .leading, spacing: tipTitleSpacing) {
+                        if title.isEmpty == false {
+                            Text(title, size: .headline, color: applyStatusColor ? .custom(status.nativeTintedTextColor) : .primary)
+                                .accessibility(.alertTitle)
+                        }
+                        if description.isEmpty == false {
+                            ZText(description, size: .subheadline,
+                                  color: .custom(applyStatusColor ? status.nativeTintedTextColor : .secondaryLabel))
+                                .accessibility(.alertDescription)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 5 / 3)
+                }
+            }
+            content
+            if buttons.isVisible {
+                // Primary last side by side, first when stacked (accessibility sizes); semibold, as TipView's actions.
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: 10) { nativePrimaryButton; nativeSecondaryButton }
+                        .fontWeight(.semibold)
+                } else {
+                    HStack(spacing: 10) { nativeSecondaryButton; nativePrimaryButton }
+                        .fontWeight(.semibold)
+                }
+            }
+        }
+        .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemBackground),
+                    in: RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
+        // TipView's rim: a soft 1 pt line, light and dark.
+        .overlay(
+            RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous)
+                .strokeBorder(Color(uiColor: .separator).opacity(0.25), lineWidth: 1)
+        )
+        .accessibilityElement(children: .contain)
+    }
+
+    /// Title to message: 4 pt on iOS 27, 8 pt on iOS 26 (TipView, measured on 27.2 / 26.5).
+    private var tipTitleSpacing: CGFloat {
+        if #available(iOS 27, *) { return 4 }
+        if #available(iOS 26, *) { return 8 }
+        return 4
+    }
+
+    @ViewBuilder private var nativePrimaryButton: some View {
+        switch buttons {
+        case .primary(let primary), .primaryAndSecondary(let primary, _):
+            Button(primary.label, style: primaryButtonStyle, size: .default, action: primary.action)
+                .accessibility(.alertButtonPrimary)
+        case .none, .secondary:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder private var nativeSecondaryButton: some View {
+        switch buttons {
+        case .secondary(let secondary), .primaryAndSecondary(_, let secondary):
+            Button(secondary.label, style: secondaryButtonStyle, size: .default, action: secondary.action)
+                .accessibility(.alertButtonSecondary)
+        case .none, .primary:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder private var nativeIcon: some View {
+        if case let .sfSymbol(name, _, _) = iconContent {
+            Image(systemName: name).font(.system(size: tipIconSize)).symbolRenderingMode(.monochrome)
+        } else {
+            Icon(content: iconContent, size: .prominent)
+        }
+    }
+
+    private var zuperBody: some View {
         HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
             Icon(content: iconContent, size: .default)
                 .foregroundColor(isNative ? status.nativeColor : status.color)

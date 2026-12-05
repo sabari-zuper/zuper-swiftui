@@ -115,20 +115,21 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <p class="eyebrow">Feedback</p>
 <h1>Alert</h1><p class="lede">An inline message in the content (info, success, warning, critical).</p>
-<span class="status Stable">Stable</span><span class="status">Review pending</span>
-
-<dl class="facts"><div><dt>Apple equivalent</dt><dd>No inline alert; system alerts are .alert / .confirmationDialog.</dd></div>
-<div><dt>Matches Apple</dt><dd>Not yet reviewed</dd></div>
-<div><dt>Used in the app</dt><dd>see review</dd></div></dl>
+<span class="status Stable">Stable</span><span class="status">Review 29/33</span>
+<figure class="hero"><img src="../images/hero/Alert.jpg" alt="Alert next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<dl class="facts"><div><dt>Apple equivalent</dt><dd>TipKit&#x27;s TipView (iOS&#x27;s inline message); errors next to a field are a red section footer.</dd></div>
+<div><dt>Matches Apple</dt><dd>Within 0.3 pt of TipView (27 / 26)</dd></div>
+<div><dt>Used in the app</dt><dd>~118 (critical 60, warning 40, info 18)</dd></div></dl>
 <h2>Best practices</h2>
-<p>Status-tinted system background (15%), no stroke, the inset-grouped section radius, label-coloured text, status-coloured icon, native buttons.</p>
-<ul><li>Persistent, contextual messages in a screen (&quot;Offline: changes will sync later&quot;).</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Lead with the outcome, keep it to one or two lines.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t stack several Alerts.</li></ul></div></div>
-<h3>When to use Apple's control instead</h3><p>Anything that needs a decision now: use .alert / .confirmationDialog.</p>
-
+<p>Decision N8: laid out like TipKit&#x27;s TipView. A card in secondarySystemBackground with TipView&#x27;s soft 1 pt rim and the section radius; a 38 pt status-coloured icon in a 50 pt frame; a .headline title over a secondary .subheadline message; buttons as large semibold capsules, primary last (first when stacked). At accessibility sizes the icon moves above the text and buttons stack. applyStatusColor keeps the text in the status colour shaded to 4.5:1 (A1). Measured on 27.2 / 26.5: card, icon, text and buttons within 0.3 pt in light and dark; TipView&#x27;s close button is not drawn (Alert has no dismiss API), so Apple&#x27;s text wraps a little earlier.</p>
+<ul><li>A message about the screen or a section that needs the user&#x27;s attention: info, warning or critical (the app has 118).</li><li>A message that offers up to two actions (&quot;Retry&quot;, &quot;Cancel&quot;).</li></ul>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pass the status icon (info, warning, critical) so the status is visible without colour.</li><li>Keep the title short and the message to one or two sentences.</li><li>Put the primary action in primary: it is drawn last, on the right.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use Alert for a field error: use the field&#x27;s message.</li><li>Don&#x27;t add more than two actions.</li><li>Don&#x27;t rely on applyStatusColor alone to show the status: keep the icon.</li></ul></div></div>
+<h3>When to use Apple's control instead</h3><p>A message that blocks the task: SwiftUI .alert or .confirmationDialog. An error on one field: pass message: to the field, it becomes the card footer.</p>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Background</td><td>secondarySystemBackground, soft 1 pt rim, 24 pt radius (26 / 27)</td></tr><tr><td>Padding</td><td>16 pt</td></tr><tr><td>Icon</td><td>38 pt glyph, status colour, top of a 50 pt frame; fixed size</td></tr><tr><td>Title</td><td>headline, label colour (status colour with applyStatusColor)</td></tr><tr><td>Message</td><td>subheadline, secondary (status colour with applyStatusColor)</td></tr><tr><td>Title to message</td><td>4 pt (27), 8 pt (26)</td></tr><tr><td>Buttons</td><td>large semibold capsules, 10 pt apart, primary last; stacked primary first at accessibility sizes</td></tr><tr><td>Accessibility sizes</td><td>icon above the text</td></tr><tr><td>iOS 17</td><td>the same card (TipView there is a plain list style; accepted, P1)</td></tr></table>
 
 <h2>Developer usage</h2>
-<pre><code>Alert(&quot;Offline&quot;, description: &quot;Changes will sync when you&#x27;re back online.&quot;, status: .warning)
+<pre><code>Alert(&quot;Payment pending&quot;, description: &quot;A previous payment is still processing.&quot;,
+      icon: .sfSymbol(&quot;xmark.octagon.fill&quot;), buttons: .primaryAndSecondary(&quot;Retry&quot;, &quot;Cancel&quot;), status: .critical)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -136,11 +137,13 @@ SomeScreen()
 <h2>Appearance</h2>
 <p>Each component's own preview states (<code>AlertPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unless the release notes list a change.</p>
-<div class="shots"><div class="shot"><img src="../images/maestro/Alert-native-light.png" loading="lazy">Native · light (iOS 26, device)</div><div class="shot"><img src="../images/maestro/Alert-native-dark.png" loading="lazy">Native · dark (iOS 26, device)</div><div class="shot"><img src="../images/maestro/Alert-native-accessibility.png" loading="lazy">Native · accessibility (iOS 26, device)</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS17/native/test_Alert.light.png" loading="lazy">Native · iOS 17 fallback</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Alert.light.png" loading="lazy">Zuper (default) · light</div></div>
-
-<h2>Accessibility</h2><p>Grouped; icon + text, never colour alone.</p>
+<div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS17/native/test_Alert.light.png" loading="lazy">Native · iOS 17 fallback</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Alert.light.png" loading="lazy">Zuper (default) · light</div></div>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Inline-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Inline-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Inline-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Inline-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Inline-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
+<h2>Accessibility</h2><p>Children stay separate: the title, message and each button are read in order. The icon is decorative; say the status in the title or message.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Alert</td><td>title, message, then each button (&quot;Retry, button&quot;)</td></tr></table>
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Toast.html"><b>Toast</b><span>A brief, non-blocking confirmation (&quot;Saved&quot;).</span></a><a class="card" href="Dialog.html"><b>Dialog</b><span>A modal card with illustration, title, description and up to three buttons.</span></a></div>
-<h2>Change log</h2><p>No changes in 4.0.0 yet: review pending.</p>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native laid out like TipKit&#x27;s TipView (N8, review 29).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
