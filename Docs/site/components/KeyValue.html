@@ -116,7 +116,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <p class="eyebrow">Layout</p>
 <h1>KeyValue</h1><p class="lede">A label and its value, read-only.</p>
 <span class="status Stable">Stable</span><span class="status">Review 9/33</span>
-<figure class="hero"><img src="../images/audit/Values-iOS27-light.jpg" alt="KeyValue next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<figure class="hero"><img src="../images/hero/KeyValue.jpg" alt="KeyValue next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>.vertical: the field rows of the Contacts app (small label above the value). .horizontal: LabeledContent in a List (iOS Settings).</dd></div>
 <div><dt>Matches Apple</dt><dd>Identical (vs Contacts)</dd></div>
 <div><dt>Used in the app</dt><dd>15 calls (custom fields V2 next)</dd></div></dl>
@@ -130,7 +130,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <h2>Developer usage</h2>
 <pre><code>Card(header: &quot;Contact&quot;) {
     KeyValue(&quot;mobile&quot;, value: &quot;88855 55512&quot;).zuperRowPadding()
-    Separator().padding(.leading, NativeMetrics.rowInset)
+    Separator().padding(NativeMetrics.rowSeparatorInsets)
     KeyValue(&quot;Website&quot;) { Link(&quot;zuper.co&quot;, destination: url) }.zuperRowPadding()
 }
 

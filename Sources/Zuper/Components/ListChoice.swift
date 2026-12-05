@@ -151,13 +151,15 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
     
     @ViewBuilder var headerTexts: some View {
         if isHeaderEmpty == false {
-            HStack(alignment: .center, spacing: .xSmall) {
+            HStack(alignment: .center, spacing: nativeTileColumn == nil ? .xSmall : Self.nativeTileSpacing) {
                 iconView
                     // Reserve an icon column so SF Symbols of differing widths don't shift where the
                     // title starts (restores e2041be, lost in 0b0f2b2). `minWidth`, not `width`: an icon
                     // larger than the column (accessibility text sizes) widens its own row instead of
                     // overlapping the title. Icon-less rows keep their natural layout.
-                    .frame(minWidth: iconContent.isEmpty ? nil : iconBackgroundSize.value, alignment: .center)
+                    .frame(minWidth: iconContent.isEmpty || nativeTileColumn != nil ? nil : iconBackgroundSize.value, alignment: .center)
+                    // Native tile: centred in Apple's Label icon column, which is narrower than the tile.
+                    .frame(width: nativeTileColumn)
                     .modifier(LegacyIconRow(isNative: isNative))
                     .accessibility(.listChoiceIcon)
                 
@@ -177,6 +179,16 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             .padding(.vertical, isNative && description.isEmpty == false ? NativeMetrics.subtitleRowExtraPadding : 0)
         }
     }
+
+    /// Native icon tile (Settings style) as a `Label` in a List row draws it: centred in an icon column 6 pt narrower
+    /// than the tile (2 pt on iOS 17), text 16 pt after the column. A 30 pt tile starts 3 pt inside the row inset and
+    /// the text 40 pt after it (44 on 17), measured on 27.2 / 26.5 / 17.5 (review 27/33).
+    private var nativeTileColumn: CGFloat? {
+        guard isNative, iconBackgroundColor != nil, iconContent.isEmpty == false else { return nil }
+        if #available(iOS 26, *) { return iconBackgroundSize.value - 6 }
+        return iconBackgroundSize.value - 2
+    }
+    private static var nativeTileSpacing: CGFloat { 16 }
 
     /// Row insets: the measured system list-row metrics in `.native` (``NativeMetrics``), Zuper's otherwise.
     private var rowInset: CGFloat { isNative ? NativeMetrics.rowInset : .medium }
@@ -299,12 +311,16 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             return rowInset
         }
 
+        if let nativeTileColumn { return rowInset + nativeTileColumn + Self.nativeTileSpacing }
+
         // Separator starts where the title starts: leading padding + icon column + spacing. Same for
         // icons with and without a background, now that both use the fixed column.
         return rowInset + iconBackgroundSize.value + .xSmall
     }
     
     var separatorTrailingPadding: CGFloat {
+        // Native: Apple's row separator (short of the trailing edge on iOS 26+, to the edge on 17).
+        if isNative { return NativeMetrics.rowSeparatorInsets.trailing }
         // Add trailing padding when there's a disclosure view
         if disclosure != .none {
             return rowInset

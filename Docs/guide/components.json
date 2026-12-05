@@ -114,14 +114,14 @@
   ],
   "apple_direct": "Inside a SwiftUI List, rows already have separators; don't add Separator.",
   "do": [
-   "Between rows in a Card, start the separator where the text starts: Separator().padding(.leading, NativeMetrics.rowInset) (after an icon, add the icon column)."
+   "Between rows in a Card, start the separator where the text starts: Separator().padding(NativeMetrics.rowSeparatorInsets) (after an icon, add the icon column)."
   ],
   "dont": [
    "Don't use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.",
    "Don't give it a colour or thickness in native screens unless the design needs it: the default is the system line."
   ],
   "a11y": "Hidden from VoiceOver.",
-  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}\n\n// Labelled separator between alternatives\nSeparator(\"or\")",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}\n\n// Labelled separator between alternatives\nSeparator(\"or\")",
   "snapshot": "Separator"
  },
  {
@@ -159,7 +159,7 @@
   "apple_direct": "When the whole screen is a List / Form, use Section instead of Card.",
   "do": [
    "Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).",
-   "Rows go straight inside with contentLayout .fill (the header init's default), separated by Separator().padding(.leading, NativeMetrics.rowInset).",
+   "Rows go straight inside with contentLayout .fill (the header init's default), separated by Separator().padding(NativeMetrics.rowSeparatorInsets).",
    "Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background."
   ],
   "dont": [
@@ -168,7 +168,7 @@
    "Don't apply glassEffect to a card (HIG: glass is for controls and navigation)."
   ],
   "a11y": "Groups its children (.contain) for VoiceOver.",
-  "code": "ScrollView {\n    VStack(spacing: NativeMetrics.sectionSpacing) {\n        Card(header: \"Site Survey\", footer: \"Measured on arrival.\") {\n            KeyValue(\"Roof type\", value: \"Asphalt\", layout: .horizontal).zuperRowPadding()\n            Separator().padding(.leading, NativeMetrics.rowInset)\n            KeyValue(\"Pitch\", value: \"32°\", layout: .horizontal).zuperRowPadding()\n        }\n        Card(header: \"Notes\", contentLayout: .default()) {\n            Text(notes, size: .body)\n        }\n    }\n    .padding(.horizontal, NativeMetrics.sectionMargin)\n}\n.background(Color(uiColor: .systemGroupedBackground))\n.zuperVariant(.native)",
+  "code": "ScrollView {\n    VStack(spacing: NativeMetrics.sectionSpacing) {\n        Card(header: \"Site Survey\", footer: \"Measured on arrival.\") {\n            KeyValue(\"Roof type\", value: \"Asphalt\", layout: .horizontal).zuperRowPadding()\n            Separator().padding(NativeMetrics.rowSeparatorInsets)\n            KeyValue(\"Pitch\", value: \"32°\", layout: .horizontal).zuperRowPadding()\n        }\n        Card(header: \"Notes\", contentLayout: .default()) {\n            Text(notes, size: .body)\n        }\n    }\n    .padding(.horizontal, NativeMetrics.sectionMargin)\n}\n.background(Color(uiColor: .systemGroupedBackground))\n.zuperVariant(.native)",
   "snapshot": "Card",
   "extra": "Card_additions"
  },
@@ -195,7 +195,7 @@
    "Don't add your own spacing between key and value: native already uses Apple's."
   ],
   "a11y": "Text values are read as one element (\"label, value\"); custom values stay individually focusable.",
-  "code": "Card(header: \"Contact\") {\n    KeyValue(\"mobile\", value: \"88855 55512\").zuperRowPadding()\n    Separator().padding(.leading, NativeMetrics.rowInset)\n    KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n}\n\nKeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()   // Settings-style row",
+  "code": "Card(header: \"Contact\") {\n    KeyValue(\"mobile\", value: \"88855 55512\").zuperRowPadding()\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n}\n\nKeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()   // Settings-style row",
   "snapshot": "KeyValue",
   "extra": "KeyValue_additions"
  },
@@ -421,19 +421,26 @@
   "group": "Controls",
   "summary": "A field that opens a picker (list, date, menu).",
   "apple": "Picker(.menu) / DatePicker / Menu.",
-  "native": "Decision N2: a menu-Picker row: label in .body, the value in the tint colour with chevron.up.chevron.down (placeholder in tertiary), system row height. At accessibility sizes the value moves under the label. Messages show below the card as the section footer.",
+  "native": "Decisions N2, N7: a picker row like Apple's menu Picker: label in .body, the value in the tint colour, 4 pt to chevron.up.chevron.down (13 pt medium, growing with Dynamic Type); placeholder in tertiary; system row height. .chevronRight makes it a navigation row (grey value, tertiary chevron.right, as NavigationLink + LabeledContent); .none shows no mark; custom suffix images become Apple's menu chevron. At accessibility sizes the value moves under the label inside the menu button's insets (12 pt in, 7 pt above and below); a navigation row keeps its chevron at the trailing edge. Messages show below the card as the section footer. Measured on 27.2 / 26.5: identical in light and dark; the menu chevron is 1.3 pt smaller than Apple's at accessibility XL.",
   "use": [
-   "Selecting from a list that opens elsewhere (sheet, picker screen)."
+   "Choosing one value from a list that opens elsewhere (menu, sheet or picker screen): suffix .chevronDown (default).",
+   "A row that pushes a screen to choose (long lists, search): suffix .chevronRight.",
+   "Dates until a DateField exists (F31): the calendar suffix shows Apple's menu chevron in native."
   ],
   "apple_direct": "For a short fixed list, a SwiftUI Picker(.menu) is simpler.",
   "do": [
-   "Show the current value, or a placeholder when empty."
+   "Show the current value, or a placeholder when nothing is chosen.",
+   "Pass labelAccentColor: .redNormal and \"Label <ref>*</ref>\" for a required field.",
+   "Separate rows with Separator().padding(NativeMetrics.rowSeparatorInsets).",
+   "Use .chevronRight when the row opens a screen, .chevronDown when it opens a menu or sheet."
   ],
   "dont": [
-   "Don't use DropDown for free text."
+   "Don't use DropDown for free text: use InputField.",
+   "Don't pass a custom arrow image to look native: native draws Apple's chevron itself.",
+   "Don't put the error inside the row: pass message:, it becomes the card footer."
   ],
-  "a11y": "Button trait; label and value read together.",
-  "code": "Card(contentLayout: .fill, style: .grouped) {\n    DropDown(\"Priority\", value: priority?.title, placeholder: \"Select\") { showPriorityPicker = true }\n}",
+  "a11y": "One element: label, value, Button trait; the hint is the message or the placeholder. The chevrons and prefix icon are hidden from VoiceOver.",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    DropDown(\"Priority\", value: priority?.title, placeholder: \"Select\") { showPriorityMenu = true }\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    DropDown(\"Customer <ref>*</ref>\", labelAccentColor: .redNormal, value: customer?.name,\n             placeholder: \"Select\", suffix: .chevronRight, message: customerError.map { .error($0) }) { path.append(.customers) }\n}",
   "snapshot": "DropDown",
   "native_snapshot": "DropDown_additions"
  },

@@ -30,6 +30,8 @@ struct AuditPage: View {
             case ("DG", _): DisclosureProbe()
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
             case ("FormCases", _): FormCases()
+            case ("Picks", "apple"): ApplePicks()
+            case ("Picks", _): ZuperPicks()
             case ("Checks", "apple"): AppleSelection()
             case ("Checks", _): CheckStates()
             case ("Switches", "apple"): SwitchStates(native: false)
@@ -129,16 +131,16 @@ private struct ZuperList: View {
             }
             Card(contentLayout: .fill, style: .grouped) {
                 KeyValue("Version", value: "26.5", layout: .horizontal).zuperRowPadding()
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 KeyValue("Model", value: "iPhone 17 Pro", layout: .horizontal).zuperRowPadding()
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 HStack {
                     Zuper.Text("Airplane Mode", size: .body)
                     Spacer()
                     Switch(isOn: .constant(true))
                 }
                 .zuperRowPadding()
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 DropDown("Repeat", value: "Never", placeholder: "Select")
             }
         }
@@ -178,9 +180,9 @@ private struct ZuperForm: View {
         ZuperScreen {
             Card(contentLayout: .fill, style: .grouped) {
                 InputField("Name", value: .constant("Priya Raman"), placeholder: "Required")
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Email", value: .constant("priya@"), placeholder: "name@company.com")
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Phone", value: .constant(""), placeholder: "Optional",
                            message: .error("Enter a valid email address."))
             }
@@ -483,7 +485,7 @@ private struct ZuperSections: View {
         ZuperScreen {
             Card(header: "Site Survey", footer: "Measured by the technician on arrival.") {
                 KeyValue("Roof type", value: "Asphalt", layout: .horizontal).zuperRowPadding()
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 KeyValue("Pitch", value: "32°", layout: .horizontal).zuperRowPadding()
             }
             Card(header: "Notes", contentLayout: .default()) {
@@ -509,7 +511,7 @@ private struct ZuperValues: View {
         ZuperScreen {
             Card(contentLayout: .fill, style: .grouped) {
                 KeyValue("mobile", value: "88855 55512").zuperRowPadding()
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 KeyValue("home", value: "88855 51212").zuperRowPadding()
             }
             Card(contentLayout: .fill, style: .grouped) {
@@ -864,6 +866,49 @@ private struct AppleSelection: View {
     }
 }
 
+// MARK: - DropDown cases the app uses (review 27/33): menu, navigation, no mark, placeholder, required
+
+private struct ApplePicks: View {
+    @State private var priority = "High"
+    @State private var team = ""
+    var body: some View {
+        Form {
+            Section {
+                Picker("Priority", selection: $priority) {
+                    ForEach(["Low", "High"], id: \.self) { SwiftUI.Text($0) }
+                }
+                .pickerStyle(.menu)
+                NavigationLink { EmptyView() } label: { LabeledContent("Language", value: "English") }
+                Picker("Team", selection: $team) {
+                    SwiftUI.Text("Select").tag("")
+                    SwiftUI.Text("North").tag("North")
+                }
+                .pickerStyle(.menu)
+            }
+        }
+    }
+}
+
+private struct ZuperPicks: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .fill, style: .grouped) {
+                DropDown("Priority", value: "High")
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
+                DropDown("Language", value: "English", suffix: .chevronRight)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
+                DropDown("Team", value: nil, placeholder: "Select")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                DropDown("Customer <ref>*</ref>", labelAccentColor: .redNormal, value: "Acme Roofing", suffix: .none)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
+                DropDown("Start date", prefix: .datePicker, value: "Dec 4, 2026", suffix: .datePicker,
+                         message: .error("Start date is required."))
+            }
+        }
+    }
+}
+
 // MARK: - InputField edge cases the app uses (review 26/33)
 
 private struct FormCases: View {
@@ -875,14 +920,14 @@ private struct FormCases: View {
             Card(header: "Payment") {
                 InputField("Amount <ref>*</ref>", labelAccentColor: .redNormal, value: $amount, prefixContent: "$",
                            placeholder: "0.00", keyboard: .decimalPad)
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Phone", value: $empty, prefixContent: "+1", placeholder: "Mobile number", keyboard: .phonePad)
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Width", value: .constant("12"), sufixContent: "ft", placeholder: "0")
             }
             Card(header: "Account") {
                 InputField("Password", value: $password, placeholder: "Required", isSecure: true)
-                Separator().padding(.leading, NativeMetrics.rowInset)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Disabled", value: .constant("Read only"), state: .disabled)
             }
         }

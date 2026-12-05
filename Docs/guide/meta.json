@@ -1,127 +1,902 @@
 {
  "_about": "Per-component facts for the guide (status, app usage, parity with Apple, related, specs, VoiceOver, change log). Edit with each component review; scripts/build-docs.py renders it.",
  "components": {
-  "Text": {"status": "Stable", "reviewed": "1/33", "uses": "~1,100 calls", "parity": "Identical",
-   "related": ["ZText", "Icon", "KeyValue"],
-   "specs": [["Sizes", "the 11 Apple text styles (.largeTitle … .caption2)"], ["Default size", ".subheadline (Apple's Text: .body)"], ["Colours (native)", "label / secondaryLabel / tertiaryLabel"], ["Long text", "wraps, never truncates"]],
-   "voiceover": [["Text", "Its content, as written"], ["Title (with .isHeader)", "\"… heading\": reachable with the rotor's Headings"]],
-   "changelog": ["4.0.0: native uses Apple's text styles and label colours; rules: always pass size:, .font is ignored (D1 context)."]},
-  "Heading": {"status": "Deprecated", "reviewed": "2/33", "uses": "17 calls", "parity": "Identical (as Text)",
-   "related": ["Text"],
-   "specs": [["Replacement", "Text(_:size:weight:) + .accessibilityAddTraits(.isHeader)"], ["Emphasized weights", "Large Title, Title, Title 2 bold; Title 3, Headline semibold"]],
-   "voiceover": [["Heading", "\"… heading\""]],
-   "changelog": ["4.0.0: deprecated (D1). Its body is now that Text; pixel-identical in both variants."]},
-  "ZText": {"status": "Stable", "reviewed": "3/33", "uses": "45 calls (30 copy, 14 coloured parts)", "parity": "Identical (plain text)",
-   "related": ["Text"],
-   "specs": [["Use", "Text with a coloured part: a red required asterisk, a highlighted name"], ["Copy", ".textSelection(.enabled); isSelectable deprecated (D2)"], ["Links", "drawn in the link colour, not tappable (TextLink removed, D3)"]],
-   "voiceover": [["ZText", "Its text, read once"]],
-   "changelog": ["4.0.0: isSelectable deprecated (D2); link parameters removed (D3)."]},
-  "Icon": {"status": "Stable", "reviewed": "5/33", "uses": "687 calls", "parity": "Identical (SF Symbols)",
-   "related": ["Text", "BadgeList", "Button"],
-   "specs": [[".compact / .default / .comfortable / .prominent", "caption / subheadline / callout / title 3 text style"], ["Alignment", "HStack(alignment: .firstTextBaseline)"], ["Custom images", "grow with Dynamic Type (width and height)"]],
-   "voiceover": [["Icon", "Hidden (decorative); give meaningful icons a label"]],
-   "changelog": ["4.0.0: native SF Symbols use the text style's font and baseline; images grow with Dynamic Type."]},
-  "Separator": {"status": "Stable", "reviewed": "6/33", "uses": "266 calls", "parity": "Identical",
-   "related": ["Card", "ListChoice", "KeyValue"],
-   "specs": [["Colour", ".separator"], ["Thickness", "1 pt on iOS 26 / 27, a pixel on 17"], ["Layout height", "none: drawn into the bottom of the row above, like Apple's"], ["Inset", ".padding(.leading, NativeMetrics.rowInset)"]],
-   "voiceover": [["Separator", "Not read"]],
-   "changelog": ["4.0.0: native is the List row separator, not Divider(); takes no layout height (review 26)."]},
-  "Illustration": {"status": "Deprecated", "reviewed": "7/33", "uses": "4 direct, 197 via EmptyState / Dialog", "parity": "Same in both variants",
-   "related": ["EmptyState", "Dialog"],
-   "specs": [["Replacement", "Image(name, bundle:).resizable().scaledToFit()"]],
-   "voiceover": [["Illustration", "Hidden (decorative)"]],
-   "changelog": ["4.0.0: deprecated (D4); EmptyState / Dialog keep imgName:."]},
-  "Card": {"status": "Stable", "reviewed": "8/33", "uses": "394 calls", "parity": "Identical (26 / 27)",
-   "related": ["ListChoice", "KeyValue", "InputField", "Separator"],
-   "specs": [["Corner radius", "24 pt (iOS 26 / 27), 10 pt (17)"], ["Side margin", "16 pt (26 / 27), 20 pt (17)"], ["Space between cards", "35 pt"], ["Header", ".headline secondary as written (26 / 27), uppercase footnote (17); 7.6 pt inside the gap"], ["Footer", "footnote secondary; 11.4 pt inside the gap"], ["Free content inset", "row inset × 15 pt (13 on 17)"]],
-   "voiceover": [["Card header", "\"… heading\""], ["Card", "Its rows, in order"]],
-   "changelog": ["4.0.0: Card(header:footer:); native section metrics; footer / header gaps tuned to Apple's (review 26)."]},
-  "KeyValue": {"status": "Stable", "reviewed": "9/33", "uses": "15 calls (custom fields V2 next)", "parity": "Identical (vs Contacts)",
-   "related": ["Card", "Collapse", "Text"],
-   "specs": [[".vertical", "subheadline secondary label above body value (Contacts)"], ["Label → value", "19 pt (27), 22.7 pt (26)"], [".horizontal", "LabeledContent row; stacks at accessibility sizes"], ["Tappable value", "system blue (Link / Button)"]],
-   "voiceover": [["KeyValue", "\"label, value\" as one element"], ["Custom value", "Its own elements (links stay reachable)"]],
-   "changelog": ["4.0.0: field rows match Contacts; tappable values blue (N5)."]},
-  "Collapse": {"status": "Stable", "reviewed": "10/33", "uses": "1 call (plus app collapse views, F21)", "parity": "Within 1 pt",
-   "related": ["Card", "KeyValue", "ListChoice"],
-   "specs": [["Native", "DisclosureGroup with the List look"], ["Title", ".body"], ["Children", "indented 20 pt, separator under the header"], ["iOS 17", "solid tint chevron (List style)"]],
-   "voiceover": [["Collapse header", "\"title, collapsed / expanded, button\""]],
-   "changelog": ["4.0.0: DisclosureGroup; iOS 17 chevron; Edit via long-press + Edit button (N5)."]},
-  "ListChoice": {"status": "Stable", "reviewed": "11/33", "uses": "112 calls", "parity": "Identical (26 / 27)",
-   "related": ["Card", "Separator", "Switch", "Checkbox"],
-   "specs": [["Row height", "52 pt (27), 56 pt (26), 44 pt (17)"], ["Text inset", "20 / 16 / 20 pt"], ["Description", ".subheadline secondary, two-line margin"], ["Chevron", "chevron.right footnote semibold tertiary"], [".radio / .checkbox", "plain blue checkmark (N6)"], ["Action row", "titleColor: .custom(.systemBlue)"]],
-   "voiceover": [["Row", "\"title, description, button\""], ["Checked row", "adds \"selected\""]],
-   "changelog": ["4.0.0: full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26)."]},
-  "Timeline": {"status": "Stable", "reviewed": "15/33", "uses": "3 screens, 7 items", "parity": "No Apple control",
-   "related": ["Badge"],
-   "specs": [["Colours (native)", "system status colours"], ["Steps", "past / present / future"]],
-   "voiceover": [["Step", "\"title, date, description: Completed / Current step / Upcoming\""]],
-   "changelog": ["4.0.0: each step tells VoiceOver its state (review 15)."]},
-  "Button": {"status": "Stable", "reviewed": "20/33", "uses": "~570 calls", "parity": "Identical (shape, size, font); brand colour",
-   "related": ["ButtonLink", "Dialog", "EmptyState"],
-   "specs": [["Primary", ".borderedProminent in Product Normal (black, white in dark) with opposite-colour label"], ["Secondary / Neutral", ".bordered grey, label-colour text"], ["Destructive", "red"], ["Sizes", ".large full width, .regular hugging, .small"], ["Shape", "capsule"]],
-   "voiceover": [["Button", "\"label, button\""]],
-   "changelog": ["4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1)."]},
-  "ButtonLink": {"status": "Stable", "reviewed": "21/33", "uses": "121 calls", "parity": "Identical",
-   "related": ["Button", "ListChoice"],
-   "specs": [["Native", "Button with .borderless"], ["Primary", "system blue (tappable text)"], ["Zuper tokens in .custom", "mapped to system colours"]],
-   "voiceover": [["ButtonLink", "\"label, button\""]],
-   "changelog": ["4.0.0: primary system blue explicitly; icons sized like Apple's."]},
-  "Switch": {"status": "Stable", "reviewed": "22/33", "uses": "1 call (ZSwitch 24, F34)", "parity": "Identical",
-   "related": ["ListChoice"],
-   "specs": [["Look", "Apple's Toggle in system green, every variant (S1)"], ["Label", "hidden; pass accessibilityLabel"]],
-   "voiceover": [["Switch", "\"name, switch, on / off\""]],
-   "changelog": ["4.0.0: Apple's green switch in both variants (S1); accessibilityLabel."]},
-  "Checkbox": {"status": "Stable", "reviewed": "23/33", "uses": "76 calls", "parity": "Within 0.4 pt",
-   "related": ["Radio", "ListChoice"],
-   "specs": [["Checked", "blue tick in a filled circle (system blue, C2)"], ["Unchecked", "empty circle"], ["Size", "21 pt (Apple's selection circle)"]],
-   "voiceover": [["Checkbox", "\"title, button\" plus \"selected\" when checked"]],
-   "changelog": ["4.0.0: system blue (C2), Apple's size."]},
-  "Radio": {"status": "Stable", "reviewed": "24/33", "uses": "44 calls", "parity": "Within 0.4 pt",
-   "related": ["Checkbox", "ListChoice", "DropDown"],
-   "specs": [["Standalone", "same blue tick-in-circle as Checkbox"], ["Lists of options", "ListChoice .radio (plain tick)"], ["2-3 options", "segmented Picker"]],
-   "voiceover": [["Radio", "\"title, button\" plus \"selected\""]],
-   "changelog": ["4.0.0: iOS has no radio; tick-in-circle standalone (C2)."]},
-  "InputField": {"status": "Stable", "reviewed": "26/33", "uses": "165 calls", "parity": "Identical (26 / 27, light and dark)",
-   "related": ["Card", "DropDown", "KeyValue"],
-   "specs": [["Row", "LabeledContent { TextField }: label then field"], ["Row height", "52 / 56 / 44 pt"], ["Message", "below the card as the section footer"], ["Required", "red asterisk (ZText <ref>*</ref>, labelAccentColor)"], ["Cursor", "system blue"], ["Accessibility sizes", "label above value, 3.7 pt apart"]],
-   "voiceover": [["Field", "\"label, text field, value\"; hint = message or placeholder"]],
-   "changelog": ["4.0.0: Form rows (N2); pixel parity, edge cases (asterisk, prefix text, secure, auto-focus) (review 26)."]},
-  "DropDown": {"status": "Stable", "reviewed": "27/33 (next)", "uses": "see review", "parity": "In review",
-   "related": ["InputField", "Card", "Radio"],
-   "specs": [["Row", "menu Picker row: label, value in tint, chevron.up.chevron.down"]],
-   "voiceover": [["DropDown", "\"label, value, button\""]],
-   "changelog": ["4.0.0: Form row (N2); value in the tint colour (N3)."]},
-  "Progress": {"status": "Stable", "reviewed": "pending", "uses": "see review", "parity": "Not yet reviewed",
-   "related": ["Skeleton"], "specs": [["Native", "ProgressView(value:) linear"]], "voiceover": [["Progress", "\"progress, n percent\""]], "changelog": []},
-  "Alert": {"status": "Stable", "reviewed": "pending", "uses": "see review", "parity": "Not yet reviewed",
-   "related": ["Toast", "Dialog"], "specs": [], "voiceover": [], "changelog": []},
-  "Dialog": {"status": "Stable", "reviewed": "pending", "uses": "135 calls", "parity": "Not yet reviewed (layout audited)",
-   "related": ["Alert", "Button"], "specs": [["Width", "320 pt (26 / 27), 270 pt (17)"]], "voiceover": [], "changelog": ["4.0.0: system alert layout; grey buttons (N3)."]},
-  "Toast": {"status": "Stable", "reviewed": "pending", "uses": "see review", "parity": "Not yet reviewed",
-   "related": ["Alert"], "specs": [], "voiceover": [], "changelog": []},
-  "EmptyState": {"status": "Stable", "reviewed": "pending", "uses": "199 calls", "parity": "Not yet reviewed",
-   "related": ["Illustration", "Button"], "specs": [["Native", "ContentUnavailableView"]], "voiceover": [], "changelog": []},
-  "Skeleton": {"status": "Stable", "reviewed": "pending", "uses": "see review", "parity": "Not yet reviewed",
-   "related": ["Progress"], "specs": [], "voiceover": [], "changelog": []},
-  "Badge": {"status": "Stable", "reviewed": "16/33", "uses": "183 calls", "parity": "No Apple control; WCAG AA",
-   "related": ["NotificationBadge", "BadgeList", "Timeline"],
-   "specs": [["Shape", "capsule; one digit is a 24 pt circle"], ["Status text", "shaded to ≥ 4.5:1 (A1, tested)"]],
-   "voiceover": [["Badge", "Its label (say the status in words)"]],
-   "changelog": ["4.0.0: contrast ≥ 4.5:1 in light and dark (A1)."]},
-  "NotificationBadge": {"status": "Deprecated", "reviewed": "17/33", "uses": "2 calls", "parity": "As Badge",
-   "related": ["Badge"], "specs": [["Replacement", "Badge(count, style:); .badge(n) in Lists / tabs"]],
-   "voiceover": [["NotificationBadge", "Its count"]], "changelog": ["4.0.0: deprecated (D7)."]},
-  "BadgeList": {"status": "Stable", "reviewed": "18/33", "uses": "10 calls", "parity": "Within 1.3 pt (vs Label)",
-   "related": ["Icon", "Badge"],
-   "specs": [["Native", "SwiftUI Label as a List row draws it"], ["Icon", "large image scale, status colour, fixed icon column"]],
-   "voiceover": [["BadgeList", "\"label\" (icon hidden)"]],
-   "changelog": ["4.0.0: native draws Apple's Label (review 18)."]}
+  "Text": {
+   "status": "Stable",
+   "reviewed": "1/33",
+   "uses": "~1,100 calls",
+   "parity": "Identical",
+   "related": [
+    "ZText",
+    "Icon",
+    "KeyValue"
+   ],
+   "specs": [
+    [
+     "Sizes",
+     "the 11 Apple text styles (.largeTitle … .caption2)"
+    ],
+    [
+     "Default size",
+     ".subheadline (Apple's Text: .body)"
+    ],
+    [
+     "Colours (native)",
+     "label / secondaryLabel / tertiaryLabel"
+    ],
+    [
+     "Long text",
+     "wraps, never truncates"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Text",
+     "Its content, as written"
+    ],
+    [
+     "Title (with .isHeader)",
+     "\"… heading\": reachable with the rotor's Headings"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native uses Apple's text styles and label colours; rules: always pass size:, .font is ignored (D1 context)."
+   ]
+  },
+  "Heading": {
+   "status": "Deprecated",
+   "reviewed": "2/33",
+   "uses": "17 calls",
+   "parity": "Identical (as Text)",
+   "related": [
+    "Text"
+   ],
+   "specs": [
+    [
+     "Replacement",
+     "Text(_:size:weight:) + .accessibilityAddTraits(.isHeader)"
+    ],
+    [
+     "Emphasized weights",
+     "Large Title, Title, Title 2 bold; Title 3, Headline semibold"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Heading",
+     "\"… heading\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: deprecated (D1). Its body is now that Text; pixel-identical in both variants."
+   ]
+  },
+  "ZText": {
+   "status": "Stable",
+   "reviewed": "3/33",
+   "uses": "45 calls (30 copy, 14 coloured parts)",
+   "parity": "Identical (plain text)",
+   "related": [
+    "Text"
+   ],
+   "specs": [
+    [
+     "Use",
+     "Text with a coloured part: a red required asterisk, a highlighted name"
+    ],
+    [
+     "Copy",
+     ".textSelection(.enabled); isSelectable deprecated (D2)"
+    ],
+    [
+     "Links",
+     "drawn in the link colour, not tappable (TextLink removed, D3)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "ZText",
+     "Its text, read once"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: isSelectable deprecated (D2); link parameters removed (D3)."
+   ]
+  },
+  "Icon": {
+   "status": "Stable",
+   "reviewed": "5/33",
+   "uses": "687 calls",
+   "parity": "Identical (SF Symbols)",
+   "related": [
+    "Text",
+    "BadgeList",
+    "Button"
+   ],
+   "specs": [
+    [
+     ".compact / .default / .comfortable / .prominent",
+     "caption / subheadline / callout / title 3 text style"
+    ],
+    [
+     "Alignment",
+     "HStack(alignment: .firstTextBaseline)"
+    ],
+    [
+     "Custom images",
+     "grow with Dynamic Type (width and height)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Icon",
+     "Hidden (decorative); give meaningful icons a label"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native SF Symbols use the text style's font and baseline; images grow with Dynamic Type."
+   ]
+  },
+  "Separator": {
+   "status": "Stable",
+   "reviewed": "6/33",
+   "uses": "266 calls",
+   "parity": "Identical",
+   "related": [
+    "Card",
+    "ListChoice",
+    "KeyValue"
+   ],
+   "specs": [
+    [
+     "Colour",
+     ".separator"
+    ],
+    [
+     "Thickness",
+     "1 pt on iOS 26 / 27, a pixel on 17"
+    ],
+    [
+     "Layout height",
+     "none: drawn into the bottom of the row above, like Apple's"
+    ],
+    [
+     "Inset",
+     "NativeMetrics.rowSeparatorInsets: from the row text, and short of the trailing edge by the same inset on iOS 26 / 27 (to the edge on 17)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Separator",
+     "Not read"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native is the List row separator, not Divider(); takes no layout height (review 26).",
+    "4.0.0: NativeMetrics.rowSeparatorInsets for card rows: Apple's trailing inset on 26 / 27 (review 27)."
+   ]
+  },
+  "Illustration": {
+   "status": "Deprecated",
+   "reviewed": "7/33",
+   "uses": "4 direct, 197 via EmptyState / Dialog",
+   "parity": "Same in both variants",
+   "related": [
+    "EmptyState",
+    "Dialog"
+   ],
+   "specs": [
+    [
+     "Replacement",
+     "Image(name, bundle:).resizable().scaledToFit()"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Illustration",
+     "Hidden (decorative)"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: deprecated (D4); EmptyState / Dialog keep imgName:."
+   ]
+  },
+  "Card": {
+   "status": "Stable",
+   "reviewed": "8/33",
+   "uses": "394 calls",
+   "parity": "Identical (26 / 27)",
+   "related": [
+    "ListChoice",
+    "KeyValue",
+    "InputField",
+    "Separator"
+   ],
+   "specs": [
+    [
+     "Corner radius",
+     "24 pt (iOS 26 / 27), 10 pt (17)"
+    ],
+    [
+     "Side margin",
+     "16 pt (26 / 27), 20 pt (17)"
+    ],
+    [
+     "Space between cards",
+     "35 pt"
+    ],
+    [
+     "Header",
+     ".headline secondary as written (26 / 27), uppercase footnote (17); 7.6 pt inside the gap"
+    ],
+    [
+     "Footer",
+     "footnote secondary; 11.4 pt inside the gap"
+    ],
+    [
+     "Free content inset",
+     "row inset × 15 pt (13 on 17)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Card header",
+     "\"… heading\""
+    ],
+    [
+     "Card",
+     "Its rows, in order"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: Card(header:footer:); native section metrics; footer / header gaps tuned to Apple's (review 26)."
+   ]
+  },
+  "KeyValue": {
+   "status": "Stable",
+   "reviewed": "9/33",
+   "uses": "15 calls (custom fields V2 next)",
+   "parity": "Identical (vs Contacts)",
+   "related": [
+    "Card",
+    "Collapse",
+    "Text"
+   ],
+   "specs": [
+    [
+     ".vertical",
+     "subheadline secondary label above body value (Contacts)"
+    ],
+    [
+     "Label → value",
+     "19 pt (27), 22.7 pt (26)"
+    ],
+    [
+     ".horizontal",
+     "LabeledContent row; stacks at accessibility sizes"
+    ],
+    [
+     "Tappable value",
+     "system blue (Link / Button)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "KeyValue",
+     "\"label, value\" as one element"
+    ],
+    [
+     "Custom value",
+     "Its own elements (links stay reachable)"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: field rows match Contacts; tappable values blue (N5)."
+   ]
+  },
+  "Collapse": {
+   "status": "Stable",
+   "reviewed": "10/33",
+   "uses": "1 call (plus app collapse views, F21)",
+   "parity": "Within 1 pt",
+   "related": [
+    "Card",
+    "KeyValue",
+    "ListChoice"
+   ],
+   "specs": [
+    [
+     "Native",
+     "DisclosureGroup with the List look"
+    ],
+    [
+     "Title",
+     ".body"
+    ],
+    [
+     "Children",
+     "indented 20 pt, separator under the header"
+    ],
+    [
+     "iOS 17",
+     "solid tint chevron (List style)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Collapse header",
+     "\"title, collapsed / expanded, button\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: DisclosureGroup; iOS 17 chevron; Edit via long-press + Edit button (N5)."
+   ]
+  },
+  "ListChoice": {
+   "status": "Stable",
+   "reviewed": "11/33",
+   "uses": "112 calls",
+   "parity": "Identical (26 / 27)",
+   "related": [
+    "Card",
+    "Separator",
+    "Switch",
+    "Checkbox"
+   ],
+   "specs": [
+    [
+     "Row height",
+     "52 pt (27), 56 pt (26), 44 pt (17)"
+    ],
+    [
+     "Text inset",
+     "20 / 16 / 20 pt"
+    ],
+    [
+     "Description",
+     ".subheadline secondary, two-line margin"
+    ],
+    [
+     "Chevron",
+     "chevron.right footnote semibold tertiary"
+    ],
+    [
+     ".radio / .checkbox",
+     "plain blue checkmark (N6)"
+    ],
+    [
+     "Action row",
+     "titleColor: .custom(.systemBlue)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Row",
+     "\"title, description, button\""
+    ],
+    [
+     "Checked row",
+     "adds \"selected\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26).",
+    "4.0.0: native icon tiles sit in Apple's Label icon column (tile 3 pt inside the inset, text 40 pt after it); separators stop short of the trailing edge on 26 / 27 (review 27)."
+   ]
+  },
+  "Timeline": {
+   "status": "Stable",
+   "reviewed": "15/33",
+   "uses": "3 screens, 7 items",
+   "parity": "No Apple control",
+   "related": [
+    "Badge"
+   ],
+   "specs": [
+    [
+     "Colours (native)",
+     "system status colours"
+    ],
+    [
+     "Steps",
+     "past / present / future"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Step",
+     "\"title, date, description: Completed / Current step / Upcoming\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: each step tells VoiceOver its state (review 15)."
+   ]
+  },
+  "Button": {
+   "status": "Stable",
+   "reviewed": "20/33",
+   "uses": "~570 calls",
+   "parity": "Identical (shape, size, font); brand colour",
+   "related": [
+    "ButtonLink",
+    "Dialog",
+    "EmptyState"
+   ],
+   "specs": [
+    [
+     "Primary",
+     ".borderedProminent in Product Normal (black, white in dark) with opposite-colour label"
+    ],
+    [
+     "Secondary / Neutral",
+     ".bordered grey, label-colour text"
+    ],
+    [
+     "Destructive",
+     "red"
+    ],
+    [
+     "Sizes",
+     ".large full width, .regular hugging, .small"
+    ],
+    [
+     "Shape",
+     "capsule"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Button",
+     "\"label, button\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1)."
+   ]
+  },
+  "ButtonLink": {
+   "status": "Stable",
+   "reviewed": "21/33",
+   "uses": "121 calls",
+   "parity": "Identical",
+   "related": [
+    "Button",
+    "ListChoice"
+   ],
+   "specs": [
+    [
+     "Native",
+     "Button with .borderless"
+    ],
+    [
+     "Primary",
+     "system blue (tappable text)"
+    ],
+    [
+     "Zuper tokens in .custom",
+     "mapped to system colours"
+    ]
+   ],
+   "voiceover": [
+    [
+     "ButtonLink",
+     "\"label, button\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: primary system blue explicitly; icons sized like Apple's."
+   ]
+  },
+  "Switch": {
+   "status": "Stable",
+   "reviewed": "22/33",
+   "uses": "1 call (ZSwitch 24, F34)",
+   "parity": "Identical",
+   "related": [
+    "ListChoice"
+   ],
+   "specs": [
+    [
+     "Look",
+     "Apple's Toggle in system green, every variant (S1)"
+    ],
+    [
+     "Label",
+     "hidden; pass accessibilityLabel"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Switch",
+     "\"name, switch, on / off\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: Apple's green switch in both variants (S1); accessibilityLabel."
+   ]
+  },
+  "Checkbox": {
+   "status": "Stable",
+   "reviewed": "23/33",
+   "uses": "76 calls",
+   "parity": "Within 0.4 pt",
+   "related": [
+    "Radio",
+    "ListChoice"
+   ],
+   "specs": [
+    [
+     "Checked",
+     "blue tick in a filled circle (system blue, C2)"
+    ],
+    [
+     "Unchecked",
+     "empty circle"
+    ],
+    [
+     "Size",
+     "21 pt (Apple's selection circle)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Checkbox",
+     "\"title, button\" plus \"selected\" when checked"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: system blue (C2), Apple's size."
+   ]
+  },
+  "Radio": {
+   "status": "Stable",
+   "reviewed": "24/33",
+   "uses": "44 calls",
+   "parity": "Within 0.4 pt",
+   "related": [
+    "Checkbox",
+    "ListChoice",
+    "DropDown"
+   ],
+   "specs": [
+    [
+     "Standalone",
+     "same blue tick-in-circle as Checkbox"
+    ],
+    [
+     "Lists of options",
+     "ListChoice .radio (plain tick)"
+    ],
+    [
+     "2-3 options",
+     "segmented Picker"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Radio",
+     "\"title, button\" plus \"selected\""
+    ]
+   ],
+   "changelog": [
+    "4.0.0: iOS has no radio; tick-in-circle standalone (C2)."
+   ]
+  },
+  "InputField": {
+   "status": "Stable",
+   "reviewed": "26/33",
+   "uses": "165 calls",
+   "parity": "Identical (26 / 27, light and dark)",
+   "related": [
+    "Card",
+    "DropDown",
+    "KeyValue"
+   ],
+   "specs": [
+    [
+     "Row",
+     "LabeledContent { TextField }: label then field"
+    ],
+    [
+     "Row height",
+     "52 / 56 / 44 pt"
+    ],
+    [
+     "Message",
+     "below the card as the section footer"
+    ],
+    [
+     "Required",
+     "red asterisk (ZText <ref>*</ref>, labelAccentColor)"
+    ],
+    [
+     "Cursor",
+     "system blue"
+    ],
+    [
+     "Accessibility sizes",
+     "label above value, 3.7 pt apart"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Field",
+     "\"label, text field, value\"; hint = message or placeholder"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: Form rows (N2); pixel parity, edge cases (asterisk, prefix text, secure, auto-focus) (review 26).",
+    "4.0.0: previews use rowSeparatorInsets; accessibility XL residuals ≤ 1.3 pt per row recorded (F36, review 27)."
+   ]
+  },
+  "DropDown": {
+   "status": "Stable",
+   "reviewed": "27/33",
+   "uses": "126 calls in 61 files",
+   "parity": "Identical (26 / 27, light and dark); 1.3 pt at AX XL",
+   "related": [
+    "InputField",
+    "Card",
+    "Radio"
+   ],
+   "specs": [
+    [
+     "Menu row",
+     "label .body; value in tint; 4 pt; chevron.up.chevron.down 13 pt medium (scales with Dynamic Type)"
+    ],
+    [
+     "Navigation row (.chevronRight)",
+     "value secondary; chevron.right footnote semibold tertiary, 10.3 pt after the value, 1.7 pt inside the inset"
+    ],
+    [
+     "No mark (.none)",
+     "value in tint, nothing after it"
+    ],
+    [
+     "Custom suffix image",
+     "replaced by Apple's menu chevron (N7)"
+    ],
+    [
+     "Prefix icon",
+     "before the value, secondary"
+    ],
+    [
+     "Placeholder",
+     "tertiary (Apple's Picker has none)"
+    ],
+    [
+     "Required",
+     "red asterisk: labelAccentColor + <ref>*</ref>"
+    ],
+    [
+     "Message",
+     "card footer"
+    ],
+    [
+     "Accessibility sizes",
+     "value under the label; menu button insets 12 pt in, 7 pt above and below; navigation chevron stays trailing"
+    ],
+    [
+     "Row height",
+     "52 / 56 / 44 pt (iOS 17 Apple picker rows are taller; accepted, P1)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "DropDown",
+     "\"label, value, button\"; hint: the message or the placeholder"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: Form row (N2); pixel parity with the menu Picker and NavigationLink row; Apple's chevrons only (N7); prefix before the value (review 27)."
+   ]
+  },
+  "Progress": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "see review",
+   "parity": "Not yet reviewed",
+   "related": [
+    "Skeleton"
+   ],
+   "specs": [
+    [
+     "Native",
+     "ProgressView(value:) linear"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Progress",
+     "\"progress, n percent\""
+    ]
+   ],
+   "changelog": []
+  },
+  "Alert": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "see review",
+   "parity": "Not yet reviewed",
+   "related": [
+    "Toast",
+    "Dialog"
+   ],
+   "specs": [],
+   "voiceover": [],
+   "changelog": []
+  },
+  "Dialog": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "135 calls",
+   "parity": "Not yet reviewed (layout audited)",
+   "related": [
+    "Alert",
+    "Button"
+   ],
+   "specs": [
+    [
+     "Width",
+     "320 pt (26 / 27), 270 pt (17)"
+    ]
+   ],
+   "voiceover": [],
+   "changelog": [
+    "4.0.0: system alert layout; grey buttons (N3)."
+   ]
+  },
+  "Toast": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "see review",
+   "parity": "Not yet reviewed",
+   "related": [
+    "Alert"
+   ],
+   "specs": [],
+   "voiceover": [],
+   "changelog": []
+  },
+  "EmptyState": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "199 calls",
+   "parity": "Not yet reviewed",
+   "related": [
+    "Illustration",
+    "Button"
+   ],
+   "specs": [
+    [
+     "Native",
+     "ContentUnavailableView"
+    ]
+   ],
+   "voiceover": [],
+   "changelog": []
+  },
+  "Skeleton": {
+   "status": "Stable",
+   "reviewed": "pending",
+   "uses": "see review",
+   "parity": "Not yet reviewed",
+   "related": [
+    "Progress"
+   ],
+   "specs": [],
+   "voiceover": [],
+   "changelog": []
+  },
+  "Badge": {
+   "status": "Stable",
+   "reviewed": "16/33",
+   "uses": "183 calls",
+   "parity": "No Apple control; WCAG AA",
+   "related": [
+    "NotificationBadge",
+    "BadgeList",
+    "Timeline"
+   ],
+   "specs": [
+    [
+     "Shape",
+     "capsule; one digit is a 24 pt circle"
+    ],
+    [
+     "Status text",
+     "shaded to ≥ 4.5:1 (A1, tested)"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Badge",
+     "Its label (say the status in words)"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: contrast ≥ 4.5:1 in light and dark (A1)."
+   ]
+  },
+  "NotificationBadge": {
+   "status": "Deprecated",
+   "reviewed": "17/33",
+   "uses": "2 calls",
+   "parity": "As Badge",
+   "related": [
+    "Badge"
+   ],
+   "specs": [
+    [
+     "Replacement",
+     "Badge(count, style:); .badge(n) in Lists / tabs"
+    ]
+   ],
+   "voiceover": [
+    [
+     "NotificationBadge",
+     "Its count"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: deprecated (D7)."
+   ]
+  },
+  "BadgeList": {
+   "status": "Stable",
+   "reviewed": "18/33",
+   "uses": "10 calls",
+   "parity": "Within 1.3 pt (vs Label)",
+   "related": [
+    "Icon",
+    "Badge"
+   ],
+   "specs": [
+    [
+     "Native",
+     "SwiftUI Label as a List row draws it"
+    ],
+    [
+     "Icon",
+     "large image scale, status colour, fixed icon column"
+    ]
+   ],
+   "voiceover": [
+    [
+     "BadgeList",
+     "\"label\" (icon hidden)"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native draws Apple's Label (review 18)."
+   ]
+  }
  },
  "removed": [
-  ["TextLink", "D3", "Text with Markdown / AttributedString + openURL"],
-  ["Tile, TileGroup", "D5", "ListChoice in a Card"],
-  ["HorizontalScroll", "D6", "ScrollView(.horizontal)"],
-  ["Tag, TagGroup", "D8", "Toggle { Label(…) }.toggleStyle(.button)"],
-  ["Tabs", "D9", "Picker(…).pickerStyle(.segmented)"]
+  [
+   "TextLink",
+   "D3",
+   "Text with Markdown / AttributedString + openURL"
+  ],
+  [
+   "Tile, TileGroup",
+   "D5",
+   "ListChoice in a Card"
+  ],
+  [
+   "HorizontalScroll",
+   "D6",
+   "ScrollView(.horizontal)"
+  ],
+  [
+   "Tag, TagGroup",
+   "D8",
+   "Toggle { Label(…) }.toggleStyle(.button)"
+  ],
+  [
+   "Tabs",
+   "D9",
+   "Picker(…).pickerStyle(.segmented)"
+  ]
  ]
 }

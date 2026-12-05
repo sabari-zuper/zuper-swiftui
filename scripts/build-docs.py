@@ -23,7 +23,7 @@ GLASS = {"EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
-         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
+         "DropDown": "Picks", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
           "Progress": "Controls", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL", "Radio": "Checks"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
@@ -132,6 +132,21 @@ def esc(s):
     return html.escape(s)
 
 
+def hero_image(name):
+    """The iOS 27 pair cropped to its content (no empty screen below the last row), like the HIG's figures."""
+    from PIL import Image, ImageChops
+    src = SITE / f"images/audit/{AUDIT[name]}-iOS27-light.jpg"
+    out = SITE / "images/hero" / f"{name}.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    bg = Image.new("RGB", im.size, im.getpixel((w // 4, h - 4)))
+    box = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > 18 else 0).crop((0, 30, w, h)).getbbox()
+    bottom = min(h, (box[3] + 30 + 24) if box else h)
+    im.crop((0, 0, w, max(bottom, int(w * 0.45)))).save(out, quality=88)
+    return f"images/hero/{name}.jpg"
+
+
 def component_page(c):
     n = c["name"]
     shots = []
@@ -186,7 +201,7 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unles
     status = m.get("status", "Stable")
     hero = ""
     if n in AUDIT and (SITE / f"images/audit/{AUDIT[n]}-iOS27-light.jpg").exists():
-        hero = f'<figure class="hero"><img src="../images/audit/{AUDIT[n]}-iOS27-light.jpg" alt="{esc(n)} next to Apple\'s control"></figure><p class="caption">iOS 27 · Apple\'s control (left) and Zuper <code>.native</code> (right).</p>'
+        hero = f'<figure class="hero"><img src="../{hero_image(n)}" alt="{esc(n)} next to Apple\'s control"></figure><p class="caption">iOS 27 · Apple\'s control (left) and Zuper <code>.native</code> (right).</p>'
     specs = f'<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr>{rows(m["specs"])}</table>' if m.get("specs") else ""
     vo = f'<h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr>{rows(m["voiceover"])}</table>' if m.get("voiceover") else ""
     related = "".join(f'<a class="card" href="{r}.html"><b>{esc(r)}</b><span>{esc(next((x["summary"] for x in COMPONENTS if x["name"] == r), ""))}</span></a>' for r in m.get("related", []))
@@ -510,6 +525,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>Apple's apps don't put buttons in disclosure headers; Contacts shows plain values in the text colour and links in blue.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
 <tr><td>N6</td><td>ListChoice rows: .radio and .checkbox show Apple's plain checkmark, no circle (system blue on chosen rows, nothing otherwise); standalone Checkbox / Radio keep the circle; action rows pass a blue title (titleColor: .custom(.systemBlue)), info and menu rows stay in the text colour.</td>
 <td>Apple's inline Picker and List Button rows (measured exact on 27.2 / 26.5 / 17.5). Most of the app's 37 rows without a chevron are info / menu rows, so blue is opt-in.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
+<tr><td>N7</td><td>DropDown's trailing mark is Apple's affordance, never a custom arrow: <code>.chevronRight</code> = a navigation row (grey value, chevron.right, as NavigationLink); <code>.none</code> = no mark; anything else (<code>.chevronDown</code>, the app's dropdown or calendar image) = the menu picker's chevron.up.chevron.down with the value in the tint colour. A prefix icon sits before the value. The placeholder stays tertiary (Apple's Picker has none). Review 27/33.</td></tr>
+
 <tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
 <td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
 <tr><td>D6</td><td>HorizontalScroll removed in 4.0.0: SwiftUI <code>ScrollView(.horizontal)</code>.</td>
@@ -540,7 +557,9 @@ GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">4.0.0: the nat
 <h2>New</h2><ul>
 <li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
 pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
-<li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>.</li>
+<li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>. Separate rows in a card with
+<code>Separator().padding(NativeMetrics.rowSeparatorInsets)</code>: Apple's line starts at the row text and, on iOS 26 / 27, stops the
+same inset short of the trailing edge.</li>
 <li>Additive inits: <code>Card(header:footer:…)</code> (Apple section header and footer); <code>KeyValue(_:layout:value:)</code> with a view value.</li></ul>
 <h2>Breaking changes</h2>
 <p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0 with 0 Swift errors).</p>

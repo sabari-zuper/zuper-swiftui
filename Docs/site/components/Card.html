@@ -116,14 +116,14 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <p class="eyebrow">Layout</p>
 <h1>Card</h1><p class="lede">A grouped section: optional header, rows or content in a rounded box, optional footer.</p>
 <span class="status Stable">Stable</span><span class="status">Review 8/33</span>
-<figure class="hero"><img src="../images/audit/Sections-iOS27-light.jpg" alt="Card next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<figure class="hero"><img src="../images/hero/Card.jpg" alt="Card next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>A Section in List(.insetGrouped) / Form, with its header and footer.</dd></div>
 <div><dt>Matches Apple</dt><dd>Identical (26 / 27)</dd></div>
 <div><dt>Used in the app</dt><dd>394 calls</dd></div></dl>
 <h2>Best practices</h2>
 <p>Apple&#x27;s section, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (all gaps within 0.4 pt): section corner radius (24 pt on 26/27, 10 pt on 17), the system card colour, header .headline in secondary grey, as written, on iOS 26/27 (uppercase footnote on 17), footer footnote, both inset like the rows. The header sits inside the space between sections, as Apple&#x27;s does. .default content is inset like a row (20 / 16 / 20 pt, vertical 15 / 13 pt). White surface tokens become the system card colour. The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.</p>
 <ul><li>A group of rows (ListChoice, KeyValue, InputField, DropDown) with an optional title and note: one Card per group.</li><li>A paragraph or custom content in a grouped box: contentLayout .default().</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).</li><li>Rows go straight inside with contentLayout .fill (the header init&#x27;s default), separated by Separator().padding(.leading, NativeMetrics.rowInset).</li><li>Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write your own Text above or below a card for its title or note: use header: / footer:.</li><li>Don&#x27;t uppercase titles yourself: native does it only where iOS does (17).</li><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).</li><li>Rows go straight inside with contentLayout .fill (the header init&#x27;s default), separated by Separator().padding(NativeMetrics.rowSeparatorInsets).</li><li>Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write your own Text above or below a card for its title or note: use header: / footer:.</li><li>Don&#x27;t uppercase titles yourself: native does it only where iOS does (17).</li><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>When the whole screen is a List / Form, use Section instead of Card.</p>
 <h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Corner radius</td><td>24 pt (iOS 26 / 27), 10 pt (17)</td></tr><tr><td>Side margin</td><td>16 pt (26 / 27), 20 pt (17)</td></tr><tr><td>Space between cards</td><td>35 pt</td></tr><tr><td>Header</td><td>.headline secondary as written (26 / 27), uppercase footnote (17); 7.6 pt inside the gap</td></tr><tr><td>Footer</td><td>footnote secondary; 11.4 pt inside the gap</td></tr><tr><td>Free content inset</td><td>row inset × 15 pt (13 on 17)</td></tr></table>
 
@@ -132,7 +132,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
     VStack(spacing: NativeMetrics.sectionSpacing) {
         Card(header: &quot;Site Survey&quot;, footer: &quot;Measured on arrival.&quot;) {
             KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt&quot;, layout: .horizontal).zuperRowPadding()
-            Separator().padding(.leading, NativeMetrics.rowInset)
+            Separator().padding(NativeMetrics.rowSeparatorInsets)
             KeyValue(&quot;Pitch&quot;, value: &quot;32°&quot;, layout: .horizontal).zuperRowPadding()
         }
         Card(header: &quot;Notes&quot;, contentLayout: .default()) {

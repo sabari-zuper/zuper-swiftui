@@ -39,7 +39,7 @@ Layout:
 
 - Group rows in `Card(header:footer:)` (N2). Messages and errors go in the footer. Never write a `Text` above or
   below a card as its title.
-- Separate rows with `Separator().padding(.leading, NativeMetrics.rowInset)`, never `Divider()`.
+- Separate rows with `Separator().padding(NativeMetrics.rowSeparatorInsets)`, never `Divider()`.
 - Row heights, insets, margins, radii: `NativeMetrics` only.
 - Content buttons are bordered, never glass (N4). Glass is for bars and floating controls only.
 

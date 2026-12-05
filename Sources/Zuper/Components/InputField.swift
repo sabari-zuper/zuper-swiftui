@@ -660,10 +660,10 @@ struct InputFieldPreviews: PreviewProvider {
         VStack(alignment: .leading, spacing: .medium) {
             Card(contentLayout: .fill, style: .grouped) {
                 InputField("Name", value: .constant("Priya Raman"), placeholder: "Required")
-                Separator().padding(.leading, .medium)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Email", value: .constant("priya@"), placeholder: "name@company.com",
                            message: .error("Enter a valid email address."))
-                Separator().padding(.leading, .medium)
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
                 InputField("Phone", value: .constant(""), placeholder: "Optional")
             }
             Card(contentLayout: .fill, style: .grouped) {

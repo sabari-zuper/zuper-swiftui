@@ -116,7 +116,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <p class="eyebrow">Layout</p>
 <h1>ListChoice</h1><p class="lede">A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</p>
 <span class="status Stable">Stable</span><span class="status">Review 11/33</span>
-<figure class="hero"><img src="../images/audit/Rows-iOS27-light.jpg" alt="ListChoice next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<figure class="hero"><img src="../images/hero/ListChoice.jpg" alt="ListChoice next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>A List row: NavigationLink (chevron), Button (action), Toggle, an inline Picker (checkmark), Label for icons.</dd></div>
 <div><dt>Matches Apple</dt><dd>Identical (26 / 27)</dd></div>
 <div><dt>Used in the app</dt><dd>112 calls</dd></div></dl>
@@ -160,5 +160,5 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Card.html"><b>Card</b><span>A grouped section: optional header, rows or content in a rounded box, optional footer.</span></a><a class="card" href="Separator.html"><b>Separator</b><span>A line between rows or sections, optionally with a centred label.</span></a><a class="card" href="Switch.html"><b>Switch</b><span>Apple&#x27;s green switch, in every variant.</span></a><a class="card" href="Checkbox.html"><b>Checkbox</b><span>Pick any number of options.</span></a></div>
-<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26).</td></tr></table>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26).</td></tr><tr><td>4.0.0</td><td>native icon tiles sit in Apple&#x27;s Label icon column (tile 3 pt inside the inset, text 40 pt after it); separators stop short of the trailing edge on 26 / 27 (review 27).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

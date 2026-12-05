@@ -14,6 +14,8 @@ struct NativeFormRow<Field: View>: View {
     var labelAccentColor: UIColor? = nil
     let message: Message?
     let isDisabled: Bool
+    /// Drawn after the row, centred on it (a NavigationLink chevron stays at the trailing edge when the row stacks).
+    var accessory: AnyView? = nil
     @ViewBuilder let field: Field
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -25,7 +27,10 @@ struct NativeFormRow<Field: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .xSmall) {
-            row
+            HStack(spacing: 0) {
+                row
+                accessory
+            }
                 .padding(.horizontal, NativeMetrics.rowInset)
                 .padding(.vertical, NativeMetrics.rowVerticalPadding(scaled: scaledPadding) - formRowTrim)
                 .frame(minHeight: NativeMetrics.rowMinHeight)

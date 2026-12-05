@@ -85,6 +85,14 @@ public enum NativeMetrics {
         return .hairline
     }
 
+    /// Insets of a row separator inside a section: it starts at the row text and, on iOS 26+, also stops the same
+    /// inset short of the trailing edge (iOS 17 runs it to the edge). Measured on 27.2 / 26.5 / 17.5 (review 27/33).
+    /// Use: `Separator().padding(NativeMetrics.rowSeparatorInsets)`.
+    public static var rowSeparatorInsets: EdgeInsets {
+        if #available(iOS 26, *) { return EdgeInsets(top: 0, leading: rowInset, bottom: 0, trailing: rowInset) }
+        return EdgeInsets(top: 0, leading: rowInset, bottom: 0, trailing: 0)
+    }
+
     /// Section header and footer placement, measured against `List(.insetGrouped)` sections on 27.2 / 26.5 /
     /// 17.5 (review 8/33). The header sits inside the space between sections (``sectionHeaderOverlap``), as
     /// Apple's does, so cards keep ``sectionSpacing`` without extra room for the header.

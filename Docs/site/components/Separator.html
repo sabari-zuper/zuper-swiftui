@@ -116,21 +116,21 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <p class="eyebrow">Foundations</p>
 <h1>Separator</h1><p class="lede">A line between rows or sections, optionally with a centred label.</p>
 <span class="status Stable">Stable</span><span class="status">Review 6/33</span>
-<figure class="hero"><img src="../images/audit/List-iOS27-light.jpg" alt="Separator next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<figure class="hero"><img src="../images/hero/Separator.jpg" alt="Separator next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>The separator a List / Form draws between rows (no public view). Divider() matches it only on iOS 17.</dd></div>
 <div><dt>Matches Apple</dt><dd>Identical</dd></div>
 <div><dt>Used in the app</dt><dd>266 calls</dd></div></dl>
 <h2>Best practices</h2>
 <p>The List row separator: .separator at 1 pt on iOS 26 / 27 and one pixel on iOS 17, the exact line Apple&#x27;s List and Form draw (measured, light and dark). Not Divider(): on iOS 26+ Divider still draws the older, darker hairline. A labelled separator keeps its layout with the same line (Apple has no labelled divider). An explicit colour or thickness is respected.</p>
 <ul><li>Between rows inside a Card or custom list.</li><li>A labelled separator for &quot;or&quot; between alternatives.</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Between rows in a Card, start the separator where the text starts: Separator().padding(.leading, NativeMetrics.rowInset) (after an icon, add the icon column).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.</li><li>Don&#x27;t give it a colour or thickness in native screens unless the design needs it: the default is the system line.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Between rows in a Card, start the separator where the text starts: Separator().padding(NativeMetrics.rowSeparatorInsets) (after an icon, add the icon column).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.</li><li>Don&#x27;t give it a colour or thickness in native screens unless the design needs it: the default is the system line.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>Inside a SwiftUI List, rows already have separators; don&#x27;t add Separator.</p>
-<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Colour</td><td>.separator</td></tr><tr><td>Thickness</td><td>1 pt on iOS 26 / 27, a pixel on 17</td></tr><tr><td>Layout height</td><td>none: drawn into the bottom of the row above, like Apple&#x27;s</td></tr><tr><td>Inset</td><td>.padding(.leading, NativeMetrics.rowInset)</td></tr></table>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Colour</td><td>.separator</td></tr><tr><td>Thickness</td><td>1 pt on iOS 26 / 27, a pixel on 17</td></tr><tr><td>Layout height</td><td>none: drawn into the bottom of the row above, like Apple&#x27;s</td></tr><tr><td>Inset</td><td>NativeMetrics.rowSeparatorInsets: from the row text, and short of the trailing edge by the same inset on iOS 26 / 27 (to the edge on 17)</td></tr></table>
 
 <h2>Developer usage</h2>
 <pre><code>Card(contentLayout: .fill, style: .grouped) {
     KeyValue(&quot;Version&quot;, value: &quot;26.5&quot;, layout: .horizontal).zuperRowPadding()
-    Separator().padding(.leading, NativeMetrics.rowInset)
+    Separator().padding(NativeMetrics.rowSeparatorInsets)
     KeyValue(&quot;Model&quot;, value: &quot;iPhone 17 Pro&quot;, layout: .horizontal).zuperRowPadding()
 }
 
@@ -151,5 +151,5 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Card.html"><b>Card</b><span>A grouped section: optional header, rows or content in a rounded box, optional footer.</span></a><a class="card" href="ListChoice.html"><b>ListChoice</b><span>A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</span></a><a class="card" href="KeyValue.html"><b>KeyValue</b><span>A label and its value, read-only.</span></a></div>
-<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is the List row separator, not Divider(); takes no layout height (review 26).</td></tr></table>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is the List row separator, not Divider(); takes no layout height (review 26).</td></tr><tr><td>4.0.0</td><td>NativeMetrics.rowSeparatorInsets for card rows: Apple&#x27;s trailing inset on 26 / 27 (review 27).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

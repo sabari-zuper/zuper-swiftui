@@ -285,7 +285,7 @@ Each rule can be checked in code review or with grep.
 - Do use Apple's green `Toggle` (Zuper `Switch`); don't draw a custom switch.
 - Do group rows with `Card(header:footer:)`; don't write your own `Text` above or below a card as its title or note.
 - Do put a field's message in the card footer; don't put error text inside the row.
-- Do separate rows with `Separator().padding(.leading, NativeMetrics.rowInset)`; don't use `Divider()`.
+- Do separate rows with `Separator().padding(NativeMetrics.rowSeparatorInsets)`; don't use `Divider()`.
 - Do take row heights, insets and radii from `NativeMetrics`; don't hard-code 44, 16 or 10 in a native screen.
 - Do keep content buttons bordered; don't apply `.glassEffect` to cards, rows or content buttons.
 - Do use the segmented `Picker` for 2-3 options; don't rebuild tabs or radio groups.

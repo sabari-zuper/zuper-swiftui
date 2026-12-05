@@ -116,7 +116,9 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <h2>New</h2><ul>
 <li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
 pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
-<li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>.</li>
+<li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>. Separate rows in a card with
+<code>Separator().padding(NativeMetrics.rowSeparatorInsets)</code>: Apple's line starts at the row text and, on iOS 26 / 27, stops the
+same inset short of the trailing edge.</li>
 <li>Additive inits: <code>Card(header:footer:…)</code> (Apple section header and footer); <code>KeyValue(_:layout:value:)</code> with a view value.</li></ul>
 <h2>Breaking changes</h2>
 <p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0 with 0 Swift errors).</p>
