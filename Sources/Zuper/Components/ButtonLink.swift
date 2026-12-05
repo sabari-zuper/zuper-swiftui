@@ -26,14 +26,23 @@ public struct ButtonLink: View {
     private var nativeBody: some View {
         SwiftUI.Button(role: colorStyle == .destructive ? .destructive : nil, action: action) {
             HStack(spacing: .xSmall) {
-                if style != .text {
-                    Icon(content: iconContent, size: iconSize)
-                }
-                if style != .icon {
-                    SwiftUI.Text(label)
-                        .font(.body)
+                // SF Symbols take the text's font, as in Apple's buttons (review 21/33).
+                if style != .text, case .sfSymbol(let name, _, let weight) = iconContent {
+                    if style == .icon {
+                        Image(systemName: name).fontWeight(weight)
+                    } else {
+                        SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
+                    }
+                } else {
+                    if style != .text {
+                        Icon(content: iconContent, size: iconSize)
+                    }
+                    if style != .icon {
+                        SwiftUI.Text(label)
+                    }
                 }
             }
+            .font(.body)
             .frame(maxWidth: size.maxWidth, minHeight: size == .default ? nil : 44)
             .contentShape(Rectangle())
         }
@@ -132,16 +141,27 @@ public extension ButtonLink {
             }
         }
 
-        /// Native tint: `nil` keeps the app tint (primary) or lets `role: .destructive` colour it.
+        /// Native tint (review 21/33, decision B1: tappable text is blue). Primary is system blue, set explicitly
+        /// (`.tint(nil)` only happened to reset to blue); destructive is red via `role: .destructive`; Zuper colour
+        /// tokens passed as `.custom` become their system colours so they adapt like Apple's; other colours are kept.
         var nativeTint: SwiftUI.Color? {
             switch self {
-                case .primary, .destructive:    return nil
+                case .primary:                  return Color(uiColor: .systemBlue)
+                case .destructive:              return nil
                 case .neutral:                  return .primary
-                case .status(.info):            return .blue
-                case .status(.success):         return .green
-                case .status(.warning):         return .orange
-                case .status(.critical):        return .red
-                case .custom(let colors):       return SwiftUI.Color(uiColor: colors.normal)
+                case .status(let status):       return Color(uiColor: status.nativeUIColor)
+                case .custom(let colors):       return Color(uiColor: Self.nativeColor(for: colors.normal))
+            }
+        }
+
+        /// Zuper tokens as system colours; any other colour unchanged.
+        static func nativeColor(for color: UIColor) -> UIColor {
+            switch color {
+                case .blueNormal, .blueDark:    return .systemBlue
+                case .inkDark:                  return .label
+                case .inkNormal:                return .secondaryLabel
+                case .redNormal:                return .systemRed
+                default:                        return color
             }
         }
 

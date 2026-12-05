@@ -19,7 +19,7 @@ GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "List", "Card": "Sections", "InputField": "Form",
-         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Controls",
+         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
@@ -340,7 +340,7 @@ GUIDE["testing"] += """
 <h2>Verification status</h2>
 <p>What "matches Apple" means so far, per check. Updated after each component review.</p>
 <table><tr><th>Status</th><th>What</th></tr>
-<tr><td>Identical</td><td>Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
+<tr><td>Identical</td><td>ButtonLink (text buttons, with the app's black tint); Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
 KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
 <tr><td>Within 1 pt</td><td>List / Form / Disclosure rows incl. accessibility sizes (iOS 26 / 27); Card header, footer, padding (0.4 pt).</td></tr>
 <tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); (the ListChoice "+" was fixed in the Button review).</td></tr>

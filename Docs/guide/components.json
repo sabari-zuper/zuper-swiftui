@@ -304,17 +304,20 @@
   "name": "ButtonLink",
   "group": "Controls",
   "summary": "A less important action shown as text.",
-  "apple": "SwiftUI Button with .borderless.",
-  "native": "Borderless text button: .body, app tint, role: .destructive, system status colours, system press feedback.",
+  "apple": "A text button: SwiftUI Button with .borderless style.",
+  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is red (role: .destructive); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font.",
   "use": [
    "Secondary actions: \"View all\", \"Edit\", \"Show more\"."
   ],
   "apple_direct": "To open a URL, SwiftUI Link is fine.",
   "do": [
-   "Use .destructive colour style only for destructive actions."
+   "Use for secondary actions inside content (\"View all\", \"Add note\", \"Edit\").",
+   "Keep the label short and a verb.",
+   "Use .destructive for removing things."
   ],
   "dont": [
-   "Don't use ButtonLink for the main action of a view."
+   "Don't colour a ButtonLink like body text (ink): users can't tell it's tappable. Use .primary (blue).",
+   "Don't use it for the main action of a screen: use Button."
   ],
   "a11y": "Button trait; at least 44 pt tall when size is .button.",
   "code": "ButtonLink(\"View all\") { openAll() }",

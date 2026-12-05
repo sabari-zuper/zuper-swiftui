@@ -29,6 +29,8 @@ struct AuditPage: View {
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
+            case ("Links", "apple"): AppleLinks()
+            case ("Links", _): ZuperLinks()
             case ("Buttons", "apple"): AppleButtons()
             case ("Buttons", _): ZuperButtons()
             case ("BL", "apple"): AppleLabels()
@@ -740,6 +742,38 @@ private struct ZuperButtons: View {
         .padding(16).padding(.top, 60)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color(uiColor: .systemBackground))
+        .zuperVariant(.native)
+    }
+}
+
+// MARK: - Links (review 21/33): ButtonLink vs Apple's text buttons (.borderless)
+
+private struct AppleLinks: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            SwiftUI.Button("View all") {}.buttonStyle(.borderless)
+            SwiftUI.Button { } label: { SwiftUI.Label("Add note", systemImage: "plus") }.buttonStyle(.borderless)
+            SwiftUI.Button(role: .destructive) { } label: { SwiftUI.Text("Remove") }.buttonStyle(.borderless)
+            SwiftUI.Button("Edit") {}.buttonStyle(.borderless).tint(.primary)
+            SwiftUI.Button { } label: { Image(systemName: "square.and.pencil") }.buttonStyle(.borderless)
+        }
+        .padding(24).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+private struct ZuperLinks: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            ButtonLink("View all") {}
+            ButtonLink("Add note", icon: .sfSymbol("plus")) {}
+            ButtonLink("Remove", colorStyle: .destructive) {}
+            ButtonLink("Edit", colorStyle: .custom(colors: (normal: .inkDark, active: .inkDark))) {}
+            ButtonLink("", icon: .sfSymbol("square.and.pencil")) {}
+        }
+        .padding(24).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .tint(.productNormal)      // the Zuper app's root tint
         .zuperVariant(.native)
     }
 }
