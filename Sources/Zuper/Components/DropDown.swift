@@ -33,7 +33,7 @@ public struct DropDown: View {
     /// then `chevron.up.chevron.down`. The whole row is the button.
     private var nativeBody: some View {
         SwiftUI.Button(action: action) {
-            NativeFormRow(label: label, message: message, isDisabled: state == .disabled) {
+            NativeFormRow(label: label, labelAccentColor: labelAccentColor, message: message, isDisabled: state == .disabled) {
                 HStack(spacing: .xSmall) {
                     if prefix.isEmpty == false {
                         Icon(content: prefix, size: .default)

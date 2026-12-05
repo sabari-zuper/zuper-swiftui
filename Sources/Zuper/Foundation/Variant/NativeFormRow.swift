@@ -10,6 +10,8 @@ import SwiftUI
 struct NativeFormRow<Field: View>: View {
 
     let label: String
+    /// Colour of `<ref>` parts of the label (the required asterisk); system red when the app passes Zuper red.
+    var labelAccentColor: UIColor? = nil
     let message: Message?
     let isDisabled: Bool
     @ViewBuilder let field: Field
@@ -58,7 +60,7 @@ struct NativeFormRow<Field: View>: View {
         } else {
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    Text(label, size: .body, color: .primary)
+                    labelText
                         .fixedSize()
                     field
                         .frame(minWidth: minimumFieldWidth, maxWidth: .infinity, alignment: .leading)
@@ -68,10 +70,21 @@ struct NativeFormRow<Field: View>: View {
         }
     }
 
+    /// The label as ZText, so `<ref>*</ref>` (the app's required asterisk, `mandatorySymbol`) renders in the accent
+    /// colour instead of as raw tags (review 26/33).
+    private var labelText: some View {
+        ZText(label, size: .body, color: .primary, accentColor: nativeAccent)
+    }
+
+    private var nativeAccent: UIColor {
+        guard let labelAccentColor else { return .systemRed }
+        return labelAccentColor == .redNormal ? .systemRed : labelAccentColor
+    }
+
     private var stacked: some View {
         // As a system Form row at accessibility sizes: label in `.body` primary, the field below it.
         VStack(alignment: .leading, spacing: .xxxSmall) {
-            Text(label, size: .body, color: .primary)
+            labelText
             field
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -84,7 +84,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h1>InputField</h1><p class="lede">Text entry with label, prefix / suffix and a message.</p>
 <dl class="facts">
 <dt>Apple equivalent</dt><dd>TextField / SecureField.</dd>
-<dt>Native variant</dt><dd>A Form row, as LabeledContent { TextField } (decision N2): label in .body then the field, Apple&#x27;s row height and insets (within 1 pt of a SwiftUI Form on iOS 27.2 / 26.5 / 17.5, default and accessibility sizes), placeholder in .body placeholderText, no box of its own (place it in a Card). Cursor and selection handles in system blue whatever the app tint (C2). No label: a placeholder-only row. Long labels and accessibility sizes stack the label above the value (iOS 17&#x27;s own Form truncates instead). Messages show below the card as the section footer (red for errors).</dd>
+<dt>Native variant</dt><dd>A Form row, as LabeledContent { TextField } (decision N2): label in .body then the field, Apple&#x27;s row height and insets (within 1 pt of a SwiftUI Form on iOS 27.2 / 26.5 / 17.5, default and accessibility sizes), placeholder in .body placeholderText, no box of its own (place it in a Card). Cursor and selection handles in system blue whatever the app tint (C2). No label: a placeholder-only row. Long labels and accessibility sizes stack the label above the value (iOS 17&#x27;s own Form truncates instead). Messages show below the card as the section footer (red for errors). Everything the Zuper field supports works in native: required asterisk in the label (&lt;ref&gt;*&lt;/ref&gt; / mandatorySymbol, in system red), text before / after the value (prefixContent &quot;$&quot;, &quot;+1&quot; / sufixContent &quot;ft&quot;), prefix / suffix icons and suffix action, secure fields (system font, show / hide), disabled, auto-focus (isFocus), keyboard, content type, formatter.</dd>
 <dt>Accessibility</dt><dd>Label is the accessibility label; messages are read after the value.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Forms outside a SwiftUI Form.</li><li>Show errors with message: .error(...) so the message and outline appear together.</li></ul>
@@ -92,8 +92,9 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <h2>Best practices</h2>
 <div class="dd"><div class="do"><h4>Do</h4><ul><li>Put fields in a Card with Separators between them, like a Form section; use header: / footer: for its title and note.</li><li>Set keyboard and textContentType for the data (email, phone, name).</li><li>Keep the label short; the placeholder says what to type, not the label again.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t show an error by colour alone: pass message: .error(&quot;…&quot;).</li><li>Don&#x27;t put a field in its own box: it is a row of a Card.</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>Card(contentLayout: .fill, style: .grouped) {
-    InputField(&quot;Name&quot;, value: $name, placeholder: &quot;Required&quot;)
+<pre><code>Card(header: &quot;Payment&quot;) {
+    InputField(&quot;Amount &quot; + mandatorySymbol, labelAccentColor: .redNormal, value: $amount,
+               prefixContent: &quot;$&quot;, placeholder: &quot;0.00&quot;, keyboard: .decimalPad)
     Separator()
     InputField(&quot;Email&quot;, value: $email, placeholder: &quot;name@company.com&quot;,
                message: emailError.map { .error($0) })

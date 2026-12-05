@@ -61,11 +61,14 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
     /// Native: a form row (``NativeFormRow``): label left, field right; the same text field, prefix /
     /// suffix, secure toggle and message as the Zuper body.
     private var nativeBody: some View {
-        NativeFormRow(label: label, message: message, isDisabled: state == .disabled) {
+        NativeFormRow(label: label, labelAccentColor: labelAccentColor, message: message, isDisabled: state == .disabled) {
             HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
                 if prefix.isEmpty == false {
                     Icon(content: prefix, size: .default)
                         .foregroundColor(Color(uiColor: .secondaryLabel))
+                } else if let prefixContent, prefixContent.isEmpty == false {
+                    // Text before the value ("$", "+1"), as in the Zuper body.
+                    Text(prefixContent, size: .body, color: .secondary)
                 }
                 input
                     .textFieldStyle(.plain)
@@ -101,6 +104,13 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
         .accessibility(label: .init(label))
         .accessibility(value: .init(value.description))
         .accessibility(hint: .init(messageDescription.isEmpty ? placeholder : messageDescription))
+        .onAppear {
+            // isFocus: open the keyboard when the field appears, as the Zuper body does.
+            if isFocus {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { isEditing = true }
+                inputFocus = true
+            }
+        }
     }
 
     private var zuperBody: some View {
@@ -246,13 +256,15 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
             style: .init(
                 textContentType: textContent,
                 keyboardType: keyboard,
-                font: .zuper(size: TextSize.body.value, weight: .regular, textStyle: .body),
+                // Native: the system body font and placeholder, like the other native fields (review 26/33).
+                font: variant == .native ? .preferredFont(forTextStyle: .body)
+                                         : .zuper(size: TextSize.body.value, weight: .regular, textStyle: .body),
                 state: state
             ),
             onEditingChanged: onEditingChanged,
             onCommit: onCommit
         )
-        .background(textFieldPlaceholder, alignment: .leading)
+        .background(variant == .native ? AnyView(nativePlaceholder) : AnyView(textFieldPlaceholder), alignment: .leading)
     }
 
     @ViewBuilder func textField(

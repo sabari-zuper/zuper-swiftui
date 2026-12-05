@@ -29,6 +29,7 @@ struct AuditPage: View {
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
+            case ("FormCases", _): FormCases()
             case ("Checks", "apple"): AppleSelection()
             case ("Checks", _): CheckStates()
             case ("Switches", "apple"): SwitchStates(native: false)
@@ -860,5 +861,30 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - InputField edge cases the app uses (review 26/33)
+
+private struct FormCases: View {
+    @State private var amount = "120.00"
+    @State private var password = "secret1"
+    @State private var empty = ""
+    var body: some View {
+        ZuperScreen {
+            Card(header: "Payment") {
+                InputField("Amount <ref>*</ref>", labelAccentColor: .redNormal, value: $amount, prefixContent: "$",
+                           placeholder: "0.00", keyboard: .decimalPad)
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                InputField("Phone", value: $empty, prefixContent: "+1", placeholder: "Mobile number", keyboard: .phonePad)
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                InputField("Width", value: .constant("12"), sufixContent: "ft", placeholder: "0")
+            }
+            Card(header: "Account") {
+                InputField("Password", value: $password, placeholder: "Required", isSecure: true)
+                Separator().padding(.leading, NativeMetrics.rowInset)
+                InputField("Disabled", value: .constant("Read only"), state: .disabled)
+            }
+        }
     }
 }

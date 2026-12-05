@@ -396,7 +396,7 @@
   "group": "Controls",
   "summary": "Text entry with label, prefix / suffix and a message.",
   "apple": "TextField / SecureField.",
-  "native": "A Form row, as LabeledContent { TextField } (decision N2): label in .body then the field, Apple's row height and insets (within 1 pt of a SwiftUI Form on iOS 27.2 / 26.5 / 17.5, default and accessibility sizes), placeholder in .body placeholderText, no box of its own (place it in a Card). Cursor and selection handles in system blue whatever the app tint (C2). No label: a placeholder-only row. Long labels and accessibility sizes stack the label above the value (iOS 17's own Form truncates instead). Messages show below the card as the section footer (red for errors).",
+  "native": "A Form row, as LabeledContent { TextField } (decision N2): label in .body then the field, Apple's row height and insets (within 1 pt of a SwiftUI Form on iOS 27.2 / 26.5 / 17.5, default and accessibility sizes), placeholder in .body placeholderText, no box of its own (place it in a Card). Cursor and selection handles in system blue whatever the app tint (C2). No label: a placeholder-only row. Long labels and accessibility sizes stack the label above the value (iOS 17's own Form truncates instead). Messages show below the card as the section footer (red for errors). Everything the Zuper field supports works in native: required asterisk in the label (<ref>*</ref> / mandatorySymbol, in system red), text before / after the value (prefixContent \"$\", \"+1\" / sufixContent \"ft\"), prefix / suffix icons and suffix action, secure fields (system font, show / hide), disabled, auto-focus (isFocus), keyboard, content type, formatter.",
   "use": [
    "Forms outside a SwiftUI Form.",
    "Show errors with message: .error(...) so the message and outline appear together."
@@ -412,7 +412,7 @@
    "Don't put a field in its own box: it is a row of a Card."
   ],
   "a11y": "Label is the accessibility label; messages are read after the value.",
-  "code": "Card(contentLayout: .fill, style: .grouped) {\n    InputField(\"Name\", value: $name, placeholder: \"Required\")\n    Separator()\n    InputField(\"Email\", value: $email, placeholder: \"name@company.com\",\n               message: emailError.map { .error($0) })\n}",
+  "code": "Card(header: \"Payment\") {\n    InputField(\"Amount \" + mandatorySymbol, labelAccentColor: .redNormal, value: $amount,\n               prefixContent: \"$\", placeholder: \"0.00\", keyboard: .decimalPad)\n    Separator()\n    InputField(\"Email\", value: $email, placeholder: \"name@company.com\",\n               message: emailError.map { .error($0) })\n}",
   "snapshot": "InputField",
   "native_snapshot": "InputField_additions"
  },
