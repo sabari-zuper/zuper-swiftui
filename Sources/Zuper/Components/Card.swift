@@ -125,6 +125,7 @@ public struct Card<Content: View>: View {
                     }
                     .padding(.horizontal, NativeMetrics.rowInset)
                     .padding(.top, NativeMetrics.sectionFooterSpacing)
+                    .padding(.bottom, -NativeMetrics.sectionFooterOverlap)
                 }
             }
         } else if header.isEmpty && footer.isEmpty {

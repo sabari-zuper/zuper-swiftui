@@ -108,7 +108,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             if position == .leading {
                 disclosureView
                     .padding(.leading, rowInset)
-                    .padding(.vertical, .small)
+                    .padding(.vertical, isNative ? 0 : .small)
                     .modifier(RowAccessory(isNative: isNative))
             }
             VStack(alignment: .leading, spacing: 0) {
@@ -119,7 +119,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             if position == .trailing {
                 disclosureView
                     .padding(.horizontal, rowInset)
-                    .padding(.vertical, .small)
+                    .padding(.vertical, isNative ? 0 : .small)
                     .modifier(RowAccessory(isNative: isNative))
             }
         }
@@ -158,6 +158,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                     // larger than the column (accessibility text sizes) widens its own row instead of
                     // overlapping the title. Icon-less rows keep their natural layout.
                     .frame(minWidth: iconContent.isEmpty ? nil : iconBackgroundSize.value, alignment: .center)
+                    .modifier(LegacyIconRow(isNative: isNative))
                     .accessibility(.listChoiceIcon)
                 
                 if isHeaderTextEmpty == false {
@@ -911,5 +912,13 @@ private struct RowAccessory: ViewModifier {
         } else {
             content.disabled(true)
         }
+    }
+}
+
+/// Native iOS 17: the icon tile doesn't add the row margins (see `legacyRowAccessory`).
+private struct LegacyIconRow: ViewModifier {
+    let isNative: Bool
+    func body(content: Content) -> some View {
+        if isNative { content.legacyRowAccessory(overflow: 5.7) } else { content }
     }
 }

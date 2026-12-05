@@ -24,9 +24,14 @@ public struct Separator: View {
     }
 
     public var body: some View {
-        if label.isEmpty {
+        if label.isEmpty, isNative, customColor == nil, case .default = thicknessOption {
             // Native: a List row separator (`.separator` at the system thickness), not `Divider()`, which on
-            // iOS 26+ still draws the older, darker hairline (audit, review 6/33).
+            // iOS 26+ still draws the older, darker hairline (review 6/33). Like Apple's, it takes no layout height:
+            // it is drawn into the bottom edge of the row above, so rows keep the system height (review 26/33).
+            Color.clear
+                .frame(height: 0)
+                .overlay(alignment: .bottom) { line }
+        } else if label.isEmpty {
             line
         } else {
             HStack(spacing: isNative ? .xSmall : .xxxSmall) {

@@ -280,10 +280,11 @@ simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS
 <tr><td>Row vertical margin</td><td colspan="3">11 pt, growing at a third of the Dynamic Type rate</td><td><code>rowVerticalPadding</code></td></tr>
 <tr><td>Section side margin</td><td>20 pt</td><td>16 pt</td><td>16 pt</td><td><code>sectionMargin</code></td></tr>
 <tr><td>Space between sections</td><td colspan="3">35 pt</td><td><code>sectionSpacing</code></td></tr>
-<tr><td>Row separator</td><td>1 px</td><td>1 pt</td><td>1 pt</td><td><code>separatorThickness</code> (colour <code>.separator</code>)</td></tr>
+<tr><td>Row separator</td><td>1 px</td><td>1 pt</td><td>1 pt</td><td><code>separatorThickness</code> (colour <code>.separator</code>); takes no layout height, drawn into the row above</td></tr>
 <tr><td>Section corner radius</td><td>10 pt</td><td>24 pt</td><td>24 pt</td><td><code>sectionCornerRadius</code></td></tr>
 <tr><td>Section header</td><td>footnote, uppercase</td><td colspan="2">.headline, as written</td><td>Card(header:)</td></tr>
 <tr><td>Header → card / card → footer</td><td>6 / 8 pt</td><td>10 / 10 pt</td><td>10 / 8 pt</td><td><code>sectionHeaderSpacing</code>, <code>sectionFooterSpacing</code></td></tr>
+<tr><td>Header / footer inside the section gap</td><td>0.3 / 5.4 pt</td><td colspan="2">7.6 / 11.4 pt</td><td><code>sectionHeaderOverlap</code>, <code>sectionFooterOverlap</code></td></tr>
 <tr><td>Free content inset (vertical)</td><td>13 pt</td><td colspan="2">15 pt</td><td><code>freeContentVerticalInset</code></td></tr>
 <tr><td>Field row (label above value): label→value / extra vertical</td><td>4 / 2 pt</td><td colspan="2">0 / 3.5 pt</td><td><code>fieldLabelSpacing</code>, <code>fieldExtraVerticalPadding</code></td></tr>
 <tr><td>DisclosureGroup child indent</td><td colspan="3">20 pt</td><td><code>disclosureIndent</code></td></tr>
@@ -368,8 +369,8 @@ GUIDE["testing"] += """
 <table><tr><th>Status</th><th>What</th></tr>
 <tr><td>Identical</td><td>ButtonLink (text buttons, with the app's black tint); Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
 KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
-<tr><td>Within 1 pt</td><td>List / Form / Disclosure rows incl. accessibility sizes (iOS 26 / 27); Card header, footer, padding (0.4 pt).</td></tr>
-<tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); (the ListChoice "+" was fixed in the Button review).</td></tr>
+<tr><td>Within 1 pt</td><td>List, Rows, Form and Sections pages on iOS 27 / 26 / 17: every row height, separator position and gap between sections (most identical; iOS 17 form rows +0.6 pt); accessibility sizes on 26 / 27.</td></tr>
+<tr><td>Known difference</td><td>First card with a header at the top of a screen sits 17.4 pt lower than a List's first section (screen spacing, F20); iOS 27 ListChoice add-button row 52 vs 55 pt (hand-built Apple reference).</td></tr>
 <tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
 <tr><td>Snapshot environment</td><td>Snapshots run on dedicated simulators with English (US) only: a second preferred language (Hindi) made iOS 27 draw all text with taller line heights.</td></tr>
 <tr><td>Not compared yet</td><td>Tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24).</td></tr>

@@ -44,10 +44,10 @@ struct NativeFormRow<Field: View>: View {
         return [NativeSectionFooter(text: message.description, color: message.nativeUIColor)]
     }
 
-    /// iOS 17: a text field row is 44 pt in Apple's Form; the field's own height made ours 48.3 (review 26/33).
+    /// iOS 17: the text field's own height makes the row taller than Apple's 44 pt Form row (review 26/33).
     private var formRowTrim: CGFloat {
         if #available(iOS 26, *) { return 0 }
-        return 2.15
+        return 0.5
     }
 
     @ViewBuilder private var row: some View {

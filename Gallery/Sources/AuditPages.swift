@@ -459,6 +459,17 @@ private struct AppleSections: View {
             Section("Notes") {
                 SwiftUI.Text(sectionText)
             }
+            Section("Billing") {
+                LabeledContent("Terms", value: "Net 30")
+            }
+            Section {
+                LabeledContent("Currency", value: "USD")
+            } footer: {
+                SwiftUI.Text("Set by the account.")
+            }
+            Section {
+                LabeledContent("Tax", value: "8%")
+            }
         }
         .listStyle(.insetGrouped)
     }
@@ -476,6 +487,15 @@ private struct ZuperSections: View {
             }
             Card(header: "Notes", contentLayout: .default()) {
                 Zuper.Text(sectionText, size: .body)
+            }
+            Card(header: "Billing") {
+                KeyValue("Terms", value: "Net 30", layout: .horizontal).zuperRowPadding()
+            }
+            Card(header: "", footer: "Set by the account.") {
+                KeyValue("Currency", value: "USD", layout: .horizontal).zuperRowPadding()
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                KeyValue("Tax", value: "8%", layout: .horizontal).zuperRowPadding()
             }
         }
     }

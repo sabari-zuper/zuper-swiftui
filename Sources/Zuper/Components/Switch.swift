@@ -6,6 +6,7 @@ import SwiftUI
 /// explicitly because an app-wide tint (e.g. black) would otherwise colour the switch.
 public struct Switch: View {
 
+    @Environment(\.zuperVariant) private var variant
     @Binding private var isOn: Bool
     let isEnabled: Bool
     let accessibilityLabel: String?
@@ -18,6 +19,7 @@ public struct Switch: View {
             .labelsHidden()
             .tint(Color(uiColor: .systemGreen))
             .disabled(isEnabled == false)
+            .legacyRowAccessory(overflow: variant == .native ? 6.3 : 0)
     }
 
     /// Creates a Zuper Switch: Apple's green switch.

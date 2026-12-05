@@ -68,7 +68,14 @@ public enum NativeMetrics {
     /// rate (measured at accessibility XL, iOS 26 / 27). Pass a `@ScaledMetric(relativeTo: .body)` of
     /// ``rowVerticalPadding``.
     public static func rowVerticalPadding(scaled: CGFloat) -> CGFloat {
-        rowVerticalPadding + (scaled - rowVerticalPadding) / 3
+        rowVerticalPadding + (scaled - rowVerticalPadding) / 3 - legacyRowTrim
+    }
+
+    /// iOS 17: one line of `.body` is taller there, so a row with the 11 pt margin came out 46.3 pt instead of Apple's
+    /// 44 (F25, review 26/33).
+    static var legacyRowTrim: CGFloat {
+        if #available(iOS 26, *) { return 0 }
+        return 1.15
     }
 
     /// Thickness of a List row separator: 1 pt on iOS 26+, one pixel before. Drawn in `.separator`, which is
@@ -86,8 +93,15 @@ public enum NativeMetrics {
         return 6
     }
     public static var sectionHeaderOverlap: CGFloat {
-        if #available(iOS 26, *) { return 19 }
-        return 6
+        if #available(iOS 26, *) { return 7.6 }
+        return 0.3
+    }
+    /// How far a section footer sits inside the space below its section (Apple places it partly in the gap): with
+    /// ``sectionHeaderOverlap`` this reproduces Apple's gaps for footer-only, header-only and footer + header
+    /// (measured on 27.2 / 26.5, review 26/33).
+    public static var sectionFooterOverlap: CGFloat {
+        if #available(iOS 26, *) { return 11.4 }
+        return 5.4
     }
     public static var sectionFooterSpacing: CGFloat {
         if #available(iOS 27, *) { return 8 }
@@ -116,7 +130,7 @@ public enum NativeMetrics {
     /// Extra vertical margin of a List row with a title and a secondary line, measured on 27.2 / 26.5 / 17.5.
     public static var subtitleRowExtraPadding: CGFloat {
         if #available(iOS 26, *) { return 4 }
-        return 2
+        return 2 + legacyRowTrim
     }
 
     /// Indent of rows inside an expanded `DisclosureGroup`.
@@ -216,5 +230,19 @@ public extension View {
     /// Renders every Zuper component inside this view in `variant`.
     func zuperVariant(_ variant: ZuperVariant) -> some View {
         environment(\.zuperVariant, variant)
+    }
+}
+
+extension View {
+    /// iOS 17: Apple sizes a 44 pt row by its text and centres a taller accessory (icon tile, switch) in it without
+    /// margins; SwiftUI padding would add the row margins around the accessory too (F25, review 26/33). This lets the
+    /// accessory overflow its layout height by `overflow` on iOS 17 only; it is drawn at full size.
+    /// ponytail: measured for the 30 pt icon tile and the 31 pt switch; re-check with scripts/audit-cards.py List.
+    @ViewBuilder func legacyRowAccessory(overflow: CGFloat) -> some View {
+        if #available(iOS 26, *) {
+            self
+        } else {
+            self.padding(.vertical, -overflow / 2)
+        }
     }
 }
