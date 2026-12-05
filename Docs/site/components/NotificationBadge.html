@@ -83,18 +83,25 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="../components/BadgeList.html">BadgeList</a>
 <a href="../components/Tag.html">Tag</a></nav><main>
 <span class="pill">Status</span>
-<h1>NotificationBadge</h1><p class="lede">A circular count or icon badge.</p>
+<h1>NotificationBadge</h1><p class="lede">Deprecated in 4.0.0: use Badge (a number in a circle or capsule). Unread counts.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>.badge(n) on List rows and tabs.</dd>
-<dt>Native variant</dt><dd>Same system colours as Badge; no outline.</dd>
+<dt>Apple equivalent</dt><dd>SwiftUI .badge(n) on tabs and List rows (red / grey count); for a count inside a card, Badge.</dd>
+<dt>Native variant</dt><dd>Same drawing as before (system colours, contrast fix A1). The public inits are deprecated: Badge draws the same count, a true circle for one digit and a capsule for more (measured 24 x 24 pt for &quot;3&quot;).</dd>
 <dt>Accessibility</dt><dd>Give the parent an accessibility value with the count.</dd>
 </dl>
-<h2>When to use it</h2><ul><li>Unread counts on custom controls.</li></ul>
+<h2>When to use it</h2><ul><li>Existing code only (2 app calls: message and mail conversation cards). New code: Badge, or .badge(n) in a List / tab bar.</li></ul>
 <h3>When to use the Apple control directly</h3><p>On TabView items and List rows use .badge.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Cap long counts (&quot;99+&quot;).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t show a zero badge.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Migrate: NotificationBadge(count, style: s) becomes Badge(count, style: s).</li><li>In a List row or tab bar use SwiftUI .badge(n).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write new NotificationBadge calls (deprecated).</li></ul></div></div>
 <h2>Usage</h2>
-<pre><code>NotificationBadge(&quot;3&quot;, style: .status(.critical, inverted: true))
+<pre><code>// Before (deprecated)
+NotificationBadge(String(unread), style: .status(.info, inverted: true))
+
+// After
+Badge(String(unread), style: .status(.info, inverted: true))
+
+// In a List row or tab bar
+Text(&quot;Inbox&quot;).badge(unread)
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()

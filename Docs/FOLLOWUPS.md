@@ -7,7 +7,7 @@ of all 33 components is done and the list is approved. Do not create the tickets
 |---|---|---|---|---|
 | F1 | App | Migrate the 17 `Heading(...)` calls to `Text(_:size:weight:)` + `.accessibilityAddTraits(.isHeader)`; Title 2 uses `.bold` (Apple's emphasized weight). | 4.0.0 bump | Review 2/33 (D1) |
 | F2 | App | Migrate the 31 ZText calls (30 copy, 1 plain) to `Text` (+ `.textSelection(.enabled)` for copy). | 4.0.0 bump | Review 3/33 (D2) |
-| F3 | Design system | Remove the deprecated `Heading` init after F1 ships, and the `Illustration` init after F18. | F1, F18 | D1, D4 |
+| F3 | Design system | Remove the deprecated `Heading` init after F1 ships, the `Illustration` init after F18, and `NotificationBadge` after F29. | F1, F18, F29 | D1, D4, D7 |
 | F4 | Design system | Remove the deprecated `ZText(isSelectable:)` overload and `SelectableLabelWrapper` after F2 ships. | F2 | D2 |
 | F5 | Design + design system | Decide how a required field looks in native (Apple forms rarely mark them) and whether Zuper `Text` accepts an `AttributedString`; then move the 14 formatted ZText calls (11 required asterisk, 3 highlight) and deprecate ZText. | — | Review 3/33 |
 | F6 | QA | Confirm long-press Copy with `.textSelection(.enabled)` on a real iOS 17 device (simulator clipboard stayed empty for Apple's own Text too). | — | Review 3/33 |
@@ -33,3 +33,4 @@ of all 33 components is done and the list is approved. Do not create the tickets
 | F26 | QA | **Before tagging 4.0.0.** Compile the whole Zuper app against the final branch in an isolated checkout (not a worktree other sessions build in): 0 Swift errors expected, warnings 17 Heading / 30 isSelectable / 4 Illustration. Last full compile passed after D5 (Tile); D6 (HorizontalScroll) was verified by 0 references. | Before tag | Review 14/33 |
 | F27 | Design system | The package has no translations: new spoken text (Timeline step states "Completed", "Current step", "Upcoming", …) is English only (`String(localized:bundle:)`, falls back to English). Add a String Catalog with the app's languages. | — | Review 15/33 |
 | F28 | Design system | `.zuper` status badges are unreadable in dark mode (green / orange text on their background 1.0:1, info 1.4:1) and orange is 2.4:1 in light mode. Fixed in `.native` (A1); fixing `.zuper` changes existing screens, so it needs a design decision. | Design decision | Review 16/33 |
+| F29 | App | Migrate the 2 `NotificationBadge` calls (ZuperMessageCardView, MailConversationCardView) to `Badge`; check the Messages list (Badge is 24 pt tall, NotificationBadge about 25 pt). | 4.0.0 bump | Review 17/33 (D7) |

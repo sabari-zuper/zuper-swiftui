@@ -585,21 +585,22 @@
  {
   "name": "NotificationBadge",
   "group": "Status",
-  "summary": "A circular count or icon badge.",
-  "apple": ".badge(n) on List rows and tabs.",
-  "native": "Same system colours as Badge; no outline.",
+  "summary": "Deprecated in 4.0.0: use Badge (a number in a circle or capsule). Unread counts.",
+  "apple": "SwiftUI .badge(n) on tabs and List rows (red / grey count); for a count inside a card, Badge.",
+  "native": "Same drawing as before (system colours, contrast fix A1). The public inits are deprecated: Badge draws the same count, a true circle for one digit and a capsule for more (measured 24 x 24 pt for \"3\").",
   "use": [
-   "Unread counts on custom controls."
+   "Existing code only (2 app calls: message and mail conversation cards). New code: Badge, or .badge(n) in a List / tab bar."
   ],
   "apple_direct": "On TabView items and List rows use .badge.",
   "do": [
-   "Cap long counts (\"99+\")."
+   "Migrate: NotificationBadge(count, style: s) becomes Badge(count, style: s).",
+   "In a List row or tab bar use SwiftUI .badge(n)."
   ],
   "dont": [
-   "Don't show a zero badge."
+   "Don't write new NotificationBadge calls (deprecated)."
   ],
   "a11y": "Give the parent an accessibility value with the count.",
-  "code": "NotificationBadge(\"3\", style: .status(.critical, inverted: true))",
+  "code": "// Before (deprecated)\nNotificationBadge(String(unread), style: .status(.info, inverted: true))\n\n// After\nBadge(String(unread), style: .status(.info, inverted: true))\n\n// In a List row or tab bar\nText(\"Inbox\").badge(unread)",
   "snapshot": "NotificationBadge"
  },
  {

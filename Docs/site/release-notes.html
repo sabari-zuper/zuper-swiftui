@@ -99,6 +99,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>
 <tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr>
+<tr><td><code>NotificationBadge(_:style:)</code></td><td><code>Badge(_:style:)</code> (circle for one digit, capsule for more); <code>.badge(n)</code> in a List row or tab bar.</td></tr>
 <tr><td><code>Illustration(_:bundle:layout:)</code></td><td><code>Image(name, bundle:).resizable().scaledToFit()</code> (+ <code>.frame(maxHeight:)</code>). EmptyState / Dialog <code>imgName:</code> unchanged.</td></tr></table>
 <h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.0"</code> (Xcode project and <code>ZLiteHome/Package.swift</code>).</li>
-<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration (as of 2 Dec 2026).</li></ol></main></div></body></html>
+<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration, 2 NotificationBadge.</li></ol></main></div></body></html>

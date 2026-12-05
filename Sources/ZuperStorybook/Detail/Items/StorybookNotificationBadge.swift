@@ -22,7 +22,7 @@ struct StorybookNotificationBadge {
     static var mix: some View {
         VStack(alignment: .leading, spacing: .xLarge) {
             HStack(spacing: .small) {
-                NotificationBadge(icon("checkmark"),
+                Badge(icon: icon("checkmark"),
                     style: .custom(
                         labelColor: .blueDark,
                         outlineColor: .blueDark,
@@ -32,8 +32,8 @@ struct StorybookNotificationBadge {
             }
 
             HStack(spacing: .small) {
-                NotificationBadge(icon("checkmark"))
-                NotificationBadge(.sfSymbol("ant.fill"))
+                Badge(icon: icon("checkmark"))
+                Badge(icon: .sfSymbol("ant.fill"))
             }
         }
         .previewDisplayName("Mix")
@@ -41,8 +41,8 @@ struct StorybookNotificationBadge {
 
     static func badges(_ style: Badge.Style) -> some View {
         HStack(spacing: .medium) {
-            NotificationBadge(.grid, style: style)
-            NotificationBadge("1", style: style)
+            Badge(icon: .grid, style: style)
+            Badge("1", style: style)
         }
     }
 

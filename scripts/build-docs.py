@@ -393,6 +393,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>0 uses in the app; the app already uses ScrollView(.horizontal) 96 times.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
 <tr><td>A1</td><td>Native status badges: text and solid fills shaded to 4.5:1 (WCAG AA) in light and dark; enforced by BadgeContrastTests.</td>
 <td>Plain system colours on their own 15 % tint measured 1.8-2.9:1 in light mode; .zuper badges are 1.0:1 for green / orange in dark mode (unchanged in .zuper, see F28).</td><td>Done</td></tr>
+<tr><td>D7</td><td>NotificationBadge deprecated: Badge draws the same count (true circle for one digit).</td>
+<td>2 app calls (Messages list cards); Badge already measured 24 x 24 pt for one digit; one component for pills and counts.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -417,9 +419,10 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>
 <tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr>
+<tr><td><code>NotificationBadge(_:style:)</code></td><td><code>Badge(_:style:)</code> (circle for one digit, capsule for more); <code>.badge(n)</code> in a List row or tab bar.</td></tr>
 <tr><td><code>Illustration(_:bundle:layout:)</code></td><td><code>Image(name, bundle:).resizable().scaledToFit()</code> (+ <code>.frame(maxHeight:)</code>). EmptyState / Dialog <code>imgName:</code> unchanged.</td></tr></table>
 <h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.0"</code> (Xcode project and <code>ZLiteHome/Package.swift</code>).</li>
-<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration (as of 2 Dec 2026).</li></ol>"""
+<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration, 2 NotificationBadge.</li></ol>"""
 
 (SITE / "components").mkdir(parents=True, exist_ok=True)
 for slug, title in PAGES:
