@@ -77,6 +77,8 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                     .background(nativePlaceholder, alignment: .leading)
                     .disabled(state == .disabled)
                     .focused($inputFocus)
+                    // Cursor and selection handles in system blue, whatever the app tint (C2: selection is blue).
+                    .tint(Color(uiColor: .systemBlue))
                     .accessibility(.inputValue)
                 sufixContentLabel
                 if suffix.isEmpty == false {

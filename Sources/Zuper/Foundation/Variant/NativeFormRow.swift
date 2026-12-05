@@ -25,7 +25,7 @@ struct NativeFormRow<Field: View>: View {
         VStack(alignment: .leading, spacing: .xSmall) {
             row
                 .padding(.horizontal, NativeMetrics.rowInset)
-                .padding(.vertical, NativeMetrics.rowVerticalPadding(scaled: scaledPadding))
+                .padding(.vertical, NativeMetrics.rowVerticalPadding(scaled: scaledPadding) - formRowTrim)
                 .frame(minHeight: NativeMetrics.rowMinHeight)
                 .opacity(isDisabled ? 0.4 : 1)
                 .preference(key: NativeSectionFooter.Key.self, value: sectionFooter)
@@ -42,6 +42,12 @@ struct NativeFormRow<Field: View>: View {
     private var sectionFooter: [NativeSectionFooter] {
         guard isInSection, let message, message.isEmpty == false else { return [] }
         return [NativeSectionFooter(text: message.description, color: message.nativeUIColor)]
+    }
+
+    /// iOS 17: a text field row is 44 pt in Apple's Form; the field's own height made ours 48.3 (review 26/33).
+    private var formRowTrim: CGFloat {
+        if #available(iOS 26, *) { return 0 }
+        return 2.15
     }
 
     @ViewBuilder private var row: some View {
