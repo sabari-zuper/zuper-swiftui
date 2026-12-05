@@ -2,7 +2,8 @@
 """Builds the Zuper iOS Design System guide (static HTML, Apple HIG style) into Docs/site/.
 
     python3 scripts/build-docs.py
-Content: Docs/guide/components.json (one entry per component) + the guide pages below.
+Content: Docs/guide/components.json (one entry per component: summary, best practices, code), Docs/guide/meta.json
+(status, app usage, parity, specs, VoiceOver, related, change log) + the guide pages below.
 Images: the snapshot gallery (Tests/SnapshotTests/__Snapshots__) and Docs/site/images/maestro.
 Open Docs/site/index.html in a browser.
 """
@@ -12,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "Docs/site"
 SNAP = "../../../Tests/SnapshotTests/__Snapshots__"  # relative to Docs/site/components/
 COMPONENTS = json.loads((ROOT / "Docs/guide/components.json").read_text())
+META = json.loads((ROOT / "Docs/guide/meta.json").read_text())
 GROUPS = ["Foundations", "Layout", "Controls", "Feedback", "Status"]
 MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")}
 # Components whose iOS 26 native look is Liquid Glass or a UIKit control (blank in off-screen snapshots).
@@ -29,45 +31,75 @@ AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27
               ("iOS17", "light", "iOS 17.5 · light")]
 
 CSS = """
-:root{--bg:#fff;--side:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0066cc;--code:#f5f5f7;--accent:#0071e3}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#161617;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#424245;--link:#2997ff;--code:#1d1d1f}}
-*{box-sizing:border-box}body{margin:0;font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+:root{--bg:#fff;--side:#fbfbfd;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#d2d2d7;--line2:#e8e8ed;--link:#0066cc;
+--code:#f5f5f7;--card:#f5f5f7;--accent:#0071e3;--ok:#1d8a3a;--warn:#b25000;--bad:#d70015}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#0b0b0c;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#38383a;--line2:#2c2c2e;
+--link:#2997ff;--code:#1c1c1e;--card:#1c1c1e;--accent:#0a84ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.47059 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.022em;
+color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{display:flex;min-height:100vh}
-nav{width:270px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
-nav .brand{font:700 19px -apple-system,system-ui;margin:0 8px 16px}nav .brand small{display:block;font:400 12px -apple-system,system-ui,sans-serif;color:var(--ink2)}
-nav h4{font:600 12px -apple-system,system-ui,sans-serif;color:var(--ink2);text-transform:none;margin:18px 8px 6px}
-nav a{display:block;padding:5px 8px;border-radius:7px;color:var(--ink);font-size:14px}nav a.on{background:var(--accent);color:#fff}
-main{flex:1;max-width:980px;padding:48px 56px 96px}
-h1{font:700 40px/1.1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:0 0 10px}
-.lede{font-size:21px;color:var(--ink2);margin:0 0 32px}
-h2{font:700 28px -apple-system,"SF Pro Display",system-ui;margin:44px 0 12px;letter-spacing:-.01em}
-h3{font:600 19px -apple-system,system-ui,sans-serif;margin:28px 0 8px}
-p,li{max-width:760px}ul{padding-left:22px}li{margin:4px 0}
-code{font:14px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:5px}
-pre{background:var(--code);padding:16px 18px;border-radius:12px;overflow:auto;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;max-width:820px}
-pre code{background:none;padding:0}
-.pill{display:inline-block;font:600 12px -apple-system,system-ui,sans-serif;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--ink2);margin-right:6px}
-.facts{display:grid;grid-template-columns:180px 1fr;gap:10px 20px;border-top:1px solid var(--line);padding-top:16px;max-width:860px}
-.facts dt{font-weight:600;color:var(--ink2);font-size:15px}.facts dd{margin:0}
-.dd{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}
-.dd div{border-radius:14px;padding:14px 18px;background:var(--code)}
-.dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
-.shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
-.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
-.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
-.shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
-.card b{display:block;font-size:17px;margin-bottom:4px}.card span{color:var(--ink2);font-size:14px}
-.note{border-left:4px solid var(--accent);background:var(--code);padding:12px 16px;border-radius:8px;max-width:820px}
-table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:600}
+.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 80%,transparent);
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2);font-size:14px}
+.top b{font:600 17px -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink)}.top span{color:var(--ink2)}
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;min-height:calc(100vh - 52px)}
+nav{background:var(--side);border-right:1px solid var(--line2);padding:18px 14px 40px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav input{width:100%;font:15px -apple-system,system-ui;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 14px}
+nav h4{font:600 12px -apple-system,system-ui;color:var(--ink3);letter-spacing:0;margin:20px 10px 6px;text-transform:none}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:8px;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+nav a:hover{background:var(--line2);text-decoration:none}nav a.on{background:var(--accent);color:#fff}
+nav a i{font-style:normal;font-size:11px;color:var(--ink3)}nav a.on i{color:#fff}
+main{padding:56px 64px 120px;max-width:820px;width:100%;justify-self:center}
+.toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:56px 22px 40px 0;font-size:13px}
+.toc b{display:block;font-weight:600;color:var(--ink2);margin-bottom:10px;font-size:12px}
+.toc a{display:block;color:var(--ink2);padding:4px 0 4px 12px;border-left:1px solid var(--line2);letter-spacing:-.01em}.toc a:hover{color:var(--ink);text-decoration:none}
+.eyebrow{font:600 14px -apple-system,system-ui;color:var(--ink2);margin:0 0 8px;letter-spacing:-.01em}
+h1{font:700 48px/1.08 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font:400 21px/1.38 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink2);margin:0 0 30px}
+h2{font:700 32px/1.125 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:64px 0 18px;padding-top:28px;border-top:1px solid var(--line2)}
+h3{font:600 21px/1.2 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:34px 0 10px}
+p,li{max-width:690px}ul{padding-left:22px}li{margin:6px 0}
+p.rule{margin:0 0 18px}p.rule b{color:var(--ink)}
+code{font:15px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px;letter-spacing:0}
+pre{background:var(--code);padding:20px 22px;border-radius:18px;overflow:auto;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;margin:18px 0}
+pre code{background:none;padding:0;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font:600 12px -apple-system,system-ui;letter-spacing:0;padding:4px 10px;border-radius:99px;
+background:var(--card);color:var(--ink2);margin:0 8px 18px 0}
+.status.Stable{color:var(--ok)}.status.Deprecated{color:var(--warn)}.status.Removed{color:var(--bad)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{margin:6px 0 10px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hero img{width:100%;display:block}
+.caption{font-size:14px;color:var(--ink2);margin:8px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px;max-width:760px}
+.facts div{background:var(--card);border-radius:16px;padding:14px 16px}.facts dt{font:600 12px -apple-system,system-ui;color:var(--ink3);margin-bottom:4px;letter-spacing:0}
+.facts dd{margin:0;font-size:15px;line-height:1.35}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin:14px 0}td,th{border-bottom:1px solid var(--line2);padding:11px 12px 11px 0;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:500;width:34%}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:10px 0}
+.dd div{border-radius:18px;padding:18px 20px;background:var(--card)}.dd h4{margin:0 0 8px;font-size:15px}.do h4{color:var(--ok)}.dont h4{color:var(--bad)}
+.dd ul{margin:0;padding-left:18px}.dd li{font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.shot img{width:230px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px;background:var(--card)}
+.pair{margin:16px 0 26px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:760px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}.pairs .pair{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.card{border-radius:18px;padding:18px 20px;overflow:hidden;color:var(--ink);background:var(--card);transition:transform .15s}.card:hover{text-decoration:none;transform:translateY(-2px)}
+.thumb{aspect-ratio:3/2;margin:-18px -20px 16px;overflow:hidden;background:#f2f2f7;border-bottom:1px solid var(--line2)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}.card span{color:var(--ink2);font-size:14px;line-height:1.4;display:block}
+.card .status{margin:10px 0 0}
+.note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
+.footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
+@media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.pairs{grid-template-columns:1fr}.wrap{display:block}nav{position:static;height:auto}main{padding:32px 20px 80px}h1{font-size:36px}.facts,.dd{grid-template-columns:1fr}}
 """
+
+
+STATUS = {n: v.get("status", "Stable") for n, v in META["components"].items()}
 
 
 def nav(active, depth):
     up = "../" * depth
-    out = [f'<div class="brand">Zuper Design System<small>iOS · native variant · 4.0.0</small></div>', "<h4>Guide</h4>"]
+    out = ['<input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">', "<h4>Guide</h4>"]
     for slug, title in PAGES:
         cls = ' class="on"' if active == slug else ""
         out.append(f'<a{cls} href="{up}{slug}.html">{title}</a>')
@@ -75,14 +107,25 @@ def nav(active, depth):
         out.append(f"<h4>{g}</h4>")
         for c in [c for c in COMPONENTS if c["group"] == g]:
             cls = ' class="on"' if active == c["name"] else ""
-            out.append(f'<a{cls} href="{up}components/{c["name"]}.html">{c["name"]}</a>')
+            badge = "<i>Deprecated</i>" if STATUS.get(c["name"]) == "Deprecated" else ""
+            out.append(f'<a{cls} href="{up}components/{c["name"]}.html">{c["name"]}{badge}</a>')
     return "\n".join(out)
 
 
+JS = """
+function filterNav(q){q=q.toLowerCase();document.querySelectorAll('nav a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none'});
+document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})}
+window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
+if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
+"""
+
+
 def page(title, body, active, depth=0):
+    up = "../" * depth
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · Zuper Design System</title><style>{CSS}</style></head>
-<body><div class="wrap"><nav>{nav(active, depth)}</nav><main>{body}</main></div></body></html>"""
+<title>{html.escape(title)} · Zuper Design System</title><style>{CSS}</style><script>{JS}</script></head>
+<body><header class="top"><a href="{up}index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.0 · native variant</span></header>
+<div class="wrap"><nav>{nav(active, depth)}</nav><main>{body}<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>"""
 
 
 def esc(s):
@@ -119,7 +162,7 @@ def component_page(c):
                         for o, m, t in AUDIT_SETS if (SITE / f"images/audit/{AUDIT[n]}-{o}-{m}.jpg").exists())
         real = f"""<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
-from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p>{pairs}"""
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs">{pairs}</div>"""
     elif c.get("apple_images"):
         pairs = "".join(f'<div class="pair"><img src="../{src}" alt="{esc(t)}" loading="lazy">{esc(t)}</div>' for src, t in c["apple_images"])
         real = f"""<h2>Compared with Apple</h2>{pairs}"""
@@ -138,27 +181,45 @@ Apple's switch in both variants.</p>"""
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unless the release notes list a change.</p>
 <div class="shots">{''.join(shots)}</div>"""
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    m = META["components"].get(n, {})
+    rows = lambda xs: "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in xs)
+    status = m.get("status", "Stable")
+    hero = ""
+    if n in AUDIT and (SITE / f"images/audit/{AUDIT[n]}-iOS27-light.jpg").exists():
+        hero = f'<figure class="hero"><img src="../images/audit/{AUDIT[n]}-iOS27-light.jpg" alt="{esc(n)} next to Apple\'s control"></figure><p class="caption">iOS 27 · Apple\'s control (left) and Zuper <code>.native</code> (right).</p>'
+    specs = f'<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr>{rows(m["specs"])}</table>' if m.get("specs") else ""
+    vo = f'<h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr>{rows(m["voiceover"])}</table>' if m.get("voiceover") else ""
+    related = "".join(f'<a class="card" href="{r}.html"><b>{esc(r)}</b><span>{esc(next((x["summary"] for x in COMPONENTS if x["name"] == r), ""))}</span></a>' for r in m.get("related", []))
+    changes = m.get("changelog", [])
     return page(n, f"""
-<span class="pill">{esc(c['group'])}</span>
+<p class="eyebrow">{esc(c['group'])}</p>
 <h1>{esc(n)}</h1><p class="lede">{esc(c['summary'])}</p>
-<dl class="facts">
-<dt>Apple equivalent</dt><dd>{esc(c['apple'])}</dd>
-<dt>Native variant</dt><dd>{esc(c['native'])}</dd>
-<dt>Accessibility</dt><dd>{esc(c['a11y'])}</dd>
-</dl>
-<h2>When to use it</h2><ul>{li(c['use'])}</ul>
-<h3>When to use the Apple control directly</h3><p>{esc(c['apple_direct'])}</p>
+<span class="status {status}">{status}</span><span class="status">Review {esc(m.get('reviewed', '—'))}</span>
+{hero}
+<dl class="facts"><div><dt>Apple equivalent</dt><dd>{esc(c['apple'])}</dd></div>
+<div><dt>Matches Apple</dt><dd>{esc(m.get('parity', '—'))}</dd></div>
+<div><dt>Used in the app</dt><dd>{esc(m.get('uses', '—'))}</dd></div></dl>
 <h2>Best practices</h2>
+<p>{esc(c['native'])}</p>
+<ul>{li(c['use'])}</ul>
 <div class="dd"><div class="do"><h4>Do</h4><ul>{li(c['do'])}</ul></div><div class="dont"><h4>Don't</h4><ul>{li(c['dont'])}</ul></div></div>
-<h2>Usage</h2>
+<h3>When to use Apple's control instead</h3><p>{esc(c['apple_direct'])}</p>
+{specs}
+{('<h3>Row kinds</h3><div class="pair"><img src="../' + c['figure'][0] + '" alt="' + esc(c['figure'][1]) + '">' + esc(c['figure'][1]) + '</div>') if c.get('figure') else ''}
+<h2>Developer usage</h2>
 <pre><code>{esc(c['code'])}
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
     .zuperVariant(.native)</code></pre>
-{('<h2>Row kinds</h2><div class="pair"><img src="../' + c['figure'][0] + '" alt="' + esc(c['figure'][1]) + '">' + esc(c['figure'][1]) + '</div>') if c.get('figure') else ''}
 {appearance}
-{real}""", n, depth=1)
+{real}
+<h2>Accessibility</h2><p>{esc(c['a11y'])}</p>{vo}
+<h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
+On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
+{('<h2>Related</h2><div class="grid">' + related + '</div>') if related else ''}
+<h2>Change log</h2>{('<table><tr><th>Version</th><th>Change</th></tr>' + ''.join(f"<tr><td>{esc(x.split(':', 1)[0])}</td><td>{esc(x.split(':', 1)[1].strip())}</td></tr>" for x in changes) + '</table>') if changes else '<p>No changes in 4.0.0 yet: review pending.</p>'}
+""", n, depth=1)
 
 
 GUIDE = {}
@@ -167,7 +228,42 @@ PAGES = [("index", "Introduction"), ("getting-started", "Getting started"), ("va
          ("liquid-glass", "Liquid Glass"), ("accessibility", "Accessibility"), ("testing", "Testing"),
          ("contributing", "Adding or changing a component"), ("decisions", "Decisions"), ("release-notes", "Release notes")]
 
-cards = lambda g: "".join(f'<a class="card" href="components/{c["name"]}.html"><b>{esc(c["name"])}</b><span>{esc(c["summary"])}</span></a>'
+def thumb(c):
+    """Index card picture, like the HIG's per-component art: the top of the real iOS 27 screen (Zuper .native side of the
+    audit pair) or, without an audit page, the top of the native snapshot. Written to images/thumbs/."""
+    from PIL import Image
+    out = SITE / "images/thumbs" / f"{c['name']}.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    audit = SITE / f"images/audit/{AUDIT.get(c['name'], '-')}-iOS27-light.jpg"
+    if AUDIT.get(c["name"]) == "Controls":  # that page opens with buttons, not the component
+        audit = SITE / "-"
+    if AUDIT.get(c['name']) == "Controls":  # that page opens with buttons, not the component
+        audit = SITE / "-"
+    if audit.exists():
+        im = Image.open(audit).convert("RGB")
+        w, h = im.size
+        im = im.crop((w // 2 + 10, 46, w - 2, 46 + int((w // 2 - 12) / 1.5)))  # right phone, below the status bar
+    else:
+        src = ROOT / f"Tests/SnapshotTests/__Snapshots__/iOS26/native/test_{c.get('native_snapshot', c['snapshot'])}.light.png"
+        im = Image.open(src).convert("RGB")
+        w, _ = im.size
+        im = im.crop((0, 0, w, int(w / 1.5)))
+    # Start the window at the first content (alerts, toasts and empty states sit lower on a plain background).
+    from PIL import ImageChops
+    w, h = im.size if not audit.exists() else Image.open(audit).size
+    full = Image.open(audit).convert("RGB").crop((w // 2 + 10, 46, w - 2, h)) if audit.exists() else Image.open(src).convert("RGB")
+    bg = Image.new("RGB", full.size, full.getpixel((2, full.size[1] - 3)))
+    box = ImageChops.difference(full, bg).convert("L").point(lambda v: 255 if v > 24 else 0).getbbox()
+    fw, fh = full.size
+    win = int(fw / 1.5)
+    top = 0 if not box else max(0, min(box[1] - 16, fh - win))
+    im = full.crop((0, top, fw, min(fh, top + win)))
+    im.thumbnail((480, 320))
+    im.save(out, quality=88)
+    return f'<div class="thumb"><img src="images/thumbs/{c["name"]}.jpg" alt="" loading="lazy"></div>'
+
+
+cards = lambda g: "".join(f'<a class="card" href="components/{c["name"]}.html">{thumb(c)}<b>{esc(c["name"])}</b><span>{esc(c["summary"])}</span></a>'
                           for c in COMPONENTS if c["group"] == g)
 GUIDE["index"] = f"""<h1>Zuper Design System</h1>
 <p class="lede">One set of components for the Zuper iOS app that looks like Zuper today and like iOS itself when you ask it to.</p>
@@ -387,7 +483,7 @@ allowed only when SwiftUI has no API; measure it, put it in <code>NativeMetrics<
 <li><b>API changes are additive.</b> New parameters have defaults; existing inits keep compiling.</li>
 <li><b>New cases go in an <code>additions</code> preview</b> with its own gallery test, so the 3.0.13 images stay a valid baseline.</li>
 <li><b>Run the gallery on both OS versions</b>; for glass or UIKit-backed controls also run Maestro.</li>
-<li><b>Update this guide</b>: the component's entry in <code>Docs/guide/components.json</code>, then <code>python3 scripts/build-docs.py</code>.</li>
+<li><b>Update this guide</b>: the component's entry in <code>Docs/guide/components.json</code> and its facts in <code>Docs/guide/meta.json</code> (status, specs, what VoiceOver says, change log), then <code>python3 scripts/build-docs.py</code>.</li>
 </ol>"""
 
 GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a human, and constants that aren't from an API.</p>

@@ -1,40 +1,73 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Typography · Zuper Design System</title><style>
-:root{--bg:#fff;--side:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0066cc;--code:#f5f5f7;--accent:#0071e3}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#161617;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#424245;--link:#2997ff;--code:#1d1d1f}}
-*{box-sizing:border-box}body{margin:0;font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+:root{--bg:#fff;--side:#fbfbfd;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#d2d2d7;--line2:#e8e8ed;--link:#0066cc;
+--code:#f5f5f7;--card:#f5f5f7;--accent:#0071e3;--ok:#1d8a3a;--warn:#b25000;--bad:#d70015}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#0b0b0c;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#38383a;--line2:#2c2c2e;
+--link:#2997ff;--code:#1c1c1e;--card:#1c1c1e;--accent:#0a84ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.47059 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.022em;
+color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{display:flex;min-height:100vh}
-nav{width:270px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
-nav .brand{font:700 19px -apple-system,system-ui;margin:0 8px 16px}nav .brand small{display:block;font:400 12px -apple-system,system-ui,sans-serif;color:var(--ink2)}
-nav h4{font:600 12px -apple-system,system-ui,sans-serif;color:var(--ink2);text-transform:none;margin:18px 8px 6px}
-nav a{display:block;padding:5px 8px;border-radius:7px;color:var(--ink);font-size:14px}nav a.on{background:var(--accent);color:#fff}
-main{flex:1;max-width:980px;padding:48px 56px 96px}
-h1{font:700 40px/1.1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:0 0 10px}
-.lede{font-size:21px;color:var(--ink2);margin:0 0 32px}
-h2{font:700 28px -apple-system,"SF Pro Display",system-ui;margin:44px 0 12px;letter-spacing:-.01em}
-h3{font:600 19px -apple-system,system-ui,sans-serif;margin:28px 0 8px}
-p,li{max-width:760px}ul{padding-left:22px}li{margin:4px 0}
-code{font:14px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:5px}
-pre{background:var(--code);padding:16px 18px;border-radius:12px;overflow:auto;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;max-width:820px}
-pre code{background:none;padding:0}
-.pill{display:inline-block;font:600 12px -apple-system,system-ui,sans-serif;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--ink2);margin-right:6px}
-.facts{display:grid;grid-template-columns:180px 1fr;gap:10px 20px;border-top:1px solid var(--line);padding-top:16px;max-width:860px}
-.facts dt{font-weight:600;color:var(--ink2);font-size:15px}.facts dd{margin:0}
-.dd{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}
-.dd div{border-radius:14px;padding:14px 18px;background:var(--code)}
-.dd h4{margin:0 0 6px;font-size:15px}.do h4{color:#248a3d}.dont h4{color:#d70015}
-.shots{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
-.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
-.pair{margin:14px 0 22px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:740px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px}
-.shot img{width:240px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#f2f2f7}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink)}
-.card b{display:block;font-size:17px;margin-bottom:4px}.card span{color:var(--ink2);font-size:14px}
-.note{border-left:4px solid var(--accent);background:var(--code);padding:12px 16px;border-radius:8px;max-width:820px}
-table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:600}
-</style></head>
-<body><div class="wrap"><nav><div class="brand">Zuper Design System<small>iOS · native variant · 4.0.0</small></div>
+.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 80%,transparent);
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2);font-size:14px}
+.top b{font:600 17px -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink)}.top span{color:var(--ink2)}
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;min-height:calc(100vh - 52px)}
+nav{background:var(--side);border-right:1px solid var(--line2);padding:18px 14px 40px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav input{width:100%;font:15px -apple-system,system-ui;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 14px}
+nav h4{font:600 12px -apple-system,system-ui;color:var(--ink3);letter-spacing:0;margin:20px 10px 6px;text-transform:none}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:8px;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+nav a:hover{background:var(--line2);text-decoration:none}nav a.on{background:var(--accent);color:#fff}
+nav a i{font-style:normal;font-size:11px;color:var(--ink3)}nav a.on i{color:#fff}
+main{padding:56px 64px 120px;max-width:820px;width:100%;justify-self:center}
+.toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:56px 22px 40px 0;font-size:13px}
+.toc b{display:block;font-weight:600;color:var(--ink2);margin-bottom:10px;font-size:12px}
+.toc a{display:block;color:var(--ink2);padding:4px 0 4px 12px;border-left:1px solid var(--line2);letter-spacing:-.01em}.toc a:hover{color:var(--ink);text-decoration:none}
+.eyebrow{font:600 14px -apple-system,system-ui;color:var(--ink2);margin:0 0 8px;letter-spacing:-.01em}
+h1{font:700 48px/1.08 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font:400 21px/1.38 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink2);margin:0 0 30px}
+h2{font:700 32px/1.125 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:64px 0 18px;padding-top:28px;border-top:1px solid var(--line2)}
+h3{font:600 21px/1.2 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:34px 0 10px}
+p,li{max-width:690px}ul{padding-left:22px}li{margin:6px 0}
+p.rule{margin:0 0 18px}p.rule b{color:var(--ink)}
+code{font:15px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px;letter-spacing:0}
+pre{background:var(--code);padding:20px 22px;border-radius:18px;overflow:auto;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;margin:18px 0}
+pre code{background:none;padding:0;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font:600 12px -apple-system,system-ui;letter-spacing:0;padding:4px 10px;border-radius:99px;
+background:var(--card);color:var(--ink2);margin:0 8px 18px 0}
+.status.Stable{color:var(--ok)}.status.Deprecated{color:var(--warn)}.status.Removed{color:var(--bad)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{margin:6px 0 10px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hero img{width:100%;display:block}
+.caption{font-size:14px;color:var(--ink2);margin:8px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px;max-width:760px}
+.facts div{background:var(--card);border-radius:16px;padding:14px 16px}.facts dt{font:600 12px -apple-system,system-ui;color:var(--ink3);margin-bottom:4px;letter-spacing:0}
+.facts dd{margin:0;font-size:15px;line-height:1.35}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin:14px 0}td,th{border-bottom:1px solid var(--line2);padding:11px 12px 11px 0;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:500;width:34%}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:10px 0}
+.dd div{border-radius:18px;padding:18px 20px;background:var(--card)}.dd h4{margin:0 0 8px;font-size:15px}.do h4{color:var(--ok)}.dont h4{color:var(--bad)}
+.dd ul{margin:0;padding-left:18px}.dd li{font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.shot img{width:230px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px;background:var(--card)}
+.pair{margin:16px 0 26px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:760px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}.pairs .pair{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.card{border-radius:18px;padding:18px 20px;overflow:hidden;color:var(--ink);background:var(--card);transition:transform .15s}.card:hover{text-decoration:none;transform:translateY(-2px)}
+.thumb{aspect-ratio:3/2;margin:-18px -20px 16px;overflow:hidden;background:#f2f2f7;border-bottom:1px solid var(--line2)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}.card span{color:var(--ink2);font-size:14px;line-height:1.4;display:block}
+.card .status{margin:10px 0 0}
+.note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
+.footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
+@media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.pairs{grid-template-columns:1fr}.wrap{display:block}nav{position:static;height:auto}main{padding:32px 20px 80px}h1{font-size:36px}.facts,.dd{grid-template-columns:1fr}}
+</style><script>
+function filterNav(q){q=q.toLowerCase();document.querySelectorAll('nav a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none'});
+document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})}
+window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
+if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
+</script></head>
+<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.0 · native variant</span></header>
+<div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="index.html">Introduction</a>
 <a href="getting-started.html">Getting started</a>
@@ -50,11 +83,11 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="release-notes.html">Release notes</a>
 <h4>Foundations</h4>
 <a href="components/Text.html">Text</a>
-<a href="components/Heading.html">Heading</a>
+<a href="components/Heading.html">Heading<i>Deprecated</i></a>
 <a href="components/ZText.html">ZText</a>
 <a href="components/Icon.html">Icon</a>
 <a href="components/Separator.html">Separator</a>
-<a href="components/Illustration.html">Illustration</a>
+<a href="components/Illustration.html">Illustration<i>Deprecated</i></a>
 <h4>Layout</h4>
 <a href="components/Card.html">Card</a>
 <a href="components/KeyValue.html">KeyValue</a>
@@ -78,7 +111,7 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/Skeleton.html">Skeleton</a>
 <h4>Status</h4>
 <a href="components/Badge.html">Badge</a>
-<a href="components/NotificationBadge.html">NotificationBadge</a>
+<a href="components/NotificationBadge.html">NotificationBadge<i>Deprecated</i></a>
 <a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Typography</h1><p class="lede">Text styles, not point sizes.</p>
 <p><code>TextSize</code> mirrors Apple's text styles one to one. The native variant renders them with
 <code>Font.system(textStyle, weight:)</code>, so Dynamic Type follows Apple's curve (including the accessibility sizes, hyphenation
@@ -91,4 +124,4 @@ and leading). The Zuper variant keeps SF Pro at fixed sizes scaled by Zuper's ra
 <tr><td>.footnote / .caption / .caption2</td><td>Descriptions, metadata, badges</td><td>regular</td></tr></table>
 <h3>Rules</h3><ul><li>Pick the style by role. Never <code>.font(.system(size:))</code> in app UI.</li>
 <li><code>.custom(size)</code> keeps Zuper scaling even in native: avoid it.</li>
-<li>Let text wrap; at accessibility sizes stack label and value (KeyValue and ListChoice do this).</li></ul></main></div></body></html>
+<li>Let text wrap; at accessibility sizes stack label and value (KeyValue and ListChoice do this).</li></ul><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

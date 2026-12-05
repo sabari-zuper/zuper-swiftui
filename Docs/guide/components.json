@@ -53,7 +53,7 @@
  {
   "name": "ZText",
   "group": "Foundations",
-  "summary": "Text with a coloured part: a red required asterisk (<ref>*</ref>) or a highlighted name. Everything else is Text.",
+  "summary": "Text with a coloured part: a red required asterisk or a highlighted name. Everything else is Text.",
   "apple": "SwiftUI Text with AttributedString / Markdown.",
   "native": "Plain text uses the system text styles; HTML text keeps UIFontMetrics scaling (Apple's curve); semantic label colours; <ref> parts in the accent colour; <a href> drawn in the tint, not tappable (TextLink removed in 4.0.0).",
   "use": [
