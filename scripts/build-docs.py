@@ -365,7 +365,7 @@ python3 scripts/audit-export.py     # Apple | Zuper pairs into Docs/site/images/
 
 GUIDE["testing"] += """
 <h2>Verification status</h2>
-<p>What "matches Apple" means so far, per check. Updated after each component review.</p>
+<p>What "matches Apple" means so far, per check. Updated after each component review. Parity target is iOS 26 and 27 (decision P1); on iOS 17 and 18 small differences are accepted.</p>
 <table><tr><th>Status</th><th>What</th></tr>
 <tr><td>Identical</td><td>ButtonLink (text buttons, with the app's black tint); Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
 KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
@@ -432,6 +432,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>The app's black root tint made checkboxes black while list checkmarks were blue; one colour for "selected".</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>D9</td><td>Tabs and Tab removed in 4.0.0: use SwiftUI's segmented Picker directly.</td>
 <td>0 uses in the app, which already uses Picker(.segmented) 58 times; native Tabs only wrapped it.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>P1</td><td>Parity target: iOS 26 and 27 (most users). On iOS 17 and 18 the native variant must work and look right, but small differences from Apple are accepted (row spacing, iOS 17's truncating Form at accessibility sizes).</td>
+<td>Most users are on iOS 26 / 27; there is no iOS 18 simulator on the review Mac.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
