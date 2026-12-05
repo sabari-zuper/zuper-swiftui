@@ -17,12 +17,12 @@ MAESTRO = {p.name.split("-")[0] for p in (SITE / "images/maestro").glob("*.png")
 # Components whose iOS 26 native look is Liquid Glass or a UIKit control (blank in off-screen snapshots).
 # Drawn by UIKit even in .zuper (since S1): the snapshot gallery can't render them faithfully.
 REAL_ONLY = {"Switch"}
-GLASS = {"Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
+GLASS = {"EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
-         "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
+          "Progress": "Controls", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL", "Radio": "Checks"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
               ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
@@ -298,6 +298,18 @@ simulators and are kept in <code>NativeMetrics</code>, chosen by the running iOS
 }
 .background(Color(uiColor: .systemGroupedBackground))
 .zuperVariant(.native)</code></pre>
+<h3>Segmented control</h3>
+<p>Use SwiftUI's own control (Tabs was removed in 4.0.0). The default segment is the selection's starting value.</p>
+<pre><code>@State private var tab = 0            // default: first segment
+
+Picker("Section", selection: $tab) {
+    Text("Details").tag(0)
+    Text("Line items").tag(1)
+    Text("Activity").tag(2)
+}
+.pickerStyle(.segmented)
+.labelsHidden()</code></pre>
+<p>2 to 5 short labels; it switches views in place (for different screens use a tab bar or navigation).</p>
 <ul><li>Tap targets at least 44 × 44 pt.</li><li>Row separators start where the text starts.</li>
 <li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li>
 <li>Re-measure on every new iOS: <code>scripts/audit-capture.sh &lt;sim&gt;</code>, then compare the Apple and Zuper screens.</li></ul>"""
@@ -414,6 +426,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>The app had already replaced Zuper Switch with its own green ZSwitch (24 uses); only 1 call still drew the blue capsule. One switch everywhere; .zuper changes on purpose.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>C2</td><td>Selection indicators are system blue in every native component (Checkbox, Radio, ListChoice checkmarks), whatever the app tint.</td>
 <td>The app's black root tint made checkboxes black while list checkmarks were blue; one colour for "selected".</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>D9</td><td>Tabs and Tab removed in 4.0.0: use SwiftUI's segmented Picker directly.</td>
+<td>0 uses in the app, which already uses Picker(.segmented) 58 times; native Tabs only wrapped it.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
@@ -434,6 +448,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
 <tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
 <tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
+<tr><td><code>Tabs</code>, <code>Tab</code></td><td>SwiftUI segmented control: <code>Picker(…).pickerStyle(.segmented)</code>; the default segment is the selection's starting value (see Layout and metrics › Segmented control).</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
 <h2>Changed look (both variants)</h2>
 <ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li></ul>

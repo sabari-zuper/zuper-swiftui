@@ -67,7 +67,6 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <a href="components/Switch.html">Switch</a>
 <a href="components/Checkbox.html">Checkbox</a>
 <a href="components/Radio.html">Radio</a>
-<a href="components/Tabs.html">Tabs</a>
 <a href="components/InputField.html">InputField</a>
 <a href="components/DropDown.html">DropDown</a>
 <a href="components/Progress.html">Progress</a>
@@ -94,6 +93,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <code>labelLinkColor</code> / <code>labelLinkAction</code> on FieldWrapper; Alert <code>descriptionLinkAction</code></td><td>Same as above. <code>&lt;a href&gt;</code> in ZText is drawn in the link colour but is not tappable.</td></tr>
 <tr><td><code>Tile</code>, <code>TileGroup</code>, <code>TileButtonStyle</code>, <code>TileDisclosure</code>, the Tile accessibility IDs</td><td><code>ListChoice</code> in a <code>Card</code> (a tappable row). The <code>.tileBorder</code> modifier stays.</td></tr>
 <tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
+<tr><td><code>Tabs</code>, <code>Tab</code></td><td>SwiftUI segmented control: <code>Picker(…).pickerStyle(.segmented)</code>; the default segment is the selection's starting value (see Layout and metrics › Segmented control).</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
 <h2>Changed look (both variants)</h2>
 <ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li></ul>

@@ -239,7 +239,7 @@ private struct ZuperDisclosure: View {
     }
 }
 
-// MARK: - Controls: Button / ButtonLink / Switch / Tabs / Progress / Checkbox
+// MARK: - Controls: Button / ButtonLink / Switch / segmented Picker / Progress / Checkbox
 
 private struct AppleControls: View {
     @State private var tab = 1
@@ -283,9 +283,10 @@ private struct ZuperControls: View {
                 Zuper.Button("Small", style: .primary, size: .small) {}
                 ButtonLink("Text button") {}
                 Switch(isOn: .constant(true))
-                Tabs(selectedIndex: .constant(1)) {
-                    Tab("One"); Tab("Two"); Tab("Three")
+                Picker("", selection: .constant(1)) {
+                    SwiftUI.Text("One").tag(0); SwiftUI.Text("Two").tag(1); SwiftUI.Text("Three").tag(2)
                 }
+                .pickerStyle(.segmented).labelsHidden()
                 Zuper.Progress(0.6)
                 Checkbox("Selected", isChecked: true)
                     .frame(maxWidth: .infinity, alignment: .leading)

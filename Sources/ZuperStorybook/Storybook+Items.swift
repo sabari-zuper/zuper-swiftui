@@ -100,7 +100,6 @@ extension Storybook {
                 case .skeleton:             return ["Basic", "Atomic"]
               //  case .socialButton:         return ["Basic"]
                 case .`switch`:             return ["Basic"]
-             //   case .tabs:                 return ["Basic", "Live"]
                 case .text:                 return ["Basic"]
               //  case .timeline:             return ["Basic", "Mix"]
                 case .toast:                return ["Basic", "Live"]
@@ -141,7 +140,6 @@ extension Storybook {
                 case .skeleton:             return "rectangle.dashed"
               //  case .socialButton:         return "lock.icloud"
                 case .`switch`:             return "switch.2"
-            //    case .tabs:                 return "menubar.rectangle"
                 case .text:                 return "text.alignleft"
              //   case .timeline:             return "calendar.day.timeline.left"
                 case .toast:                return "ellipsis.rectangle.fill"

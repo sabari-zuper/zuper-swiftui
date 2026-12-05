@@ -392,26 +392,6 @@
   "snapshot": "Radio"
  },
  {
-  "name": "Tabs",
-  "group": "Controls",
-  "summary": "Switches between views of the same content.",
-  "apple": "Picker with .segmented style.",
-  "native": "A full-width segmented Picker built from the Tab labels, at the system height (iOS 26+ draws the glass selection itself).",
-  "use": [
-   "2 to 5 peer views (Overview / Details / Activity)."
-  ],
-  "apple_direct": "App-level sections use TabView, not Tabs.",
-  "do": [
-   "Keep labels to one or two words."
-  ],
-  "dont": [
-   "Don't use Tabs for navigation between unrelated screens."
-  ],
-  "a11y": "Reads as a segmented control with the selected value.",
-  "code": "Tabs(selectedIndex: $tab) {\n    Tab(\"Overview\")\n    Tab(\"Details\")\n}",
-  "snapshot": "Tabs"
- },
- {
   "name": "InputField",
   "group": "Controls",
   "summary": "Text entry with label, prefix / suffix and a message.",

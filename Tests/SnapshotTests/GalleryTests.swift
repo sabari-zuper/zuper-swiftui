@@ -40,7 +40,6 @@ final class GalleryTests: XCTestCase {
     func test_Separator() { gallery(SeparatorPreviews.snapshot) }
     func test_Skeleton() { gallery(SkeletonPreviews.snapshot) }
     func test_Switch() { gallery(SwitchPreviews.snapshot) }
-    func test_Tabs() { gallery(TabsPreviews.snapshot) }
     func test_Text() { gallery(TextGallery()) }
     func test_Timeline() { gallery(TimelinePreviews.snapshot) }
     func test_Toast() { gallery(ToastPreviews.snapshot) }

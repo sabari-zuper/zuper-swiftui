@@ -21,11 +21,13 @@ struct StorybookDetail: View {
     @ViewBuilder var detailView: some View {
         VStack(alignment: .leading, spacing: 0) {
             if menuItem.tabs.count > 1 {
-                Tabs(selectedIndex: $selectedTab) {
-                    ForEach(menuItem.tabs, id: \.self) { tab in
-                        Tab(tab)
+                Picker("", selection: $selectedTab) {
+                    ForEach(Array(menuItem.tabs.enumerated()), id: \.offset) { index, tab in
+                        SwiftUI.Text(tab).tag(index)
                     }
                 }
+                .pickerStyle(.segmented)
+                .labelsHidden()
                 .padding(.medium)
                 .overlay(Separator(), alignment: .bottom)
             }
