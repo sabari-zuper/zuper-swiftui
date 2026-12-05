@@ -350,17 +350,19 @@
   "name": "Checkbox",
   "group": "Controls",
   "summary": "Pick any number of options.",
-  "apple": "iOS has no checkbox; the selection indicator (Reminders, Photos, Mail) is checkmark.circle.fill / circle.",
-  "native": "Decision N1 (approved): checkmark.circle.fill in the tint when on, circle (tertiary) when off; .body label, .footnote description.",
+  "apple": "iOS has no checkbox. Apple's selection indicator (Mail / Photos / Files Select, Reminders; a List in edit mode).",
+  "native": "Apple's selection indicator: a system blue tick in a filled circle when checked, an empty circle when not (decision N1, colour C2). Blue whatever the app tint, like ListChoice checkmarks. Size measured against a List's edit-mode selection circle on iOS 27.2 / 26.5 / 17.5 (21 pt, within 0.4 pt). Title .body, description .footnote secondary; disabled dims; VoiceOver 'selected'.",
   "use": [
    "Multi-select lists and consent options."
   ],
   "apple_direct": "In a List with edit mode, use the system selection.",
   "do": [
-   "Make the whole row tappable."
+   "Use for an on/off choice the user confirms (\"Save card for future payments\").",
+   "Inside a list of options use ListChoice with .checkbox (plain tick, like Settings)."
   ],
   "dont": [
-   "Don't use Checkbox for a single on/off setting: use Switch."
+   "Don't use a checkbox for a setting that applies immediately: use Switch.",
+   "Don't recolour it: selection is system blue."
   ],
   "a11y": ".isSelected trait when checked.",
   "code": "Checkbox(\"Include tax\", isChecked: includeTax) { includeTax.toggle() }",

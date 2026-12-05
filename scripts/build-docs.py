@@ -22,7 +22,7 @@ GLASS = {"Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
-         "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
+         "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
               ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
@@ -412,6 +412,8 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>The app tints its root with Product Normal; .tint(nil) reset native buttons to Apple blue and screens outside the root would be blue. Same colour as today's .zuper primary.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>S1</td><td>Switch is Apple's green Toggle in every variant (the blue capsule is removed), with an optional accessibilityLabel.</td>
 <td>The app had already replaced Zuper Switch with its own green ZSwitch (24 uses); only 1 call still drew the blue capsule. One switch everywhere; .zuper changes on purpose.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>C2</td><td>Selection indicators are system blue in every native component (Checkbox, Radio, ListChoice checkmarks), whatever the app tint.</td>
+<td>The app's black root tint made checkboxes black while list checkmarks were blue; one colour for "selected".</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
 <tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
 <td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
 <tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>

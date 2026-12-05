@@ -29,6 +29,8 @@ struct AuditPage: View {
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
+            case ("Checks", "apple"): AppleSelection()
+            case ("Checks", _): CheckStates()
             case ("Switches", "apple"): SwitchStates(native: false)
             case ("Switches", _): SwitchStates(native: true)
             case ("Links", "apple"): AppleLinks()
@@ -805,5 +807,37 @@ private struct SwitchStates: View {
                 Toggle(title, isOn: .constant(on)).labelsHidden().disabled(!enabled)
             }
         }
+    }
+}
+
+// MARK: - Checkbox / Radio (review 23-24/33), with the Zuper app's black root tint
+
+private struct CheckStates: View {
+    @State private var a = true
+    @State private var b = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Checkbox("Save card for future payments", isChecked: true) {}
+            Checkbox("Add existing parts as options", description: "Copies the parts list", isChecked: false) {}
+            Checkbox("Disabled, checked", state: .disabled, isChecked: true) {}
+            Radio("All day", isChecked: true) {}
+            Radio("Custom time", isChecked: false) {}
+            HStack { Zuper.Text("Inline (no title):", size: .body); Checkbox(isChecked: true) {} ; Checkbox(isChecked: false) {} }
+        }
+        .padding(24).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .tint(.productNormal)
+        .zuperVariant(.native)
+    }
+}
+
+/// Apple's selection circle: a List in edit mode with multiple selection (as in Mail / Files "Select").
+private struct AppleSelection: View {
+    @State private var selection: Set<String> = ["Save card for future payments", "All day"]
+    private let items = ["Save card for future payments", "Add existing parts as options", "All day", "Custom time"]
+    var body: some View {
+        List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
+            .listStyle(.plain)
+            .environment(\.editMode, .constant(.active))
     }
 }
