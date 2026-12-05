@@ -20,7 +20,15 @@ layout, Liquid Glass, accessibility), testing, how to add or change a component 
 log, and one page per component (Apple equivalent, when to use it, do / don't, code, light / dark /
 accessibility images).
 
-Rebuild it after changing `Docs/guide/components.json`: `python3 scripts/build-docs.py`.
+Rebuild it after changing `Docs/guide/components.json` or `Docs/guide/meta.json`: `python3 scripts/build-docs.py`.
+
+## For designers and AI agents
+
+- **`DESIGN.md`**: the native variant's tokens (colours, text styles, spacing, radii, component tokens) and
+  checkable do / don't rules, in Google's [DESIGN.md](https://github.com/google-labs-code/design.md) format.
+  Lint: `npx @google/design.md lint DESIGN.md` (0 errors, 0 warnings).
+- **`.agents/skills/zuper-native-design/SKILL.md`** (also linked from `.claude/skills/`): the workflow and the
+  decisions behind them (picking a component, colour roles, proving parity with Apple, documenting a change).
 
 ## Testing
 
