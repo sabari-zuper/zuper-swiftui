@@ -28,6 +28,8 @@ struct AuditPage: View {
             case ("Select", _): SelectProbe()
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
+            case ("BL", "apple"): AppleLabels()
+            case ("BL", _): ZuperBadgeLists()
             case ("Rows", "apple"): AppleRows()
             case ("Rows", _): ZuperRows()
             case ("CF", "apple"): CustomFieldsToday()
@@ -654,6 +656,38 @@ private struct ZuperRows: View {
             Card(contentLayout: .fill, style: .grouped) {
                 ListChoice("Notifications", disclosure: .switch(isOn: true))
                 ListChoice("Products", disclosure: .button(type: .add), showSeparator: false)
+            }
+        }
+    }
+}
+
+// MARK: - BadgeList (review 18/33): Job status history details vs Apple's Label
+
+private struct AppleLabels: View {
+    var body: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    SwiftUI.Label("Today, 2:30 PM", systemImage: "clock")
+                    SwiftUI.Label("Priya Raman", systemImage: "person")
+                    SwiftUI.Label("Roof inspected, two shingles to replace", systemImage: "text.alignleft")
+                    SwiftUI.Button { } label: { SwiftUI.Label("View checklist", systemImage: "text.document") }
+                }
+                .font(.subheadline)
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+}
+
+private struct ZuperBadgeLists: View {
+    var body: some View {
+        ZuperScreen {
+            Card(contentLayout: .default(spacing: 8), style: .grouped) {
+                BadgeList("Today, 2:30 PM", icon: .sfSymbol("clock", color: nil), style: .status(.info))
+                BadgeList("Priya Raman", icon: .sfSymbol("person", color: nil), style: .status(.info))
+                BadgeList("Roof inspected, two shingles to replace", icon: .sfSymbol("text.alignleft", color: nil), style: .status(.info))
+                BadgeList("View checklist", icon: .sfSymbol("text.document", color: nil), style: .status(.info), labelColor: .custom(.blueNormal))
             }
         }
     }

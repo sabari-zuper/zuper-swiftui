@@ -607,17 +607,19 @@
   "name": "BadgeList",
   "group": "Status",
   "summary": "A list of short points with a status icon each.",
-  "apple": "A List of Labels.",
-  "native": "Native Text and Icon (system status colours).",
+  "apple": "SwiftUI Label (icon + text), as a List row draws it: Calendar event details, Maps place cards.",
+  "native": "Apple's Label as a List row draws it, measured on iOS 27.2 / 26.5 / 17.5 (within 1.3 pt): the symbol at large image scale in the status colour (system blue / green / orange / red; neutral secondary), no circle, centred in a fixed icon column; the text in the system label colour (.custom(.blueNormal) becomes system blue for tappable rows). The API is unchanged, so app calls get it when their screen goes native.",
   "use": [
    "Feature lists, checklists of facts."
   ],
   "apple_direct": "Inside a List, use Label rows.",
   "do": [
-   "Keep items parallel in wording."
+   "Use for short details with an icon (updated at, updated by, remarks): one BadgeList per line, 8 pt apart.",
+   "Use SF Symbols that exist on the oldest iOS you support: text.document is iOS 18+ and shows nothing on iOS 17; doc.text works everywhere.",
+   "Make a tappable line a Button (or ListChoice), not .onTapGesture, so VoiceOver announces it."
   ],
   "dont": [
-   "Don't use it for interactive items."
+   "Don't rely on the icon colour alone: the text says what it is."
   ],
   "a11y": "Each item read in order.",
   "code": "BadgeList(\"Includes 2-year warranty\", style: .status(.success))",

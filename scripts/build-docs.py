@@ -21,7 +21,7 @@ GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "List", "Card": "Sections", "InputField": "Form",
          "DropDown": "Form", "Collapse": "Disclosure", "Button": "Controls", "ButtonLink": "Controls",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
-         "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons"}
+         "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
               ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
               ("iOS17", "light", "iOS 17.5 · light")]

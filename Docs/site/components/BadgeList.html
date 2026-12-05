@@ -85,14 +85,14 @@ table{border-collapse:collapse;max-width:900px;font-size:15px}td,th{border-botto
 <span class="pill">Status</span>
 <h1>BadgeList</h1><p class="lede">A list of short points with a status icon each.</p>
 <dl class="facts">
-<dt>Apple equivalent</dt><dd>A List of Labels.</dd>
-<dt>Native variant</dt><dd>Native Text and Icon (system status colours).</dd>
+<dt>Apple equivalent</dt><dd>SwiftUI Label (icon + text), as a List row draws it: Calendar event details, Maps place cards.</dd>
+<dt>Native variant</dt><dd>Apple&#x27;s Label as a List row draws it, measured on iOS 27.2 / 26.5 / 17.5 (within 1.3 pt): the symbol at large image scale in the status colour (system blue / green / orange / red; neutral secondary), no circle, centred in a fixed icon column; the text in the system label colour (.custom(.blueNormal) becomes system blue for tappable rows). The API is unchanged, so app calls get it when their screen goes native.</dd>
 <dt>Accessibility</dt><dd>Each item read in order.</dd>
 </dl>
 <h2>When to use it</h2><ul><li>Feature lists, checklists of facts.</li></ul>
 <h3>When to use the Apple control directly</h3><p>Inside a List, use Label rows.</p>
 <h2>Best practices</h2>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep items parallel in wording.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use it for interactive items.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Use for short details with an icon (updated at, updated by, remarks): one BadgeList per line, 8 pt apart.</li><li>Use SF Symbols that exist on the oldest iOS you support: text.document is iOS 18+ and shows nothing on iOS 17; doc.text works everywhere.</li><li>Make a tappable line a Button (or ListChoice), not .onTapGesture, so VoiceOver announces it.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t rely on the icon colour alone: the text says what it is.</li></ul></div></div>
 <h2>Usage</h2>
 <pre><code>BadgeList(&quot;Includes 2-year warranty&quot;, style: .status(.success))
 
@@ -104,4 +104,6 @@ SomeScreen()
 <p>Each component's own preview states (<code>BadgeListPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_BadgeList.light.png" alt="BadgeList Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_BadgeList.dark.png" alt="BadgeList Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_BadgeList.accessibility.png" alt="BadgeList Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_BadgeList.light.png" alt="BadgeList Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
-</main></div></body></html>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pair"><img src="../images/audit/BL-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/BL-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/BL-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/BL-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/BL-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></main></div></body></html>
