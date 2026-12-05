@@ -209,8 +209,17 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     @ViewBuilder var iconView: some View {
         if isNative, let iconBackgroundColor {
-            // Settings-style tile: solid colour, white glyph.
-            Icon(content: iconContent, size: .custom(iconBackgroundSize.value / 1.5))
+            // Settings-style tile: solid colour, white glyph. An SF Symbol is sized as a List row's Label draws it
+            // (body, large image scale), measured against Apple on 27.2 / 26.5 (review 27/33).
+            Group {
+                if case let .sfSymbol(name, _, weight) = iconContent {
+                    Image(systemName: name)
+                        .font(.body.weight(weight))
+                        .imageScale(.large)
+                } else {
+                    Icon(content: iconContent, size: .custom(iconBackgroundSize.value / 1.5))
+                }
+            }
                 .foregroundColor(.white)
                 .frame(width: iconBackgroundSize.value, height: iconBackgroundSize.value)
                 .background(

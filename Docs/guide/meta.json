@@ -367,6 +367,10 @@
     [
      "Action row",
      "titleColor: .custom(.systemBlue)"
+    ],
+    [
+     "Icon tile",
+     "30 pt tile in Apple's Label icon column (3 pt inside the inset, text 40 pt after; 44 on 17); SF Symbol glyph as a Label draws it: body, large scale (21.7 pt)"
     ]
    ],
    "voiceover": [
@@ -381,7 +385,7 @@
    ],
    "changelog": [
     "4.0.0: full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26).",
-    "4.0.0: native icon tiles sit in Apple's Label icon column (tile 3 pt inside the inset, text 40 pt after it); separators stop short of the trailing edge on 26 / 27 (review 27)."
+    "4.0.0: native icon tiles sit in Apple's Label icon column (tile 3 pt inside the inset, text 40 pt after it, glyph body / large scale like Apple's); separators stop short of the trailing edge on 26 / 27 (review 27)."
    ]
   },
   "Timeline": {
