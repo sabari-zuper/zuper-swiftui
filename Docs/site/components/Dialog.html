@@ -115,17 +115,17 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <p class="eyebrow">Feedback</p>
 <h1>Dialog</h1><p class="lede">A modal card with illustration, title, description and up to three buttons.</p>
-<span class="status Stable">Stable</span><span class="status">Review pending</span>
+<span class="status Stable">Stable</span><span class="status">Review 30/33</span>
 <figure class="hero"><img src="../images/hero/Dialog.jpg" alt="Dialog next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>.alert / .confirmationDialog / a sheet.</dd></div>
-<div><dt>Matches Apple</dt><dd>Not yet reviewed (layout audited)</dd></div>
-<div><dt>Used in the app</dt><dd>135 calls</dd></div></dl>
+<div><dt>Matches Apple</dt><dd>Identical on 26 / 27 (message 0.3 pt); AX: width and buttons match</dd></div>
+<div><dt>Used in the app</dt><dd>135 calls (2 buttons 111, 1 button 23, 3 buttons 1; destructive 25; illustration 25)</dd></div></dl>
 <h2>Best practices</h2>
-<p>The system alert. iOS 26 / 27: 320 pt Liquid Glass panel (radius ~35 / 38 pt), leading .headline title and .subheadline secondary message, grey capsule buttons side by side with equal widths (cancel-like first, preferred last), red text for destructive, stacked at accessibility sizes. iOS 17: the 270 pt centred alert with hairline-separated text buttons. The optional illustration stays on top.</p>
+<p>The system alert (N3), measured against .alert on 27.2 / 26.5 / 17.5. iOS 26 / 27: 320 pt Liquid Glass panel; leading .headline title and secondary .subheadline message 7.5 pt apart; 48 pt grey capsule buttons (primary colour at 13 %, 11.5 % on 26) with a medium label, side by side with the preferred action last, stacked with it first at accessibility sizes or with three. Title, message and buttons are pixel-identical on iOS 26 / 27 (message within 0.3 pt). At accessibility sizes the alert widens to 12 pt from the screen edges and buttons grow with the text (95 pt at AX XL, as Apple&#x27;s). Destructive: red label. Before iOS 26: the 270 pt centred alert with hairline-separated text buttons. Zuper&#x27;s optional illustration stays on top.</p>
 <ul><li>Rich confirmations or announcements that need an illustration.</li></ul>
 <div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep the title a short question and the message one sentence.</li><li>Use style .destructive when the primary action deletes or cancels something.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use a Dialog for errors the user can&#x27;t act on: use Toast.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>Without an illustration a Dialog is exactly a system alert, so .alert(...) is equally fine.</p>
-<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Width</td><td>320 pt (26 / 27), 270 pt (17)</td></tr></table>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Width</td><td>320 pt (26 / 27), 270 pt (17); 12 pt from the screen edges at accessibility sizes</td></tr><tr><td>Panel</td><td>Liquid Glass (26 / 27), material (17)</td></tr><tr><td>Title / message</td><td>headline / subheadline secondary, leading, 7.5 pt apart (scales)</td></tr><tr><td>Insets</td><td>top 20 pt (24 on 26), sides 16, bottom 14 pt (16 on 26)</td></tr><tr><td>Buttons</td><td>48 pt capsules, primary at 13 % (11.5 % on 26), medium label; 8 pt apart; grow with the text</td></tr><tr><td>Order</td><td>preferred last side by side; first when stacked</td></tr><tr><td>Destructive</td><td>red label</td></tr><tr><td>iOS 17</td><td>270 pt centred, text buttons separated by hairlines</td></tr></table>
 
 <h2>Developer usage</h2>
 <pre><code>Dialog(
@@ -144,9 +144,9 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unles
 <h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
 from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Alert-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Alert-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Alert-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Alert-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Alert-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
-<h2>Accessibility</h2><p>Contains its elements; focus moves into the dialog.</p>
+<h2>Accessibility</h2><p>Contains its elements; focus moves into the dialog.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Dialog</td><td>title, message, then each button</td></tr></table>
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Alert.html"><b>Alert</b><span>An inline message in the content (info, success, warning, critical).</span></a><a class="card" href="Button.html"><b>Button</b><span>The primary actions on a screen.</span></a></div>
-<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>system alert layout; grey buttons (N3).</td></tr></table>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>system alert layout (N3); pixel parity with .alert on 26 / 27, Apple&#x27;s 48 pt buttons, accessibility width (review 30).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

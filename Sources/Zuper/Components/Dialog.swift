@@ -10,6 +10,8 @@ public struct Dialog: View {
 
     @Environment(\.zuperVariant) private var variant
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Alert spacing grows with the text, as the system alert's (accessibility sizes).
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
    // let illustration: Illustration.Image
     let title: String
@@ -55,9 +57,9 @@ public struct Dialog: View {
     }
 
     private var modernAlert: some View {
-        VStack(alignment: .leading, spacing: .large) {
+        VStack(alignment: .leading, spacing: alertButtonsSpacing) {
             nativeIllustration
-            VStack(alignment: .leading, spacing: .xxSmall) {
+            VStack(alignment: .leading, spacing: 7.5 * textScale) {
                 Text(title, size: .headline, color: .primary)
                     .accessibility(.dialogTitle)
                 Text(description, size: .subheadline, color: .secondary)
@@ -66,39 +68,80 @@ public struct Dialog: View {
             .padding(.horizontal, 14)
             modernButtons
         }
-        .padding(.top, .large)
-        .padding([.horizontal, .bottom], .medium)
-        .frame(width: NativeMetrics.alertWidth)
+        .padding(.top, alertTopPadding)
+        .padding(.horizontal, .medium)
+        .padding(.bottom, alertBottomPadding)
+        // At accessibility sizes the system alert widens to the screen, 12 pt from each edge.
+        .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : NativeMetrics.alertWidth)
+        .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil)
         .modifier(NativeAlertSurface())
+        .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 12 : 0)
     }
 
-    /// The primary action's style: grey like every alert button, red text when destructive.
-    private var primaryNativeStyle: Button.Style {
-        style == .destructive ? .status(.critical, subtle: true) : .neutral
+    // System alert metrics measured against `.alert` on 27.2 / 26.5 (review 30/33): title to message 7.5 pt, 48 pt
+    // capsule buttons in `primary` at 13 % (11.5 % on 26) with a medium label, top inset 20 pt (24 on 26).
+    private var alertTopPadding: CGFloat {
+        if #available(iOS 27, *) { return 20 }
+        return 24
+    }
+    private var alertBottomPadding: CGFloat {
+        if #available(iOS 27, *) { return 14 }
+        return 16
+    }
+    private var alertButtonsSpacing: CGFloat {
+        if #available(iOS 27, *) { return 20.3 }
+        return 18.6
+    }
+    private var alertButtonPadding: CGFloat {
+        if #available(iOS 27, *) { return 13 }
+        return 12
+    }
+    private var alertButtonFill: Double {
+        if #available(iOS 27, *) { return 0.13 }
+        return 0.115
+    }
+
+    /// A system alert button: grey capsule, medium label; red text for a destructive primary (`role: .destructive`).
+    private func alertButton(_ content: Button.Content, isPrimary: Bool, id: AccessibilityID) -> some View {
+        SwiftUI.Button(action: content.action) {
+            SwiftUI.Text(content.label)
+                .font(.body.weight(.medium))
+                .multilineTextAlignment(.center)
+                // 13 pt (12 on iOS 26, taller body lines) around one line of body = 48 pt; the button grows with the
+                // text (69 pt at accessibility XL),
+                // a capsule at the default size and a 24 pt rounded rectangle when taller, as Apple's.
+                .padding(.vertical, alertButtonPadding * (1 + (textScale - 1) * 0.6))
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(isPrimary && style == .destructive ? Color(uiColor: .systemRed) : .primary)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.primary.opacity(alertButtonFill)))
+        .accessibility(id)
     }
 
     @ViewBuilder private var modernButtons: some View {
         switch buttonConfiguration {
         case .primary(let primary):
-            Button(primary.label, style: primaryNativeStyle, action: primary.action)
+            alertButton(primary, isPrimary: true, id: .dialogButtonPrimary)
         case .primaryAndSecondary(let primary, let secondary):
             // Cancel-like action first, preferred last; stacked (preferred on top) at accessibility sizes.
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(spacing: .xSmall) {
-                    Button(primary.label, style: primaryNativeStyle, action: primary.action)
-                    Button(secondary.label, style: .neutral, action: secondary.action)
+                    alertButton(primary, isPrimary: true, id: .dialogButtonPrimary)
+                    alertButton(secondary, isPrimary: false, id: .dialogButtonSecondary)
                 }
             } else {
                 HStack(spacing: .xSmall) {
-                    Button(secondary.label, style: .neutral, action: secondary.action)
-                    Button(primary.label, style: primaryNativeStyle, action: primary.action)
+                    alertButton(secondary, isPrimary: false, id: .dialogButtonSecondary)
+                    alertButton(primary, isPrimary: true, id: .dialogButtonPrimary)
                 }
             }
         case .primarySecondaryAndTertiary(let primary, let secondary, let tertiary):
             VStack(spacing: .xSmall) {
-                Button(primary.label, style: primaryNativeStyle, action: primary.action)
-                Button(secondary.label, style: .neutral, action: secondary.action)
-                Button(tertiary.label, style: .neutral, action: tertiary.action)
+                alertButton(primary, isPrimary: true, id: .dialogButtonPrimary)
+                alertButton(secondary, isPrimary: false, id: .dialogButtonSecondary)
+                alertButton(tertiary, isPrimary: false, id: .dialogButtonTertiary)
             }
         }
     }

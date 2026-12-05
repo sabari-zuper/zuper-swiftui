@@ -794,9 +794,9 @@
   },
   "Dialog": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "135 calls",
-   "parity": "Not yet reviewed (layout audited)",
+   "reviewed": "30/33",
+   "uses": "135 calls (2 buttons 111, 1 button 23, 3 buttons 1; destructive 25; illustration 25)",
+   "parity": "Identical on 26 / 27 (message 0.3 pt); AX: width and buttons match",
    "related": [
     "Alert",
     "Button"
@@ -804,12 +804,45 @@
    "specs": [
     [
      "Width",
-     "320 pt (26 / 27), 270 pt (17)"
+     "320 pt (26 / 27), 270 pt (17); 12 pt from the screen edges at accessibility sizes"
+    ],
+    [
+     "Panel",
+     "Liquid Glass (26 / 27), material (17)"
+    ],
+    [
+     "Title / message",
+     "headline / subheadline secondary, leading, 7.5 pt apart (scales)"
+    ],
+    [
+     "Insets",
+     "top 20 pt (24 on 26), sides 16, bottom 14 pt (16 on 26)"
+    ],
+    [
+     "Buttons",
+     "48 pt capsules, primary at 13 % (11.5 % on 26), medium label; 8 pt apart; grow with the text"
+    ],
+    [
+     "Order",
+     "preferred last side by side; first when stacked"
+    ],
+    [
+     "Destructive",
+     "red label"
+    ],
+    [
+     "iOS 17",
+     "270 pt centred, text buttons separated by hairlines"
     ]
    ],
-   "voiceover": [],
+   "voiceover": [
+    [
+     "Dialog",
+     "title, message, then each button"
+    ]
+   ],
    "changelog": [
-    "4.0.0: system alert layout; grey buttons (N3)."
+    "4.0.0: system alert layout (N3); pixel parity with .alert on 26 / 27, Apple's 48 pt buttons, accessibility width (review 30)."
    ]
   },
   "Toast": {

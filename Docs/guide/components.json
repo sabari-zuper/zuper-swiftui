@@ -497,7 +497,7 @@
   "group": "Feedback",
   "summary": "A modal card with illustration, title, description and up to three buttons.",
   "apple": ".alert / .confirmationDialog / a sheet.",
-  "native": "The system alert. iOS 26 / 27: 320 pt Liquid Glass panel (radius ~35 / 38 pt), leading .headline title and .subheadline secondary message, grey capsule buttons side by side with equal widths (cancel-like first, preferred last), red text for destructive, stacked at accessibility sizes. iOS 17: the 270 pt centred alert with hairline-separated text buttons. The optional illustration stays on top.",
+  "native": "The system alert (N3), measured against .alert on 27.2 / 26.5 / 17.5. iOS 26 / 27: 320 pt Liquid Glass panel; leading .headline title and secondary .subheadline message 7.5 pt apart; 48 pt grey capsule buttons (primary colour at 13 %, 11.5 % on 26) with a medium label, side by side with the preferred action last, stacked with it first at accessibility sizes or with three. Title, message and buttons are pixel-identical on iOS 26 / 27 (message within 0.3 pt). At accessibility sizes the alert widens to 12 pt from the screen edges and buttons grow with the text (95 pt at AX XL, as Apple's). Destructive: red label. Before iOS 26: the 270 pt centred alert with hairline-separated text buttons. Zuper's optional illustration stays on top.",
   "use": [
    "Rich confirmations or announcements that need an illustration."
   ],
