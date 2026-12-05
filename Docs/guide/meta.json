@@ -697,25 +697,43 @@
   },
   "Progress": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "see review",
-   "parity": "Not yet reviewed",
+   "reviewed": "28/33",
+   "uses": "1 call (ZuperPay); 8 linear ProgressView(value:)",
+   "parity": "Identical (27 / 26 / 17, light, dark, AX)",
    "related": [
     "Skeleton"
    ],
    "specs": [
     [
      "Native",
-     "ProgressView(value:) linear"
+     "ProgressView(value:), .linear"
+    ],
+    [
+     "Track",
+     "system track colour"
+    ],
+    [
+     "Fill",
+     "tint colour (app: Product Normal)"
+    ],
+    [
+     "Values",
+     "clamped to 0…1"
+    ],
+    [
+     "Spinner",
+     "not a Zuper component: ProgressView()"
     ]
    ],
    "voiceover": [
     [
      "Progress",
-     "\"progress, n percent\""
+     "\"45 percent\" (both variants)"
     ]
    ],
-   "changelog": []
+   "changelog": [
+    "4.0.0: native is Apple's ProgressView, pixel-identical; .zuper now tells VoiceOver the percentage (review 28)."
+   ]
   },
   "Alert": {
    "status": "Stable",

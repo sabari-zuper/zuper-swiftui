@@ -115,20 +115,23 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <p class="eyebrow">Controls</p>
 <h1>Progress</h1><p class="lede">Shows how far a task has gone.</p>
-<span class="status Stable">Stable</span><span class="status">Review pending</span>
+<span class="status Stable">Stable</span><span class="status">Review 28/33</span>
 <figure class="hero"><img src="../images/hero/Progress.jpg" alt="Progress next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>ProgressView(value:).</dd></div>
-<div><dt>Matches Apple</dt><dd>Not yet reviewed</dd></div>
-<div><dt>Used in the app</dt><dd>see review</dd></div></dl>
+<div><dt>Matches Apple</dt><dd>Identical (27 / 26 / 17, light, dark, AX)</dd></div>
+<div><dt>Used in the app</dt><dd>1 call (ZuperPay); 8 linear ProgressView(value:)</dd></div></dl>
 <h2>Best practices</h2>
-<p>ProgressView(value:) in the linear style (system track, tint fill).</p>
-<ul><li>Uploads, multi-step progress.</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Pair with text when the value matters (&quot;3 of 5&quot;).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t animate progress backwards.</li></ul></div></div>
-<h3>When to use Apple's control instead</h3><p>For indeterminate loading use ProgressView() (spinner).</p>
-<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Native</td><td>ProgressView(value:) linear</td></tr></table>
+<p>Apple&#x27;s ProgressView(value:) in the linear style: system track, fill in the tint colour (Product Normal in the app, from its root tint). Pixel-identical to Apple&#x27;s on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes. Values below 0 or above 1 are clamped.</p>
+<ul><li>A task with a known amount done: a download, upload or sync (ZuperPay&#x27;s update download).</li><li>Steps through a known number of stages.</li></ul>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Put the amount in words next to it (&quot;Downloading update 45%&quot;, &quot;3 of 5&quot;).</li><li>Pass a value from 0 to 1.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t use it for loading with no known amount: use ProgressView().</li><li>Don&#x27;t move it backwards.</li></ul></div></div>
+<h3>When to use Apple's control instead</h3><p>For loading with no known amount, use SwiftUI&#x27;s ProgressView() spinner directly: Zuper has no spinner component, and it doesn&#x27;t need one.</p>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Native</td><td>ProgressView(value:), .linear</td></tr><tr><td>Track</td><td>system track colour</td></tr><tr><td>Fill</td><td>tint colour (app: Product Normal)</td></tr><tr><td>Values</td><td>clamped to 0…1</td></tr><tr><td>Spinner</td><td>not a Zuper component: ProgressView()</td></tr></table>
 
 <h2>Developer usage</h2>
-<pre><code>Progress(0.6)
+<pre><code>VStack(spacing: .xSmall) {
+    Text(&quot;Downloading update \(percent)%&quot;, size: .callout)
+    Progress(progress)          // 0…1
+}
 
 // Native: set once on any container; every Zuper component inside follows it.
 SomeScreen()
@@ -139,10 +142,10 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unles
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS17/native/test_Progress.light.png" loading="lazy">Native · iOS 17 fallback</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Progress.light.png" loading="lazy">Zuper (default) · light</div></div>
 <h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
-from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Controls-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Controls-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Controls-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Controls-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Controls-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
-<h2>Accessibility</h2><p>Reads the percentage.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Progress</td><td>&quot;progress, n percent&quot;</td></tr></table>
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Progress-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Progress-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Progress-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Progress-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Progress-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
+<h2>Accessibility</h2><p>VoiceOver reads the percentage (&quot;45 percent&quot;) in both variants; the .zuper bar was silent before 4.0.0. Put the task&#x27;s name in a nearby label.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Progress</td><td>&quot;45 percent&quot; (both variants)</td></tr></table>
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Skeleton.html"><b>Skeleton</b><span>Placeholders while content loads.</span></a></div>
-<h2>Change log</h2><p>No changes in 4.0.0 yet: review pending.</p>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is Apple&#x27;s ProgressView, pixel-identical; .zuper now tells VoiceOver the percentage (review 28).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

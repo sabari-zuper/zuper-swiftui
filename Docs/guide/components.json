@@ -449,19 +449,22 @@
   "group": "Controls",
   "summary": "Shows how far a task has gone.",
   "apple": "ProgressView(value:).",
-  "native": "ProgressView(value:) in the linear style (system track, tint fill).",
+  "native": "Apple's ProgressView(value:) in the linear style: system track, fill in the tint colour (Product Normal in the app, from its root tint). Pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes. Values below 0 or above 1 are clamped.",
   "use": [
-   "Uploads, multi-step progress."
+   "A task with a known amount done: a download, upload or sync (ZuperPay's update download).",
+   "Steps through a known number of stages."
   ],
-  "apple_direct": "For indeterminate loading use ProgressView() (spinner).",
+  "apple_direct": "For loading with no known amount, use SwiftUI's ProgressView() spinner directly: Zuper has no spinner component, and it doesn't need one.",
   "do": [
-   "Pair with text when the value matters (\"3 of 5\")."
+   "Put the amount in words next to it (\"Downloading update 45%\", \"3 of 5\").",
+   "Pass a value from 0 to 1."
   ],
   "dont": [
-   "Don't animate progress backwards."
+   "Don't use it for loading with no known amount: use ProgressView().",
+   "Don't move it backwards."
   ],
-  "a11y": "Reads the percentage.",
-  "code": "Progress(0.6)",
+  "a11y": "VoiceOver reads the percentage (\"45 percent\") in both variants; the .zuper bar was silent before 4.0.0. Put the task's name in a nearby label.",
+  "code": "VStack(spacing: .xSmall) {\n    Text(\"Downloading update \\(percent)%\", size: .callout)\n    Progress(progress)          // 0…1\n}",
   "snapshot": "Progress"
  },
  {

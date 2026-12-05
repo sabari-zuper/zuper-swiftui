@@ -31,6 +31,7 @@ struct AuditPage: View {
             case ("Buttons", "zuperapp"): ZuperButtons().tint(.productNormal)
             case ("FormCases", _): FormCases()
             case ("Picks", "apple"): ApplePicks()
+            case ("Progress", _): ProgressStates(apple: side == "apple")
             case ("Picks", _): ZuperPicks()
             case ("Checks", "apple"): AppleSelection()
             case ("Checks", _): CheckStates()
@@ -863,6 +864,27 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - Progress (review 28/33): values and the app's ZuperPay pattern (label above the bar)
+
+private struct ProgressStates: View {
+    let apple: Bool
+    private let values: [Double] = [0, 0.3, 0.6, 1]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 28) {
+            ForEach(values, id: \.self) { value in
+                if apple { ProgressView(value: value) } else { Zuper.Progress(value) }
+            }
+            VStack(spacing: 8) {
+                SwiftUI.Text("Downloading update 45%").font(.callout)
+                if apple { ProgressView(value: 0.45) } else { Zuper.Progress(0.45) }
+            }
+        }
+        .padding(20)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .zuperVariant(.native)
     }
 }
 

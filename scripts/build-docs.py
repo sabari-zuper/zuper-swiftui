@@ -24,7 +24,7 @@ GLASS = {"EmptyState", "Progress", "Alert", "Dialog"}
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "Switches", "Card": "Sections", "InputField": "Form",
          "DropDown": "Picks", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Links",
-          "Progress": "Controls", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
+          "Progress": "Progress", "Checkbox": "Checks", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL", "Radio": "Checks"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
               ("iOS27", "accessibility", "iOS 27.2 · accessibility XL"), ("iOS26", "light", "iOS 26.5 · light"),
@@ -571,6 +571,8 @@ same inset short of the trailing edge.</li>
 <tr><td><code>Tag</code>, <code>TagGroup</code>, <code>TagModel</code>, <code>CollectionView</code>, the <code>isFadeIn</code> environment value</td><td>A selectable chip is <code>Toggle(isOn:) { Label(…) }.toggleStyle(.button)</code>; a row of chips is an <code>HStack</code> in a <code>ScrollView(.horizontal)</code> or a SwiftUI <code>Layout</code>.</td></tr>
 <tr><td><code>Tabs</code>, <code>Tab</code></td><td>SwiftUI segmented control: <code>Picker(…).pickerStyle(.segmented)</code>; the default segment is the selection's starting value (see Layout and metrics › Segmented control).</td></tr>
 <tr><td><code>HorizontalScroll</code>, <code>HorizontalScrollItemWidth</code>, <code>HorizontalScrollItemHeight</code></td><td><code>ScrollView(.horizontal) { HStack { … } }</code>; for snapping add <code>.scrollTargetLayout()</code> and <code>.scrollTargetBehavior(.viewAligned)</code>.</td></tr></table>
+<h2>Accessibility (both variants)</h2>
+<ul><li><code>Progress</code> tells VoiceOver its percentage ("45 percent"); the <code>.zuper</code> bar was silent. No visual change.</li></ul>
 <h2>Changed look (both variants)</h2>
 <ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li></ul>
 <h2>Deprecated (removed in the next major)</h2>
