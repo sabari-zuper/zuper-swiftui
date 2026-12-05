@@ -413,7 +413,8 @@
   ],
   "a11y": "Label is the accessibility label; messages are read after the value.",
   "code": "Card(contentLayout: .fill, style: .grouped) {\n    InputField(\"Name\", value: $name, placeholder: \"Required\")\n    Separator()\n    InputField(\"Email\", value: $email, placeholder: \"name@company.com\",\n               message: emailError.map { .error($0) })\n}",
-  "snapshot": "InputField"
+  "snapshot": "InputField",
+  "native_snapshot": "InputField_additions"
  },
  {
   "name": "DropDown",
@@ -433,7 +434,8 @@
   ],
   "a11y": "Button trait; label and value read together.",
   "code": "Card(contentLayout: .fill, style: .grouped) {\n    DropDown(\"Priority\", value: priority?.title, placeholder: \"Select\") { showPriorityPicker = true }\n}",
-  "snapshot": "DropDown"
+  "snapshot": "DropDown",
+  "native_snapshot": "DropDown_additions"
  },
  {
   "name": "Progress",

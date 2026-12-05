@@ -103,9 +103,12 @@ def component_page(c):
                 shots.append(f'<div class="shot"><img src="../images/maestro/{n}-native-{m}.png" loading="lazy">Native · {m} (iOS 26, device)</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS17/native/test_{c["snapshot"]}.light.png" loading="lazy">Native · iOS 17 fallback</div>')
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/zuper/test_{c["snapshot"]}.light.png" loading="lazy">Zuper (default) · light</div>')
-    for label, path in ([] if n in GLASS or n in REAL_ONLY else [("Native · light", f"{SNAP}/iOS26/native/test_{c['snapshot']}.light.png"),
-                        ("Native · dark", f"{SNAP}/iOS26/native/test_{c['snapshot']}.dark.png"),
-                        ("Native · accessibility", f"{SNAP}/iOS26/native/test_{c['snapshot']}.accessibility.png"),
+    # Form rows have no box of their own: show the native cases inside a Card (the additions preview), as the app
+    # uses them; the raw states (written for the boxed Zuper fields) only for the Zuper look.
+    native_snap = c.get("native_snapshot", c["snapshot"])
+    for label, path in ([] if n in GLASS or n in REAL_ONLY else [("Native · light", f"{SNAP}/iOS26/native/test_{native_snap}.light.png"),
+                        ("Native · dark", f"{SNAP}/iOS26/native/test_{native_snap}.dark.png"),
+                        ("Native · accessibility", f"{SNAP}/iOS26/native/test_{native_snap}.accessibility.png"),
                         ("Zuper (default) · light", f"{SNAP}/iOS26/zuper/test_{c['snapshot']}.light.png")]):
         shots.append(f'<div class="shot"><img src="{path}" alt="{esc(n)} {esc(label)}" loading="lazy">{esc(label)}</div>')
     if c.get("extra"):
