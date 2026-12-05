@@ -37,9 +37,19 @@ public struct Button: View {
     private var nativeButton: some View {
         SwiftUI.Button(role: style.isNativeDestructive ? .destructive : nil, action: action) {
             HStack(spacing: .xSmall) {
-                Icon(content: iconContent, size: iconSize)
-                if label.isEmpty == false {
-                    SwiftUI.Text(label)
+                // SF Symbols take the button's font, as in Apple's buttons (a Label inside the button style);
+                // measured against SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (review 20/33).
+                if case .sfSymbol(let name, _, let weight) = iconContent {
+                    if label.isEmpty {
+                        Image(systemName: name).fontWeight(weight)
+                    } else {
+                        SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
+                    }
+                } else {
+                    Icon(content: iconContent, size: iconSize)
+                    if label.isEmpty == false {
+                        SwiftUI.Text(label)
+                    }
                 }
                 Icon(content: disclosureIconContent, size: iconSize)
             }

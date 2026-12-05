@@ -15,7 +15,7 @@ IOS27=${IOS27_SIM:-1F364EC0-7F81-4263-94D4-685AC49A8B9D}
 status=0
 run() {
   xcodebuild test -scheme Zuper-Package -destination "platform=iOS Simulator,id=$1" \
-    -only-testing:"SnapshotTests/GalleryTests$ONLY" -derivedDataPath /tmp/zsw-dd 2>&1 |
+    -only-testing:"SnapshotTests/GalleryTests$ONLY" -derivedDataPath $HOME/Library/Caches/zsw-dd 2>&1 |
     grep -E "error:|\] .*(failed|Snapshot)|Executed .* tests|TEST (SUCCEEDED|FAILED)" | sort -u | tail -40
 }
 for sim in "$IOS27" "$IOS26" "$IOS17"; do

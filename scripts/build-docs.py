@@ -19,7 +19,7 @@ GLASS = {"Switch", "Tabs", "EmptyState", "Progress", "Alert", "Dialog"}
 # Audit pages (Gallery/Sources/AuditPages.swift): the same screen built with Apple's SwiftUI controls and with Zuper
 # .native, captured on the simulators (scripts/audit-capture.sh, then scripts/audit-export.py).
 AUDIT = {"ListChoice": "Rows", "KeyValue": "Values", "Separator": "List", "Switch": "List", "Card": "Sections", "InputField": "Form",
-         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Controls", "ButtonLink": "Controls",
+         "DropDown": "Form", "Collapse": "Disclosure", "Button": "Buttons", "ButtonLink": "Controls",
          "Tabs": "Controls", "Progress": "Controls", "Checkbox": "Controls", "Text": "Text", "Heading": "Text",
          "EmptyState": "Empty", "Dialog": "Alert", "Icon": "Icons", "BadgeList": "BL"}
 AUDIT_SETS = [("iOS27", "light", "iOS 27.2 · light"), ("iOS27", "dark", "iOS 27.2 · dark"),
@@ -327,7 +327,7 @@ python3 scripts/compare-sheet.py    # before | after sheets in /tmp/zsw-evidence
 component in either variant; Maestro screenshots it on the simulator.</p>
 <pre><code>cd Gallery &amp;&amp; tuist generate --no-open &amp;&amp; cd ..
 xcodebuild -project Gallery/ZuperGallery.xcodeproj -scheme ZuperGallery \\
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath /tmp/zsw-gallery build
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath $HOME/Library/Caches/zsw-gallery build
 scripts/maestro-capture.sh &lt;sim-udid&gt; native light Button Switch Tabs
 python3 scripts/maestro-sheet.py Button Switch Tabs</code></pre>
 <h2>Apple audit (native vs the real Apple control)</h2>
@@ -340,10 +340,10 @@ GUIDE["testing"] += """
 <h2>Verification status</h2>
 <p>What "matches Apple" means so far, per check. Updated after each component review.</p>
 <table><tr><th>Status</th><th>What</th></tr>
-<tr><td>Identical</td><td>Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
+<tr><td>Identical</td><td>Buttons, every style and size (pixel-identical, light, dark, accessibility); Text styles (also dark and accessibility); Separator line (light, dark); icons beside text (3 text sizes);
 KeyValue field rows vs Contacts; ListChoice chevron and description rows and checkmarks (iOS 26 / 27); action-row blue.</td></tr>
 <tr><td>Within 1 pt</td><td>List / Form / Disclosure rows incl. accessibility sizes (iOS 26 / 27); Card header, footer, padding (0.4 pt).</td></tr>
-<tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); ListChoice add button "+" 2 pt smaller (fixed in the Button review).</td></tr>
+<tr><td>Known difference</td><td>iOS 17 rows about 2.5 pt taller (F25); (the ListChoice "+" was fixed in the Button review).</td></tr>
 <tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
 <tr><td>Snapshot environment</td><td>Snapshots run on dedicated simulators with English (US) only: a second preferred language (Hindi) made iOS 27 draw all text with taller line heights.</td></tr>
 <tr><td>Not compared yet</td><td>Tapping and press highlight (F22, before 4.0.0); VoiceOver on a device (F23, before 4.0.0); iPad (F24).</td></tr>

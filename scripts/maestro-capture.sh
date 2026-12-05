@@ -13,7 +13,7 @@ mkdir -p "$OUT"
 
 xcrun simctl boot "$SIM" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM" -b >/dev/null
-APP=$(find /tmp/zsw-gallery/Build/Products -name ZuperGallery.app -path "*iphonesimulator*" | head -1)
+APP=$(find $HOME/Library/Caches/zsw-gallery/Build/Products -name ZuperGallery.app -path "*iphonesimulator*" | head -1)
 xcrun simctl install "$SIM" "$APP"
 xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 case $MODE in

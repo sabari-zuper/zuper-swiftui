@@ -28,6 +28,8 @@ struct AuditPage: View {
             case ("Select", _): SelectProbe()
             case ("Values", _): ZuperValues()
             case ("DG", _): DisclosureProbe()
+            case ("Buttons", "apple"): AppleButtons()
+            case ("Buttons", _): ZuperButtons()
             case ("BL", "apple"): AppleLabels()
             case ("BL", _): ZuperBadgeLists()
             case ("Rows", "apple"): AppleRows()
@@ -690,5 +692,53 @@ private struct ZuperBadgeLists: View {
                 BadgeList("View checklist", icon: .sfSymbol("text.document", color: nil), style: .status(.info), labelColor: .custom(.blueNormal))
             }
         }
+    }
+}
+
+// MARK: - Buttons (review 20/33): every style / size the app uses vs Apple's bordered buttons
+
+private struct AppleButtons: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            SwiftUI.Button { } label: { SwiftUI.Text("Primary").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
+            SwiftUI.Button { } label: { SwiftUI.Text("Secondary").frame(maxWidth: .infinity) }
+                .buttonStyle(.bordered).controlSize(.large).buttonBorderShape(.capsule)
+            SwiftUI.Button { } label: { SwiftUI.Text("Neutral").frame(maxWidth: .infinity) }
+                .buttonStyle(.bordered).controlSize(.large).buttonBorderShape(.capsule).tint(.primary)
+            SwiftUI.Button(role: .destructive) { } label: { SwiftUI.Text("Delete").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
+            SwiftUI.Button { } label: { SwiftUI.Label("Add photo", systemImage: "camera").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
+            HStack(spacing: 16) {
+                SwiftUI.Button("Create job") {}.buttonStyle(.borderedProminent).controlSize(.regular).buttonBorderShape(.capsule)
+                SwiftUI.Button("Small") {}.buttonStyle(.borderedProminent).controlSize(.small).buttonBorderShape(.capsule)
+                SwiftUI.Button { } label: { Image(systemName: "plus") }.buttonStyle(.bordered).controlSize(.small).buttonBorderShape(.capsule)
+            }
+        }
+        .padding(16).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color(uiColor: .systemBackground))
+    }
+}
+
+private struct ZuperButtons: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            Zuper.Button("Primary", style: .primary) {}
+            Zuper.Button("Secondary", style: .secondary) {}
+            Zuper.Button("Neutral", style: .neutral) {}
+            Zuper.Button("Delete", style: .destructive) {}
+            Zuper.Button("Add photo", icon: .sfSymbol("camera"), style: .primary) {}
+            HStack(spacing: 16) {
+                Zuper.Button("Create job", style: .primary) {}.idealSize()
+                Zuper.Button("Small", style: .primary, size: .small) {}.idealSize()
+                Zuper.Button(.sfSymbol("plus"), style: .secondary, size: .small) {}.fixedSize()
+            }
+        }
+        .padding(16).padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color(uiColor: .systemBackground))
+        .zuperVariant(.native)
     }
 }

@@ -6,7 +6,7 @@ set -e
 SIM=$1; shift
 PAGES=${*:-"List Form Disclosure Controls Text Empty Alert"}
 OS=$(xcrun simctl getenv "$SIM" SIMULATOR_RUNTIME_VERSION | cut -d. -f1)
-APP=$(find /tmp/zsw-gallery/Build/Products -name ZuperGallery.app -path "*iphonesimulator*" | head -1)
+APP=$(find $HOME/Library/Caches/zsw-gallery/Build/Products -name ZuperGallery.app -path "*iphonesimulator*" | head -1)
 xcrun simctl boot "$SIM" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM" -b >/dev/null
 xcrun simctl install "$SIM" "$APP"
