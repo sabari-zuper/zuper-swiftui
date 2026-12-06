@@ -347,8 +347,9 @@ private struct ZuperText: View {
 
 private struct AppleEmpty: View {
     var body: some View {
+        // No icon: the Zuper side passes no illustration, so text and button can be compared one to one.
         ContentUnavailableView {
-            SwiftUI.Label("No jobs today", systemImage: "calendar")
+            SwiftUI.Label { SwiftUI.Text("No jobs today") } icon: { EmptyView() }
         } description: {
             SwiftUI.Text("New jobs appear here.")
         } actions: {

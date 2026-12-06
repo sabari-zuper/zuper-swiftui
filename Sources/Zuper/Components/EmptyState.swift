@@ -63,7 +63,8 @@ public struct EmptyState: View {
             case .none:
                 EmptyView()
             case .button(let label, let style, let action):
-                Button(label, style: style, action: action)
+                // Native: ContentUnavailableView's action is a small bordered button (measured on 27.2, review 32/33).
+                Button(label, style: style, size: variant == .native ? .small : .default, action: action)
                     .idealSize()
                     .accessibility(.emptyStateButton)
         }

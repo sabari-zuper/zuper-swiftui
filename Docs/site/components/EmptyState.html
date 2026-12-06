@@ -115,17 +115,17 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <p class="eyebrow">Feedback</p>
 <h1>EmptyState</h1><p class="lede">What to show when there is no content.</p>
-<span class="status Stable">Stable</span><span class="status">Review pending</span>
+<span class="status Stable">Stable</span><span class="status">Review 32/33</span>
 <figure class="hero"><img src="../images/hero/EmptyState.jpg" alt="EmptyState next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>ContentUnavailableView (iOS 17+).</dd></div>
-<div><dt>Matches Apple</dt><dd>Not yet reviewed</dd></div>
-<div><dt>Used in the app</dt><dd>199 calls</dd></div></dl>
+<div><dt>Matches Apple</dt><dd>Identical (27 / 26 / 17, default and AX)</dd></div>
+<div><dt>Used in the app</dt><dd>198 calls (action 91, illustration 190)</dd></div></dl>
 <h2>Best practices</h2>
-<p>ContentUnavailableView: the title in its Label slot (bold, system layout) with the illustration as the image, the description in secondary text, and a .borderedProminent button that hugs its label.</p>
+<p>Apple&#x27;s ContentUnavailableView: the title as a Label (the system&#x27;s bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple&#x27;s on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. The illustration stays as the Label&#x27;s image; replacing illustrations with SF Symbols in native is F19.</p>
 <ul><li>Empty lists, no search results, first-run screens.</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Say what&#x27;s missing and offer the next step.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t blame the user (&quot;You have no…&quot;).</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Say what belongs here and how to add it (&quot;No jobs today&quot; / &quot;New jobs appear here.&quot;).</li><li>Offer one action when there is one obvious next step.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t add more than one action.</li><li>Don&#x27;t use it for errors that need a retry button and an explanation: use an Alert.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>ContentUnavailableView.search for plain search results.</p>
-<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Native</td><td>ContentUnavailableView</td></tr></table>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Native</td><td>ContentUnavailableView</td></tr><tr><td>Title</td><td>Label title (system bold)</td></tr><tr><td>Description</td><td>system secondary</td></tr><tr><td>Action</td><td>small bordered-prominent button, brand colour (B1)</td></tr><tr><td>Image</td><td>the illustration (F19: SF Symbols)</td></tr></table>
 
 <h2>Developer usage</h2>
 <pre><code>EmptyState(&quot;No jobs today&quot;, description: &quot;New jobs appear here.&quot;, action: .button(&quot;Create job&quot;, action: createJob))
@@ -140,9 +140,9 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unles
 <h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
 from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Empty-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Empty-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Empty-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Empty-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Empty-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
-<h2>Accessibility</h2><p>Title, description and button read in order.</p>
+<h2>Accessibility</h2><p>Title, description and button read in order.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>EmptyState</td><td>title (heading), description, then the button</td></tr></table>
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Illustration.html"><b>Illustration</b><span>Deprecated in 4.0.0: use SwiftUI Image. Brand artwork, resizable, scaled to fit.</span></a><a class="card" href="Button.html"><b>Button</b><span>The primary actions on a screen.</span></a></div>
-<h2>Change log</h2><p>No changes in 4.0.0 yet: review pending.</p>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>ContentUnavailableView; action button at Apple&#x27;s small size, pixel-identical (review 32).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

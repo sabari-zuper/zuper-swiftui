@@ -550,16 +550,18 @@
   "group": "Feedback",
   "summary": "What to show when there is no content.",
   "apple": "ContentUnavailableView (iOS 17+).",
-  "native": "ContentUnavailableView: the title in its Label slot (bold, system layout) with the illustration as the image, the description in secondary text, and a .borderedProminent button that hugs its label.",
+  "native": "Apple's ContentUnavailableView: the title as a Label (the system's bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. The illustration stays as the Label's image; replacing illustrations with SF Symbols in native is F19.",
   "use": [
    "Empty lists, no search results, first-run screens."
   ],
   "apple_direct": "ContentUnavailableView.search for plain search results.",
   "do": [
-   "Say what's missing and offer the next step."
+   "Say what belongs here and how to add it (\"No jobs today\" / \"New jobs appear here.\").",
+   "Offer one action when there is one obvious next step."
   ],
   "dont": [
-   "Don't blame the user (\"You have no…\")."
+   "Don't add more than one action.",
+   "Don't use it for errors that need a retry button and an explanation: use an Alert."
   ],
   "a11y": "Title, description and button read in order.",
   "code": "EmptyState(\"No jobs today\", description: \"New jobs appear here.\", action: .button(\"Create job\", action: createJob))",

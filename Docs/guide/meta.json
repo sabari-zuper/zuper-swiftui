@@ -891,9 +891,9 @@
   },
   "EmptyState": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "199 calls",
-   "parity": "Not yet reviewed",
+   "reviewed": "32/33",
+   "uses": "198 calls (action 91, illustration 190)",
+   "parity": "Identical (27 / 26 / 17, default and AX)",
    "related": [
     "Illustration",
     "Button"
@@ -902,10 +902,33 @@
     [
      "Native",
      "ContentUnavailableView"
+    ],
+    [
+     "Title",
+     "Label title (system bold)"
+    ],
+    [
+     "Description",
+     "system secondary"
+    ],
+    [
+     "Action",
+     "small bordered-prominent button, brand colour (B1)"
+    ],
+    [
+     "Image",
+     "the illustration (F19: SF Symbols)"
     ]
    ],
-   "voiceover": [],
-   "changelog": []
+   "voiceover": [
+    [
+     "EmptyState",
+     "title (heading), description, then the button"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: ContentUnavailableView; action button at Apple's small size, pixel-identical (review 32)."
+   ]
   },
   "Skeleton": {
    "status": "Stable",
