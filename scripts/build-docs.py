@@ -564,6 +564,7 @@ pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
 <li><code>NativeMetrics</code> (measured system list metrics) and <code>.zuperRowPadding()</code>. Separate rows in a card with
 <code>Separator().padding(NativeMetrics.rowSeparatorInsets)</code>: Apple's line starts at the row text and, on iOS 26 / 27, stops the
 same inset short of the trailing edge.</li>
+<li><code>EmptyState(…, layout:)</code> is now optional (<code>nil</code> by default; existing calls compile unchanged). Without it, native draws the image at its own size as Apple does; <code>.zuper</code> keeps 120 pt.</li>
 <li>Additive inits: <code>Card(header:footer:…)</code> (Apple section header and footer); <code>KeyValue(_:layout:value:)</code> with a view value.</li></ul>
 <h2>Breaking changes</h2>
 <p>None of these are used by the Zuper iOS app (checked: 0 calls; the app compiles against 4.0.0 with 0 Swift errors).</p>

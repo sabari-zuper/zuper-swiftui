@@ -893,7 +893,7 @@
    "status": "Stable",
    "reviewed": "32/33",
    "uses": "198 calls (action 91, illustration 190)",
-   "parity": "Identical (27 / 26 / 17, default and AX)",
+   "parity": "Identical (27 / 26 / 17, default and AX; with your own image too)",
    "related": [
     "Illustration",
     "Button"
@@ -921,7 +921,7 @@
     ],
     [
      "Image size",
-     "layout: (default .frame(maxHeight: 120)); Apple uses the image's own size"
+     "native: the image's own size unless layout: is passed (as Apple); .zuper: 120 pt default"
     ]
    ],
    "voiceover": [
@@ -931,7 +931,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: ContentUnavailableView; action button at Apple's small size, pixel-identical (review 32)."
+    "4.0.0: ContentUnavailableView; action button at Apple's small size, pixel-identical (review 32).",
+    "4.0.0: layout: is optional; native draws your image at its own size by default, identical to ContentUnavailableView with a custom image."
    ]
   },
   "Skeleton": {

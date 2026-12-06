@@ -11,7 +11,12 @@ public struct EmptyState: View {
     let action: Action
     let imgName: String
     let bundle: Bundle
-    let layout: Illustration.Layout
+    /// `nil` when the caller didn't choose a size: native then draws the image at its own size, as
+    /// ContentUnavailableView does with a custom image; the Zuper look keeps its 120 pt default (review 32/33).
+    let requestedLayout: Illustration.Layout?
+    private var layout: Illustration.Layout {
+        requestedLayout ?? (variant == .native ? .intrinsic : .frame(maxHeight: 120))
+    }
 
     public var body: some View {
         if variant == .native, #available(iOS 17, *) {
@@ -90,13 +95,13 @@ public extension EmptyState {
         action: Action = .none,
         imgName: String = "",
         bundle:Bundle = .current,
-        layout: Illustration.Layout = .frame(maxHeight: 120)
+        layout: Illustration.Layout? = nil
     ) {
         self.title = title
         self.description = description
         self.imgName = imgName
         self.bundle = bundle
-        self.layout = layout
+        self.requestedLayout = layout
         self.action = action
     }
 }
