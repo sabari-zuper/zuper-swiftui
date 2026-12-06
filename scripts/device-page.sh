@@ -7,5 +7,5 @@
 # then xcrun devicectl device install app --device <udid> ZuperGallery.app
 set -e
 PAGE=${1:?page}; SIDE=${2:-zuper}
-DEVICE=${3:-$(xcrun devicectl list devices 2>/dev/null | awk '/available \(paired\)/ && /physical/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9A-F]{8}-/) {print $i; exit}}')}
+DEVICE=${3:-$(xcrun devicectl list devices 2>/dev/null | grep 'available (paired)' | grep physical | grep -oE '[0-9A-F]{8}-[0-9A-F]{16}' | head -1)}
 xcrun devicectl device process launch --device "$DEVICE" --terminate-existing com.zuper.designsystem.gallery -- -audit "$PAGE" -side "$SIDE"
