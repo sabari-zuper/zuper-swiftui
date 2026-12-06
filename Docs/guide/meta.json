@@ -937,15 +937,35 @@
   },
   "Skeleton": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "see review",
-   "parity": "Not yet reviewed",
+   "reviewed": "33/33",
+   "uses": "248 calls (rectangle 180, circle 34)",
+   "parity": "Colour identical (27 / 26 / 17, light and dark)",
    "related": [
     "Progress"
    ],
-   "specs": [],
-   "voiceover": [],
-   "changelog": []
+   "specs": [
+    [
+     "Colour",
+     "label at 16 % (214 on white, 64 on the dark card), as .redacted(reason: .placeholder)"
+    ],
+    [
+     "Animation",
+     "none in native (.zuper keeps its pulse)"
+    ],
+    [
+     "Shapes",
+     "as the screen sets them"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Skeleton",
+     "not read; announce loading on the screen"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native colour is Apple's placeholder redaction colour, static (review 33)."
+   ]
   },
   "Badge": {
    "status": "Stable",

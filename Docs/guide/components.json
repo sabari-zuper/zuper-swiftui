@@ -582,19 +582,22 @@
   "name": "Skeleton",
   "group": "Feedback",
   "summary": "Placeholders while content loads.",
-  "apple": ".redacted(reason: .placeholder).",
-  "native": "Static systemFill placeholders, no shimmer.",
+  "apple": "SwiftUI's .redacted(reason: .placeholder).",
+  "native": "Static placeholders with no shimmer, in the colour of SwiftUI's .redacted(reason: .placeholder): the label colour at 16 %, identical to Apple's on iOS 27.2 / 26.5 / 17.5 in light and dark (214 on white, 64 on the dark card). Shapes, sizes and corner radii stay as the screen sets them.",
   "use": [
-   "First load of a list or card whose layout is known."
+   "Placeholder shapes while a screen loads (the app's 248 uses: rectangles 180, circles 34, cards, text lines).",
+   "Where the real views exist already, SwiftUI's .redacted(reason: .placeholder) on them is the Apple way and needs no Skeleton."
   ],
   "apple_direct": "If you have placeholder data, .redacted(reason: .placeholder) on the real view is simpler.",
   "do": [
-   "Match the shape of the real content."
+   "Match the real layout: same sizes and positions as the content that replaces it.",
+   "Tell VoiceOver the screen is loading (e.g. an accessibility label on the container)."
   ],
   "dont": [
-   "Don't show skeletons for more than a moment: fall back to a spinner or error."
+   "Don't animate placeholders in native screens: Apple's are static.",
+   "Don't leave a skeleton up when loading fails: show an EmptyState or Alert."
   ],
-  "a11y": "Hidden from VoiceOver; announce loading separately.",
+  "a11y": "Shapes are not read by VoiceOver, as Apple's redacted placeholders; the screen should announce that it is loading.",
   "code": "Skeleton(.list(rows: 3))",
   "snapshot": "Skeleton"
  },

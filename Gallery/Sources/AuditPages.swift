@@ -36,6 +36,8 @@ struct AuditPage: View {
             case ("Inline", "apple"): AppleInline()
             case ("Toasts", _): ToastDemo(native: side != "apple")
             case ("EmptyImage", "apple"): AppleEmptyImage()
+            case ("Redact", "apple"): AppleRedacted()
+            case ("Redact", _): ZuperSkeletons()
             case ("EmptyImage", _): ZuperEmptyImage()
             case ("ToastPlain", _):
                 Color(uiColor: .systemGray6).ignoresSafeArea()
@@ -874,6 +876,42 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - Skeleton vs SwiftUI's placeholder redaction (review 33/33)
+
+private struct AppleRedacted: View {
+    var body: some View {
+        List {
+            ForEach(0..<4) { _ in
+                HStack(spacing: 12) {
+                    Image(systemName: "person.crop.circle.fill").font(.largeTitle)
+                    VStack(alignment: .leading, spacing: 4) {
+                        SwiftUI.Text("Priya Raman roof job")
+                        SwiftUI.Text("Today 9:00 AM").font(.subheadline)
+                    }
+                }
+            }
+        }
+        .redacted(reason: .placeholder)
+    }
+}
+
+private struct ZuperSkeletons: View {
+    var body: some View {
+        List {
+            ForEach(0..<4) { _ in
+                HStack(spacing: 12) {
+                    Skeleton(.atomic(.circle)).frame(width: 34, height: 34)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Skeleton(.atomic(.rectangle)).frame(width: 170, height: 17)
+                        Skeleton(.atomic(.rectangle)).frame(width: 100, height: 15)
+                    }
+                }
+            }
+        }
+        .zuperVariant(.native)
     }
 }
 

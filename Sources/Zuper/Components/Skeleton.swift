@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// Shows content placeholder before data is loaded.
-/// Native variant: static `systemFill` placeholders with no shimmer, like SwiftUI's
-/// `.redacted(reason: .placeholder)`.
+/// Native variant: static placeholders with no shimmer in the colour of SwiftUI's `.redacted(reason: .placeholder)`
+/// (the label colour at 16 %, measured on 27.2 / 26.5 / 17.5 light and dark, review 33/33). Shapes and corner radii
+/// stay as the screen sets them.
 public struct Skeleton: View {
 
     public static let color: Color = .cloudNormal
@@ -11,7 +12,7 @@ public struct Skeleton: View {
     @State var zuperColor: Color = Self.color
     @Environment(\.zuperVariant) private var variant
 
-    private var color: Color { variant == .native ? Color(uiColor: .systemFill) : zuperColor }
+    private var color: Color { variant == .native ? Color.primary.opacity(0.16) : zuperColor }
 
     let preset: Preset
     let borderRadius: CGFloat
