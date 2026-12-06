@@ -115,17 +115,17 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="../components/BadgeList.html">BadgeList</a></nav><main>
 <p class="eyebrow">Feedback</p>
 <h1>Toast</h1><p class="lede">A brief, non-blocking confirmation (&quot;Saved&quot;).</p>
-<span class="status Stable">Stable</span><span class="status">Review pending</span>
+<span class="status Stable">Stable</span><span class="status">Review 31/33</span>
 
-<dl class="facts"><div><dt>Apple equivalent</dt><dd>No direct API; the system HUD pattern.</dd></div>
-<div><dt>Matches Apple</dt><dd>Not yet reviewed</dd></div>
-<div><dt>Used in the app</dt><dd>see review</dd></div></dl>
+<dl class="facts"><div><dt>Apple equivalent</dt><dd>No public API. Apple&#x27;s apps show a Liquid Glass HUD capsule (Safari &quot;Added to Bookmarks&quot;, Music &quot;Added to Library&quot;).</dd></div>
+<div><dt>Matches Apple</dt><dd>Within 1 pt of Safari&#x27;s HUD (27)</dd></div>
+<div><dt>Used in the app</dt><dd>240 screens, ~1,440 messages (8 with an icon)</dd></div></dl>
 <h2>Best practices</h2>
-<p>Liquid Glass on iOS 26; a .regularMaterial HUD with the label colour before iOS 26.</p>
+<p>Decision N9: a HUD like Apple&#x27;s apps show, measured against Safari&#x27;s &quot;Added to Bookmarks&quot; HUD on 27.2: a Liquid Glass capsule centred over the content and hugging the message (53 pt tall, 23 pt to the ends), .body semibold text with the icon when given; long messages wrap into a rounded shape up to 8 pt from the edges. Before iOS 26 the same shape in .regularMaterial. The queue, timing, slide-in and swipe-up to dismiss are unchanged. The .zuper toast (full-width bar) is unchanged.</p>
 <ul><li>Confirm a completed action; show a short error that needs no action.</li></ul>
-<div class="dd"><div class="do"><h4>Do</h4><ul><li>Send through the ViewModel&#x27;s ToastQueue (app rule).</li><li>Keep it under one line.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t put actions the user must take in a toast.</li></ul></div></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep it short: what happened, in a few words (&quot;Changes saved&quot;).</li><li>Use it for confirmations and brief errors that need no action.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t put actions in a toast: use an Alert with buttons.</li><li>Don&#x27;t use it for errors the user must fix: put them by the field or in an Alert.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>-</p>
-
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Shape</td><td>Liquid Glass capsule (26 / 27), regularMaterial (17); 27 pt corners when wrapped</td></tr><tr><td>Size</td><td>hugs the message; 53 pt tall for one line</td></tr><tr><td>Text</td><td>body semibold, label colour; icon before it</td></tr><tr><td>Padding</td><td>23 pt to the ends, 16.5 pt top and bottom</td></tr><tr><td>Position</td><td>top of the screen (the app&#x27;s overlay), as before</td></tr><tr><td>Behaviour</td><td>queue, timing, slide-in, swipe up to dismiss: unchanged</td></tr></table>
 
 <h2>Developer usage</h2>
 <pre><code>toastQueue.add(&quot;Quote sent&quot;)
@@ -137,10 +137,10 @@ SomeScreen()
 <p>Each component's own preview states (<code>ToastPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
 The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unless the release notes list a change.</p>
 <div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Toast.light.png" alt="Toast Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Toast.dark.png" alt="Toast Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Toast.accessibility.png" alt="Toast Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Toast.light.png" alt="Toast Zuper (default) · light" loading="lazy">Zuper (default) · light</div></div>
-
-<h2>Accessibility</h2><p>Announced by VoiceOver; pauses while touched.</p>
+<h2>Compared with Apple</h2><div class="pair"><img src="../images/audit/Toast-hud.jpg" alt="iOS 27: Safari&#x27;s real HUD (left) · Zuper .native Toast with the same words (right)" loading="lazy">iOS 27: Safari&#x27;s real HUD (left) · Zuper .native Toast with the same words (right)</div><div class="pair"><img src="../images/audit/Toast-native.jpg" alt="Zuper .native Toast over a list, iOS 27 light and dark (the demo shows three; the app shows one at a time)" loading="lazy">Zuper .native Toast over a list, iOS 27 light and dark (the demo shows three; the app shows one at a time)</div>
+<h2>Accessibility</h2><p>Read as one static text element (icon hidden). The queue keeps it on screen long enough to be read; a swipe up dismisses it.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Toast</td><td>its message, once</td></tr></table>
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Alert.html"><b>Alert</b><span>An inline message in the content (info, success, warning, critical).</span></a></div>
-<h2>Change log</h2><p>No changes in 4.0.0 yet: review pending.</p>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is a glass HUD capsule measured against Safari&#x27;s (N9, review 31).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

@@ -517,22 +517,33 @@
   "name": "Toast",
   "group": "Feedback",
   "summary": "A brief, non-blocking confirmation (\"Saved\").",
-  "apple": "No direct API; the system HUD pattern.",
-  "native": "Liquid Glass on iOS 26; a .regularMaterial HUD with the label colour before iOS 26.",
+  "apple": "No public API. Apple's apps show a Liquid Glass HUD capsule (Safari \"Added to Bookmarks\", Music \"Added to Library\").",
+  "native": "Decision N9: a HUD like Apple's apps show, measured against Safari's \"Added to Bookmarks\" HUD on 27.2: a Liquid Glass capsule centred over the content and hugging the message (53 pt tall, 23 pt to the ends), .body semibold text with the icon when given; long messages wrap into a rounded shape up to 8 pt from the edges. Before iOS 26 the same shape in .regularMaterial. The queue, timing, slide-in and swipe-up to dismiss are unchanged. The .zuper toast (full-width bar) is unchanged.",
   "use": [
    "Confirm a completed action; show a short error that needs no action."
   ],
   "apple_direct": "-",
   "do": [
-   "Send through the ViewModel's ToastQueue (app rule).",
-   "Keep it under one line."
+   "Keep it short: what happened, in a few words (\"Changes saved\").",
+   "Use it for confirmations and brief errors that need no action."
   ],
   "dont": [
-   "Don't put actions the user must take in a toast."
+   "Don't put actions in a toast: use an Alert with buttons.",
+   "Don't use it for errors the user must fix: put them by the field or in an Alert."
   ],
-  "a11y": "Announced by VoiceOver; pauses while touched.",
+  "a11y": "Read as one static text element (icon hidden). The queue keeps it on screen long enough to be read; a swipe up dismisses it.",
   "code": "toastQueue.add(\"Quote sent\")",
-  "snapshot": "Toast"
+  "snapshot": "Toast",
+  "apple_images": [
+   [
+    "images/audit/Toast-hud.jpg",
+    "iOS 27: Safari's real HUD (left) · Zuper .native Toast with the same words (right)"
+   ],
+   [
+    "images/audit/Toast-native.jpg",
+    "Zuper .native Toast over a list, iOS 27 light and dark (the demo shows three; the app shows one at a time)"
+   ]
+  ]
  },
  {
   "name": "EmptyState",

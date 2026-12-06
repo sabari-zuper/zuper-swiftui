@@ -34,6 +34,10 @@ struct AuditPage: View {
             case ("Picks", "apple"): ApplePicks()
             case ("Progress", _): ProgressStates(apple: side == "apple")
             case ("Inline", "apple"): AppleInline()
+            case ("Toasts", _): ToastDemo(native: side != "apple")
+            case ("ToastPlain", _):
+                Color(uiColor: .systemGray6).ignoresSafeArea()
+                    .overlay { ToastContent("Added to Bookmarks").zuperVariant(.native) }
             case ("Inline", _): ZuperInline()
             case ("Picks", _): ZuperPicks()
             case ("Checks", "apple"): AppleSelection()
@@ -867,6 +871,30 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - Toast (review 31/33): no Apple control; native HUD (side "zuper") vs the .zuper toast (side "apple")
+
+private struct ToastDemo: View {
+    let native: Bool
+    var body: some View {
+        List {
+            Section("Today") {
+                ForEach(["Roof inspection", "Gutter repair", "Panel install", "Site survey", "Follow-up visit"], id: \.self) {
+                    LabeledContent($0, value: "9:00 AM")
+                }
+            }
+        }
+        .overlay(alignment: .top) {
+            VStack(spacing: 14) {
+                ToastContent("Changes saved")
+                ToastContent("Note added", icon: .sfSymbol("checkmark.circle.fill"))
+                ToastContent("Couldn't reach the server. Check your connection and try again.")
+            }
+            .padding(.top, 8)
+        }
+        .zuperVariant(native ? .native : .zuper)
     }
 }
 

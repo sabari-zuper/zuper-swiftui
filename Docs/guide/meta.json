@@ -847,15 +847,47 @@
   },
   "Toast": {
    "status": "Stable",
-   "reviewed": "pending",
-   "uses": "see review",
-   "parity": "Not yet reviewed",
+   "reviewed": "31/33",
+   "uses": "240 screens, ~1,440 messages (8 with an icon)",
+   "parity": "Within 1 pt of Safari's HUD (27)",
    "related": [
     "Alert"
    ],
-   "specs": [],
-   "voiceover": [],
-   "changelog": []
+   "specs": [
+    [
+     "Shape",
+     "Liquid Glass capsule (26 / 27), regularMaterial (17); 27 pt corners when wrapped"
+    ],
+    [
+     "Size",
+     "hugs the message; 53 pt tall for one line"
+    ],
+    [
+     "Text",
+     "body semibold, label colour; icon before it"
+    ],
+    [
+     "Padding",
+     "23 pt to the ends, 16.5 pt top and bottom"
+    ],
+    [
+     "Position",
+     "top of the screen (the app's overlay), as before"
+    ],
+    [
+     "Behaviour",
+     "queue, timing, slide-in, swipe up to dismiss: unchanged"
+    ]
+   ],
+   "voiceover": [
+    [
+     "Toast",
+     "its message, once"
+    ]
+   ],
+   "changelog": [
+    "4.0.0: native is a glass HUD capsule measured against Safari's (N9, review 31)."
+   ]
   },
   "EmptyState": {
    "status": "Stable",
