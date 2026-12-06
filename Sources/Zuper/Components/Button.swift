@@ -235,15 +235,15 @@ extension Button {
                 case .primary:                  return .whiteNormal
                 case .secondary:            return .productDark
                 case .neutral:                return .inkDark
-                case .destructive:                 return .whiteNormal
+                case .destructive:                 return .white
                 case .prominent:                return .whiteNormal
-                case .status(.critical, false): return .whiteNormal
+                case .status(.critical, false): return .white
                 case .status(.critical, true):  return .redDarkHover
-                case .status(.info, false):     return .whiteNormal
+                case .status(.info, false):     return .white
                 case .status(.info, true):      return .blueDarkHover
-                case .status(.success, false):  return .whiteNormal
+                case .status(.success, false):  return .white
                 case .status(.success, true):   return .greenDarkHover
-                case .status(.warning, false):  return .whiteNormal
+                case .status(.warning, false):  return .white
                 case .status(.warning, true):   return .orangeDarkHover
             }
         }
@@ -253,15 +253,15 @@ extension Button {
                 case .primary:                  Color.productNormal
                 case .secondary:            Color.productLight
                 case .neutral:                Color.cloudNormal
-                case .destructive:                 Color.redNormal
+                case .destructive:                 Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .prominent:                Color.inkDark
-                case .status(.critical, false): Color.redNormal
+                case .status(.critical, false): Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .status(.critical, true):  Color.redLightHover
-                case .status(.info, false):     Color.blueNormal
+                case .status(.info, false):     Color(uiColor: Status.info.nativeSolidFillColor)
                 case .status(.info, true):      Color.blueLightHover
-                case .status(.success, false):  Color.greenNormal
+                case .status(.success, false):  Color(uiColor: Status.success.nativeSolidFillColor)
                 case .status(.success, true):   Color.greenLightHover
-                case .status(.warning, false):  Color.orangeNormal
+                case .status(.warning, false):  Color(uiColor: Status.warning.nativeSolidFillColor)
                 case .status(.warning, true):   Color.orangeLightHover
             }
         }
@@ -271,15 +271,15 @@ extension Button {
                 case .primary:                  Color.productNormalActive
                 case .secondary:            Color.productLightActive
                 case .neutral:                Color.cloudNormalActive
-                case .destructive:                 Color.redNormalActive
+                case .destructive:                 Color(uiColor: Status.critical.nativeSolidFillPressedColor)
                 case .prominent:                Color.inkDarkActive
-                case .status(.critical, false): Color.redNormalActive
+                case .status(.critical, false): Color(uiColor: Status.critical.nativeSolidFillPressedColor)
                 case .status(.critical, true):  Color.redLightActive
-                case .status(.info, false):     Color.blueNormalActive
+                case .status(.info, false):     Color(uiColor: Status.info.nativeSolidFillPressedColor)
                 case .status(.info, true):      Color.blueLightActive
-                case .status(.success, false):  Color.greenNormalActive
+                case .status(.success, false):  Color(uiColor: Status.success.nativeSolidFillPressedColor)
                 case .status(.success, true):   Color.greenLightActive
-                case .status(.warning, false):  Color.orangeNormalActive
+                case .status(.warning, false):  Color(uiColor: Status.warning.nativeSolidFillPressedColor)
                 case .status(.warning, true):   Color.orangeLightActive
             }
         }

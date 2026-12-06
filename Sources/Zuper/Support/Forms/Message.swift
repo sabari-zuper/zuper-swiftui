@@ -3,7 +3,7 @@ import SwiftUI
 public enum Message: Equatable, CustomStringConvertible {
     
     case normal(String, icon: Icon.Content = .none)
-    case help(String, icon: Icon.Content = .sfSymbol("info.circle", color: .indicoNormal))
+    case help(String, icon: Icon.Content = .sfSymbol("info.circle", color: .blueNormal))
     case warning(String, icon: Icon.Content = .sfSymbol("exclamationmark.triangle", color: .orangeNormal))
     case error(String, icon: Icon.Content = .sfSymbol("exclamationmark.circle", color: .redNormal))
     
@@ -33,7 +33,7 @@ public enum Message: Equatable, CustomStringConvertible {
     public var color: Color {
         switch self {
         case .normal:   return .inkNormal
-        case .help:     return .indicoNormal
+        case .help:     return .blueNormal
         case .warning:  return .orangeNormal
         case .error:    return .redNormal
         }
@@ -51,7 +51,7 @@ public enum Message: Equatable, CustomStringConvertible {
     public var uiColor: UIColor {
         switch self {
         case .normal:   return .inkNormal
-        case .help:     return .indicoNormal
+        case .help:     return .blueNormal
         case .warning:  return .orangeNormal
         case .error:    return .redNormal
         }
@@ -60,7 +60,7 @@ public enum Message: Equatable, CustomStringConvertible {
     public var darkColor: Color {
         switch self {
         case .normal:   return .inkDark
-        case .help:     return .indicoDark
+        case .help:     return .blueDark
         case .warning:  return .orangeDark
         case .error:    return .redDark
         }

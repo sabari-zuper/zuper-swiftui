@@ -220,6 +220,11 @@ public extension Status {
         }
         return UIColor { traits in self.nativeUIColor.resolvedColor(with: traits).mixed(with: .black, by: amount) }
     }
+
+    /// The solid fill pressed: 15 % darker again (Button's active state, decision C3).
+    var nativeSolidFillPressedColor: UIColor {
+        UIColor { traits in self.nativeSolidFillColor.resolvedColor(with: traits).mixed(with: .black, by: 0.15) }
+    }
 }
 
 extension UIColor {

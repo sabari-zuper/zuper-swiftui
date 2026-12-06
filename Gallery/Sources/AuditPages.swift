@@ -37,6 +37,7 @@ struct AuditPage: View {
             case ("Toasts", _): ToastDemo(native: side != "apple")
             case ("EmptyImage", "apple"): AppleEmptyImage()
             case ("Redact", "apple"): AppleRedacted()
+            case ("Palette", _): PaletteDemo(mode: side)
             case ("Redact", _): ZuperSkeletons()
             case ("EmptyImage", _): ZuperEmptyImage()
             case ("ToastPlain", _):
@@ -878,6 +879,109 @@ private struct AppleSelection: View {
             .environment(\.editMode, .constant(.active))
     }
 }
+
+// MARK: - Status colours in a real-looking screen: before (3.0.13) / after (iOS colours) / fixed (decision C3)
+
+private struct PaletteDemo: View {
+    let mode: String   // "before", "after", "fixed"
+    private func asset(_ name: String) -> Color { Color(uiColor: UIColor(named: name, in: .current, compatibleWith: nil)!) }
+
+    /// Filled colour behind white text.
+    private func fill(_ status: Status) -> Color {
+        switch mode {
+        case "before": return asset(["Blue Normal", "Green Normal", "Orange Normal", "Red Normal"][index(status)])
+        case "fixed": return Color(uiColor: status.nativeSolidFillColor)
+        default: return status.nativeColor
+        }
+    }
+    /// Tinted badge: text and background.
+    private func tintText(_ status: Status) -> Color {
+        mode == "before" ? asset(["Blue Dark", "Green Dark", "Orange Dark", "Red Dark"][index(status)]) : Color(uiColor: status.nativeTintedTextColor)
+    }
+    private func tintBack(_ status: Status) -> Color {
+        mode == "before" ? asset(["Blue Light", "Green Light", "Orange Light", "Red Light"][index(status)]) : status.nativeColor.opacity(0.15)
+    }
+    /// Selection and focus (Checkbox, focus ring, help text).
+    private var selection: Color {
+        switch mode {
+        case "before": return asset("Indico Normal")
+        case "fixed": return Color(uiColor: .systemBlue)
+        default: return Color(uiColor: .systemIndigo)
+        }
+    }
+    private func index(_ s: Status) -> Int { [Status.info, .success, .warning, .critical].firstIndex(of: s)! }
+
+    private func filledBadge(_ text: String, _ s: Status) -> some View {
+        SwiftUI.Text(text).font(.footnote.weight(.semibold)).foregroundStyle(.white)
+            .padding(.horizontal, 10).padding(.vertical, 4).background(fill(s), in: Capsule())
+    }
+    private func tintBadge(_ text: String, _ s: Status) -> some View {
+        SwiftUI.Text(text).font(.footnote.weight(.semibold)).foregroundStyle(tintText(s))
+            .padding(.horizontal, 10).padding(.vertical, 4).background(tintBack(s), in: Capsule())
+    }
+    private func job(_ title: String, _ time: String, badge: some View) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                SwiftUI.Text(title).font(.body)
+                SwiftUI.Text(time).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer()
+            badge
+        }
+        .padding(.vertical, 10)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    SwiftUI.Text("Jobs").font(.largeTitle.bold())
+                    Spacer()
+                    Image(systemName: "bell").font(.title2)
+                        .overlay(alignment: .topTrailing) {
+                            SwiftUI.Text("3").font(.caption2.weight(.bold)).foregroundStyle(.white)
+                                .frame(width: 18, height: 18).background(fill(.critical), in: Circle()).offset(x: 8, y: -6)
+                        }
+                }
+                VStack(spacing: 0) {
+                    job("Roof inspection", "9:00 AM · Priya Raman", badge: filledBadge("Completed", .success))
+                    Divider()
+                    job("Gutter repair", "11:30 AM · Arun K", badge: tintBadge("In progress", .info))
+                    Divider()
+                    job("Panel install", "2:00 PM · Meena S", badge: filledBadge("Overdue", .critical))
+                    Divider()
+                    job("Site survey", "4:00 PM · John D", badge: tintBadge("On hold", .warning))
+                }
+                .padding(.horizontal, 16).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+                HStack(spacing: 10) {
+                    SwiftUI.Text("Start job").font(.body.weight(.semibold)).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).padding(.vertical, 13).background(fill(.success), in: Capsule())
+                    SwiftUI.Text("Cancel job").font(.body.weight(.semibold)).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).padding(.vertical, 13).background(fill(.critical), in: Capsule())
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    SwiftUI.Text("Checklist").font(.headline)
+                    ForEach(["Photos of the roof", "Customer signature"], id: \.self) { item in
+                        HStack(spacing: 10) {
+                            Image(systemName: "checkmark.square.fill").font(.title3).foregroundStyle(selection)
+                            SwiftUI.Text(item)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        SwiftUI.Text("Notes").font(.subheadline.weight(.medium))
+                        SwiftUI.Text("Two shingles need replacing").padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selection, lineWidth: 2))
+                        Label("Visible to the customer", systemImage: "info.circle").font(.footnote).foregroundStyle(selection)
+                    }
+                }
+                .padding(16).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+            }
+            .padding(16)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
 
 // MARK: - Skeleton vs SwiftUI's placeholder redaction (review 33/33)
 

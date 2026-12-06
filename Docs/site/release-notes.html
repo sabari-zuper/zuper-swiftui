@@ -142,7 +142,8 @@ same inset short of the trailing edge.</li>
 <h2>Accessibility (both variants)</h2>
 <ul><li><code>Progress</code> tells VoiceOver its percentage ("45 percent"); the <code>.zuper</code> bar was silent. No visual change.</li></ul>
 <h2>Changed look (both variants)</h2>
-<ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li></ul>
+<ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li>
+<li><b>Status colours are iOS's</b> (decision C3): the Blue, Green, Orange, Red and Indico tokens are now the system colours (Normal), a readable shade for text (Dark, 4.5:1 or more) and a 15 % tint (Light), in light and dark. Filled badges and status / destructive buttons use a deeper shade behind their white text. Checkbox, Radio, the field focus ring and help text use blue instead of indigo. Affects Alert, Badge, BadgeList, Button, ButtonLink, Checkbox, Collapse, DropDown, Icon, InputField, ListChoice, NotificationBadge, Radio, Timeline and ZText, and every app view using these tokens.</li></ul>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>

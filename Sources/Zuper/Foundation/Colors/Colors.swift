@@ -1,27 +1,6 @@
 import SwiftUI
 
-
 public extension Color {
-
-    // MARK: - Blue
-    /// Zuper Blue Dark color.
-    static var blueDark = Color("Blue Dark", bundle: .current)
-    /// Zuper Blue Dark Active color.
-    static var blueDarkActive = Color("Blue Dark Active", bundle: .current)
-    /// Zuper Blue Dark Hover color.
-    static var blueDarkHover = Color("Blue Dark Hover", bundle: .current)
-    /// Zuper Blue Light color.
-    static var blueLight = Color("Blue Light", bundle: .current)
-    /// Zuper Blue Light Active color.
-    static var blueLightActive = Color("Blue Light Active", bundle: .current)
-    /// Zuper Blue Light Hover color.
-    static var blueLightHover = Color("Blue Light Hover", bundle: .current)
-    /// Zuper Blue Normal color.
-    static var blueNormal = Color("Blue Normal", bundle: .current)
-    /// Zuper Blue Normal Active color.
-    static var blueNormalActive = Color("Blue Normal Active", bundle: .current)
-    /// Zuper Blue Normal Hover color.
-    static var blueNormalHover = Color("Blue Normal Hover", bundle: .current)
 
     // MARK: - Cloud
     /// Zuper Cloud Dark color.
@@ -43,26 +22,6 @@ public extension Color {
     /// Zuper Cloud Normal Hover color.
     static var cloudNormalHover = Color("Cloud Normal Hover", bundle: .current)
 
-    // MARK: - Green
-    /// Zuper Green Dark color.
-    static var greenDark = Color("Green Dark", bundle: .current)
-    /// Zuper Green Dark Active color.
-    static var greenDarkActive = Color("Green Dark Active", bundle: .current)
-    /// Zuper Green Dark Hover color.
-    static var greenDarkHover = Color("Green Dark Hover", bundle: .current)
-    /// Zuper Green Light color.
-    static var greenLight = Color("Green Light", bundle: .current)
-    /// Zuper Green Light Active color.
-    static var greenLightActive = Color("Green Light Active", bundle: .current)
-    /// Zuper Green Light Hover color.
-    static var greenLightHover = Color("Green Light Hover", bundle: .current)
-    /// Zuper Green Normal color.
-    static var greenNormal = Color("Green Normal", bundle: .current)
-    /// Zuper Green Normal Active color.
-    static var greenNormalActive = Color("Green Normal Active", bundle: .current)
-    /// Zuper Green Normal Hover color.
-    static var greenNormalHover = Color("Green Normal Hover", bundle: .current)
-
     // MARK: - Ink
     /// Zuper Ink Dark color.
     static var inkDark = Color("Ink Dark", bundle: .current)
@@ -82,26 +41,6 @@ public extension Color {
  //   static var inkNormalActive = Color("Ink Normal Active", bundle: .current) // not used
     /// Zuper Ink Normal Hover color.
     static var inkNormalHover = Color("Ink Normal Hover", bundle: .current)
-
-    // MARK: - Orange
-    /// Zuper Orange Dark color.
-    static var orangeDark = Color("Orange Dark", bundle: .current)
-    /// Zuper Orange Dark Active color.
-    static var orangeDarkActive = Color("Orange Dark Active", bundle: .current)
-    /// Zuper Orange Dark Hover color.
-    static var orangeDarkHover = Color("Orange Dark Hover", bundle: .current)
-    /// Zuper Orange Light color.
-    static var orangeLight = Color("Orange Light", bundle: .current)
-    /// Zuper Orange Light Active color.
-    static var orangeLightActive = Color("Orange Light Active", bundle: .current)
-    /// Zuper Orange Light Hover color.
-    static var orangeLightHover = Color("Orange Light Hover", bundle: .current)
-    /// Zuper Orange Normal color.
-    static var orangeNormal = Color("Orange Normal", bundle: .current)
-    /// Zuper Orange Normal Active color.
-    static var orangeNormalActive = Color("Orange Normal Active", bundle: .current)
-    /// Zuper Orange Normal Hover color.
-    static var orangeNormalHover = Color("Orange Normal Hover", bundle: .current)
 
     // MARK: - Product
     /// Zuper Product Dark color.
@@ -125,41 +64,7 @@ public extension Color {
     /// Zuper Product Normal Hover color.
     static var productNormalHover = Color("Product Normal Hover", bundle: .current)
 
-    // MARK: - Red
-    /// Zuper Red Dark color.
-    static var redDark = Color("Red Dark", bundle: .current)
-    /// Zuper Red Dark Active color.
-    static var redDarkActive = Color("Red Dark Active", bundle: .current)
-    /// Zuper Red Dark Hover color.
-    static var redDarkHover = Color("Red Dark Hover", bundle: .current)
-    /// Zuper Red Light color.
-    static var redLight = Color("Red Light", bundle: .current)
-    /// Zuper Red Light Active color.
-    static var redLightActive = Color("Red Light Active", bundle: .current)
-    /// Zuper Red Light Hover color.
-    static var redLightHover = Color("Red Light Hover", bundle: .current)
-    /// Zuper Red Normal color.
-    static var redNormal = Color("Red Normal", bundle: .current)
-    /// Zuper Red Normal Active color.
-    static var redNormalActive = Color("Red Normal Active", bundle: .current)
-    /// Zuper Red Normal Hover color.
-    static var redNormalHover = Color("Red Normal Hover", bundle: .current)
     
-    // MARK: - Indico
-    /// Zuper Indico Dark color.
-    static var indicoDark = Color("Indico Dark Hover", bundle: .current)
-    /// Zuper Indico Dark Hover color.
-    static var indicoDarkHover = Color("Indico Dark", bundle: .current)
-    /// Zuper Indico Light color.
-    static var indicoLight = Color("Indico Light", bundle: .current)
-    /// Zuper Indico Light Active color.
-    static var indicoLightActive = Color("Indico Light Active", bundle: .current)
-    /// Zuper Indico Light Hover color.
-    static var indicoLightHover = Color("Indico Light Hoverr", bundle: .current)
-    /// Zuper Indico Normal color.
-    static var indicoNormal = Color("Indico Normal", bundle: .current)
-    /// Zuper Indico Normal Hover color.
-    static var indicoNormalHover = Color("Indico Normal Hover", bundle: .current)
 
     // MARK: - White
     /// Zuper White color.

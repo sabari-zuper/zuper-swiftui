@@ -157,13 +157,13 @@ public extension Badge {
                 case .lightInverted:                        Color.inkDark
                 case .neutral:                              Color.cloudLight
                 case .status(.info, false):                 Color.blueLight
-                case .status(.info, true):                  Color.blueNormal
+                case .status(.info, true):                  Color(uiColor: Status.info.nativeSolidFillColor)
                 case .status(.success, false):              Color.greenLight
-                case .status(.success, true):               Color.greenNormal
+                case .status(.success, true):                  Color(uiColor: Status.success.nativeSolidFillColor)
                 case .status(.warning, false):              Color.orangeLight
-                case .status(.warning, true):               Color.orangeNormal
+                case .status(.warning, true):                  Color(uiColor: Status.warning.nativeSolidFillColor)
                 case .status(.critical, false):             Color.redLight
-                case .status(.critical, true):              Color.redNormal
+                case .status(.critical, true):                  Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .custom(_, _, let backgroundColor):    backgroundColor
            }
         }
@@ -174,13 +174,13 @@ public extension Badge {
                 case .lightInverted:                        return .whiteNormal
                 case .neutral:                              return .inkDark
                 case .status(.info, false):                 return .blueDark
-                case .status(.info, true):                  return .whiteNormal
+                case .status(.info, true):                  return .white
                 case .status(.success, false):              return .greenDark
-                case .status(.success, true):               return .whiteNormal
+                case .status(.success, true):                  return .white
                 case .status(.warning, false):              return .orangeDark
-                case .status(.warning, true):               return .whiteNormal
+                case .status(.warning, true):                  return .white
                 case .status(.critical, false):             return .redDark
-                case .status(.critical, true):              return .whiteNormal
+                case .status(.critical, true):                  return .white
                 case .custom(let labelColor, _, _):         return labelColor
             }
         }

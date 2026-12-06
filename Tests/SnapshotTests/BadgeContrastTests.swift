@@ -21,4 +21,47 @@ final class BadgeContrastTests: XCTestCase {
         }
         XCTAssertGreaterThanOrEqual(worst, 4.5, "worst native status badge contrast")
     }
+
+    /// Subtle status buttons (.zuper): Dark Hover text on the Light Hover tint, light and dark (decision C3).
+    func test_subtleStatusButtonsMeetWCAGAA() {
+        let pairs: [(UIColor, UIColor)] = [(.blueDarkHover, .blueLightHover), (.greenDarkHover, .greenLightHover),
+                                          (.orangeDarkHover, .orangeLightHover), (.redDarkHover, .redLightHover)]
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let t = UITraitCollection(userInterfaceStyle: style)
+            for (text, back) in pairs {
+                let tint = back.resolvedColor(with: t)
+                var a: CGFloat = 0; tint.getRed(nil, green: nil, blue: nil, alpha: &a)
+                for page in [UIColor.secondarySystemGroupedBackground, .systemGroupedBackground, .systemBackground] {
+                    let bg = page.resolvedColor(with: t).mixed(with: tint.withAlphaComponent(1), by: a)
+                    XCTAssertGreaterThanOrEqual(ratio(text.resolvedColor(with: t), bg), 4.5, "\(text) on \(back)")
+                }
+            }
+        }
+    }
+
+    /// The status tokens (both variants since 4.0.0, decision C3): Dark text, and its pressed steps, read at >= 4.5:1 on
+    /// the Light tint over every page background, light and dark.
+    func test_statusTokensDarkOnLightMeetWCAGAA() {
+        let families: [(String, UIColor, [UIColor])] = [
+            ("blue", .blueLight, [.blueDark, .blueDarkHover, .blueDarkActive]),
+            ("green", .greenLight, [.greenDark, .greenDarkHover, .greenDarkActive]),
+            ("orange", .orangeLight, [.orangeDark, .orangeDarkHover, .orangeDarkActive]),
+            ("red", .redLight, [.redDark, .redDarkHover, .redDarkActive]),
+            ("indico", .indicoLight, [.indicoDark, .indicoDarkHover])
+        ]
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let t = UITraitCollection(userInterfaceStyle: style)
+            for (name, light, texts) in families {
+                let tint = light.resolvedColor(with: t)
+                var a: CGFloat = 0; tint.getRed(nil, green: nil, blue: nil, alpha: &a)
+                for page in [UIColor.secondarySystemGroupedBackground, .systemGroupedBackground, .systemBackground] {
+                    let bg = page.resolvedColor(with: t).mixed(with: tint.withAlphaComponent(1), by: a)
+                    for text in texts {
+                        let r = ratio(text.resolvedColor(with: t), bg)
+                        XCTAssertGreaterThanOrEqual(r, 4.5, "\(name) Dark on Light, \(style == .dark ? "dark" : "light"): \(r)")
+                    }
+                }
+            }
+        }
+    }
 }

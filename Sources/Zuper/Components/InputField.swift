@@ -139,7 +139,7 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                         .textContentType(textContent)
                         .keyboardType(keyboard)
                         .zuperFont(size: TextSize.body.value, style: .body)
-                        .accentColor(.indicoNormal)
+                        .accentColor(.blueNormal)
                         .background(textFieldPlaceholder, alignment: .leading)
                         .disabled(state == .disabled)
                         .focused($inputFocus)

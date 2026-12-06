@@ -45,7 +45,9 @@ Colour carries meaning, never decoration. There are exactly three accent roles:
 
 Everything else is semantic: `label` / `secondaryLabel` / `tertiaryLabel` for text, `separator` for lines, the
 grouped backgrounds for screens and cards, `systemRed` for errors and destructive actions. Status colours (badges,
-timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`).
+timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`). Since 4.0.0
+the Zuper status tokens are these system colours in both variants (decision C3): `.blueNormal` = system blue, `.blueDark` =
+its readable text shade, `.blueLight` = its 15 % tint; white text on a status fill sits on the deeper fill.
 
 The hex values below are reference values for tools; in code always use the semantic colour
 (`Color(.label)`, `.tint`, `Color(.systemBlue)`), which adapts to dark mode, contrast settings and future iOS.
@@ -54,7 +56,7 @@ The hex values below are reference values for tools; in code always use the sema
 colors:
   primary: "#000000"            # brand: Product Normal (buttons)
   on-primary: "#FFFFFF"
-  tappable: "#007AFF"           # systemBlue: tappable text, selection, cursor
+  tappable: "#0088FF"           # systemBlue (iOS 27): tappable text, selection, cursor
   switch-on: "#34C759"          # systemGreen
   error: "#FF3B30"              # systemRed: errors, required asterisk, destructive
   light:
@@ -67,7 +69,7 @@ colors:
   dark:
     primary: "#FFFFFF"
     on-primary: "#000000"
-    tappable: "#0A84FF"
+    tappable: "#0091FF"
     switch-on: "#30D158"
     error: "#FF453A"
     background: "#000000"

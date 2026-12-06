@@ -126,7 +126,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <h2>Accent roles</h2>
 <div class="swatches">
 <div class="sw"><span style="background:#000"></span><span style="background:#fff;border:1px solid var(--line)"></span><b>Brand · Product Normal</b><small>black · white in dark</small><p>Buttons only (B1): filled and bordered. Labels on a brand fill use the opposite colour.</p></div>
-<div class="sw"><span style="background:#007AFF"></span><span style="background:#0A84FF"></span><b>System Blue</b><small>#007AFF · #0A84FF</small><p>Tappable text and selection (C2, N5, N6): links, phone and email values, action rows, checkmarks, Checkbox, Radio, the cursor.</p></div>
+<div class="sw"><span style="background:#0088FF"></span><span style="background:#0091FF"></span><b>System Blue</b><small>#0088FF · #0091FF (iOS 27)</small><p>Tappable text and selection (C2, N5, N6): links, phone and email values, action rows, checkmarks, Checkbox, Radio, the cursor.</p></div>
 <div class="sw"><span style="background:#34C759"></span><span style="background:#30D158"></span><b>System Green</b><small>#34C759 · #30D158</small><p>The Switch when on, in both variants (S1).</p></div>
 </div>
 <p class="note">The app's root tint is Product Normal, so anything that just follows the tint turns black. Set blue explicitly for tappable text:
@@ -147,6 +147,9 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <tr><td>Alert / Dialog panels, Toast</td><td>Liquid Glass (iOS 26 / 27), material (17)</td><td>takes the colour of what is behind</td><td>—</td></tr></table>
 
 <h2>Status colours</h2>
+<p>Since 4.0.0 the Zuper status tokens are these system colours in <b>both</b> variants (decision C3): <code>.blueNormal</code> is
+<code>.systemBlue</code>, <code>.blueDark</code> its readable text shade, <code>.blueLight</code> its 15 % tint, and the same for green, orange, red and indico.
+White text on a status fill uses the deeper fill (<code>Status.nativeSolidFillColor</code>). On iOS 27 system blue is <code>#0088FF</code>.</p>
 <p>Info, success, warning and critical use <code>.systemBlue</code>, <code>.systemGreen</code>, <code>.systemOrange</code> and <code>.systemRed</code>. Text in a
 status colour (badges, Alert with <code>applyStatusColor</code>) is shaded until it reads at <b>4.5:1 or more</b> in light and dark (A1,
 <code>Status.nativeTintedTextColor</code>, tested by <code>BadgeContrastTests</code>). Never show a status by colour alone: keep the icon or the word.</p>
