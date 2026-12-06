@@ -24,6 +24,15 @@ EmptyState, InputField typing and focus. Row press colour measured as `systemGra
 
 ## 2. VoiceOver (F23)
 
+**Done automatically (6 Dec 2026):** `VoiceOverDumpTests` renders each native component and reads what VoiceOver announces
+(label, value, traits, expanded state), next to Apple's own controls. Verified: ListChoice rows ("General, button", checked
+rows "selected"), Card header ("heading"), Collapse ("Site Survey, button, collapsed / expanded", the same as Apple's
+DisclosureGroup), DropDown ("Priority, High, button"), Switch ("Airplane Mode, on, switch", the same as Apple's Toggle),
+Checkbox / Radio ("…, button, selected"), Progress ("45 %", the same as Apple's), Alert and Dialog (title, message, buttons
+in order), Badge, KeyValue ("Customer, Priya Raman"), headings. Fixed: **toasts were silent**, now announced (ToastQueue).
+**Still needs the device:** #4 (the text field itself), #11 (focus stays inside the dialog), #13 (the announcement is
+actually spoken), #14 (long press shows Copy).
+
 Turn on VoiceOver (Settings › Accessibility › VoiceOver). Swipe right through each screen.
 
 | # | Where | Expected spoken | Result |

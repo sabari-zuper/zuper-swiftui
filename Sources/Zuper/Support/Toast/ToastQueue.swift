@@ -134,6 +134,8 @@ public final class ToastQueue: ObservableObject {
         withAnimation(Self.animationIn) {
             self.toast = toast
         }
+        // VoiceOver reads the toast without moving focus, as Apple's HUDs; before 4.0.0 toasts were silent (F23).
+        UIAccessibility.post(notification: .announcement, argument: toast.description)
     }
     
     private func updateCurrentToastWith(_ toast: Toast) {
