@@ -916,8 +916,12 @@
      "small bordered-prominent button, brand colour (B1)"
     ],
     [
-     "Image",
-     "the illustration (F19: SF Symbols)"
+     "Your own image",
+     "imgName: + bundle:; full colour, dark version in dark mode; 24 pt to the title (27), as Apple's"
+    ],
+    [
+     "Image size",
+     "layout: (default .frame(maxHeight: 120)); Apple uses the image's own size"
     ]
    ],
    "voiceover": [

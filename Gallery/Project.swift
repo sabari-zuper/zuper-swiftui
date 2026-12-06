@@ -14,7 +14,10 @@ let project = Project(
             deploymentTargets: .iOS("17.0"),
             infoPlist: .extendingDefault(with: ["UILaunchScreen": ["UIColorName": ""]]),
             sources: ["Sources/**"],
-            dependencies: [.package(product: "Zuper")]
+            // The app's empty-state illustrations, to compare EmptyState with custom images (review 32/33).
+            resources: ["Resources/**"],
+            dependencies: [.package(product: "Zuper")],
+            settings: .settings(base: ["ASSETCATALOG_COMPILER_APPICON_NAME": ""])
         )
     ]
 )

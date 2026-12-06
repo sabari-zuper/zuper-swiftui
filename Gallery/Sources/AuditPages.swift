@@ -35,6 +35,8 @@ struct AuditPage: View {
             case ("Progress", _): ProgressStates(apple: side == "apple")
             case ("Inline", "apple"): AppleInline()
             case ("Toasts", _): ToastDemo(native: side != "apple")
+            case ("EmptyImage", "apple"): AppleEmptyImage()
+            case ("EmptyImage", _): ZuperEmptyImage()
             case ("ToastPlain", _):
                 Color(uiColor: .systemGray6).ignoresSafeArea()
                     .overlay { ToastContent("Added to Bookmarks").zuperVariant(.native) }
@@ -872,6 +874,36 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - EmptyState with the app's own illustration (review 32/33)
+
+private struct AppleEmptyImage: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            ContentUnavailableView {
+                SwiftUI.Label("No jobs today", systemImage: "calendar")
+            } description: { SwiftUI.Text("New jobs appear here.") }
+            Divider()
+            ContentUnavailableView {
+                SwiftUI.Label { SwiftUI.Text("No jobs today") } icon: { Image("ic_emptyPlaceholder") }
+            } description: { SwiftUI.Text("New jobs appear here.") }
+        }
+    }
+}
+
+private struct ZuperEmptyImage: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            EmptyState("No jobs today", description: "New jobs appear here.", imgName: "ic_emptyPlaceholder", bundle: .main)
+                .frame(maxHeight: .infinity)
+            Divider()
+            EmptyState("No jobs today", description: "New jobs appear here.", imgName: "ic_emptyPlaceholder", bundle: .main,
+                       layout: .frame(maxHeight: 56))
+                .frame(maxHeight: .infinity)
+        }
+        .zuperVariant(.native)
     }
 }
 

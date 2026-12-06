@@ -178,6 +178,8 @@ def component_page(c):
         real = f"""<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
 <code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
 from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs">{pairs}</div>"""
+        if c.get("apple_images"):
+            real += "".join(f'<div class="pair"><img src="../{src}" alt="{esc(t)}" loading="lazy">{esc(t)}</div>' for src, t in c["apple_images"])
     elif c.get("apple_images"):
         pairs = "".join(f'<div class="pair"><img src="../{src}" alt="{esc(t)}" loading="lazy">{esc(t)}</div>' for src, t in c["apple_images"])
         real = f"""<h2>Compared with Apple</h2>{pairs}"""

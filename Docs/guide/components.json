@@ -550,9 +550,10 @@
   "group": "Feedback",
   "summary": "What to show when there is no content.",
   "apple": "ContentUnavailableView (iOS 17+).",
-  "native": "Apple's ContentUnavailableView: the title as a Label (the system's bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. The illustration stays as the Label's image; replacing illustrations with SF Symbols in native is F19.",
+  "native": "Apple's ContentUnavailableView: the title as a Label (the system's bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. Your own image works the same way: pass imgName: and bundle: (and layout: for its size); it fills the image slot of ContentUnavailableView in full colour, with its dark version in dark mode. Measured with the app's ic_emptyPlaceholder: the gap to the title, the title and the description are identical to Apple's ContentUnavailableView with a custom image on 27 / 26 / 17; the image is drawn at the size the screen asks for (default 120 pt) where Apple uses the image's own size.",
   "use": [
-   "Empty lists, no search results, first-run screens."
+   "A screen or list with nothing to show yet, with the app's illustration (imgName:) or none.",
+   "A search with no results (\"No results for …\")."
   ],
   "apple_direct": "ContentUnavailableView.search for plain search results.",
   "do": [
@@ -564,8 +565,18 @@
    "Don't use it for errors that need a retry button and an explanation: use an Alert."
   ],
   "a11y": "Title, description and button read in order.",
-  "code": "EmptyState(\"No jobs today\", description: \"New jobs appear here.\", action: .button(\"Create job\", action: createJob))",
-  "snapshot": "EmptyState"
+  "code": "// Your own illustration (the app's asset catalog):\nEmptyState(\"No jobs today\", description: \"New jobs appear here.\",\n           action: .button(\"Create job\") { createJob() },\n           imgName: Image.ZIcon.emptyPlaceholder.assetName, bundle: .currentBundle)\n\n// Smaller artwork:\nEmptyState(\"No results\", description: \"Try another search.\", imgName: …, bundle: .currentBundle,\n           layout: .frame(maxHeight: 56))",
+  "snapshot": "EmptyState",
+  "apple_images": [
+   [
+    "images/audit/EmptyImage-iOS27-light.jpg",
+    "iOS 27 light: Apple's ContentUnavailableView with the app's illustration (left) · Zuper EmptyState with the same image (right)"
+   ],
+   [
+    "images/audit/EmptyImage-iOS27-dark.jpg",
+    "iOS 27 dark: the illustration switches to its dark version on both"
+   ]
+  ]
  },
  {
   "name": "Skeleton",
