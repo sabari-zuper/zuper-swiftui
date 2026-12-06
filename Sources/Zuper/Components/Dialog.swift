@@ -114,9 +114,8 @@ public struct Dialog: View {
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(AlertButtonStyle(fill: alertButtonFill))
         .foregroundStyle(isPrimary && style == .destructive ? Color(uiColor: .systemRed) : .primary)
-        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.primary.opacity(alertButtonFill)))
         .accessibility(id)
     }
 
@@ -446,5 +445,20 @@ private struct NativeAlertSurface: ViewModifier {
             content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: NativeMetrics.alertCornerRadius,
                                                                        style: .continuous))
         }
+    }
+}
+
+/// A system alert button: the grey capsule darkens while pressed and the label stays solid, as Apple's alert buttons do
+/// (`.plain` would fade the label instead). Review 30/33, F22.
+private struct AlertButtonStyle: ButtonStyle {
+    let fill: Double
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(Color.primary.opacity(configuration.isPressed ? fill + 0.1 : fill))
+            )
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
