@@ -87,6 +87,8 @@ th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:5
 .thumb{aspect-ratio:3/2;margin:-18px -20px 16px;overflow:hidden;background:#f2f2f7;border-bottom:1px solid var(--line2)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .card b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}.card span{color:var(--ink2);font-size:14px;line-height:1.4;display:block}
 .card .status{margin:10px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:12px 0 18px}.sw{background:var(--card);border-radius:18px;padding:16px}.sw span{display:inline-block;width:48%;height:56px;border-radius:12px;margin:0 2% 10px 0}.sw b{display:block;font-size:15px}.sw small{color:var(--ink2);font-size:12px}.sw p{font-size:14px;margin:8px 0 0;color:var(--ink2)}
+i.c{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:2px}
 .note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
 .footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
 @media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
@@ -355,33 +357,102 @@ variant are removed (follow-up F17).</p>
 (Alert, Dialog, InputField, TileGroup), the Zuper path keeps the exact 3.0.13 modifiers in a small private
 <code>ViewModifier</code>, and the snapshot test proves the pixels did not move.</div>"""
 
-GUIDE["typography"] = """<h1>Typography</h1><p class="lede">Text styles, not point sizes.</p>
-<p><code>TextSize</code> mirrors Apple's text styles one to one. The native variant renders them with
-<code>Font.system(textStyle, weight:)</code>, so Dynamic Type follows Apple's curve (including the accessibility sizes, hyphenation
-and leading). The Zuper variant keeps SF Pro at fixed sizes scaled by Zuper's ratio table.</p>
-<table><tr><th>TextSize</th><th>Use</th><th>Default weight (native)</th></tr>
-<tr><td>.largeTitle / .title / .title2 / .title3</td><td>Screen and section titles (use Heading)</td><td>regular</td></tr>
-<tr><td>.headline</td><td>Card titles, emphasised rows</td><td>semibold</td></tr>
-<tr><td>.body</td><td>Primary content, row titles, values</td><td>regular</td></tr>
-<tr><td>.callout / .subheadline</td><td>Secondary content, labels above values</td><td>regular</td></tr>
-<tr><td>.footnote / .caption / .caption2</td><td>Descriptions, metadata, badges</td><td>regular</td></tr></table>
-<h3>Rules</h3><ul><li>Pick the style by role. Never <code>.font(.system(size:))</code> in app UI.</li>
-<li><code>.custom(size)</code> keeps Zuper scaling even in native: avoid it.</li>
-<li>Let text wrap; at accessibility sizes stack label and value (KeyValue and ListChoice do this).</li></ul>"""
+GUIDE["typography"] = """<p class="eyebrow">Foundations</p><h1>Typography</h1>
+<p class="lede">One family, SF Pro, through Apple's text styles, so every word follows the user's text size, from extra small to the largest accessibility sizes.</p>
+<figure class="hero"><img src="images/audit/Text-iOS27-light.jpg" alt="Apple text styles next to Zuper Text"></figure>
+<p class="caption">iOS 27 · every text style drawn by Apple's <code>Text</code> (left) and Zuper <code>Text</code> in <code>.native</code> (right): pixel-identical (review 1/33).</p>
 
-GUIDE["color"] = """<h1>Color</h1><p class="lede">Semantic in native, tokens in Zuper.</p>
-<table><tr><th>Role</th><th>Zuper token</th><th>Native</th></tr>
-<tr><td>Primary text</td><td>inkDark</td><td>.label</td></tr>
-<tr><td>Secondary text</td><td>inkNormal</td><td>.secondaryLabel</td></tr>
-<tr><td>Tertiary / placeholder</td><td>inkLight</td><td>.tertiaryLabel</td></tr>
-<tr><td>Separator</td><td>cloudNormal</td><td>.separator</td></tr>
-<tr><td>Grouped surface</td><td>secondarySystemGroupedBackground</td><td>same</td></tr>
-<tr><td>Fills (fields, chips, placeholders)</td><td>cloud tokens</td><td>.tertiarySystemFill / .secondarySystemFill / .systemFill</td></tr>
-<tr><td>Info / success / warning / critical</td><td>blue / green / orange / red Normal</td><td>.systemBlue / .systemGreen / .systemOrange / .systemRed</td></tr>
-<tr><td>Links, primary actions</td><td>product / blue tokens</td><td>the app tint</td></tr></table>
-<p>Semantic colours adapt to dark mode and Increase Contrast. In 3.0.13 Zuper's Ink Normal is <code>#F5F5F5</code> in dark mode,
-so secondary text has almost no contrast with primary; the native variant fixes this.</p>
-<div class="note">Explicit colours you pass (<code>.custom(...)</code>, a Separator colour, a ButtonLink custom style) are always kept.</div>"""
+<h2>Text styles</h2>
+<p>Zuper's <code>TextSize</code> is Apple's text styles one to one. Sizes below are at the default text size (Large); each grows with Dynamic Type.
+Never set a point size.</p>
+<table><tr><th>TextSize</th><th>Size / line</th><th>Weight</th><th>Use</th></tr>
+<tr><td>.largeTitle</td><td>34 / 41 pt</td><td>regular (bold as a title)</td><td>Screen title</td></tr>
+<tr><td>.title</td><td>28 / 34 pt</td><td>regular (bold as a title)</td><td>Large section or hero title</td></tr>
+<tr><td>.title2</td><td>22 / 28 pt</td><td>regular (bold as a title)</td><td>Section title, empty-state title</td></tr>
+<tr><td>.title3</td><td>20 / 25 pt</td><td>regular (semibold as a title)</td><td>Group title</td></tr>
+<tr><td>.headline</td><td>17 / 22 pt</td><td>semibold</td><td>Card header (iOS 26 / 27), alert and dialog titles</td></tr>
+<tr><td>.body</td><td>17 / 22 pt</td><td>regular</td><td>Row titles, values, field text, buttons, toasts</td></tr>
+<tr><td>.callout</td><td>16 / 21 pt</td><td>regular</td><td>Emphasised secondary text</td></tr>
+<tr><td>.subheadline</td><td>15 / 20 pt</td><td>regular</td><td>Zuper <code>Text</code> default; row descriptions, field labels above a value, alert and dialog messages, small buttons</td></tr>
+<tr><td>.footnote</td><td>13 / 18 pt</td><td>regular</td><td>Card footer and form messages; card header on iOS 17 (uppercase)</td></tr>
+<tr><td>.caption / .caption2</td><td>12 / 16 · 11 / 13 pt</td><td>regular</td><td>Metadata, timestamps</td></tr></table>
+
+<h2>Best practices</h2>
+<div class="dd"><div class="do"><h4>Do</h4><ul>
+<li>Always pass <code>size:</code>. Zuper's default is <code>.subheadline</code>, not Apple's <code>.body</code>, so a row title written without it comes out too small.</li>
+<li>Make titles headings: <code>Text("Jobs", size: .title2, weight: .bold).accessibilityAddTraits(.isHeader)</code>.</li>
+<li>Use <code>ZText</code> only for text with a coloured part: a red required asterisk, a highlighted name.</li>
+<li>Write sentence case; let text wrap.</li></ul></div>
+<div class="dont"><h4>Don't</h4><ul>
+<li>Don't use <code>.font(.system(size:))</code> or <code>.custom(size)</code> in native screens: they ignore the user's text size.</li>
+<li>Don't add <code>.font</code> or <code>.foregroundColor</code> to a Zuper <code>Text</code>: they are ignored. Pass <code>size:</code>, <code>weight:</code>, <code>color:</code>.</li>
+<li>Don't use <code>Heading</code>: deprecated in 4.0.0 (D1).</li>
+<li>Don't uppercase text yourself: the native Card does it only where iOS does (iOS 17 headers).</li></ul></div></div>
+
+<h2>Text in components</h2>
+<table><tr><th>Component</th><th>Text styles (native)</th></tr>
+<tr><td>Card</td><td>header .headline secondary as written (26 / 27), uppercase .footnote (17); footer .footnote secondary</td></tr>
+<tr><td>ListChoice</td><td>title .body; description .subheadline secondary</td></tr>
+<tr><td>KeyValue</td><td>label .subheadline secondary above a .body value (Contacts); side by side at .body</td></tr>
+<tr><td>InputField / DropDown</td><td>label and value .body; message .footnote in the card footer</td></tr>
+<tr><td>Button</td><td>.body; small buttons .subheadline</td></tr>
+<tr><td>Alert</td><td>title .headline; message .subheadline secondary</td></tr>
+<tr><td>Dialog</td><td>title .headline; message .subheadline secondary</td></tr>
+<tr><td>Toast</td><td>.body semibold</td></tr>
+<tr><td>EmptyState</td><td>ContentUnavailableView's own title and description</td></tr></table>
+
+<h2>Accessibility sizes</h2>
+<p>Every style grows with Dynamic Type. Row margins grow at about a third of the text rate, as Apple's do; rows that put a label beside a value
+stack them at accessibility sizes (KeyValue, InputField, DropDown, ListChoice). Check every new screen at accessibility XL.</p>
+
+<h2>The Zuper variant</h2>
+<p>The default <code>.zuper</code> look keeps Zuper's fixed sizes, scaled by its own ratio table, so existing screens do not move.</p>
+"""
+
+GUIDE["color"] = """<p class="eyebrow">Foundations</p><h1>Color</h1>
+<p class="lede">Colour carries meaning, never decoration. Three accent roles, everything else semantic, every value adapting to dark mode and Increase Contrast.</p>
+
+<h2>Accent roles</h2>
+<div class="swatches">
+<div class="sw"><span style="background:#000"></span><span style="background:#fff;border:1px solid var(--line)"></span><b>Brand · Product Normal</b><small>black · white in dark</small><p>Buttons only (B1): filled and bordered. Labels on a brand fill use the opposite colour.</p></div>
+<div class="sw"><span style="background:#007AFF"></span><span style="background:#0A84FF"></span><b>System Blue</b><small>#007AFF · #0A84FF</small><p>Tappable text and selection (C2, N5, N6): links, phone and email values, action rows, checkmarks, Checkbox, Radio, the cursor.</p></div>
+<div class="sw"><span style="background:#34C759"></span><span style="background:#30D158"></span><b>System Green</b><small>#34C759 · #30D158</small><p>The Switch when on, in both variants (S1).</p></div>
+</div>
+<p class="note">The app's root tint is Product Normal, so anything that just follows the tint turns black. Set blue explicitly for tappable text:
+<code>ButtonLink</code> <code>.primary</code> and the selection controls already do; in your own views use <code>Color(.systemBlue)</code> or <code>.tint(nil)</code>.</p>
+
+<h2>Semantic colours</h2>
+<p>Use these by name in code, never as hex: they adapt to dark mode, Increase Contrast and future iOS versions. Values are light · dark, for reference.</p>
+<table><tr><th>Role</th><th>Native</th><th>Light · dark</th><th>Zuper token</th></tr>
+<tr><td>Primary text</td><td>.label</td><td><i class="c" style="background:#000"></i> #000 · <i class="c" style="background:#fff"></i> #FFF</td><td>inkDark</td></tr>
+<tr><td>Secondary text</td><td>.secondaryLabel</td><td>60 % grey · 60 % light grey</td><td>inkNormal</td></tr>
+<tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>inkLight</td></tr>
+<tr><td>Lines</td><td>.separator</td><td>29 % grey · 60 % grey</td><td>cloudNormal</td></tr>
+<tr><td>Screen</td><td>.systemGroupedBackground</td><td><i class="c" style="background:#F2F2F7"></i> #F2F2F7 · <i class="c" style="background:#000"></i> #000</td><td>screen</td></tr>
+<tr><td>Card and row surface</td><td>.secondarySystemGroupedBackground</td><td><i class="c" style="background:#fff"></i> #FFF · <i class="c" style="background:#1C1C1E"></i> #1C1C1E</td><td>whiteNormal (mapped)</td></tr>
+<tr><td>Inline message (Alert)</td><td>.secondarySystemBackground</td><td>#F2F2F7 · #1C1C1E, with a 1 pt rim (N8)</td><td>status tints</td></tr>
+<tr><td>Error, destructive, required asterisk</td><td>.systemRed</td><td><i class="c" style="background:#FF3B30"></i> #FF3B30 · <i class="c" style="background:#FF453A"></i> #FF453A</td><td>redNormal</td></tr>
+<tr><td>Loading placeholder (Skeleton)</td><td>label at 16 %</td><td>214 on white · 64 on the dark card (review 33)</td><td>cloud tokens</td></tr>
+<tr><td>Alert / Dialog panels, Toast</td><td>Liquid Glass (iOS 26 / 27), material (17)</td><td>takes the colour of what is behind</td><td>—</td></tr></table>
+
+<h2>Status colours</h2>
+<p>Info, success, warning and critical use <code>.systemBlue</code>, <code>.systemGreen</code>, <code>.systemOrange</code> and <code>.systemRed</code>. Text in a
+status colour (badges, Alert with <code>applyStatusColor</code>) is shaded until it reads at <b>4.5:1 or more</b> in light and dark (A1,
+<code>Status.nativeTintedTextColor</code>, tested by <code>BadgeContrastTests</code>). Never show a status by colour alone: keep the icon or the word.</p>
+
+<h2>Best practices</h2>
+<div class="dd"><div class="do"><h4>Do</h4><ul>
+<li>Use the brand colour for buttons, blue for tappable text and selection, green for the Switch.</li>
+<li>Name colours semantically (<code>.label</code>, <code>.secondaryLabel</code>, <code>.separator</code>).</li>
+<li>Check every screen in dark mode and with Increase Contrast.</li></ul></div>
+<div class="dont"><h4>Don't</h4><ul>
+<li>Don't make text blue unless it is tappable.</li>
+<li>Don't add a blue (<code>.accent</code>) button style: buttons use the brand colour (B1).</li>
+<li>Don't put hex or RGB colours in a view.</li></ul></div></div>
+<p class="note">Explicit colours you pass (<code>.custom(…)</code>, a Separator colour, a ButtonLink custom style) are kept; Zuper tokens passed to
+native components are mapped to the system colour for their role. In 3.0.13 Zuper's Ink Normal was <code>#F5F5F5</code> in dark mode, almost no contrast
+with primary text; the native variant fixes this.</p>
+"""
 
 GUIDE["layout"] = """<h1>Layout and metrics</h1><p class="lede">System metrics, measured where SwiftUI has no API.</p>
 <p>Zuper rows live in a <code>ScrollView</code> of <code>Card</code>s, not in a <code>List</code>, so the list metrics are not
