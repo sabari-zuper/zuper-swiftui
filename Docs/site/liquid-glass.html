@@ -58,6 +58,11 @@ th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:5
 .card .status{margin:10px 0 0}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:12px 0 18px}.sw{background:var(--card);border-radius:18px;padding:16px}.sw span{display:inline-block;width:48%;height:56px;border-radius:12px;margin:0 2% 10px 0}.sw b{display:block;font-size:15px}.sw small{color:var(--ink2);font-size:12px}.sw p{font-size:14px;margin:8px 0 0;color:var(--ink2)}
 i.c{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:2px}
+main:has(table.cc){max-width:1180px}table.cc{max-width:none;font-size:13px}table.cc td,table.cc th{padding:8px 8px 8px 0;vertical-align:middle}table.cc td:first-child{width:auto}
+.cc-tile{width:64px;height:40px;border-radius:10px;padding:6px;border:1px solid var(--line2)}.cc-tile.light{background:#fff}.cc-tile.dark{background:#1C1C1E}
+.cc-tile span{display:block;width:100%;height:100%;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}td small{color:var(--ink2);font-size:11px}
+.cc-none{color:var(--ink3);font-size:11px}.cc-same{color:var(--ok);font-weight:600}.cc-close{color:#34a853;font-weight:600}.cc-noticeable{color:var(--warn);font-weight:600}.cc-different{color:var(--bad);font-weight:600}
+details summary{cursor:pointer;color:var(--link);margin:6px 0 14px;font-size:14px}
 .note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
 .footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
 @media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
@@ -76,6 +81,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="variants.html">Variants</a>
 <a href="typography.html">Typography</a>
 <a href="color.html">Color</a>
+<a href="color-comparison.html">Colour comparison</a>
 <a href="layout.html">Layout and metrics</a>
 <a class="on" href="liquid-glass.html">Liquid Glass</a>
 <a href="accessibility.html">Accessibility</a>
