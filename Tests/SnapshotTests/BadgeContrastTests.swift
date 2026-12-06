@@ -22,6 +22,23 @@ final class BadgeContrastTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(worst, 4.5, "worst native status badge contrast")
     }
 
+    /// Neutral text tokens (decision C4): Ink Dark and Ink Normal (also Ink Light, Icon Secondary) read at >= 4.5:1 on the
+    /// card, the screen and the plain background, light and dark.
+    func test_inkTextMeetsWCAGAA() {
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let t = UITraitCollection(userInterfaceStyle: style)
+            for (name, text) in [("inkDark", UIColor.inkDark), ("inkNormal", .inkNormal), ("inkLight", .inkLight), ("iconSecondary", .iconSecondary)] {
+                let c = text.resolvedColor(with: t)
+                var a: CGFloat = 0; c.getRed(nil, green: nil, blue: nil, alpha: &a)
+                for page in [UIColor.whiteNormal, .systemGroupedBackground, .systemBackground] {
+                    let bg = page.resolvedColor(with: t)
+                    let r = ratio(bg.mixed(with: c.withAlphaComponent(1), by: a), bg)
+                    XCTAssertGreaterThanOrEqual(r, 4.5, "\(name), \(style == .dark ? "dark" : "light"): \(r)")
+                }
+            }
+        }
+    }
+
     /// Subtle status buttons (.zuper): Dark Hover text on the Light Hover tint, light and dark (decision C3).
     func test_subtleStatusButtonsMeetWCAGAA() {
         let pairs: [(UIColor, UIColor)] = [(.blueDarkHover, .blueLightHover), (.greenDarkHover, .greenLightHover),

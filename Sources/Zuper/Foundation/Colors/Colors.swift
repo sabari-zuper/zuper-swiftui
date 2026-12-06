@@ -2,45 +2,10 @@ import SwiftUI
 
 public extension Color {
 
-    // MARK: - Cloud
-    /// Zuper Cloud Dark color.
-    static var cloudDark = Color("Cloud Dark", bundle: .current)
-    /// Zuper Cloud Dark Active color.
-    static var cloudDarkActive = Color("Cloud Dark Active", bundle: .current)
-    /// Zuper Cloud Dark Hover color.
-    static var cloudDarkHover = Color("Cloud Dark Hover", bundle: .current)
-    /// Zuper Cloud Light color.
-    static var cloudLight = Color("Cloud Light", bundle: .current)
-    /// Zuper Cloud Light Active color.
-    static var cloudLightActive = Color("Cloud Light Active", bundle: .current)
-    /// Zuper Cloud Light Hover color.
-    static var cloudLightHover = Color("Cloud Light Hover", bundle: .current)
-    /// Zuper Cloud Normal color.
-    static var cloudNormal = Color("Cloud Normal", bundle: .current)
-    /// Zuper Cloud Normal Active color.
-    static var cloudNormalActive = Color("Cloud Normal Active", bundle: .current)
-    /// Zuper Cloud Normal Hover color.
-    static var cloudNormalHover = Color("Cloud Normal Hover", bundle: .current)
-
-    // MARK: - Ink
-    /// Zuper Ink Dark color.
-    static var inkDark = Color("Ink Dark", bundle: .current)
-    /// Zuper Ink Dark Active color.
-    static var inkDarkActive = Color("Ink Dark Active", bundle: .current)
     /// Zuper Ink Dark Hover color.
-//    static var inkDarkHover = Color("Ink Dark Hover", bundle: .current) // Not Used
-    /// Zuper Ink Light color.
-    static var inkLight = Color("Ink Light", bundle: .current)
     /// Zuper Ink Light Active color.
-//    static var inkLightActive = Color("Ink Light Active", bundle: .current) // not used
     /// Zuper Ink Light Hover color.
-//    static var inkLightHover = Color("Ink Light Hover", bundle: .current) // not used
-    /// Zuper Ink Normal color.
-    static var inkNormal = Color("Ink Normal", bundle: .current)
     /// Zuper Ink Normal Active color.
- //   static var inkNormalActive = Color("Ink Normal Active", bundle: .current) // not used
-    /// Zuper Ink Normal Hover color.
-    static var inkNormalHover = Color("Ink Normal Hover", bundle: .current)
 
     // MARK: - Product
     /// Zuper Product Dark color.
@@ -66,19 +31,7 @@ public extension Color {
 
     
 
-    // MARK: - White
-    /// Zuper White color.
-    static var whiteNormal = Color("White", bundle: .current)
-    /// Zuper White Darker color.
-    static var whiteDarker = Color("White Darker", bundle: .current)
-    /// Zuper White Lighter color.
-    static var whiteLighter = Color("White Lighter", bundle: .current)
     
-    // MARK: - Icon
-    /// Zuper Icon Primary color.
-    static var iconPrimary = Color("Icon Primary", bundle: .current)
-    /// Zuper Icon Primary color.
-    static var iconSecondary = Color("Icon Secondary", bundle: .current)
 
     // MARK: - Apple HIG Semantic Aliases
 

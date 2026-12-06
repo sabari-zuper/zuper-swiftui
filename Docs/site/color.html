@@ -135,9 +135,10 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <h2>Semantic colours</h2>
 <p>Use these by name in code, never as hex: they adapt to dark mode, Increase Contrast and future iOS versions. Values are light · dark, for reference.</p>
 <table><tr><th>Role</th><th>Native</th><th>Light · dark</th><th>Zuper token</th></tr>
+<tr><td colspan="4"><small>Since 4.0.0 each Zuper token below <b>is</b> this native colour in both variants (decisions C3, C4); secondary text is the secondary label colour at 75 %.</small></td></tr>
 <tr><td>Primary text</td><td>.label</td><td><i class="c" style="background:#000"></i> #000 · <i class="c" style="background:#fff"></i> #FFF</td><td>inkDark</td></tr>
-<tr><td>Secondary text</td><td>.secondaryLabel</td><td>60 % grey · 60 % light grey</td><td>inkNormal</td></tr>
-<tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>inkLight</td></tr>
+<tr><td>Secondary text</td><td>.secondaryLabel at 75 %</td><td>5.2:1 on the card · 8.6:1 in dark</td><td>inkNormal, inkLight, iconSecondary</td></tr>
+<tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>(placeholders, chevrons only)</td></tr>
 <tr><td>Lines</td><td>.separator</td><td>29 % grey · 60 % grey</td><td>cloudNormal</td></tr>
 <tr><td>Screen</td><td>.systemGroupedBackground</td><td><i class="c" style="background:#F2F2F7"></i> #F2F2F7 · <i class="c" style="background:#000"></i> #000</td><td>screen</td></tr>
 <tr><td>Card and row surface</td><td>.secondarySystemGroupedBackground</td><td><i class="c" style="background:#fff"></i> #FFF · <i class="c" style="background:#1C1C1E"></i> #1C1C1E</td><td>whiteNormal (mapped)</td></tr>

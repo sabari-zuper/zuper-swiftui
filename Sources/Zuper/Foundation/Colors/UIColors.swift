@@ -1,6 +1,6 @@
 import UIKit
 
-// Zuper colour tokens from Colors.xcassets. The status families (Blue, Green, Orange, Red, Indico) are in StatusColors.swift.
+// Zuper colour tokens from Colors.xcassets. The status families are in StatusColors.swift, the neutrals (Ink, Icon, Cloud, White, Screen) in NeutralColors.swift.
 public extension UIColor {
 
     // MARK: - Bundle
@@ -8,46 +8,6 @@ public extension UIColor {
     static var bundleBasic = fromResource(named: "Bundle Basic")
     /// Zuper Bundle Medium color.
     static var bundleMedium = fromResource(named: "Bundle Medium")
-
-    // MARK: - Cloud
-    /// Zuper Cloud Dark color.
-    static var cloudDark = fromResource(named: "Cloud Dark")
-    /// Zuper Cloud Dark Active color.
-    static var cloudDarkActive = fromResource(named: "Cloud Dark Active")
-    /// Zuper Cloud Dark Hover color.
-    static var cloudDarkHover = fromResource(named: "Cloud Dark Hover")
-    /// Zuper Cloud Light color.
-    static var cloudLight = fromResource(named: "Cloud Light")
-    /// Zuper Cloud Light Active color.
-    static var cloudLightActive = fromResource(named: "Cloud Light Active")
-    /// Zuper Cloud Light Hover color.
-    static var cloudLightHover = fromResource(named: "Cloud Light Hover")
-    /// Zuper Cloud Normal color.
-    static var cloudNormal = fromResource(named: "Cloud Normal")
-    /// Zuper Cloud Normal Active color.
-    static var cloudNormalActive = fromResource(named: "Cloud Normal Active")
-    /// Zuper Cloud Normal Hover color.
-    static var cloudNormalHover = fromResource(named: "Cloud Normal Hover")
-
-    // MARK: - Ink
-    /// Zuper Ink Dark color.
-    static var inkDark = fromResource(named: "Ink Dark")
-    /// Zuper Ink Dark Active color.
-    static var inkDarkActive = fromResource(named: "Ink Dark Active")
-    /// Zuper Ink Dark Hover color.
-    static var inkDarkHover = fromResource(named: "Ink Dark Hover")
-    /// Zuper Ink Light color.
-    static var inkLight = fromResource(named: "Ink Light")
-    /// Zuper Ink Light Active color.
-    static var inkLightActive = fromResource(named: "Ink Light Active")
-    /// Zuper Ink Light Hover color.
-    static var inkLightHover = fromResource(named: "Ink Light Hover")
-    /// Zuper Ink Normal color.
-    static var inkNormal = fromResource(named: "Ink Normal")
-    /// Zuper Ink Normal Active color.
-    static var inkNormalActive = fromResource(named: "Ink Normal Active")
-    /// Zuper Ink Normal Hover color.
-    static var inkNormalHover = fromResource(named: "Ink Normal Hover")
 
     // MARK: - Product
     /// Zuper Product Dark color.
@@ -71,19 +31,7 @@ public extension UIColor {
 
     
 
-    // MARK: - White
-    /// Zuper White color.
-    static var whiteNormal = fromResource(named: "White")
-    /// Zuper White Darker color.
-    static var whiteDarker = fromResource(named: "White Darker")
-    /// Zuper White Lighter color.
-    static var whiteLighter = fromResource(named: "White Lighter")
     
-    // MARK: - Icon
-    /// Zuper Icon Primary color.
-    static var iconPrimary = fromResource(named:"Icon Primary")
-    /// Zuper Icon Primary color.
-    static var iconSecondary = fromResource(named:"Icon Secondary")
 
     // MARK: - Apple HIG Semantic Aliases
 

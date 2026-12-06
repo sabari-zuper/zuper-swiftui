@@ -47,7 +47,9 @@ Everything else is semantic: `label` / `secondaryLabel` / `tertiaryLabel` for te
 grouped backgrounds for screens and cards, `systemRed` for errors and destructive actions. Status colours (badges,
 timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`). Since 4.0.0
 the Zuper status tokens are these system colours in both variants (decision C3): `.blueNormal` = system blue, `.blueDark` =
-its readable text shade, `.blueLight` = its 15 % tint; white text on a status fill sits on the deeper fill.
+its readable text shade, `.blueLight` = its 15 % tint; white text on a status fill sits on the deeper fill. The neutrals
+are iOS's too (decision C4): `.inkDark` = label, `.inkNormal` / `.inkLight` = the secondary label colour at 75 %, Cloud =
+system fills and greys, `.whiteNormal` = the card colour, `.screen` = the grouped background. Product stays the brand.
 
 The hex values below are reference values for tools; in code always use the semantic colour
 (`Color(.label)`, `.tint`, `Color(.systemBlue)`), which adapts to dark mode, contrast settings and future iOS.
@@ -63,7 +65,7 @@ colors:
     background: "#F2F2F7"       # systemGroupedBackground
     surface: "#FFFFFF"          # secondarySystemGroupedBackground (cards, rows)
     on-surface: "#000000"       # label
-    on-surface-secondary: "rgba(60, 60, 67, 0.6)"   # secondaryLabel
+    on-surface-secondary: "rgba(60, 60, 67, 0.75)"  # secondaryLabel at 75 % (C4: 4.5:1 for small text)
     on-surface-tertiary: "rgba(60, 60, 67, 0.3)"    # tertiaryLabel, placeholders, chevrons
     separator: "rgba(60, 60, 67, 0.29)"
   dark:
@@ -75,7 +77,7 @@ colors:
     background: "#000000"
     surface: "#1C1C1E"
     on-surface: "#FFFFFF"
-    on-surface-secondary: "rgba(235, 235, 245, 0.6)"
+    on-surface-secondary: "rgba(235, 235, 245, 0.75)"
     on-surface-tertiary: "rgba(235, 235, 245, 0.3)"
     separator: "rgba(84, 84, 88, 0.6)"
 ```

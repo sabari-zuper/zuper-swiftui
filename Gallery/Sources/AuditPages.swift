@@ -38,6 +38,7 @@ struct AuditPage: View {
             case ("EmptyImage", "apple"): AppleEmptyImage()
             case ("Redact", "apple"): AppleRedacted()
             case ("Palette", _): PaletteDemo(mode: side)
+            case ("Neutrals", _): NeutralsDemo(after: side != "before", inkLightSecondary: side == "after2")
             case ("Redact", _): ZuperSkeletons()
             case ("EmptyImage", _): ZuperEmptyImage()
             case ("ToastPlain", _):
@@ -877,6 +878,72 @@ private struct AppleSelection: View {
         List(items, id: \.self, selection: $selection) { SwiftUI.Text($0) }
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
+    }
+}
+
+// MARK: - Neutral colours (Ink, Icon, Cloud, White, Screen) in a real-looking screen: before (3.0.13) / after (iOS)
+
+private struct NeutralsDemo: View {
+    let after: Bool
+    var inkLightSecondary = false
+    private func c(_ zuper: String, _ system: UIColor) -> Color {
+        after ? Color(uiColor: system) : Color(uiColor: UIColor(named: zuper, in: .current, compatibleWith: nil)!)
+    }
+    private var screen: Color { c("Screen", .systemGroupedBackground) }
+    private var card: Color { c("White", .secondarySystemGroupedBackground) }
+    private var ink: Color { c("Ink Dark", .label) }
+    private var inkNormal: Color { c("Ink Normal", .secondaryLabel) }
+    private var inkLight: Color { c("Ink Light", inkLightSecondary ? .secondaryLabel : .tertiaryLabel) }
+    private var line: Color { c("Cloud Normal", .opaqueSeparator) }
+    private var fill: Color { c("Cloud Light", .tertiarySystemFill) }
+    private var chip: Color { c("Cloud Dark", .systemGray4) }
+    private var iconSecondary: Color { c("Icon Secondary", .secondaryLabel) }
+
+    private func row(_ icon: String, _ label: String, _ value: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon).foregroundStyle(iconSecondary).frame(width: 22)
+            VStack(alignment: .leading, spacing: 2) {
+                SwiftUI.Text(label).font(.subheadline).foregroundStyle(inkNormal)
+                SwiftUI.Text(value).font(.body).foregroundStyle(ink)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 10)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    SwiftUI.Text("Roof inspection").font(.largeTitle.bold()).foregroundStyle(ink)
+                    SwiftUI.Text("Job #10423 · Created 2 days ago").font(.subheadline).foregroundStyle(inkNormal)
+                }
+                HStack(spacing: 8) {
+                    ForEach(["Residential", "Priority", "Warranty"], id: \.self) {
+                        SwiftUI.Text($0).font(.footnote.weight(.medium)).foregroundStyle(ink)
+                            .padding(.horizontal, 10).padding(.vertical, 5).background(chip, in: Capsule())
+                    }
+                }
+                VStack(spacing: 0) {
+                    row("person", "Customer", "Priya Raman")
+                    line.frame(height: 1).padding(.leading, 34)
+                    row("mappin.and.ellipse", "Address", "12 Lake View Road, Chennai")
+                    line.frame(height: 1).padding(.leading, 34)
+                    row("clock", "Scheduled", "Today, 9:00 – 11:00 AM")
+                }
+                .padding(.horizontal, 16).background(card, in: RoundedRectangle(cornerRadius: 20))
+                VStack(alignment: .leading, spacing: 8) {
+                    SwiftUI.Text("Notes").font(.headline).foregroundStyle(ink)
+                    SwiftUI.Text("Add a note for the technician").font(.body).foregroundStyle(inkLight)
+                        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(fill, in: RoundedRectangle(cornerRadius: 10))
+                    SwiftUI.Text("Last edited by Arun K · 10:42 AM").font(.footnote).foregroundStyle(inkLight)
+                }
+                .padding(16).background(card, in: RoundedRectangle(cornerRadius: 20))
+            }
+            .padding(16)
+        }
+        .background(screen)
     }
 }
 

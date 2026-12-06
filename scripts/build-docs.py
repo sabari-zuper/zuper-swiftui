@@ -429,9 +429,10 @@ GUIDE["color"] = """<p class="eyebrow">Foundations</p><h1>Color</h1>
 <h2>Semantic colours</h2>
 <p>Use these by name in code, never as hex: they adapt to dark mode, Increase Contrast and future iOS versions. Values are light · dark, for reference.</p>
 <table><tr><th>Role</th><th>Native</th><th>Light · dark</th><th>Zuper token</th></tr>
+<tr><td colspan="4"><small>Since 4.0.0 each Zuper token below <b>is</b> this native colour in both variants (decisions C3, C4); secondary text is the secondary label colour at 75 %.</small></td></tr>
 <tr><td>Primary text</td><td>.label</td><td><i class="c" style="background:#000"></i> #000 · <i class="c" style="background:#fff"></i> #FFF</td><td>inkDark</td></tr>
-<tr><td>Secondary text</td><td>.secondaryLabel</td><td>60 % grey · 60 % light grey</td><td>inkNormal</td></tr>
-<tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>inkLight</td></tr>
+<tr><td>Secondary text</td><td>.secondaryLabel at 75 %</td><td>5.2:1 on the card · 8.6:1 in dark</td><td>inkNormal, inkLight, iconSecondary</td></tr>
+<tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>(placeholders, chevrons only)</td></tr>
 <tr><td>Lines</td><td>.separator</td><td>29 % grey · 60 % grey</td><td>cloudNormal</td></tr>
 <tr><td>Screen</td><td>.systemGroupedBackground</td><td><i class="c" style="background:#F2F2F7"></i> #F2F2F7 · <i class="c" style="background:#000"></i> #000</td><td>screen</td></tr>
 <tr><td>Card and row surface</td><td>.secondarySystemGroupedBackground</td><td><i class="c" style="background:#fff"></i> #FFF · <i class="c" style="background:#1C1C1E"></i> #1C1C1E</td><td>whiteNormal (mapped)</td></tr>
@@ -503,8 +504,8 @@ def color_comparison():
 under 3 the same to the eye, under 8 close, under 20 noticeable, above that a different colour. <b>Contrast</b> is for text tokens against the card
 (4.5:1 is the WCAG AA minimum for body text). Tinted natives are the system colour at 15 % over the card, as native badges and tints draw them.
 <i>native today</i> marks tokens the native variant already maps to that system colour.</p>
-<div class="note"><b>Decided (C3):</b> the Blue, Green, Orange, Red and Indico families now use the native colours in both variants; the Zuper
-columns below show their 3.0.13 values for reference. The other families are still to decide.<br><br>Notes for the decision: iOS 27's system blue is <code>#0088FF</code> (older iOS: #007AFF). Product Normal is already identical to
+<div class="note"><b>Decided:</b> the status families (C3) and the neutrals Ink, Icon, Cloud, White and Screen (C4) now use the native colours in both
+variants; the Zuper columns below show their 3.0.13 values for reference. Product (brand) stays Zuper's.<br><br>Notes for the decision: iOS 27's system blue is <code>#0088FF</code> (older iOS: #007AFF). Product Normal is already identical to
 <code>.label</code> (black / white) and Product Light to <code>systemGray5</code>. Ink Normal is darker than Apple's secondary text in light mode
 (4.6:1 vs 3.4:1) but nearly white in dark mode (15.6:1, the same as primary text). The status families (Blue, Green, Orange, Red, Indico) are Zuper's own
 muted shades, clearly different from iOS's. Product v2 (orange) has no system equivalent.</div>
@@ -661,6 +662,7 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <tr><td>N8</td><td>Alert (inline message) is laid out like TipKit's TipView, iOS's inline message: card colour with a soft rim, a large status icon (the status is the icon, not a tinted box), headline title, secondary message, large semibold capsule buttons with the primary last. Chosen by Sabari over the tinted box, review 29/33.</td></tr>
 <tr><td>N9</td><td>Toast is a Liquid Glass HUD capsule as Apple's apps show (no public API), measured against Safari's "Added to Bookmarks" HUD: centred, hugging the message, body semibold. Chosen by Sabari over the full-width bar, review 31/33. It stays at the top (where the app places it); Apple's HUD sits at the bottom above the toolbar, see F38.</td></tr>
 <tr><td>C3</td><td>Status colours (Blue, Green, Orange, Red, Indico) are iOS's system colours in both variants: Normal = the system colour; Dark = the same hue shaded to 4.5:1 for text (A1); Light = 15 % tint; Hover / Active = darker steps. White text on a status fill (filled badges, status and destructive buttons) sits on the deeper A1 fill. Selection and focus (Checkbox, Radio, focus ring, help text) use blue instead of indigo. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
+<tr><td>C4</td><td>Neutral colours (Ink, Icon, Cloud, White, Screen) are iOS's semantic colours in both variants: Ink Dark / Icon Primary = label; Ink Normal, Ink Light, Icon Secondary = the secondary label colour at 75 % (5.2:1 on the card in light mode, where Apple's 60 % is 3.4:1); Cloud = system fills and greys; White = the card colour; Screen = the grouped background. Product (brand) unchanged. Hard-coded app colours checked: none copies the old navy. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
 
 <tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
 <td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
@@ -711,7 +713,8 @@ same inset short of the trailing edge.</li>
 <ul><li><code>Progress</code> tells VoiceOver its percentage ("45 percent"); the <code>.zuper</code> bar was silent. No visual change.</li></ul>
 <h2>Changed look (both variants)</h2>
 <ul><li><code>Switch</code> is Apple's green switch everywhere; the blue capsule is removed. New optional <code>accessibilityLabel:</code>.</li>
-<li><b>Status colours are iOS's</b> (decision C3): the Blue, Green, Orange, Red and Indico tokens are now the system colours (Normal), a readable shade for text (Dark, 4.5:1 or more) and a 15 % tint (Light), in light and dark. Filled badges and status / destructive buttons use a deeper shade behind their white text. Checkbox, Radio, the field focus ring and help text use blue instead of indigo. Affects Alert, Badge, BadgeList, Button, ButtonLink, Checkbox, Collapse, DropDown, Icon, InputField, ListChoice, NotificationBadge, Radio, Timeline and ZText, and every app view using these tokens.</li></ul>
+<li><b>Status colours are iOS's</b> (decision C3): the Blue, Green, Orange, Red and Indico tokens are now the system colours (Normal), a readable shade for text (Dark, 4.5:1 or more) and a 15 % tint (Light), in light and dark. Filled badges and status / destructive buttons use a deeper shade behind their white text. Checkbox, Radio, the field focus ring and help text use blue instead of indigo. Affects Alert, Badge, BadgeList, Button, ButtonLink, Checkbox, Collapse, DropDown, Icon, InputField, ListChoice, NotificationBadge, Radio, Timeline and ZText, and every app view using these tokens.</li>
+<li><b>Neutral colours are iOS's</b> (decision C4): Ink (text), Icon, Cloud (lines, fills), White (cards) and Screen are now iOS's semantic colours. Light mode looks almost the same (main text true black); in dark mode the navy background becomes black and secondary text becomes grey instead of near-white, so screens have a clear hierarchy. Secondary text is iOS's grey at 75 % to stay at 4.5:1 or more. Product (brand) is unchanged.</li></ul>
 <h2>Deprecated (removed in the next major)</h2>
 <table><tr><th>Deprecated</th><th>Use instead</th></tr>
 <tr><td><code>Heading(_:style:…)</code></td><td><code>Text(_:size:weight:)</code> + <code>.accessibilityAddTraits(.isHeader)</code></td></tr>
