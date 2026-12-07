@@ -14,6 +14,8 @@ for line in open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/colors.txt"):
     if not line.startswith("COLOR|"):
         continue
     _, kind, name, light, dark = line.strip().split("|")
+    if light == "missing":
+        continue
     parse = lambda s: tuple(float(v) for v in s.split(","))
     raw[(kind, name)] = (parse(light), parse(dark))
 
@@ -65,7 +67,7 @@ def role(token):
     m = {
         "Ink Dark": ("label", "text", True), "Ink Normal": ("secondaryLabel", "text", True), "Ink Light": ("tertiaryLabel", "text", True),
         "Icon Primary": ("label", "text", False), "Icon Secondary": ("secondaryLabel", "text", False),
-        "Cloud Light": ("systemGray6", "fill", False), "Cloud Normal": ("opaqueSeparator", "line", False),
+        "Cloud Light": ("tertiarySystemFill", "fill", False), "Cloud Normal": ("opaqueSeparator", "line", False),
         "Cloud Dark": ("systemGray4", "fill", False),
         "White": ("secondarySystemGroupedBackground", "surface", True), "White Darker": ("secondarySystemGroupedBackground", "surface", True),
         "White Lighter": ("systemBackground", "surface", False), "Screen": ("systemGroupedBackground", "surface", False),
@@ -79,6 +81,11 @@ def role(token):
         m[f"{fam} Dark"] = (text, "text", fam == "Blue")
         m[f"{fam} Light"] = (f"{sysname}@15", "tint", False)
     native, kind, today = m[base]
+    # Pressed / hover steps that map to their own system colour (decision C4).
+    own = {"Cloud Light Hover": "secondarySystemFill", "Cloud Light Active": "systemFill",
+           "Cloud Normal Hover": "systemGray4", "Cloud Normal Active": "systemGray3",
+           "Cloud Dark Hover": "systemGray3", "Cloud Dark Active": "systemGray2"}
+    native = own.get(token, native)
     return base, state, native, kind, today
 
 
@@ -97,18 +104,28 @@ for (kind, name), (lt, dk) in raw.items():
         continue
     base, state, native, rkind, today = role(name)
     entry = {"token": name, "family": next(f for f in families if name.startswith(f)), "state": state, "native": native,
-             "kind": rkind, "today": today, "zuper": {}, "sys": {}, "delta": {}, "contrast": {}}
+             "kind": rkind, "today": today, "zuper": {}, "now": {}, "sys": {}, "delta": {}, "contrast": {}, "nowdelta": {}}
     for mode, z in (("light", lt), ("dark", dk)):
         n = native_value(native, mode)
         bg = CARD[mode]
         zc = over(z, bg)
         entry["zuper"][mode] = [round(v) for v in z[:3]] + [round(z[3], 3)]
+        nw = raw.get(("now", name), (z, z))[0 if mode == "light" else 1]
+        entry["now"][mode] = [round(v) for v in nw[:3]] + [round(nw[3], 3)]
         if n is not None:
+            entry["nowdelta"][mode] = round(delta(over(nw, bg), over(n, bg)), 1)
             nc = over(n, bg)
             entry["sys"][mode] = [round(v) for v in n[:3]] + [round(n[3], 3)]
             entry["delta"][mode] = round(delta(zc, nc), 1)
             if rkind == "text":
-                entry["contrast"][mode] = [round(contrast(zc, bg), 2), round(contrast(nc, bg), 2)]
+                entry["contrast"][mode] = [round(contrast(zc, bg), 2), round(contrast(over(nw, bg), bg), 2)]
+    nd = [v for v in entry["nowdelta"].values()]
+    if entry["family"] == "Product":
+        entry["status"] = "brand"           # Zuper's brand, unchanged in 4.0.0
+    elif nd and max(nd) < 1.5:
+        entry["status"] = "native"          # the token is the system colour
+    else:
+        entry["status"] = "adjusted"        # the system colour, tuned on purpose (75 % grey, readable text shade, pressed step)
     rows.append(entry)
 
 order = {f: i for i, f in enumerate(families)}
@@ -118,5 +135,5 @@ def key(e):
     return (order[e["family"]], "v2" in e["token"], next((rank[p] for p in parts if p in rank), 3), e["state"], e["token"])
 rows.sort(key=key)
 out = ROOT / "Docs/guide/colors.json"
-out.write_text(json.dumps({"source": "Resolved on the iOS 27.2 simulator by ColorDumpTests; tinted natives are 15 % over the card colour.", "rows": rows}, indent=1))
+out.write_text(json.dumps({"source": "Resolved on the iOS 27.2 simulator by ColorDumpTests: the 3.0.13 asset, the token as defined today (4.0.0) and the native colour for its role; tinted natives are 15 % over the card colour.", "rows": rows}, indent=1))
 print(f"{len(rows)} tokens -> {out}")

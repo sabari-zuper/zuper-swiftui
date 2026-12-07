@@ -1,3 +1,4 @@
+import SwiftUI
 import UIKit
 import XCTest
 @testable import Zuper
@@ -27,6 +28,87 @@ final class ColorDumpTests: XCTestCase {
         "Red Light", "Red Light Hover", "Red Light Active",
         "Indico Dark", "Indico Dark Hover", "Indico Normal", "Indico Normal Hover", "Indico Light", "Indico Light Hover",
         "Indico Light Active"
+    ]
+
+    /// The token as the package defines it today (4.0.0: status and neutrals are system colours, C3 / C4). Tokens without a
+    /// Swift accessor (Product v2) are only the asset.
+    private static let current: [String: UIColor] = [
+        "Ink Dark": .inkDark,
+        "Ink Dark Hover": .inkDarkHover,
+        "Ink Dark Active": .inkDarkActive,
+        "Ink Normal": .inkNormal,
+        "Ink Normal Hover": .inkNormalHover,
+        "Ink Normal Active": .inkNormalActive,
+        "Ink Light": .inkLight,
+        "Ink Light Hover": .inkLightHover,
+        "Ink Light Active": .inkLightActive,
+        "Cloud Dark": .cloudDark,
+        "Cloud Dark Hover": .cloudDarkHover,
+        "Cloud Dark Active": .cloudDarkActive,
+        "Cloud Normal": .cloudNormal,
+        "Cloud Normal Hover": .cloudNormalHover,
+        "Cloud Normal Active": .cloudNormalActive,
+        "Cloud Light": .cloudLight,
+        "Cloud Light Hover": .cloudLightHover,
+        "Cloud Light Active": .cloudLightActive,
+        "White": .whiteNormal,
+        "White Darker": .whiteDarker,
+        "White Lighter": .whiteLighter,
+        "Screen": UIColor(Color.screen),
+        "Icon Primary": .iconPrimary,
+        "Icon Secondary": .iconSecondary,
+        "Product Dark": .productDark,
+        "Product Dark Hover": .productDarkHover,
+        "Product Dark Active": .productDarkActive,
+        "Product Normal": .productNormal,
+        "Product Normal Hover": .productNormalHover,
+        "Product Normal Active": .productNormalActive,
+        "Product Light": .productLight,
+        "Product Light Hover": .productLightHover,
+        "Product Light Active": .productLightActive,
+        "Blue Dark": .blueDark,
+        "Blue Dark Hover": .blueDarkHover,
+        "Blue Dark Active": .blueDarkActive,
+        "Blue Normal": .blueNormal,
+        "Blue Normal Hover": .blueNormalHover,
+        "Blue Normal Active": .blueNormalActive,
+        "Blue Light": .blueLight,
+        "Blue Light Hover": .blueLightHover,
+        "Blue Light Active": .blueLightActive,
+        "Green Dark": .greenDark,
+        "Green Dark Hover": .greenDarkHover,
+        "Green Dark Active": .greenDarkActive,
+        "Green Normal": .greenNormal,
+        "Green Normal Hover": .greenNormalHover,
+        "Green Normal Active": .greenNormalActive,
+        "Green Light": .greenLight,
+        "Green Light Hover": .greenLightHover,
+        "Green Light Active": .greenLightActive,
+        "Orange Dark": .orangeDark,
+        "Orange Dark Hover": .orangeDarkHover,
+        "Orange Dark Active": .orangeDarkActive,
+        "Orange Normal": .orangeNormal,
+        "Orange Normal Hover": .orangeNormalHover,
+        "Orange Normal Active": .orangeNormalActive,
+        "Orange Light": .orangeLight,
+        "Orange Light Hover": .orangeLightHover,
+        "Orange Light Active": .orangeLightActive,
+        "Red Dark": .redDark,
+        "Red Dark Hover": .redDarkHover,
+        "Red Dark Active": .redDarkActive,
+        "Red Normal": .redNormal,
+        "Red Normal Hover": .redNormalHover,
+        "Red Normal Active": .redNormalActive,
+        "Red Light": .redLight,
+        "Red Light Hover": .redLightHover,
+        "Red Light Active": .redLightActive,
+        "Indico Dark": .indicoDark,
+        "Indico Dark Hover": .indicoDarkHover,
+        "Indico Normal": .indicoNormal,
+        "Indico Normal Hover": .indicoNormalHover,
+        "Indico Light": .indicoLight,
+        "Indico Light Hover": .indicoLightHover,
+        "Indico Light Active": .indicoLightActive,
     ]
 
     private static let system: [(String, UIColor)] = [
@@ -59,6 +141,8 @@ final class ColorDumpTests: XCTestCase {
                 print("COLOR|token|\(name)|missing|missing"); continue
             }
             print("COLOR|token|\(name)|\(rgba(color, light))|\(rgba(color, dark))")
+            let now = Self.current[name] ?? color
+            print("COLOR|now|\(name)|\(rgba(now, light))|\(rgba(now, dark))")
         }
         for (name, color) in Self.system {
             print("COLOR|system|\(name)|\(rgba(color, light))|\(rgba(color, dark))")

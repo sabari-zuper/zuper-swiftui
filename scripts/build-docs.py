@@ -92,7 +92,7 @@ i.c{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px sol
 main:has(table.cc){max-width:1180px}table.cc{max-width:none;font-size:13px}table.cc td,table.cc th{padding:8px 8px 8px 0;vertical-align:middle}table.cc td:first-child{width:auto}
 .cc-tile{width:64px;height:40px;border-radius:10px;padding:6px;border:1px solid var(--line2)}.cc-tile.light{background:#fff}.cc-tile.dark{background:#1C1C1E}
 .cc-tile span{display:block;width:100%;height:100%;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}td small{color:var(--ink2);font-size:11px}
-.cc-none{color:var(--ink3);font-size:11px}.cc-same{color:var(--ok);font-weight:600}.cc-close{color:#34a853;font-weight:600}.cc-noticeable{color:var(--warn);font-weight:600}.cc-different{color:var(--bad);font-weight:600}
+.cc-none{color:var(--ink3);font-size:11px}.cc-same{color:var(--ok);font-weight:600}.cc-close{color:#34a853;font-weight:600}.cc-noticeable{color:var(--warn);font-weight:600}.cc-different{color:var(--bad);font-weight:600}.cc-brand{color:var(--ink2);font-weight:600}
 details summary{cursor:pointer;color:var(--link);margin:6px 0 14px;font-size:14px}
 .note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
 .footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
@@ -464,51 +464,50 @@ with primary text; the native variant fixes this.</p>
 """
 
 def color_comparison():
-    """Every Zuper colour token next to the native colour for its role, light and dark (Docs/guide/colors.json)."""
+    """Every Zuper colour token: its 3.0.13 value, what it is in 4.0.0, and the native colour for its role (Docs/guide/colors.json)."""
     data = json.loads((ROOT / "Docs/guide/colors.json").read_text())
     hexs = lambda c: "#%02X%02X%02X" % tuple(c[:3]) + ("" if c[3] >= 0.999 else f" · {round(c[3] * 100)} %")
     css = lambda c: f"rgba({c[0]},{c[1]},{c[2]},{c[3]})"
     def sw(c, mode):
         if not c:
-            return '<td class="cc-none">no system colour<br>(brand)</td>'
+            return '<td class="cc-none">no system colour</td>'
         return f'<td><div class="cc-tile {mode}"><span style="background:{css(c)}"></span></div><small>{hexs(c)}</small></td>'
-    def verdict(d):
-        if d is None: return "—"
-        cls, word = ("same", "Same") if d < 3 else ("close", "Close") if d < 8 else ("noticeable", "Noticeable") if d < 20 else ("different", "Different")
-        return f'<span class="cc-{cls}">{word}</span> <small>ΔE {d}</small>'
+    label = {"native": ('cc-same', '= native'), "adjusted": ('cc-close', 'native, adjusted'), "brand": ('cc-brand', 'brand')}
+    names = {"blueText": "systemBlue, text shade (A1)", "greenText": "systemGreen, text shade (A1)", "orangeText": "systemOrange, text shade (A1)",
+             "redText": "systemRed, text shade (A1)"}
     fams = []
     for fam in ["Ink", "Icon", "Cloud", "White", "Screen", "Product", "Blue", "Green", "Orange", "Red", "Indico"]:
         rows = [r for r in data["rows"] if r["family"] == fam]
         def tr(r):
             con = r["contrast"]
             ctext = "<br>".join(f"{m}: {con[m][0]} → {con[m][1]}" for m in ("light", "dark") if m in con) or "—"
-            native = r["native"] or "—"
-            native = native.replace("@15", " at 15 %") if native else native
-            nm = {"blueText": "systemBlue shaded (A1)", "greenText": "systemGreen shaded (A1)", "orangeText": "systemOrange shaded (A1)", "redText": "systemRed shaded (A1)"}.get(r["native"], native)
+            native = names.get(r["native"], (r["native"] or "—").replace("@15", " at 15 %"))
+            cls, word = label[r["status"]]
             return (f'<tr><td><b>{esc(r["token"])}</b><br><small>{r["kind"]}</small></td>'
-                    f'{sw(r["zuper"]["light"], "light")}{sw(r["sys"].get("light"), "light")}'
-                    f'{sw(r["zuper"]["dark"], "dark")}{sw(r["sys"].get("dark"), "dark")}'
-                    f'<td><code>{esc(nm)}</code>{"<br><small>native today</small>" if r["today"] else ""}</td>'
-                    f'<td>{verdict(r["delta"].get("light"))}<br>{verdict(r["delta"].get("dark"))}</td><td><small>{ctext}</small></td></tr>')
-        head = ('<tr><th>Token</th><th>Zuper<br>light</th><th>Native<br>light</th><th>Zuper<br>dark</th><th>Native<br>dark</th>'
-                '<th>Native colour</th><th>Difference<br>light / dark</th><th>Contrast on card<br>Zuper → native</th></tr>')
+                    f'{sw(r["zuper"]["light"], "light")}{sw(r["now"]["light"], "light")}{sw(r["sys"].get("light"), "light")}'
+                    f'{sw(r["zuper"]["dark"], "dark")}{sw(r["now"]["dark"], "dark")}{sw(r["sys"].get("dark"), "dark")}'
+                    f'<td><code>{esc(native)}</code></td><td><span class="{cls}">{word}</span></td><td><small>{ctext}</small></td></tr>')
+        head = ('<tr><th>Token</th><th>3.0.13<br>light</th><th>4.0.0<br>light</th><th>Native<br>light</th>'
+                '<th>3.0.13<br>dark</th><th>4.0.0<br>dark</th><th>Native<br>dark</th><th>Native colour</th><th>4.0.0 is</th>'
+                '<th>Text contrast<br>3.0.13 → 4.0.0</th></tr>')
         base = "".join(tr(r) for r in rows if not r["state"])
         states = [r for r in rows if r["state"]]
         more = (f'<details><summary>Hover and active states ({len(states)})</summary><table class="cc">{head}{"".join(tr(r) for r in states)}</table></details>'
                 if states else "")
         fams.append(f'<h2>{fam}</h2><table class="cc">{head}{base}</table>{more}')
+    counts = {k: sum(1 for r in data["rows"] if r["status"] == k) for k in ("native", "adjusted", "brand")}
     return f"""<p class="eyebrow">Foundations</p><h1>Colour comparison</h1>
-<p class="lede">Every Zuper colour token next to the native iOS colour for its role, in light and dark, to decide which defaults change in 4.0.0.</p>
-<p>Values were resolved by iOS itself on the iOS 27.2 simulator (<code>ColorDumpTests</code>), not copied from a spec. Swatches sit on the card colour
-(white in light, #1C1C1E in dark); colours with transparency are shown as iOS draws them there. <b>Difference</b> is the perceived colour distance (CIE ΔE):
-under 3 the same to the eye, under 8 close, under 20 noticeable, above that a different colour. <b>Contrast</b> is for text tokens against the card
-(4.5:1 is the WCAG AA minimum for body text). Tinted natives are the system colour at 15 % over the card, as native badges and tints draw them.
-<i>native today</i> marks tokens the native variant already maps to that system colour.</p>
-<div class="note"><b>Decided:</b> the status families (C3) and the neutrals Ink, Icon, Cloud, White and Screen (C4) now use the native colours in both
-variants; the Zuper columns below show their 3.0.13 values for reference. Product (brand) stays Zuper's.<br><br>Notes for the decision: iOS 27's system blue is <code>#0088FF</code> (older iOS: #007AFF). Product Normal is already identical to
-<code>.label</code> (black / white) and Product Light to <code>systemGray5</code>. Ink Normal is darker than Apple's secondary text in light mode
-(4.6:1 vs 3.4:1) but nearly white in dark mode (15.6:1, the same as primary text). The status families (Blue, Green, Orange, Red, Indico) are Zuper's own
-muted shades, clearly different from iOS's. Product v2 (orange) has no system equivalent.</div>
+<p class="lede">Every Zuper colour token in 3.0.13, what it is in 4.0.0, and the native iOS colour for its role, in light and dark.</p>
+<div class="facts"><div><dt>= native</dt><dd>{counts['native']} tokens are now exactly the iOS colour</dd></div>
+<div><dt>Native, adjusted</dt><dd>{counts['adjusted']} use the iOS colour, tuned on purpose (75 % grey for readable secondary text, readable text shades, pressed steps)</dd></div>
+<div><dt>Brand</dt><dd>{counts['brand']} Product tokens stay Zuper's brand</dd></div></div>
+<p>Decisions C3 (status: Blue, Green, Orange, Red, Indico) and C4 (neutrals: Ink, Icon, Cloud, White, Screen) moved the tokens to iOS's colours in
+<b>both</b> variants; Product is unchanged. Values were resolved by iOS itself on the iOS 27.2 simulator (<code>ColorDumpTests</code>,
+<code>scripts/color-compare.py</code>). Swatches sit on the card colour (white in light, #1C1C1E in dark); colours with transparency are shown as iOS draws them
+there. <b>Text contrast</b> is against the card (4.5:1 is the WCAG AA minimum for body text). Status tints are the system colour at 15 % over the card.</p>
+<div class="note">Why some are adjusted rather than exact: Apple's secondary grey (60 %) reads at 3.4:1 on white, below 4.5:1 for small text, so Ink
+Normal, Ink Light and Icon Secondary use it at 75 % (5.2:1). Status <b>Dark</b> tokens are the system hue shaded until text reads at 4.5:1 on its tint (A1).
+Hover and active are darker steps of the system colour. iOS 27's system blue is <code>#0088FF</code> (older iOS: #007AFF).</div>
 {"".join(fams)}"""
 
 
