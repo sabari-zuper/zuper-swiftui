@@ -1,0 +1,46 @@
+# Publishes the design-system guide (Docs/site) to GitHub Pages on every push to main.
+# The guide is generated locally (scripts/build-docs.py) and committed, so this only copies files:
+# Docs/site plus the snapshot images it shows (Tests/SnapshotTests/__Snapshots__, linked as ../../../Tests/…).
+name: Guide on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["Docs/**", "Tests/SnapshotTests/__Snapshots__/**", "DESIGN.md", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site (same folder layout as the repo, so relative image links work)
+        run: |
+          mkdir -p _site/Docs _site/Tests/SnapshotTests/__Snapshots__
+          cp -R Docs/site _site/Docs/site
+          cp -R Tests/SnapshotTests/__Snapshots__/iOS26 Tests/SnapshotTests/__Snapshots__/iOS17 _site/Tests/SnapshotTests/__Snapshots__/
+          cp DESIGN.md _site/DESIGN.md
+          cat > _site/index.html <<'EOF'
+          <!doctype html><meta charset="utf-8"><title>Zuper Design System</title>
+          <meta http-equiv="refresh" content="0; url=Docs/site/index.html">
+          <a href="Docs/site/index.html">Zuper Design System guide</a>
+          EOF
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
