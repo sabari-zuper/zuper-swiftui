@@ -15,7 +15,8 @@ MyScreen()
 
 ## Guide
 
-Open **`Docs/site/index.html`** in a browser: principles, getting started, foundations (typography, colour,
+**Online: https://sabari-zuper.github.io/zuper-swiftui/** (published from `main` by `.github/workflows/pages.yml`).
+Locally, open **`Docs/site/index.html`** in a browser: principles, getting started, foundations (typography, colour,
 layout, Liquid Glass, accessibility), testing, how to add or change a component without drift, the decision
 log, and one page per component (Apple equivalent, when to use it, do / don't, code, light / dark /
 accessibility images).

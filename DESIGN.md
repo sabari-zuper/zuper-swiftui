@@ -247,6 +247,13 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Icon | SF Symbol in the text style | Baseline-aligned with text |
 | Separator | List row separator | 1 pt, no layout height |
 | BadgeList | `Label` as a List row | Fixed icon column |
+| Badge | Status label (no Apple control) | Say the status in words; text ≥ 4.5:1 on its tint (A1) |
+| Progress | `ProgressView(value:)` | Reads its percentage to VoiceOver |
+| Timeline | System colours (no Apple control) | Each step tells VoiceOver its state |
+| ZText | `Text` with a coloured part | Only for a coloured part (required asterisk, highlight); otherwise `Text` |
+| Heading *(deprecated)* | — | Use `Text(_:size:weight:)` + `.accessibilityAddTraits(.isHeader)` |
+| Illustration *(deprecated)* | — | Use `Image(name, bundle:).resizable().scaledToFit()` |
+| NotificationBadge *(deprecated)* | — | Use `Badge`; `.badge(n)` in Lists and tab bars |
 | Dialog | System alert layout | 320 pt wide; 48 pt grey capsule buttons that darken when pressed |
 | Alert | TipKit's `TipView` (N8) | Card colour, large status icon, headline title, secondary message; primary button last |
 | Toast | Liquid Glass HUD capsule (N9) | Centred, hugs the message, body semibold; announced to VoiceOver |
