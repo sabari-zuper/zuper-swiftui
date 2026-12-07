@@ -60,7 +60,18 @@ colors:
   on-primary: "#FFFFFF"
   tappable: "#0088FF"           # systemBlue (iOS 27): tappable text, selection, cursor
   switch-on: "#34C759"          # systemGreen
-  error: "#FF3B30"              # systemRed: errors, required asterisk, destructive
+  error: "#FF383C"              # systemRed (iOS 27): errors, required asterisk, destructive
+  # Status families (decision C3): Normal = system colour (fills, icons); Dark = readable text shade (>= 4.5:1, A1);
+  # Light = 15 % tint (see components). Values are iOS 27 light mode.
+  status:
+    info: "#0088FF"
+    info-text: "#0061B5"
+    success: "#34C759"
+    success-text: "#1E7133"
+    warning: "#FF8D28"
+    warning-text: "#945217"
+    critical: "#FF383C"
+    critical-text: "#B5282B"
   light:
     background: "#F2F2F7"       # systemGroupedBackground
     surface: "#FFFFFF"          # secondarySystemGroupedBackground (cards, rows)
@@ -73,7 +84,15 @@ colors:
     on-primary: "#000000"
     tappable: "#0091FF"
     switch-on: "#30D158"
-    error: "#FF453A"
+    error: "#FF4245"
+    status-info: "#0091FF"
+    status-info-text: "#0F98FF"
+    status-success: "#30D158"
+    status-success-text: "#34D25B"
+    status-warning: "#FF9230"
+    status-warning-text: "#FF9434"
+    status-critical: "#FF4245"
+    status-critical-text: "#FF5558"
     background: "#000000"
     surface: "#1C1C1E"
     on-surface: "#FFFFFF"
@@ -197,7 +216,7 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | ListChoice | List row | Selection = plain blue checkmark; action rows blue title |
 | KeyValue | Contacts field / `LabeledContent` | Tappable values blue |
 | InputField | `LabeledContent { TextField }` form row | Message = card footer; required = red asterisk |
-| DropDown | menu `Picker` row | Value in the tint colour |
+| DropDown | menu `Picker` row | Apple's chevrons only (N7): ⌃⌄ for a menu, `chevron.right` + grey value for navigation, none for `.none` |
 | Collapse | `DisclosureGroup` | Children indented 20 pt |
 | Button | `.borderedProminent` / `.bordered` | Brand colour; capsule; no glass |
 | ButtonLink | `.borderless` button | Blue |
@@ -207,8 +226,11 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Icon | SF Symbol in the text style | Baseline-aligned with text |
 | Separator | List row separator | 1 pt, no layout height |
 | BadgeList | `Label` as a List row | Fixed icon column |
-| Dialog | System alert layout | 320 pt wide |
-| EmptyState | `ContentUnavailableView` | One action |
+| Dialog | System alert layout | 320 pt wide; 48 pt grey capsule buttons that darken when pressed |
+| Alert | TipKit's `TipView` (N8) | Card colour, large status icon, headline title, secondary message; primary button last |
+| Toast | Liquid Glass HUD capsule (N9) | Centred, hugs the message, body semibold; announced to VoiceOver |
+| Skeleton | `.redacted(reason: .placeholder)` colour | Static, label at 16 %; shapes as the screen sets them |
+| EmptyState | `ContentUnavailableView` | One action (small button); your image at its own size unless `layout:` |
 
 ```yaml
 components:
@@ -275,6 +297,39 @@ components:
     backgroundColor: "{colors.dark.switch-on}"
   form-message-error-dark:
     textColor: "{colors.dark.error}"
+  # Status (C3): text in the readable shade on the 15 % tint; icons and fills in the system colour.
+  badge-info:
+    textColor: "{colors.status.info-text}"
+  status-icon-info:
+    textColor: "{colors.status.info}"
+  badge-info-dark:
+    textColor: "{colors.dark.status-info-text}"
+  status-icon-info-dark:
+    textColor: "{colors.dark.status-info}"
+  badge-success:
+    textColor: "{colors.status.success-text}"
+  status-icon-success:
+    textColor: "{colors.status.success}"
+  badge-success-dark:
+    textColor: "{colors.dark.status-success-text}"
+  status-icon-success-dark:
+    textColor: "{colors.dark.status-success}"
+  badge-warning:
+    textColor: "{colors.status.warning-text}"
+  status-icon-warning:
+    textColor: "{colors.status.warning}"
+  badge-warning-dark:
+    textColor: "{colors.dark.status-warning-text}"
+  status-icon-warning-dark:
+    textColor: "{colors.dark.status-warning}"
+  badge-critical:
+    textColor: "{colors.status.critical-text}"
+  status-icon-critical:
+    textColor: "{colors.status.critical}"
+  badge-critical-dark:
+    textColor: "{colors.dark.status-critical-text}"
+  status-icon-critical-dark:
+    textColor: "{colors.dark.status-critical}"
 ```
 
 ## Do's and Don'ts
@@ -298,3 +353,9 @@ Each rule can be checked in code review or with grep.
 - Do use `.sheet`, `.alert`, `.confirmationDialog`, `.contextMenu`, `.searchable`, `List`, `Form` directly; don't wrap
   them in Zuper components.
 - Do use SF Symbols available on iOS 17 (`doc.text`, not `text.document`, which is iOS 18+).
+- Do draw body text in a status colour with the `…Dark` token (`.redDark`); don't use `…Normal` for small text (it is the bright fill colour).
+- Do put white text on a status fill only over `Status.nativeSolidFillColor`; don't put white text on `…Normal` (green and orange fail 4.5:1).
+- Do use `.inkNormal` (secondary label at 75 %) for secondary text; don't use `.tertiaryLabel` for text people must read.
+- Do let DropDown draw its chevron (pass `.chevronDown`, `.chevronRight` or `.none`); don't pass a custom arrow image.
+- Do show inline messages with `Alert` (status icon + text); don't tint the whole message box.
+- Do confirm actions with `toastQueue.add(...)`; don't put actions or long errors in a toast.
