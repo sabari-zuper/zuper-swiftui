@@ -33,6 +33,27 @@ Three ideas decide everything:
 The variant is opt-in: `SomeScreen().zuperVariant(.native)`. The `.zuper` default is unchanged from 3.0.13 except
 for documented decisions (the release notes list them).
 
+## Where everything is
+
+This file holds the tokens, roles and rules. The full guide is HTML in this repo; open the page that matches the task:
+
+| Topic | Page |
+|---|---|
+| Start here: principles and every component | `@Docs/site/index.html` |
+| Getting started, variants (`.zuperVariant(.native)`) | `@Docs/site/getting-started.html`, `@Docs/site/variants.html` |
+| Typography: every text style, rules, text in components | `@Docs/site/typography.html` |
+| Color: accent roles, semantic colours, status colours | `@Docs/site/color.html` |
+| Colour comparison: every token 3.0.13 / 4.0.0 / native | `@Docs/site/color-comparison.html` |
+| Layout and metrics (`NativeMetrics` per iOS version) | `@Docs/site/layout.html` |
+| Liquid Glass: where glass is and isn't used | `@Docs/site/liquid-glass.html` |
+| Accessibility | `@Docs/site/accessibility.html` |
+| Decisions with reasons (N1–N9, A1, B1, C2–C4, S1, P1, D1–D9) | `@Docs/site/decisions.html` |
+| Testing and verification status | `@Docs/site/testing.html` |
+| Adding or changing a component | `@Docs/site/contributing.html` |
+| Release notes (removed, deprecated, changed look) | `@Docs/site/release-notes.html` |
+| Follow-ups and app migrations | `@Docs/FOLLOWUPS.md` |
+| Device checklist (interactions, VoiceOver, key screens) | `@Docs/DEVICE-CHECKLIST.md` |
+
 ## Colors
 
 Colour carries meaning, never decoration. There are exactly three accent roles:
@@ -231,6 +252,17 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Toast | Liquid Glass HUD capsule (N9) | Centred, hugs the message, body semibold; announced to VoiceOver |
 | Skeleton | `.redacted(reason: .placeholder)` colour | Static, label at 16 %; shapes as the screen sets them |
 | EmptyState | `ContentUnavailableView` | One action (small button); your image at its own size unless `layout:` |
+
+### Component pages
+
+Every component has a guide page with when to use it, best practices, specifications, what VoiceOver says, the comparison with
+Apple's control and its change log. Read the page before using or changing a component.
+
+- **Foundations:** Text `@Docs/site/components/Text.html`, Heading `@Docs/site/components/Heading.html`, ZText `@Docs/site/components/ZText.html`, Icon `@Docs/site/components/Icon.html`, Separator `@Docs/site/components/Separator.html`, Illustration `@Docs/site/components/Illustration.html`
+- **Layout:** Card `@Docs/site/components/Card.html`, KeyValue `@Docs/site/components/KeyValue.html`, Collapse `@Docs/site/components/Collapse.html`, ListChoice `@Docs/site/components/ListChoice.html`, Timeline `@Docs/site/components/Timeline.html`
+- **Controls:** Button `@Docs/site/components/Button.html`, ButtonLink `@Docs/site/components/ButtonLink.html`, Switch `@Docs/site/components/Switch.html`, Checkbox `@Docs/site/components/Checkbox.html`, Radio `@Docs/site/components/Radio.html`, InputField `@Docs/site/components/InputField.html`, DropDown `@Docs/site/components/DropDown.html`, Progress `@Docs/site/components/Progress.html`
+- **Feedback:** Alert `@Docs/site/components/Alert.html`, Dialog `@Docs/site/components/Dialog.html`, Toast `@Docs/site/components/Toast.html`, EmptyState `@Docs/site/components/EmptyState.html`, Skeleton `@Docs/site/components/Skeleton.html`
+- **Status:** Badge `@Docs/site/components/Badge.html`, NotificationBadge `@Docs/site/components/NotificationBadge.html`, BadgeList `@Docs/site/components/BadgeList.html`
 
 ```yaml
 components:
