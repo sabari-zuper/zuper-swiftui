@@ -26,14 +26,19 @@ Removed in 4.0.0, so don't use them: `TextLink`, `Tile`, `TileGroup`, `Horizonta
 
 ## 2. Apply the rules
 
-Colour:
+Colour (the tokens are iOS's colours in both variants since 4.0.0, decisions C3 / C4):
 
-- **Brand (Product Normal)** = buttons only (B1). No `.accent` style.
+- **Brand (Product Normal)** = buttons only (B1). No `.accent` style. Product is the only family that stays Zuper's.
 - **System blue** = tappable text and selection: links, phone and email values, action rows, checkmarks, Checkbox
   and Radio, the cursor (C2, N5, N6). Non-tappable text is never blue. The app's root tint is `.productNormal`, so
   set blue explicitly (`.tint(nil)` or `Color(.systemBlue)`).
 - **System green** = Switch, both variants (S1).
 - Text contrast ≥ 4.5:1 in light and dark (A1).
+- **Status** (`blue` / `green` / `orange` / `red` / `indico`): `…Normal` = system colour for fills and icons; `…Dark` =
+  readable text shade (use it for text); `…Light` = 15 % tint. White text on a status fill goes on
+  `Status.nativeSolidFillColor` (deeper), never on `…Normal`.
+- **Neutrals:** `.inkDark` = label; `.inkNormal` / `.inkLight` / `.iconSecondary` = secondary label at 75 % (Apple's 60 %
+  is 3.4:1 on white); `.cloud…` = system fills and greys; `.whiteNormal` = card colour; `.screen` = grouped background.
 
 Layout:
 
@@ -42,6 +47,18 @@ Layout:
 - Separate rows with `Separator().padding(NativeMetrics.rowSeparatorInsets)`, never `Divider()`.
 - Row heights, insets, margins, radii: `NativeMetrics` only.
 - Content buttons are bordered, never glass (N4). Glass is for bars and floating controls only.
+
+Components with a decided native look (keep them that way):
+
+- **DropDown (N7):** Apple's chevrons only: ⌃⌄ for a menu, `chevron.right` with a grey value for a navigation row, none
+  for `.none`; custom suffix images become the menu chevron.
+- **Alert (N8):** TipKit's `TipView` layout: card colour, large status icon, headline title, secondary message, primary
+  button last.
+- **Toast (N9):** Liquid Glass HUD capsule, centred, body semibold, announced to VoiceOver.
+- **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
+- **EmptyState:** `ContentUnavailableView`; your image at its own size unless `layout:`.
+- **Skeleton:** static, `.redacted(reason: .placeholder)` colour.
+- Full list of decisions (N1–N9, A1, B1, C2–C4, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
 
 Text:
 
@@ -68,6 +85,13 @@ A component is not done until it has been compared with Apple's control on a sim
 5. Re-record the `.zuper` snapshot only if a documented decision changes it; otherwise the `.zuper` default must
    stay pixel-identical (snapshot test).
 6. Check every option the app actually uses: grep the app read-only, don't build the shared app worktree.
+7. Run the checks that guard the decisions:
+   - `scripts/gallery.sh`: snapshot gallery, both variants, iOS 27 / 26 / 17 (`.zuper` must not change unless decided).
+   - `BadgeContrastTests`: every text colour ≥ 4.5:1 on its background, light and dark.
+   - `VoiceOverDumpTests`: what VoiceOver announces, next to Apple's controls.
+   - `ColorDumpTests` + `scripts/color-compare.py`: the Colour comparison page (3.0.13 / 4.0.0 / native per token).
+   - Interactions and VoiceOver speech on a real iPhone: `Docs/DEVICE-CHECKLIST.md` (`scripts/device-page.sh <Page>`).
+   Simulated taps are instant, so press states and animations can only be judged on a device.
 
 ## 4. Document it
 
@@ -87,3 +111,5 @@ Don't remove an API the app still uses: deprecate it and add a follow-up.
 - Hindi or other locales on a simulator change text height: use the English-only snapshot simulator.
 - `text.document` and other newer SF Symbols are blank on iOS 17. Check availability.
 - `/tmp` is wiped on reboot. Caches live in `~/Library/Caches/zsw-*`.
+- `scripts/gallery.sh` prints only the last 40 failure lines per simulator; run `xcodebuild test` directly to see them all.
+- Colour changes reach the app directly (the tokens are public); scan its hard-coded colours before changing a family.
