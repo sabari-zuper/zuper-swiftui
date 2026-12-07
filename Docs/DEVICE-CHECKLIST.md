@@ -1,5 +1,8 @@
 # Device checklist before 4.0.0 (F22 interactions, F23 VoiceOver, F40 key screens)
 
+> **§1 and §2 done (7 Dec 2026):** Sabari tested every native component on a device; all passed. §3 (key app screens in
+> light and dark, F40) runs with the app's 4.0.0 bump, before the app release.
+
 One session on a **real iPhone with iOS 26 or 27** (and one with iOS 17 if available). The simulator cannot do this:
 simulated taps are instant, so press states never show, and the Zuper app cannot run on Xcode 27 simulators (GoogleMaps).
 
