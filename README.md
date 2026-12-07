@@ -13,6 +13,9 @@ MyScreen()
     .zuperVariant(.native)
 ```
 
+**Start here: [`Docs/HANDBOOK.md`](Docs/HANDBOOK.md)**: what 4.0 changed, where everything is, and how to use
+and maintain it (developers, designers, AI skills).
+
 ## Guide
 
 **Online: https://sabari-zuper.github.io/zuper-swiftui/** (published from `main` by `.github/workflows/pages.yml`).
