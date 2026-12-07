@@ -1,19 +1,30 @@
 import SwiftUI
 
 /// An icon matching Zuper name.
+///
+/// Native variant: SF Symbols scale with Apple's Dynamic Type curve (`@ScaledMetric`, relative to
+/// `.body`) and Ink colours become the semantic label colours.
 public struct Icon: View {
     
     public static let sfSymbolToZuperSizeRatio: CGFloat = 0.75
     public static let averageIconContentPadding: CGFloat = .xxxSmall
     
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
+    @ScaledMetric(relativeTo: .body) private var nativeScale: CGFloat = 1
+
+    /// Dynamic Type multiplier: Apple's curve in the native variant, Zuper's ratio table otherwise.
+    private var scale: CGFloat { variant == .native ? nativeScale : sizeCategory.ratio }
     
     let content: Content
     let size: Size
     let baselineOffset: CGFloat
     
     public var body: some View {
-        if content.isEmpty == false {
+        if content.isEmpty == false, variant == .native, case .sfSymbol = content {
+            // An SF Symbol has a real text baseline: Apple aligns it to the text with no custom guide.
+            nativeIconContent
+        } else if content.isEmpty == false {
             iconContent
                 .alignmentGuide(.firstTextBaseline) { dimensions in
                     iconContentBaselineOffset(height: dimensions.height)
@@ -25,26 +36,89 @@ public struct Icon: View {
     }
     
     @ViewBuilder var iconContent: some View {
+        if variant == .native {
+            nativeIconContent
+        } else {
+            zuperIconContent
+        }
+    }
+
+    /// Native (IOS-4997 review 5/33), measured against `Image(systemName:)` on iOS 27.2: SF Symbols take the
+    /// font of the size's text style, so they match the text beside them and follow that style's Dynamic
+    /// Type curve, as Apple's do. Custom point sizes and images scale on the same per-style curve, width and
+    /// height together.
+    @ViewBuilder var nativeIconContent: some View {
+        switch content {
+        case .image(let image, let mode):
+            let side = nativeScaled(size.value)
+            image
+                .resizable()
+                .aspectRatio(contentMode: mode)
+                .frame(width: side, height: side)
+                .accessibility(hidden: true)
+        case .sfSymbol(let systemName, let color?, let weight):
+            Image(systemName: systemName)
+                .foregroundColor(Self.nativeColor(color))
+                .font(nativeSymbolFont(weight: weight))
+        case .sfSymbol(let systemName, nil, let weight):
+            Image(systemName: systemName)
+                .font(nativeSymbolFont(weight: weight))
+        case .none:
+            EmptyView()
+        }
+    }
+
+    /// The text style's font for semantic sizes; a point size scaled on the text style's curve otherwise.
+    private func nativeSymbolFont(weight: Font.Weight) -> Font {
+        switch size {
+        case .fontSize, .custom:
+            return .system(size: nativeScaled(size.value * Self.sfSymbolToZuperSizeRatio), weight: weight)
+        default:
+            return .system(size.textStyle, weight: weight)
+        }
+    }
+
+    /// `value` scaled by Dynamic Type on the curve of the size's text style (`UIFontMetrics`).
+    private func nativeScaled(_ value: CGFloat) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(sizeCategory))
+        return UIFontMetrics(forTextStyle: size.textStyle.uiTextStyle).scaledValue(for: value, compatibleWith: traits)
+    }
+
+    @ViewBuilder var zuperIconContent: some View {
         switch content {
         case .image(let image, let mode):
             image
                 .resizable()
                 .aspectRatio(contentMode: mode)
-                .frame(width: size.value, height: size.value * sizeCategory.ratio)
+                .frame(width: size.value, height: size.value * scale)
                 .accessibility(hidden: true)
         case .sfSymbol(let systemName, let color?, let weight):
             Image(systemName: systemName)
-                .foregroundColor(color)
-                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * sizeCategory.ratio, weight: weight))
+                .foregroundColor(variant == .native ? Self.nativeColor(color) : color)
+                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * scale, weight: weight))
         case .sfSymbol(let systemName, nil, let weight):
             Image(systemName: systemName)
             // foregroundColor(nil) prevents further overrides
-                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * sizeCategory.ratio, weight: weight))
+                .font(.system(size: size.value * Self.sfSymbolToZuperSizeRatio * scale, weight: weight))
         case .none:
             EmptyView()
         }
     }
     
+    /// Ink tokens as semantic label colours; any other colour is kept.
+    static func nativeColor(_ color: Color) -> Color {
+        switch color {
+        case .inkDark:      return Color(uiColor: .label)
+        case .inkNormal:    return Color(uiColor: .secondaryLabel)
+        case .inkLight:     return Color(uiColor: .tertiaryLabel)
+        case .blueNormal:   return Color(uiColor: .systemBlue)
+        case .greenNormal:  return Color(uiColor: .systemGreen)
+        case .orangeNormal: return Color(uiColor: .systemOrange)
+        case .redNormal:    return Color(uiColor: .systemRed)
+        default:            return color
+        }
+    }
+
     func iconContentBaselineOffset(height: CGFloat) -> CGFloat {
         baselineOffset + size.textBaselineAlignmentGuide(sizeCategory: sizeCategory, height: height)
     }
@@ -370,7 +444,7 @@ struct IconPreviews: PreviewProvider {
         HStack(spacing: .xSmall) {
             HStack(alignment: .firstTextBaseline, spacing: .xxSmall) {
                 Icon(content: .sfSymbol("person.fill", color: .inkDark), size: .heading(style))
-                Heading("Heading", style: style)
+                Text("Heading", size: style.textSize, weight: style.weight)
             }
             .overlay(Separator(thickness: .hairline), alignment: .top)
             .overlay(Separator(thickness: .hairline), alignment: .bottom)
@@ -620,6 +694,24 @@ struct IconUsagePreview: PreviewProvider{
         HStack{
             Icon(image: Image(systemName: "circle.fill"))
             Icon(image: Image("TicketFlexi", bundle: .current))
+        }
+    }
+}
+
+private extension Font.TextStyle {
+    var uiTextStyle: UIFont.TextStyle {
+        switch self {
+        case .largeTitle:   return .largeTitle
+        case .title:        return .title1
+        case .title2:       return .title2
+        case .title3:       return .title3
+        case .headline:     return .headline
+        case .subheadline:  return .subheadline
+        case .callout:      return .callout
+        case .footnote:     return .footnote
+        case .caption:      return .caption1
+        case .caption2:     return .caption2
+        default:            return .body
         }
     }
 }

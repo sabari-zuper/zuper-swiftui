@@ -1,7 +1,12 @@
 import SwiftUI
 
 /// Displays a single, less important action a user can take.
+///
+/// Native variant: a SwiftUI `Button` with the `.borderless` style (iOS text button): `.body` text in the
+/// app tint, system press feedback, `role: .destructive` for destructive, system status colours.
 public struct ButtonLink: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     let label: String
     let colorStyle: ColorStyle
@@ -11,6 +16,41 @@ public struct ButtonLink: View {
     let action: () -> Void
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeBody: some View {
+        SwiftUI.Button(role: colorStyle == .destructive ? .destructive : nil, action: action) {
+            HStack(spacing: .xSmall) {
+                // SF Symbols take the text's font, as in Apple's buttons (review 21/33).
+                if style != .text, case .sfSymbol(let name, _, let weight) = iconContent {
+                    if style == .icon {
+                        Image(systemName: name).fontWeight(weight)
+                    } else {
+                        SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
+                    }
+                } else {
+                    if style != .text {
+                        Icon(content: iconContent, size: iconSize)
+                    }
+                    if style != .icon {
+                        SwiftUI.Text(label)
+                    }
+                }
+            }
+            .font(.body)
+            .frame(maxWidth: size.maxWidth, minHeight: size == .default ? nil : 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .tint(colorStyle.nativeTint)
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 HapticsProvider.sendHapticFeedback(.light(0.5))
@@ -98,6 +138,30 @@ public extension ButtonLink {
                 case .status(.warning):     return (.orangeNormal, .orangeLightActive)
                 case .status(.critical):    return (.redNormal, .redLightActive)
                 case .custom(let colors):   return colors
+            }
+        }
+
+        /// Native tint (review 21/33, decision B1: tappable text is blue). Primary is system blue, set explicitly
+        /// (`.tint(nil)` only happened to reset to blue); destructive is red via `role: .destructive`; Zuper colour
+        /// tokens passed as `.custom` become their system colours so they adapt like Apple's; other colours are kept.
+        var nativeTint: SwiftUI.Color? {
+            switch self {
+                case .primary:                  return Color(uiColor: .systemBlue)
+                case .destructive:              return nil
+                case .neutral:                  return .primary
+                case .status(let status):       return Color(uiColor: status.nativeUIColor)
+                case .custom(let colors):       return Color(uiColor: Self.nativeColor(for: colors.normal))
+            }
+        }
+
+        /// Zuper tokens as system colours; any other colour unchanged.
+        static func nativeColor(for color: UIColor) -> UIColor {
+            switch color {
+                case .blueNormal, .blueDark:    return .systemBlue
+                case .inkDark:                  return .label
+                case .inkNormal:                return .secondaryLabel
+                case .redNormal:                return .systemRed
+                default:                        return color
             }
         }
 

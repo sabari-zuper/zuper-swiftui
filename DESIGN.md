@@ -1,0 +1,300 @@
+---
+version: alpha
+name: Zuper Design System — iOS native variant
+description: >-
+  Zuper's SwiftUI components rendered with Apple's own controls, text styles, colours and measured metrics
+  (`.zuperVariant(.native)`), so Zuper screens look like iOS 26 / 27 itself, with the Zuper brand on buttons only.
+  Units: 1px in this file = 1 pt on iOS. Values that change by iOS version are grouped ios27 / ios26 / ios17.
+  Source of truth for the numbers: Sources/Zuper/Foundation/Variant/ZuperVariant.swift (NativeMetrics).
+---
+
+# Zuper Design System — iOS native variant
+
+## Overview
+
+Zuper is a field-service app: technicians read and fill in jobs, quotes and custom fields on a phone, often outdoors
+and in a hurry. The native variant should feel like **Apple's own apps (Settings, Contacts, Reminders)**: calm,
+dense but readable, nothing decorative, every control behaving as iOS users expect.
+
+Three ideas decide everything:
+
+1. **Native first.** Where Apple has a control, the native variant draws it (`Toggle`, `Picker`, `DisclosureGroup`,
+   `LabeledContent`, `ProgressView`, `ContentUnavailableView`, bordered buttons, the system alert). Where Apple has
+   none (badges, toasts, timelines), the layout stays and every font, colour and metric comes from the system.
+2. **Zuper is the single entry point.** Screens use `Zuper.*` components, never raw SwiftUI controls, so one change
+   reaches every screen. The native look is a variant of a component, not a fork. Presentation and structure APIs
+   are used directly and never wrapped: `.sheet`, `.alert`, `.confirmationDialog`, `.contextMenu`, `.searchable`,
+   `List`, `Form`, `NavigationLink`, segmented `Picker`.
+3. **Measured, not guessed.** Where SwiftUI has no API (row height, insets, section radius, alert size), values are
+   measured from Apple's controls on the simulator, per iOS version, and kept in `NativeMetrics`. The parity target
+   is **iOS 26 / 27 pixel for pixel** (decision P1). iOS 17 / 18 use their own system metrics; small differences
+   there are accepted.
+
+The variant is opt-in: `SomeScreen().zuperVariant(.native)`. The `.zuper` default is unchanged from 3.0.13 except
+for documented decisions (the release notes list them).
+
+## Colors
+
+Colour carries meaning, never decoration. There are exactly three accent roles:
+
+- **Brand (Product Normal, black / white in dark mode):** filled and bordered **buttons** only. Labels on a brand
+  fill use the opposite colour (white on black, black on white). Decision B1.
+- **System Blue:** anything **tappable that is text** and anything **selected**: links, phone and email values,
+  action-row titles, checkmarks, Checkbox and Radio, the text cursor. Decisions C2, N5, N6.
+- **System Green:** the **Switch** when on, in both variants. Decision S1.
+
+Everything else is semantic: `label` / `secondaryLabel` / `tertiaryLabel` for text, `separator` for lines, the
+grouped backgrounds for screens and cards, `systemRed` for errors and destructive actions. Status colours (badges,
+timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`). Since 4.0.0
+the Zuper status tokens are these system colours in both variants (decision C3): `.blueNormal` = system blue, `.blueDark` =
+its readable text shade, `.blueLight` = its 15 % tint; white text on a status fill sits on the deeper fill. The neutrals
+are iOS's too (decision C4): `.inkDark` = label, `.inkNormal` / `.inkLight` = the secondary label colour at 75 %, Cloud =
+system fills and greys, `.whiteNormal` = the card colour, `.screen` = the grouped background. Product stays the brand.
+
+The hex values below are reference values for tools; in code always use the semantic colour
+(`Color(.label)`, `.tint`, `Color(.systemBlue)`), which adapts to dark mode, contrast settings and future iOS.
+
+```yaml
+colors:
+  primary: "#000000"            # brand: Product Normal (buttons)
+  on-primary: "#FFFFFF"
+  tappable: "#0088FF"           # systemBlue (iOS 27): tappable text, selection, cursor
+  switch-on: "#34C759"          # systemGreen
+  error: "#FF3B30"              # systemRed: errors, required asterisk, destructive
+  light:
+    background: "#F2F2F7"       # systemGroupedBackground
+    surface: "#FFFFFF"          # secondarySystemGroupedBackground (cards, rows)
+    on-surface: "#000000"       # label
+    on-surface-secondary: "rgba(60, 60, 67, 0.75)"  # secondaryLabel at 75 % (C4: 4.5:1 for small text)
+    on-surface-tertiary: "rgba(60, 60, 67, 0.3)"    # tertiaryLabel, placeholders, chevrons
+    separator: "rgba(60, 60, 67, 0.29)"
+  dark:
+    primary: "#FFFFFF"
+    on-primary: "#000000"
+    tappable: "#0091FF"
+    switch-on: "#30D158"
+    error: "#FF453A"
+    background: "#000000"
+    surface: "#1C1C1E"
+    on-surface: "#FFFFFF"
+    on-surface-secondary: "rgba(235, 235, 245, 0.75)"
+    on-surface-tertiary: "rgba(235, 235, 245, 0.3)"
+    separator: "rgba(84, 84, 88, 0.6)"
+```
+
+## Typography
+
+One family: **SF Pro**, through Apple's text styles only, so Dynamic Type works everywhere. Sizes below are at the
+default text size (Large); every style grows with the user's setting up to the accessibility sizes. Never set a
+point size.
+
+- **Body** is the row text (titles, values, field input).
+- **Subheadline** is Zuper's default `Text` size and the secondary line of a row (descriptions, field labels above a
+  value).
+- **Headline** is the section header on iOS 26 / 27 (sentence case, as written). On iOS 17 headers are uppercase
+  footnote; the native Card does that itself.
+- **Footnote** is the section footer and form messages.
+- Titles (Large Title … Title 3) are for screen and section titles, with the `.isHeader` trait.
+
+```yaml
+typography:
+  large-title: {fontFamily: SF Pro, fontSize: 34px, fontWeight: 400, lineHeight: 41px}
+  title-1:     {fontFamily: SF Pro, fontSize: 28px, fontWeight: 400, lineHeight: 34px}
+  title-2:     {fontFamily: SF Pro, fontSize: 22px, fontWeight: 400, lineHeight: 28px}
+  title-3:     {fontFamily: SF Pro, fontSize: 20px, fontWeight: 400, lineHeight: 25px}
+  headline:    {fontFamily: SF Pro, fontSize: 17px, fontWeight: 600, lineHeight: 22px}
+  body:        {fontFamily: SF Pro, fontSize: 17px, fontWeight: 400, lineHeight: 22px}
+  callout:     {fontFamily: SF Pro, fontSize: 16px, fontWeight: 400, lineHeight: 21px}
+  subheadline: {fontFamily: SF Pro, fontSize: 15px, fontWeight: 400, lineHeight: 20px}
+  footnote:    {fontFamily: SF Pro, fontSize: 13px, fontWeight: 400, lineHeight: 18px}
+  caption-1:   {fontFamily: SF Pro, fontSize: 12px, fontWeight: 400, lineHeight: 16px}
+  caption-2:   {fontFamily: SF Pro, fontSize: 11px, fontWeight: 400, lineHeight: 13px}
+```
+
+## Layout
+
+Screens are **inset-grouped**: a grouped background with rounded cards (`Card`, Apple's section), each holding rows.
+Rows have a minimum height and grow with their content; their side inset lines up text, separators and headers.
+Margins grow with Dynamic Type at about a third of the text rate, as Apple's do (`rowVerticalPadding(scaled:)`).
+
+```yaml
+spacing:
+  section-gap: 35px             # between two cards (all versions)
+  row-vertical-margin: 11px     # around content taller than the row minimum
+  disclosure-indent: 20px       # rows inside an expanded Collapse
+  ios27:
+    section-margin: 16px        # card to screen edge
+    row-inset: 20px             # text inset inside a card
+    row-min-height: 52px
+    header-overlap: 7.6px       # header sits inside the section gap
+    footer-overlap: 11.4px
+    content-inset-vertical: 15px
+  ios26:
+    section-margin: 16px
+    row-inset: 16px
+    row-min-height: 56px
+    header-overlap: 7.6px
+    footer-overlap: 11.4px
+    content-inset-vertical: 15px
+  ios17:
+    section-margin: 20px
+    row-inset: 20px
+    row-min-height: 44px
+    header-overlap: 0.3px
+    footer-overlap: 5.4px
+    content-inset-vertical: 13px
+```
+
+## Elevation & Depth
+
+Depth comes from **tonal layers**, not shadows: cards (`surface`) sit on the grouped `background`. Separators are
+1 pt on iOS 26 / 27 (a pixel on 17), in `separator`, inset to the row text, and take no layout height (they are
+drawn into the bottom of the row above, as Apple's are).
+
+**Liquid Glass** is for the navigation and control layer only (bars, toolbars, floating buttons, sheets), where the
+system applies it. Content (cards, rows, content buttons) never gets glass (decision N4).
+
+## Shapes
+
+```yaml
+rounded:
+  full: 9999px                  # buttons, badges, switches (capsules)
+  ios27:
+    section: 24px
+    alert: 38px
+  ios26:
+    section: 24px
+    alert: 35px
+  ios17:
+    section: 10px
+    alert: 14px
+```
+
+## Motion
+
+Native controls animate with the system's own motion (switch, disclosure, menus, sheets); Zuper adds no custom
+durations or curves. Animate only state changes the user caused, with `withAnimation` defaults, and respect Reduce
+Motion (the system controls already do).
+
+## Voice & Content Strategy
+
+- **Tone:** plain, short and calm. Say what happened and what to do next.
+- **Capitalization:** sentence case everywhere (headers, buttons, labels, menu items). Never uppercase text yourself;
+  the native Card does it only where iOS does (iOS 17 headers).
+- **Buttons:** a verb naming the outcome ("Save job", "Add note"), not "OK" or "Submit".
+- **Status:** say it in words, never by colour alone (a red badge also says "Overdue").
+- **Empty states:** what belongs here, and one action to add it.
+- **Errors:** below the card as its footer, in red, saying what is wrong ("Enter a valid email address.").
+
+## Components
+
+The guide (`@Docs/site/index.html`) has one page per component: best practices, specifications, what VoiceOver
+says, comparison with Apple, change log. Each component maps to one Apple control:
+
+| Zuper | Native variant draws | Rule |
+|---|---|---|
+| Card | List section (inset grouped) | `Card(header:footer:)`; rows straight inside |
+| ListChoice | List row | Selection = plain blue checkmark; action rows blue title |
+| KeyValue | Contacts field / `LabeledContent` | Tappable values blue |
+| InputField | `LabeledContent { TextField }` form row | Message = card footer; required = red asterisk |
+| DropDown | menu `Picker` row | Value in the tint colour |
+| Collapse | `DisclosureGroup` | Children indented 20 pt |
+| Button | `.borderedProminent` / `.bordered` | Brand colour; capsule; no glass |
+| ButtonLink | `.borderless` button | Blue |
+| Switch | `Toggle` | Green, both variants |
+| Checkbox / Radio | List edit-mode selection circle | Blue, 21 pt |
+| Text | `Text` with a text style | Always pass `size:` |
+| Icon | SF Symbol in the text style | Baseline-aligned with text |
+| Separator | List row separator | 1 pt, no layout height |
+| BadgeList | `Label` as a List row | Fixed icon column |
+| Dialog | System alert layout | 320 pt wide |
+| EmptyState | `ContentUnavailableView` | One action |
+
+```yaml
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body}"
+    rounded: "{rounded.full}"
+  button-secondary:
+    backgroundColor: "rgba(120, 120, 128, 0.16)"
+    textColor: "{colors.light.on-surface}"
+    rounded: "{rounded.full}"
+  button-link:
+    textColor: "{colors.tappable}"
+  switch-on:
+    backgroundColor: "{colors.switch-on}"
+  selection-control:
+    textColor: "{colors.tappable}"
+    size: 21px
+  card:
+    backgroundColor: "{colors.light.surface}"
+    rounded: "{rounded.ios27.section}"
+  card-header:
+    typography: "{typography.headline}"
+    textColor: "{colors.light.on-surface-secondary}"
+  card-footer:
+    typography: "{typography.footnote}"
+    textColor: "{colors.light.on-surface-secondary}"
+  list-row:
+    height: "{spacing.ios27.row-min-height}"
+    padding: "{spacing.ios27.row-inset}"
+    typography: "{typography.body}"
+  list-row-description:
+    typography: "{typography.subheadline}"
+    textColor: "{colors.light.on-surface-secondary}"
+  form-message-error:
+    typography: "{typography.footnote}"
+    textColor: "{colors.error}"
+  screen:
+    backgroundColor: "{colors.light.background}"
+  row-chevron:
+    textColor: "{colors.light.on-surface-tertiary}"
+  separator:
+    backgroundColor: "{colors.light.separator}"
+    height: 1px
+  # Dark mode
+  screen-dark:
+    backgroundColor: "{colors.dark.background}"
+  card-dark:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+  card-header-dark:
+    textColor: "{colors.dark.on-surface-secondary}"
+  row-chevron-dark:
+    textColor: "{colors.dark.on-surface-tertiary}"
+  separator-dark:
+    backgroundColor: "{colors.dark.separator}"
+  button-primary-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.on-primary}"
+  button-link-dark:
+    textColor: "{colors.dark.tappable}"
+  switch-on-dark:
+    backgroundColor: "{colors.dark.switch-on}"
+  form-message-error-dark:
+    textColor: "{colors.dark.error}"
+```
+
+## Do's and Don'ts
+
+Each rule can be checked in code review or with grep.
+
+- Do use a `Zuper.*` component; don't use a raw SwiftUI control on a screen when a Zuper one exists.
+- Do pass `size:` to every `Text`; don't use `.font(.system(size:))` or a custom font in native screens.
+- Do use semantic colours (`label`, `secondaryLabel`, `separator`, `.tint`); don't use hex or RGB colours in a view.
+- Do colour tappable text and selection system blue; don't make non-tappable text blue.
+- Do use the brand colour for buttons only; don't add an `.accent` / blue button style.
+- Do use Apple's green `Toggle` (Zuper `Switch`); don't draw a custom switch.
+- Do group rows with `Card(header:footer:)`; don't write your own `Text` above or below a card as its title or note.
+- Do put a field's message in the card footer; don't put error text inside the row.
+- Do separate rows with `Separator().padding(NativeMetrics.rowSeparatorInsets)`; don't use `Divider()`.
+- Do take row heights, insets and radii from `NativeMetrics`; don't hard-code 44, 16 or 10 in a native screen.
+- Do keep content buttons bordered; don't apply `.glassEffect` to cards, rows or content buttons.
+- Do use the segmented `Picker` for 2-3 options; don't rebuild tabs or radio groups.
+- Do give icon-only controls an `accessibilityLabel`; don't convey status by colour alone.
+- Do keep text at 4.5:1 contrast or more in light and dark; don't put status text on a fill that fails it.
+- Do use `.sheet`, `.alert`, `.confirmationDialog`, `.contextMenu`, `.searchable`, `List`, `Form` directly; don't wrap
+  them in Zuper components.
+- Do use SF Symbols available on iOS 17 (`doc.text`, not `text.document`, which is iOS 18+).

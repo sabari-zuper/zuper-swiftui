@@ -1,12 +1,18 @@
 import SwiftUI
 
 /// Shows content placeholder before data is loaded.
+/// Native variant: static placeholders with no shimmer in the colour of SwiftUI's `.redacted(reason: .placeholder)`
+/// (the label colour at 16 %, measured on 27.2 / 26.5 / 17.5 light and dark, review 33/33). Shapes and corner radii
+/// stay as the screen sets them.
 public struct Skeleton: View {
 
     public static let color: Color = .cloudNormal
     public static let lightColor: Color = .cloudLight
 
-    @State var color: Color = Self.color
+    @State var zuperColor: Color = Self.color
+    @Environment(\.zuperVariant) private var variant
+
+    private var color: Color { variant == .native ? Color.primary.opacity(0.16) : zuperColor }
 
     let preset: Preset
     let borderRadius: CGFloat
@@ -16,9 +22,10 @@ public struct Skeleton: View {
         content
             .onAppear {
                 // https://developer.apple.com/forums/thread/670836
+                guard variant != .native else { return }
                 DispatchQueue.main.async {
                     withAnimation(animation.value?.repeatForever()) {
-                        color = Self.lightColor
+                        zuperColor = Self.lightColor
                     }
                 }
             }
@@ -177,7 +184,7 @@ struct SkeletonPreviews: PreviewProvider {
 
     static var livePreview: some View {
         VStack(spacing: .large) {
-            Heading("Loading...", style: .h3)
+            Text("Loading...", size: .title2, weight: .semibold)
             content()
         }
     }

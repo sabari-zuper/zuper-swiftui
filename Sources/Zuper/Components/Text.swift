@@ -13,6 +13,7 @@ import SwiftUI
 public struct Text: View {
     
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) var variant
     
     let content: String
     let size: TextSize
@@ -35,14 +36,20 @@ public struct Text: View {
     }
     
     func textContent() -> SwiftUI.Text {
-        let baseText = SwiftUI.Text(verbatim: content)
-            .zuperFont(
-                size: size.value,
-                weight: weight,
-                style: size.textStyle,
-                sizeCategory: sizeCategory
-            )
-        
+        let baseText: SwiftUI.Text
+        if variant == .native, let font = size.nativeFont(weight: weight) {
+            // System text style: Apple's own Dynamic Type curve, leading and tracking.
+            baseText = SwiftUI.Text(verbatim: content).font(font)
+        } else {
+            baseText = SwiftUI.Text(verbatim: content)
+                .zuperFont(
+                    size: size.value,
+                    weight: weight,
+                    style: size.textStyle,
+                    sizeCategory: sizeCategory
+                )
+        }
+
         if let foregroundColor = foregroundColor {
             return baseText.foregroundColor(Color(uiColor: foregroundColor))
         } else {
@@ -51,7 +58,7 @@ public struct Text: View {
     }
     
     var foregroundColor: UIColor? {
-        color?.uiValue
+        variant == .native ? color?.nativeUIValue : color?.uiValue
     }
 }
 
@@ -237,6 +244,14 @@ public enum TextSize {
         }
     }
 
+    /// The system font for this style in the native variant, scaled by Dynamic Type exactly like
+    /// `Font.TextStyle`. `nil` for `.custom`, which keeps the Zuper scaling.
+    func nativeFont(weight: Font.Weight) -> Font? {
+        if case .custom = self { return nil }
+        // `Text` defaults every size to `.regular`; the native headline style is semibold.
+        return .system(textStyle, weight: weight == .regular ? defaultWeight : weight)
+    }
+
     /// Default weight per Apple HIG (headline is semibold, others are regular)
     public var defaultWeight: Font.Weight {
         switch self {
@@ -302,6 +317,18 @@ public enum TextColor: Equatable {
         case .secondary, .inkNormal:    return .inkNormal
         case .tertiary:                 return .inkLight
         case .inverse, .white:          return .whiteNormal
+        case .custom(let color):        return color
+        }
+    }
+
+    /// The colour in the native variant: Apple's semantic label colours, so text keeps its
+    /// hierarchy in dark mode and with Increase Contrast. Custom colours are kept as given.
+    public var nativeUIValue: UIColor {
+        switch self {
+        case .primary, .inkDark:        return .label
+        case .secondary, .inkNormal:    return .secondaryLabel
+        case .tertiary:                 return .tertiaryLabel
+        case .inverse, .white:          return .white
         case .custom(let color):        return color
         }
     }

@@ -4,7 +4,12 @@ import SwiftUI
 ///
 /// Badges are indicators of static information.
 /// They can be updated when a status changes, but they should not be actionable.
+/// Native variant: system colours (status tints at 15% behind the system colour, filled when inverted); status text
+/// and solid fills are shaded to read at 4.5:1 (WCAG AA) in light and dark mode,
+/// no outline. Apple has no standalone badge, so the capsule layout stays.
 public struct Badge: View {
+
+    @Environment(\.zuperVariant) private var variant
 
     public static let verticalPadding: CGFloat = 4 + 1/3 // Results in ±24 height at normal text size
     public static let textSize: TextSize = .caption
@@ -19,9 +24,10 @@ public struct Badge: View {
 
     public var body: some View {
         if isEmpty == false {
-            let labelColor = style.labelColor
-            let outlineColor = style.outlineColor
-            let background = style.background
+            let isNative = variant == .native
+            let labelColor = isNative ? style.nativeLabelColor : style.labelColor
+            let outlineColor = isNative ? .clear : style.outlineColor
+            let background = isNative ? AnyView(style.nativeBackground) : AnyView(style.background)
             
             HStack(spacing: 0) {
                 HStack(spacing: .xxSmall) {
@@ -105,6 +111,29 @@ public extension Badge {
         case status(_ status: Status, inverted: Bool = false)
         case custom(labelColor: UIColor, outlineColor: SwiftUI.Color, backgroundColor: SwiftUI.Color)
 
+        /// Native label colour: semantic label colours and system status colours.
+        var nativeLabelColor: UIColor {
+            switch self {
+                case .light, .neutral:                      return .label
+                case .lightInverted:                        return .systemBackground
+                case .status(let status, false):            return status.nativeTintedTextColor
+                case .status(_, true):                      return .white
+                case .custom(let labelColor, _, _):         return labelColor
+            }
+        }
+
+        /// Native background: system fills, status tint at 15% or filled when inverted.
+        var nativeBackground: Color {
+            switch self {
+                case .light:                                return Color(uiColor: .tertiarySystemFill)
+                case .neutral:                              return Color(uiColor: .secondarySystemFill)
+                case .lightInverted:                        return Color(uiColor: .label)
+                case .status(let status, false):            return status.nativeColor.opacity(0.15)
+                case .status(let status, true):             return Color(uiColor: status.nativeSolidFillColor)
+                case .custom(_, _, let backgroundColor):    return backgroundColor
+            }
+        }
+
         public var outlineColor: Color {
             switch self {
                 case .light:                                return .cloudNormal
@@ -128,13 +157,13 @@ public extension Badge {
                 case .lightInverted:                        Color.inkDark
                 case .neutral:                              Color.cloudLight
                 case .status(.info, false):                 Color.blueLight
-                case .status(.info, true):                  Color.blueNormal
+                case .status(.info, true):                  Color(uiColor: Status.info.nativeSolidFillColor)
                 case .status(.success, false):              Color.greenLight
-                case .status(.success, true):               Color.greenNormal
+                case .status(.success, true):                  Color(uiColor: Status.success.nativeSolidFillColor)
                 case .status(.warning, false):              Color.orangeLight
-                case .status(.warning, true):               Color.orangeNormal
+                case .status(.warning, true):                  Color(uiColor: Status.warning.nativeSolidFillColor)
                 case .status(.critical, false):             Color.redLight
-                case .status(.critical, true):              Color.redNormal
+                case .status(.critical, true):                  Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .custom(_, _, let backgroundColor):    backgroundColor
            }
         }
@@ -145,13 +174,13 @@ public extension Badge {
                 case .lightInverted:                        return .whiteNormal
                 case .neutral:                              return .inkDark
                 case .status(.info, false):                 return .blueDark
-                case .status(.info, true):                  return .whiteNormal
+                case .status(.info, true):                  return .white
                 case .status(.success, false):              return .greenDark
-                case .status(.success, true):               return .whiteNormal
+                case .status(.success, true):                  return .white
                 case .status(.warning, false):              return .orangeDark
-                case .status(.warning, true):               return .whiteNormal
+                case .status(.warning, true):                  return .white
                 case .status(.critical, false):             return .redDark
-                case .status(.critical, true):              return .whiteNormal
+                case .status(.critical, true):                  return .white
                 case .custom(let labelColor, _, _):         return labelColor
             }
         }

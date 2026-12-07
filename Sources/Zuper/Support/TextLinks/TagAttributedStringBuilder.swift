@@ -17,10 +17,6 @@ final class TagAttributedStringBuilder {
 
     let tagFinder: TagAttributedStringBuilderTagFinder
 
-    static var htmlAndAppLinks: TagAttributedStringBuilder {
-        .init(tagFinder: TagAttributedStringBuilderTagFinder(tags: [.applink, .anchor]))
-    }
-
     static var all: TagAttributedStringBuilder {
         .init(tagFinder: TagAttributedStringBuilderTagFinder(tags: Tag.allCases))
     }
@@ -102,44 +98,6 @@ final class TagAttributedStringBuilder {
         )
     }
 
-    func attributedStringForLinks(
-        _ string: String,
-        fontSize: CGFloat? = nil,
-        fontWeight: Font.Weight = .regular,
-        textStyle: UIFont.TextStyle = .body,
-        lineSpacing: CGFloat?,
-        linkColor: UIColor? = .productDark,
-        alignment: TextAlignment
-    ) -> NSAttributedString {
-
-        let titleParagraphStyle = NSMutableParagraphStyle()
-        titleParagraphStyle.alignment = .init(alignment)
-        if let lineSpacing = lineSpacing {
-            titleParagraphStyle.lineSpacing = lineSpacing
-        }
-
-        var textAttributes: [NSAttributedString.Key: Any] = [:]
-        textAttributes[.font] = fontSize.map { UIFont.zuper(size: $0, weight: fontWeight.uiKit, textStyle: textStyle) }
-        textAttributes[.foregroundColor] = UIColor.clear
-        textAttributes[.paragraphStyle] = titleParagraphStyle
-
-        var linksAttributes: [NSAttributedString.Key: Any] = [:]
-        linksAttributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
-        linksAttributes[.foregroundColor] = linkColor
-
-        var refAttributes: [NSAttributedString.Key: Any] = [:]
-        refAttributes[.foregroundColor] = UIColor.clear
-
-        return attributedString(
-            string,
-            textAttributes: textAttributes,
-            tagTextAttributes: [
-                .anchor: linksAttributes,
-                .applink: linksAttributes,
-                .ref: refAttributes,
-            ]
-        )
-    }
 }
 
 struct TagAttributedStringBuilderTagFinder {
@@ -194,10 +152,6 @@ public extension String {
 
     var containsHtmlFormatting: Bool {
         TagAttributedStringBuilder.all.tagFinder.hasMatches(for: self)
-    }
-
-    var containsTextLinks: Bool {
-        TagAttributedStringBuilder.htmlAndAppLinks.tagFinder.hasMatches(for: self)
     }
 }
 

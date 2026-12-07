@@ -41,11 +41,6 @@ public enum AccessibilityID: String {
     case passwordStrengthIndicator      = "zuper.passwordstrengthindicator"
     case radioTitle                     = "zuper.radio.title"
     case radioDescription               = "zuper.radio.description"
-    case tileTitle                      = "zuper.tile.title"
-    case tileIcon                       = "zuper.tile.icon"
-    case tileDescription                = "zuper.tile.description"
-    case tileDisclosureButtonLink       = "zuper.tile.disclosure.buttonlink"
-    case tileDisclosureIcon             = "zuper.tile.disclosure.icon"
     case collapseHeader                 = "zuper.collapse.header"
 }
 

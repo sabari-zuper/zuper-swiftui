@@ -6,6 +6,11 @@ struct TimelineIndicator: View {
 
     @Environment(\.sizeCategory) var sizeCategory
     @Environment(\.accessibilityReduceMotion) var isReduceMotionEnabled
+    @Environment(\.zuperVariant) private var variant
+
+    /// Native: system status colours and the system background behind indicators.
+    private var color: Color { variant == .native ? type.nativeColor : type.color }
+    private var fill: Color { variant == .native ? Color(uiColor: .systemBackground) : .whiteNormal }
 
     let type: TimelineItemType
 
@@ -33,12 +38,12 @@ struct TimelineIndicator: View {
                         width: (animationLoopTrigger ? .medium : .xMedium) * sizeCategory.ratio,
                         height: (animationLoopTrigger ? .medium : .xMedium) * sizeCategory.ratio
                     )
-                    .foregroundColor(animationLoopTrigger ? Color.clear : type.color.opacity(0.1))
+                    .foregroundColor(animationLoopTrigger ? Color.clear : color.opacity(0.1))
                     .animation(animation, value: animationLoopTrigger)
                     .overlay(icon)
             case .past:
                 Circle()
-                    .foregroundColor(type.color.opacity(0.1))
+                    .foregroundColor(color.opacity(0.1))
                     .frame(width: .xMedium * sizeCategory.ratio, height: .xMedium * sizeCategory.ratio)
                     .overlay(icon)
         }
@@ -48,8 +53,8 @@ struct TimelineIndicator: View {
         switch type {
         case .future:
             Circle()
-                .strokeBorder(type.color, lineWidth: 2)
-                .background(Circle().fill(Color.whiteNormal))
+                .strokeBorder(color, lineWidth: 2)
+                .background(Circle().fill(fill))
                 .frame(width: .small * sizeCategory.ratio, height: .small * sizeCategory.ratio)
         case .present(nil):
             ZStack(alignment: .center) {
@@ -59,23 +64,23 @@ struct TimelineIndicator: View {
                         height: (animationLoopTrigger ? .medium : .xMedium) * sizeCategory.ratio
                     )
                     .animation(animation, value: animationLoopTrigger)
-                    .foregroundColor(type.color.opacity(0.1))
+                    .foregroundColor(color.opacity(0.1))
                 
                 Circle()
-                    .strokeBorder(type.color, lineWidth: 2)
-                    .background(Circle().fill(Color.whiteNormal))
+                    .strokeBorder(color, lineWidth: 2)
+                    .background(Circle().fill(fill))
                     .frame(width: .small * sizeCategory.ratio, height: .small * sizeCategory.ratio)
                 
                 Circle()
                     .frame(width: .xxSmall * sizeCategory.ratio, height: .xxSmall * sizeCategory.ratio)
                     .scaleEffect(animationLoopTrigger ? .init(width: 0.5, height: 0.5) : .init(width: 1, height: 1))
-                    .foregroundColor(animationLoopTrigger ? Color.clear : type.color)
+                    .foregroundColor(animationLoopTrigger ? Color.clear : color)
                     .animation(animation, value: animationLoopTrigger)
                 
             }
         case .present(.warning), .present(.critical), .present(.success), .present(.neutral), .past:
             type.iconSymbol
-                .background(Circle().fill(Color.whiteNormal).padding(2))
+                .background(Circle().fill(fill).padding(2))
         }
     }
 

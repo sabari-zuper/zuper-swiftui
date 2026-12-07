@@ -47,12 +47,21 @@ public enum ListChoiceIconBackgroundSize {
 
 
 /// Shows one of a selectable list of items with similar structures.
+///
+/// Native variant: an iOS `List` row. `.body` title (default size), the system disclosure indicator
+/// (`chevron.right`, footnote semibold, tertiary), Settings-style icon tiles (solid colour, white glyph),
+/// at least 44 pt tall, system press highlight and no forced haptic.
+///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     public let verticalPadding: CGFloat = .small + 1/3   // Results in ±45 height at normal text size
 
+    @ScaledMetric(relativeTo: .body) private var scaledRowPadding = NativeMetrics.rowVerticalPadding
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
+
+    private var isNative: Bool { variant == .native }
 
     let title: String
     let description: String
@@ -76,14 +85,14 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         if isEmpty == false {
             SwiftUI.Button(
                 action: {
-                    HapticsProvider.sendHapticFeedback(.light(0.5))
+                    if !isNative { HapticsProvider.sendHapticFeedback(.light(0.5)) }
                     action()
                 },
                 label: {
                     buttonContent
                 }
             )
-            .buttonStyle(ListChoiceButtonStyle(showsPressHighlight: showsPressHighlight))
+            .buttonStyle(ListChoiceButtonStyle(showsPressHighlight: showsPressHighlight, isNative: isNative))
             .accessibilityElement(children: .ignore)
             .accessibility(label: .init(title))
             .accessibility(value: .init(value))
@@ -98,9 +107,9 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is leading
             if position == .leading {
                 disclosureView
-                    .padding(.leading, .medium)
-                    .padding(.vertical, .small)
-                    .disabled(true)
+                    .padding(.leading, rowInset)
+                    .padding(.vertical, isNative ? 0 : .small)
+                    .modifier(RowAccessory(isNative: isNative))
             }
             VStack(alignment: .leading, spacing: 0) {
                 header
@@ -109,12 +118,13 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is trailing
             if position == .trailing {
                 disclosureView
-                    .padding(.horizontal, .medium)
-                    .padding(.vertical, .small)
-                    .disabled(true)
+                    .padding(.horizontal, rowInset)
+                    .padding(.vertical, isNative ? 0 : .small)
+                    .modifier(RowAccessory(isNative: isNative))
             }
         }
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
+        .frame(minHeight: isNative ? NativeMetrics.rowMinHeight : nil)
         .overlay(separator, alignment: .bottom)
     }
     
@@ -129,11 +139,11 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 }
 
                 TextStrut(.callout)
-                    .padding(.vertical, verticalPadding)
+                    .padding(.vertical, rowVerticalPadding)
 
                 headerContent
-                    .padding(.leading, isHeaderEmpty ? .medium : 0)
-                    .padding(.trailing, disclosure == .none ? .medium : 0)
+                    .padding(.leading, isHeaderEmpty ? rowInset : 0)
+                    .padding(.trailing, disclosure == .none ? rowInset : 0)
                     .accessibility(.listChoiceValue)
             }
         }
@@ -141,31 +151,82 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
     
     @ViewBuilder var headerTexts: some View {
         if isHeaderEmpty == false {
-            HStack(alignment: .center, spacing: .xSmall) {
+            HStack(alignment: .center, spacing: nativeTileColumn == nil ? .xSmall : Self.nativeTileSpacing) {
                 iconView
                     // Reserve an icon column so SF Symbols of differing widths don't shift where the
                     // title starts (restores e2041be, lost in 0b0f2b2). `minWidth`, not `width`: an icon
                     // larger than the column (accessibility text sizes) widens its own row instead of
                     // overlapping the title. Icon-less rows keep their natural layout.
-                    .frame(minWidth: iconContent.isEmpty ? nil : iconBackgroundSize.value, alignment: .center)
+                    .frame(minWidth: iconContent.isEmpty || nativeTileColumn != nil ? nil : iconBackgroundSize.value, alignment: .center)
+                    // Native tile: centred in Apple's Label icon column, which is narrower than the tile.
+                    .frame(width: nativeTileColumn)
+                    .modifier(LegacyIconRow(isNative: isNative))
                     .accessibility(.listChoiceIcon)
                 
                 if isHeaderTextEmpty == false {
                     VStack(alignment: .labelTextLeading, spacing: .xxxSmall) {
-                        Text(title, size: titleSize, color: titleColor, weight: titleWeight)
+                        Text(title, size: resolvedTitleSize, color: titleColor, weight: resolvedTitleWeight)
                             .accessibility(.listChoiceTitle)
-                        Text(description, size: .footnote, color: .inkNormal)
+                        // Native: Apple's secondary line in a List row is .subheadline (review 11/33).
+                        Text(description, size: isNative ? .subheadline : .footnote, color: .inkNormal)
                             .accessibility(.listChoiceDescription)
                     }
                 }
             }
-            .padding(.leading, .medium)
-            .padding(.vertical, verticalPadding)
+            .padding(.leading, rowInset)
+            .padding(.vertical, rowVerticalPadding)
+            // Apple gives a two-line row (title + secondary line) more margin (measured, review 11/33).
+            .padding(.vertical, isNative && description.isEmpty == false ? NativeMetrics.subtitleRowExtraPadding : 0)
         }
     }
 
+    /// Native icon tile (Settings style) as a `Label` in a List row draws it: centred in an icon column 6 pt narrower
+    /// than the tile (2 pt on iOS 17), text 16 pt after the column. A 30 pt tile starts 3 pt inside the row inset and
+    /// the text 40 pt after it (44 on 17), measured on 27.2 / 26.5 / 17.5 (review 27/33).
+    private var nativeTileColumn: CGFloat? {
+        guard isNative, iconBackgroundColor != nil, iconContent.isEmpty == false else { return nil }
+        if #available(iOS 26, *) { return iconBackgroundSize.value - 6 }
+        return iconBackgroundSize.value - 2
+    }
+    private static var nativeTileSpacing: CGFloat { 16 }
+
+    /// Row insets: the measured system list-row metrics in `.native` (``NativeMetrics``), Zuper's otherwise.
+    private var rowInset: CGFloat { isNative ? NativeMetrics.rowInset : .medium }
+    private var rowVerticalPadding: CGFloat {
+        isNative ? NativeMetrics.rowVerticalPadding(scaled: scaledRowPadding) : verticalPadding
+    }
+
+    /// Native: a list row title is `.body` regular; explicit sizes and weights (e.g. a `.headline`
+    /// card title) are kept.
+    private var resolvedTitleSize: TextSize {
+        if isNative, case .subheadline = titleSize { return .body }
+        return titleSize
+    }
+
+    private var resolvedTitleWeight: Font.Weight {
+        isNative && titleWeight == .medium ? .regular : titleWeight
+    }
+
     @ViewBuilder var iconView: some View {
-        if let iconBackgroundColor {
+        if isNative, let iconBackgroundColor {
+            // Settings-style tile: solid colour, white glyph. An SF Symbol is sized as a List row's Label draws it
+            // (body, large image scale), measured against Apple on 27.2 / 26.5 (review 27/33).
+            Group {
+                if case let .sfSymbol(name, _, weight) = iconContent {
+                    Image(systemName: name)
+                        .font(.body.weight(weight))
+                        .imageScale(.large)
+                } else {
+                    Icon(content: iconContent, size: .custom(iconBackgroundSize.value / 1.5))
+                }
+            }
+                .foregroundColor(.white)
+                .frame(width: iconBackgroundSize.value, height: iconBackgroundSize.value)
+                .background(
+                    RoundedRectangle(cornerRadius: iconBackgroundSize.value * 0.25, style: .continuous)
+                        .fill(iconBackgroundColor)
+                )
+        } else if let iconBackgroundColor {
             Icon(content: iconContent, size: .custom(iconBackgroundSize.value/1.5))
                 .foregroundColor(iconBackgroundColor)
                 .frame(width: iconBackgroundSize.value, height: iconBackgroundSize.value)
@@ -184,16 +245,34 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             case .none:
                 EmptyView()
             case .disclosure(let color):
+                if isNative {
+                    // The system disclosure indicator; 2 pt in from the row inset, where the system draws
+                    // it (audit, iOS 26 / 27).
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .padding(.trailing, 2)
+                        .accessibilityHidden(true)
+                } else {
                     icon("chevron.right", color: color)
                     .padding(.leading, -.xSmall)
+                }
             case .button(let type):
                 disclosureButton(type: type)
             case .buttonLink(let label, let style):
                 ButtonLink(label, colorStyle: style)
             case .checkbox(let isChecked, let state):
-                Checkbox(state: state, isChecked: isChecked)
+                if isNative {
+                    nativeCheckmark(isChecked)
+                } else {
+                    Checkbox(state: state, isChecked: isChecked)
+                }
             case .radio(let isChecked, let state):
-                Radio(state: state, isChecked: isChecked)
+                if isNative {
+                    nativeCheckmark(isChecked)
+                } else {
+                    Radio(state: state, isChecked: isChecked)
+                }
             case .icon(let content):
                 Icon(content: content)
         case .switch(isEnabled: let isEnabled, isOn: let isOn):
@@ -201,6 +280,18 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         }
     }
     
+    /// Apple's option-list checkmark (inline Picker, Clock › Repeat): a plain checkmark on chosen rows, nothing on
+    /// the others, for pick-one (.radio) and pick-several (.checkbox) alike; system blue whatever the app tint
+    /// (review 11/33, decision N6).
+    private func nativeCheckmark(_ isChecked: Bool) -> some View {
+        Image(systemName: "checkmark")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Color(uiColor: .systemBlue))
+            .padding(.trailing, 2.3)
+            .opacity(isChecked ? 1 : 0)
+            .accessibilityHidden(true)
+    }
+
     @ViewBuilder func disclosureButton(type: ListChoiceDisclosure.ButtonType) -> some View {
         switch type {
             case .add:      Button(icon("plus", color: nil).content, style: .secondary, size: .small).fixedSize()
@@ -220,24 +311,28 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         if isHeaderEmpty {
             // When there's custom content but no header, add medium padding
             if !isCustomContentEmpty || !isCustomHeaderEmpty {
-                return .medium
+                return rowInset
             }
             return 0
         }
 
         if iconContent.isEmpty {
-            return .medium
+            return rowInset
         }
+
+        if let nativeTileColumn { return rowInset + nativeTileColumn + Self.nativeTileSpacing }
 
         // Separator starts where the title starts: leading padding + icon column + spacing. Same for
         // icons with and without a background, now that both use the fixed column.
-        return .medium + iconBackgroundSize.value + .xSmall
+        return rowInset + iconBackgroundSize.value + .xSmall
     }
     
     var separatorTrailingPadding: CGFloat {
+        // Native: Apple's row separator (short of the trailing edge on iOS 26+, to the edge on 17).
+        if isNative { return NativeMetrics.rowSeparatorInsets.trailing }
         // Add trailing padding when there's a disclosure view
         if disclosure != .none {
-            return .medium
+            return rowInset
         }
         return 0
     }
@@ -538,9 +633,11 @@ extension ListChoice {
     struct ListChoiceButtonStyle: SwiftUI.ButtonStyle {
 
         let showsPressHighlight: Bool
+        var isNative = false
 
-        init(showsPressHighlight: Bool = true) {
+        init(showsPressHighlight: Bool = true, isNative: Bool = false) {
             self.showsPressHighlight = showsPressHighlight
+            self.isNative = isNative
         }
 
         func makeBody(configuration: Configuration) -> some View {
@@ -552,7 +649,9 @@ extension ListChoice {
         }
 
         func backgroundColor(isPressed: Bool) -> Color {
-            isPressed && showsPressHighlight ? .inkNormal.opacity(0.06) : .clear
+            guard isPressed && showsPressHighlight else { return .clear }
+            // Native: a system grey like a selected List row (exact shade unverified).
+            return isNative ? Color(uiColor: .systemGray4) : .inkNormal.opacity(0.06)
         }
     }
 }
@@ -823,5 +922,28 @@ struct ListChoiceDynamicTypePreviews: PreviewProvider {
         ListChoicePreviews.standalone
         ListChoice(ListChoicePreviews.title, disclosure: ListChoicePreviews.addButton)
         ListChoice(ListChoicePreviews.title, disclosure: ListChoicePreviews.uncheckedCheckbox)
+    }
+}
+
+/// The row's trailing / leading control is not tappable on its own: the row is. `.zuper` keeps 3.0.13's
+/// `.disabled(true)`, which also dims it; native only stops hit testing, so the control is drawn in full colour
+/// as in Apple's List rows (review 11/33).
+private struct RowAccessory: ViewModifier {
+    let isNative: Bool
+
+    func body(content: Content) -> some View {
+        if isNative {
+            content.allowsHitTesting(false)
+        } else {
+            content.disabled(true)
+        }
+    }
+}
+
+/// Native iOS 17: the icon tile doesn't add the row margins (see `legacyRowAccessory`).
+private struct LegacyIconRow: ViewModifier {
+    let isNative: Bool
+    func body(content: Content) -> some View {
+        if isNative { content.legacyRowAccessory(overflow: 5.7) } else { content }
     }
 }

@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Enables users to pick multiple options from a group.
 ///
+/// Native variant: the iOS selection indicator (see `NativeSelectionControl`, decision N1).
+///
 /// Can be also used to display just the checkbox with no label or description.
 public struct Checkbox: View {
 
@@ -11,7 +13,18 @@ public struct Checkbox: View {
     let isChecked: Bool
     let action: () -> Void
 
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
+        if variant == .native {
+            NativeSelectionControl(title: title, description: description, isOn: isChecked,
+                                   isDisabled: state == .disabled, action: action)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 HapticsProvider.sendHapticFeedback(.light(0.5))
@@ -151,16 +164,16 @@ public extension Checkbox {
 
         func indicatorStrokeColor(isPressed: Bool) -> some ShapeStyle {
             switch (state, isChecked, isPressed) {
-                case (.normal, true, false):     return Color.indicoNormal
-                case (.normal, true, true):       return Color.indicoLightActive
+                case (.normal, true, false):     return Color.blueNormal
+                case (.normal, true, true):       return Color.blueLightActive
                 case (_, _, _):                                         return Color.cloudDark
             }
         }
 
         func indicatorBackgroundColor(isPressed: Bool) -> some ShapeStyle {
             switch (state, isChecked, isPressed) {
-                case (.normal, true, false):     return Color.indicoNormal
-                case (.normal, true, true):       return Color.indicoLightActive
+                case (.normal, true, false):     return Color.blueNormal
+                case (.normal, true, true):       return Color.blueLightActive
                 case (.disabled, false, _):                             return Color.cloudNormal
                 case (.disabled, true, _):                              return Color.cloudDark
                 case (_, _, _):                                         return Color.clear
@@ -169,7 +182,7 @@ public extension Checkbox {
 
         func indicatorOverlayStrokeColor(isPressed: Bool) -> some ShapeStyle {
             switch (state, isPressed) {
-                case (.normal, true):                       return Color.indicoNormal
+                case (.normal, true):                       return Color.blueNormal
                 case (_, _):                                return Color.clear
             }
         }
@@ -211,7 +224,7 @@ struct CheckboxPreviews: PreviewProvider {
 
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Checkbox", style: .h2)
+            Text("Zuper Checkbox", size: .title, weight: .bold)
             Checkbox("Checkbox unchecked", state: .normal, isChecked: false)
             Checkbox("Checkbox checked", state: .normal, isChecked: true)
             Checkbox("Disable Checkbox checked", state: .disabled, isChecked: false)

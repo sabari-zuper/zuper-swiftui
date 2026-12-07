@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card · Zuper Design System</title><style>
+:root{--bg:#fff;--side:#fbfbfd;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#d2d2d7;--line2:#e8e8ed;--link:#0066cc;
+--code:#f5f5f7;--card:#f5f5f7;--accent:#0071e3;--ok:#1d8a3a;--warn:#b25000;--bad:#d70015}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#0b0b0c;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#38383a;--line2:#2c2c2e;
+--link:#2997ff;--code:#1c1c1e;--card:#1c1c1e;--accent:#0a84ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.47059 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.022em;
+color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 80%,transparent);
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2);font-size:14px}
+.top b{font:600 17px -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink)}.top span{color:var(--ink2)}
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;min-height:calc(100vh - 52px)}
+nav{background:var(--side);border-right:1px solid var(--line2);padding:18px 14px 40px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav input{width:100%;font:15px -apple-system,system-ui;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 14px}
+nav h4{font:600 12px -apple-system,system-ui;color:var(--ink3);letter-spacing:0;margin:20px 10px 6px;text-transform:none}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:8px;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+nav a:hover{background:var(--line2);text-decoration:none}nav a.on{background:var(--accent);color:#fff}
+nav a i{font-style:normal;font-size:11px;color:var(--ink3)}nav a.on i{color:#fff}
+main{padding:56px 64px 120px;max-width:820px;width:100%;justify-self:center}
+.toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:56px 22px 40px 0;font-size:13px}
+.toc b{display:block;font-weight:600;color:var(--ink2);margin-bottom:10px;font-size:12px}
+.toc a{display:block;color:var(--ink2);padding:4px 0 4px 12px;border-left:1px solid var(--line2);letter-spacing:-.01em}.toc a:hover{color:var(--ink);text-decoration:none}
+.eyebrow{font:600 14px -apple-system,system-ui;color:var(--ink2);margin:0 0 8px;letter-spacing:-.01em}
+h1{font:700 48px/1.08 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font:400 21px/1.38 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink2);margin:0 0 30px}
+h2{font:700 32px/1.125 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:64px 0 18px;padding-top:28px;border-top:1px solid var(--line2)}
+h3{font:600 21px/1.2 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:34px 0 10px}
+p,li{max-width:690px}ul{padding-left:22px}li{margin:6px 0}
+p.rule{margin:0 0 18px}p.rule b{color:var(--ink)}
+code{font:15px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px;letter-spacing:0}
+pre{background:var(--code);padding:20px 22px;border-radius:18px;overflow:auto;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;margin:18px 0}
+pre code{background:none;padding:0;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font:600 12px -apple-system,system-ui;letter-spacing:0;padding:4px 10px;border-radius:99px;
+background:var(--card);color:var(--ink2);margin:0 8px 18px 0}
+.status.Stable{color:var(--ok)}.status.Deprecated{color:var(--warn)}.status.Removed{color:var(--bad)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{margin:6px 0 10px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hero img{width:100%;display:block}
+.caption{font-size:14px;color:var(--ink2);margin:8px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px;max-width:760px}
+.facts div{background:var(--card);border-radius:16px;padding:14px 16px}.facts dt{font:600 12px -apple-system,system-ui;color:var(--ink3);margin-bottom:4px;letter-spacing:0}
+.facts dd{margin:0;font-size:15px;line-height:1.35}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin:14px 0}td,th{border-bottom:1px solid var(--line2);padding:11px 12px 11px 0;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:500;width:34%}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:10px 0}
+.dd div{border-radius:18px;padding:18px 20px;background:var(--card)}.dd h4{margin:0 0 8px;font-size:15px}.do h4{color:var(--ok)}.dont h4{color:var(--bad)}
+.dd ul{margin:0;padding-left:18px}.dd li{font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.shot img{width:230px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px;background:var(--card)}
+.pair{margin:16px 0 26px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:760px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}.pairs .pair{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.card{border-radius:18px;padding:18px 20px;overflow:hidden;color:var(--ink);background:var(--card);transition:transform .15s}.card:hover{text-decoration:none;transform:translateY(-2px)}
+.thumb{aspect-ratio:3/2;margin:-18px -20px 16px;overflow:hidden;background:#f2f2f7;border-bottom:1px solid var(--line2)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}.card span{color:var(--ink2);font-size:14px;line-height:1.4;display:block}
+.card .status{margin:10px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:12px 0 18px}.sw{background:var(--card);border-radius:18px;padding:16px}.sw span{display:inline-block;width:48%;height:56px;border-radius:12px;margin:0 2% 10px 0}.sw b{display:block;font-size:15px}.sw small{color:var(--ink2);font-size:12px}.sw p{font-size:14px;margin:8px 0 0;color:var(--ink2)}
+i.c{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:2px}
+main:has(table.cc){max-width:1180px}table.cc{max-width:none;font-size:13px}table.cc td,table.cc th{padding:8px 8px 8px 0;vertical-align:middle}table.cc td:first-child{width:auto}
+.cc-tile{width:64px;height:40px;border-radius:10px;padding:6px;border:1px solid var(--line2)}.cc-tile.light{background:#fff}.cc-tile.dark{background:#1C1C1E}
+.cc-tile span{display:block;width:100%;height:100%;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}td small{color:var(--ink2);font-size:11px}
+.cc-none{color:var(--ink3);font-size:11px}.cc-same{color:var(--ok);font-weight:600}.cc-close{color:#34a853;font-weight:600}.cc-noticeable{color:var(--warn);font-weight:600}.cc-different{color:var(--bad);font-weight:600}.cc-brand{color:var(--ink2);font-weight:600}
+details summary{cursor:pointer;color:var(--link);margin:6px 0 14px;font-size:14px}
+.note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
+.footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
+@media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.pairs{grid-template-columns:1fr}.wrap{display:block}nav{position:static;height:auto}main{padding:32px 20px 80px}h1{font-size:36px}.facts,.dd{grid-template-columns:1fr}}
+</style><script>
+function filterNav(q){q=q.toLowerCase();document.querySelectorAll('nav a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none'});
+document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})}
+window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
+if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
+</script></head>
+<body><header class="top"><a href="../index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.0 · native variant</span></header>
+<div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
+<h4>Guide</h4>
+<a href="../index.html">Introduction</a>
+<a href="../getting-started.html">Getting started</a>
+<a href="../variants.html">Variants</a>
+<a href="../typography.html">Typography</a>
+<a href="../color.html">Color</a>
+<a href="../color-comparison.html">Colour comparison</a>
+<a href="../layout.html">Layout and metrics</a>
+<a href="../liquid-glass.html">Liquid Glass</a>
+<a href="../accessibility.html">Accessibility</a>
+<a href="../testing.html">Testing</a>
+<a href="../contributing.html">Adding or changing a component</a>
+<a href="../decisions.html">Decisions</a>
+<a href="../release-notes.html">Release notes</a>
+<h4>Foundations</h4>
+<a href="../components/Text.html">Text</a>
+<a href="../components/Heading.html">Heading<i>Deprecated</i></a>
+<a href="../components/ZText.html">ZText</a>
+<a href="../components/Icon.html">Icon</a>
+<a href="../components/Separator.html">Separator</a>
+<a href="../components/Illustration.html">Illustration<i>Deprecated</i></a>
+<h4>Layout</h4>
+<a class="on" href="../components/Card.html">Card</a>
+<a href="../components/KeyValue.html">KeyValue</a>
+<a href="../components/Collapse.html">Collapse</a>
+<a href="../components/ListChoice.html">ListChoice</a>
+<a href="../components/Timeline.html">Timeline</a>
+<h4>Controls</h4>
+<a href="../components/Button.html">Button</a>
+<a href="../components/ButtonLink.html">ButtonLink</a>
+<a href="../components/Switch.html">Switch</a>
+<a href="../components/Checkbox.html">Checkbox</a>
+<a href="../components/Radio.html">Radio</a>
+<a href="../components/InputField.html">InputField</a>
+<a href="../components/DropDown.html">DropDown</a>
+<a href="../components/Progress.html">Progress</a>
+<h4>Feedback</h4>
+<a href="../components/Alert.html">Alert</a>
+<a href="../components/Dialog.html">Dialog</a>
+<a href="../components/Toast.html">Toast</a>
+<a href="../components/EmptyState.html">EmptyState</a>
+<a href="../components/Skeleton.html">Skeleton</a>
+<h4>Status</h4>
+<a href="../components/Badge.html">Badge</a>
+<a href="../components/NotificationBadge.html">NotificationBadge<i>Deprecated</i></a>
+<a href="../components/BadgeList.html">BadgeList</a></nav><main>
+<p class="eyebrow">Layout</p>
+<h1>Card</h1><p class="lede">A grouped section: optional header, rows or content in a rounded box, optional footer.</p>
+<span class="status Stable">Stable</span><span class="status">Review 8/33</span>
+<figure class="hero"><img src="../images/hero/Card.jpg" alt="Card next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
+<dl class="facts"><div><dt>Apple equivalent</dt><dd>A Section in List(.insetGrouped) / Form, with its header and footer.</dd></div>
+<div><dt>Matches Apple</dt><dd>Identical (26 / 27)</dd></div>
+<div><dt>Used in the app</dt><dd>394 calls</dd></div></dl>
+<h2>Best practices</h2>
+<p>Apple&#x27;s section, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (all gaps within 0.4 pt): section corner radius (24 pt on 26/27, 10 pt on 17), the system card colour, header .headline in secondary grey, as written, on iOS 26/27 (uppercase footnote on 17), footer footnote, both inset like the rows. The header sits inside the space between sections, as Apple&#x27;s does. .default content is inset like a row (20 / 16 / 20 pt, vertical 15 / 13 pt). White surface tokens become the system card colour. The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.</p>
+<ul><li>A group of rows (ListChoice, KeyValue, InputField, DropDown) with an optional title and note: one Card per group.</li><li>A paragraph or custom content in a grouped box: contentLayout .default().</li></ul>
+<div class="dd"><div class="do"><h4>Do</h4><ul><li>Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).</li><li>Rows go straight inside with contentLayout .fill (the header init&#x27;s default), separated by Separator().padding(NativeMetrics.rowSeparatorInsets).</li><li>Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t write your own Text above or below a card for its title or note: use header: / footer:.</li><li>Don&#x27;t uppercase titles yourself: native does it only where iOS does (17).</li><li>Don&#x27;t apply glassEffect to a card (HIG: glass is for controls and navigation).</li></ul></div></div>
+<h3>When to use Apple's control instead</h3><p>When the whole screen is a List / Form, use Section instead of Card.</p>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Corner radius</td><td>24 pt (iOS 26 / 27), 10 pt (17)</td></tr><tr><td>Side margin</td><td>16 pt (26 / 27), 20 pt (17)</td></tr><tr><td>Space between cards</td><td>35 pt</td></tr><tr><td>Header</td><td>.headline secondary as written (26 / 27), uppercase footnote (17); 7.6 pt inside the gap</td></tr><tr><td>Footer</td><td>footnote secondary; 11.4 pt inside the gap</td></tr><tr><td>Free content inset</td><td>row inset × 15 pt (13 on 17)</td></tr></table>
+
+<h2>Developer usage</h2>
+<pre><code>ScrollView {
+    VStack(spacing: NativeMetrics.sectionSpacing) {
+        Card(header: &quot;Site Survey&quot;, footer: &quot;Measured on arrival.&quot;) {
+            KeyValue(&quot;Roof type&quot;, value: &quot;Asphalt&quot;, layout: .horizontal).zuperRowPadding()
+            Separator().padding(NativeMetrics.rowSeparatorInsets)
+            KeyValue(&quot;Pitch&quot;, value: &quot;32°&quot;, layout: .horizontal).zuperRowPadding()
+        }
+        Card(header: &quot;Notes&quot;, contentLayout: .default()) {
+            Text(notes, size: .body)
+        }
+    }
+    .padding(.horizontal, NativeMetrics.sectionMargin)
+}
+.background(Color(uiColor: .systemGroupedBackground))
+.zuperVariant(.native)
+
+// Native: set once on any container; every Zuper component inside follows it.
+SomeScreen()
+    .zuperVariant(.native)</code></pre>
+<h2>Appearance</h2>
+<p>Each component's own preview states (<code>CardPreviews.snapshot</code>) on iOS 26.5, from the snapshot gallery.
+The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unless the release notes list a change.</p>
+<div class="shots"><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.light.png" alt="Card Native · light" loading="lazy">Native · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.dark.png" alt="Card Native · dark" loading="lazy">Native · dark</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card.accessibility.png" alt="Card Native · accessibility" loading="lazy">Native · accessibility</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/zuper/test_Card.light.png" alt="Card Zuper (default) · light" loading="lazy">Zuper (default) · light</div><div class="shot"><img src="../../../Tests/SnapshotTests/__Snapshots__/iOS26/native/test_Card_additions.light.png" loading="lazy">Native · new in 4.0.0</div></div>
+<h2>Compared with Apple</h2><p>The same screen built with Apple's SwiftUI controls (left) and with Zuper
+<code>.native</code> (right), on the simulators. Row heights, insets, separators, corner radii and text styles were measured
+from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">Layout and metrics</a>).</p><div class="pairs"><div class="pair"><img src="../images/audit/Sections-iOS27-light.jpg" alt="iOS 27.2 · light" loading="lazy">iOS 27.2 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS27-dark.jpg" alt="iOS 27.2 · dark" loading="lazy">iOS 27.2 · dark: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS27-accessibility.jpg" alt="iOS 27.2 · accessibility XL" loading="lazy">iOS 27.2 · accessibility XL: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS26-light.jpg" alt="iOS 26.5 · light" loading="lazy">iOS 26.5 · light: Apple (left) · Zuper .native (right)</div><div class="pair"><img src="../images/audit/Sections-iOS17-light.jpg" alt="iOS 17.5 · light" loading="lazy">iOS 17.5 · light: Apple (left) · Zuper .native (right)</div></div>
+<h2>Accessibility</h2><p>Groups its children (.contain) for VoiceOver.</p><h3>What VoiceOver says</h3><table><tr><th>Element</th><th>Spoken</th></tr><tr><td>Card header</td><td>&quot;… heading&quot;</td></tr><tr><td>Card</td><td>Its rows, in order</td></tr></table>
+<h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
+On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
+<h2>Related</h2><div class="grid"><a class="card" href="ListChoice.html"><b>ListChoice</b><span>A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</span></a><a class="card" href="KeyValue.html"><b>KeyValue</b><span>A label and its value, read-only.</span></a><a class="card" href="InputField.html"><b>InputField</b><span>Text entry with label, prefix / suffix and a message.</span></a><a class="card" href="Separator.html"><b>Separator</b><span>A line between rows or sections, optionally with a centred label.</span></a></div>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>Card(header:footer:); native section metrics; footer / header gaps tuned to Apple&#x27;s (review 26).</td></tr></table>
+<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

@@ -3,9 +3,11 @@ import SwiftUI
 /// Shows the content hierarchy and improves the reading experience. Also known as Title.
 ///
 /// - Important: Component has fixed vertical size.
+/// Native variant: the system text style (Apple's Dynamic Type curve) and semantic label colour.
 public struct Heading: View {
 
     @Environment(\.sizeCategory) var sizeCategory
+    @Environment(\.zuperVariant) private var variant
 
     let content: String
     let style: Style
@@ -14,27 +16,30 @@ public struct Heading: View {
     let alignment: TextAlignment
     let accentColor: UIColor
 
+    /// A ``Text`` in the style's size and weight with the header trait: pixel-identical to the former body
+    /// in both variants (IOS-4997 review 2/33: 40 / 40 cases on iOS 27.2 and 17.5).
     public var body: some View {
-        if content.isEmpty == false {
-            text(sizeCategory: sizeCategory)
-                .multilineTextAlignment(alignment)
-                .lineSpacing(lineSpacing ?? 0)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibility(addTraits: .isHeader)
-        }
+        Text(content, size: style.textSize, color: color?.textColor, weight: style.weight,
+             lineSpacing: lineSpacing, alignment: alignment)
+            .accessibilityAddTraits(.isHeader)
     }
 
     func text(sizeCategory: ContentSizeCategory) -> SwiftUI.Text {
-        let baseText = SwiftUI.Text(verbatim: content)
-            .zuperFont(
-                size: style.size,
-                weight: style.weight,
-                style: style.textStyle,
-                sizeCategory: sizeCategory
-            )
-        
+        let baseText: SwiftUI.Text
+        if variant == .native {
+            baseText = SwiftUI.Text(verbatim: content).font(.system(style.textStyle, weight: style.weight))
+        } else {
+            baseText = SwiftUI.Text(verbatim: content)
+                .zuperFont(
+                    size: style.size,
+                    weight: style.weight,
+                    style: style.textStyle,
+                    sizeCategory: sizeCategory
+                )
+        }
+
         if let textColor = color?.textColor {
-            return baseText.foregroundColor(textColor.value)
+            return baseText.foregroundColor(variant == .native ? SwiftUI.Color(uiColor: textColor.nativeUIValue) : textColor.value)
         } else {
             return baseText
         }
@@ -53,6 +58,7 @@ public extension Heading {
     ///   - lineSpacing: Distance in points between the bottom of one line fragment and the top of the next.
     ///   - alignment: Horizontal multi-line alignment.
     ///   - accentColor: Deprecated - no longer used after performance optimization. Kept for backward compatibility.
+    @available(*, deprecated, message: "Use Text(_:size:weight:) with .accessibilityAddTraits(.isHeader), as SwiftUI does. style.textSize and style.weight give the same look; Apple's emphasized title2 is .bold.")
     init(
         _ content: String,
         style: Style,
@@ -228,6 +234,7 @@ extension Heading: TextRepresentable {
 }
 
 // MARK: - Previews
+@available(*, deprecated)
 struct HeadingPreviews: PreviewProvider {
 
     static var previews: some View {

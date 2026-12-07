@@ -25,7 +25,7 @@ struct StorybookIcons {
         if let icon = iconSymbol(index: index, filter: filter) {
             VStack(spacing: .xxSmall) {
                 Icon(content: icon)
-                ZText(String(describing: icon).titleCased, size: .custom(10), color: .inkNormal, isSelectable: true)
+                ZText(String(describing: icon).titleCased, size: .custom(10), color: .inkNormal).textSelection(.enabled)
             }
             .padding(.horizontal, .xxSmall)
             .padding(.vertical, .xSmall)

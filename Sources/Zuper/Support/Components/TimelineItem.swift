@@ -33,6 +33,10 @@ public struct TimelineItem<Footer: View>: View {
         .anchorPreference(key: TimelineItemPreferenceKey.self, value: .bounds) {
             [TimelineItemPreference(bounds: $0, type: type)]
         }
+        // VoiceOver: one element per step that says its state, which the indicator shows only by icon and colour
+        // (review 15/33). Accessibility only: no pixel changes in either variant.
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(type.accessibilityState)
     }
 
     @ViewBuilder var headerWithAccessibilitySizeSupport: some View {
@@ -51,7 +55,8 @@ public struct TimelineItem<Footer: View>: View {
         if label == "" {
             badge
         } else {
-            Heading(label, style: .title5, color: .custom(type.textColor))
+            Text(label, size: .headline, color: .custom(type.textColor), weight: .semibold)
+                .accessibilityAddTraits(.isHeader)
         }
 
         Text(sublabel, size: .small, color: .custom(type.textColor))
@@ -139,6 +144,16 @@ public enum TimelineItemType: Equatable {
         }
     }
 
+    /// Native variant: system status colours.
+    var nativeColor: Color {
+        switch self {
+        case .past, .present(.success), .present(nil):     return Zuper.Status.success.nativeColor
+        case .present(.critical):                           return Zuper.Status.critical.nativeColor
+        case .present(.warning), .present(.neutral):        return Zuper.Status.warning.nativeColor
+        case .future:                                       return Color(uiColor: .systemFill)
+        }
+    }
+
     public var color: Color {
         switch self {
             case .past:                  return Zuper.Status.success.color
@@ -147,6 +162,17 @@ public enum TimelineItemType: Equatable {
             case .present(.success):     return Zuper.Status.success.color
             case .present:               return Zuper.Status.success.color
             case .future:                return .cloudNormalHover
+        }
+    }
+
+    /// What VoiceOver says about the step's state (English fallback; translations: follow-up F27).
+    var accessibilityState: String {
+        switch self {
+        case .past:                  return String(localized: "Completed", bundle: .current)
+        case .present(.critical):    return String(localized: "Current step, failed", bundle: .current)
+        case .present(.warning):     return String(localized: "Current step, needs attention", bundle: .current)
+        case .present:               return String(localized: "Current step", bundle: .current)
+        case .future:                return String(localized: "Upcoming", bundle: .current)
         }
     }
 

@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decisions · Zuper Design System</title><style>
+:root{--bg:#fff;--side:#fbfbfd;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#d2d2d7;--line2:#e8e8ed;--link:#0066cc;
+--code:#f5f5f7;--card:#f5f5f7;--accent:#0071e3;--ok:#1d8a3a;--warn:#b25000;--bad:#d70015}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--side:#0b0b0c;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#38383a;--line2:#2c2c2e;
+--link:#2997ff;--code:#1c1c1e;--card:#1c1c1e;--accent:#0a84ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.47059 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.022em;
+color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 80%,transparent);
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2);font-size:14px}
+.top b{font:600 17px -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink)}.top span{color:var(--ink2)}
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;min-height:calc(100vh - 52px)}
+nav{background:var(--side);border-right:1px solid var(--line2);padding:18px 14px 40px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav input{width:100%;font:15px -apple-system,system-ui;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 14px}
+nav h4{font:600 12px -apple-system,system-ui;color:var(--ink3);letter-spacing:0;margin:20px 10px 6px;text-transform:none}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:8px;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+nav a:hover{background:var(--line2);text-decoration:none}nav a.on{background:var(--accent);color:#fff}
+nav a i{font-style:normal;font-size:11px;color:var(--ink3)}nav a.on i{color:#fff}
+main{padding:56px 64px 120px;max-width:820px;width:100%;justify-self:center}
+.toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:56px 22px 40px 0;font-size:13px}
+.toc b{display:block;font-weight:600;color:var(--ink2);margin-bottom:10px;font-size:12px}
+.toc a{display:block;color:var(--ink2);padding:4px 0 4px 12px;border-left:1px solid var(--line2);letter-spacing:-.01em}.toc a:hover{color:var(--ink);text-decoration:none}
+.eyebrow{font:600 14px -apple-system,system-ui;color:var(--ink2);margin:0 0 8px;letter-spacing:-.01em}
+h1{font:700 48px/1.08 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font:400 21px/1.38 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;color:var(--ink2);margin:0 0 30px}
+h2{font:700 32px/1.125 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:64px 0 18px;padding-top:28px;border-top:1px solid var(--line2)}
+h3{font:600 21px/1.2 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:34px 0 10px}
+p,li{max-width:690px}ul{padding-left:22px}li{margin:6px 0}
+p.rule{margin:0 0 18px}p.rule b{color:var(--ink)}
+code{font:15px ui-monospace,"SF Mono",Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px;letter-spacing:0}
+pre{background:var(--code);padding:20px 22px;border-radius:18px;overflow:auto;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;margin:18px 0}
+pre code{background:none;padding:0;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font:600 12px -apple-system,system-ui;letter-spacing:0;padding:4px 10px;border-radius:99px;
+background:var(--card);color:var(--ink2);margin:0 8px 18px 0}
+.status.Stable{color:var(--ok)}.status.Deprecated{color:var(--warn)}.status.Removed{color:var(--bad)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{margin:6px 0 10px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hero img{width:100%;display:block}
+.caption{font-size:14px;color:var(--ink2);margin:8px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px;max-width:760px}
+.facts div{background:var(--card);border-radius:16px;padding:14px 16px}.facts dt{font:600 12px -apple-system,system-ui;color:var(--ink3);margin-bottom:4px;letter-spacing:0}
+.facts dd{margin:0;font-size:15px;line-height:1.35}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin:14px 0}td,th{border-bottom:1px solid var(--line2);padding:11px 12px 11px 0;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}td:first-child{font-weight:500;width:34%}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:10px 0}
+.dd div{border-radius:18px;padding:18px 20px;background:var(--card)}.dd h4{margin:0 0 8px;font-size:15px}.do h4{color:var(--ok)}.dont h4{color:var(--bad)}
+.dd ul{margin:0;padding-left:18px}.dd li{font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.shot{flex:0 0 auto;text-align:center;font-size:13px;color:var(--ink2)}
+.shot img{width:230px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px;background:var(--card)}
+.pair{margin:16px 0 26px;font-size:13px;color:var(--ink2)}.pair img{width:100%;max-width:760px;border-radius:18px;border:1px solid var(--line2);display:block;margin-bottom:8px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}.pairs .pair{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.card{border-radius:18px;padding:18px 20px;overflow:hidden;color:var(--ink);background:var(--card);transition:transform .15s}.card:hover{text-decoration:none;transform:translateY(-2px)}
+.thumb{aspect-ratio:3/2;margin:-18px -20px 16px;overflow:hidden;background:#f2f2f7;border-bottom:1px solid var(--line2)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.02em}.card span{color:var(--ink2);font-size:14px;line-height:1.4;display:block}
+.card .status{margin:10px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:12px 0 18px}.sw{background:var(--card);border-radius:18px;padding:16px}.sw span{display:inline-block;width:48%;height:56px;border-radius:12px;margin:0 2% 10px 0}.sw b{display:block;font-size:15px}.sw small{color:var(--ink2);font-size:12px}.sw p{font-size:14px;margin:8px 0 0;color:var(--ink2)}
+i.c{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:2px}
+main:has(table.cc){max-width:1180px}table.cc{max-width:none;font-size:13px}table.cc td,table.cc th{padding:8px 8px 8px 0;vertical-align:middle}table.cc td:first-child{width:auto}
+.cc-tile{width:64px;height:40px;border-radius:10px;padding:6px;border:1px solid var(--line2)}.cc-tile.light{background:#fff}.cc-tile.dark{background:#1C1C1E}
+.cc-tile span{display:block;width:100%;height:100%;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}td small{color:var(--ink2);font-size:11px}
+.cc-none{color:var(--ink3);font-size:11px}.cc-same{color:var(--ok);font-weight:600}.cc-close{color:#34a853;font-weight:600}.cc-noticeable{color:var(--warn);font-weight:600}.cc-different{color:var(--bad);font-weight:600}.cc-brand{color:var(--ink2);font-weight:600}
+details summary{cursor:pointer;color:var(--link);margin:6px 0 14px;font-size:14px}
+.note{border-radius:16px;background:var(--card);padding:16px 20px;max-width:760px;font-size:15px}
+.footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3)}
+@media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.pairs{grid-template-columns:1fr}.wrap{display:block}nav{position:static;height:auto}main{padding:32px 20px 80px}h1{font-size:36px}.facts,.dd{grid-template-columns:1fr}}
+</style><script>
+function filterNav(q){q=q.toLowerCase();document.querySelectorAll('nav a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none'});
+document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})}
+window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
+if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
+</script></head>
+<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.0 · native variant</span></header>
+<div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
+<h4>Guide</h4>
+<a href="index.html">Introduction</a>
+<a href="getting-started.html">Getting started</a>
+<a href="variants.html">Variants</a>
+<a href="typography.html">Typography</a>
+<a href="color.html">Color</a>
+<a href="color-comparison.html">Colour comparison</a>
+<a href="layout.html">Layout and metrics</a>
+<a href="liquid-glass.html">Liquid Glass</a>
+<a href="accessibility.html">Accessibility</a>
+<a href="testing.html">Testing</a>
+<a href="contributing.html">Adding or changing a component</a>
+<a class="on" href="decisions.html">Decisions</a>
+<a href="release-notes.html">Release notes</a>
+<h4>Foundations</h4>
+<a href="components/Text.html">Text</a>
+<a href="components/Heading.html">Heading<i>Deprecated</i></a>
+<a href="components/ZText.html">ZText</a>
+<a href="components/Icon.html">Icon</a>
+<a href="components/Separator.html">Separator</a>
+<a href="components/Illustration.html">Illustration<i>Deprecated</i></a>
+<h4>Layout</h4>
+<a href="components/Card.html">Card</a>
+<a href="components/KeyValue.html">KeyValue</a>
+<a href="components/Collapse.html">Collapse</a>
+<a href="components/ListChoice.html">ListChoice</a>
+<a href="components/Timeline.html">Timeline</a>
+<h4>Controls</h4>
+<a href="components/Button.html">Button</a>
+<a href="components/ButtonLink.html">ButtonLink</a>
+<a href="components/Switch.html">Switch</a>
+<a href="components/Checkbox.html">Checkbox</a>
+<a href="components/Radio.html">Radio</a>
+<a href="components/InputField.html">InputField</a>
+<a href="components/DropDown.html">DropDown</a>
+<a href="components/Progress.html">Progress</a>
+<h4>Feedback</h4>
+<a href="components/Alert.html">Alert</a>
+<a href="components/Dialog.html">Dialog</a>
+<a href="components/Toast.html">Toast</a>
+<a href="components/EmptyState.html">EmptyState</a>
+<a href="components/Skeleton.html">Skeleton</a>
+<h4>Status</h4>
+<a href="components/Badge.html">Badge</a>
+<a href="components/NotificationBadge.html">NotificationBadge<i>Deprecated</i></a>
+<a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Decisions</h1><p class="lede">Choices that need a human, and constants that aren't from an API.</p>
+<table><tr><th>ID</th><th>Decision</th><th>Why</th><th>Status</th></tr>
+<tr><td>N1</td><td>Checkbox and Radio use the iOS selection indicator (<code>checkmark.circle.fill</code> / <code>circle</code>).</td>
+<td>iOS has no checkbox or radio; this is the iOS selection pattern (Reminders, Photos, Mail). Radio is used standalone in the app, so the off state stays visible.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>N2</td><td>InputField / DropDown are Form rows (<code>LabeledContent</code> layout) inside a <code>Card(.grouped)</code>; messages are the section footer below the card.</td>
+<td>iOS forms (Contacts, Settings, Calendar) use label-and-field rows in sections, not boxed fields.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>N3</td><td>Native matches Apple everywhere, including the DropDown value in the tint colour (overrides the grey of IOS-4937) and grey alert buttons.</td>
+<td>"Same as Apple" (Sabari, 2 Dec 2026).</td><td>Approved</td></tr>
+<tr><td>N4</td><td>Button in content is bordered, not glass.</td><td>HIG Materials: no Liquid Glass in the content layer.</td><td>Done</td></tr>
+<tr><td>M1</td><td>List metrics: section radius, row height, insets, margins, spacing, disclosure indent, alert size (see <a href="layout.html">Layout and metrics</a>).</td><td>Measured from Apple's List, Form and .alert on the 27.2 / 26.5 / 17.5 simulators; no API.</td><td>Re-measure on new iOS</td></tr>
+<tr><td>M2</td><td>ListChoice / Tile press highlight <code>systemGray4</code>.</td><td>Close to a selected List row; exact shade unverified.</td><td>Unverified</td></tr>
+<tr><td>M3</td><td>Switch tint system green set explicitly.</td><td>The app's global black tint would colour the switch (same as IOS-4937 D2).</td><td>Done</td></tr>
+<tr><td>D1</td><td>Heading is deprecated: Text + <code>.accessibilityAddTraits(.isHeader)</code>, as SwiftUI does. Heading's body is now that Text.</td>
+<td>17 app calls; Text covers every parameter; 40 / 40 renders pixel-identical (iOS 27.2, 17.5). Warning now, removal after the app migrates.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D2</td><td>ZText <code>isSelectable</code> is deprecated: copyable text is <code>Text</code> + <code>.textSelection(.enabled)</code>. ZText stays for text with a coloured part (required asterisk, highlighted name).</td>
+<td>App: 45 ZText calls, 30 copy, 11 required asterisk, 3 highlight, 1 plain. Verified on iOS 27.2 / 26.5 / 17.5: Zuper Text with .textSelection behaves exactly like Apple's Text; the old Copy bubble is misplaced on 17 / 26.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D3</td><td>TextLink and every link parameter are removed; the release is 4.0.0. Links are SwiftUI <code>Text</code> with Markdown / <code>AttributedString</code>.</td>
+<td>0 uses in the app; TextLink was already deprecated; removing public API is a major version. Heading and isSelectable stay deprecated (the app still uses them).</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>D4</td><td>Illustration is deprecated: SwiftUI <code>Image</code>. EmptyState and Dialog keep <code>imgName:</code> and draw it with Image internally.</td>
+<td>Apple has no illustration control. 4 direct calls in the app; 197 indirect (EmptyState 190, Dialog 7) unchanged. Gallery pixel-identical.</td><td>Approved (Sabari, 2 Dec 2026)</td></tr>
+<tr><td>N5</td><td>Native collapsible groups (custom fields V2): Edit is a long-press menu on the header plus a visible Edit button in the card, not a header pencil; Apple's 20 pt child indent is kept; only tappable values are blue (system link colour).</td>
+<td>Apple's apps don't put buttons in disclosure headers; Contacts shows plain values in the text colour and links in blue.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
+<tr><td>N6</td><td>ListChoice rows: .radio and .checkbox show Apple's plain checkmark, no circle (system blue on chosen rows, nothing otherwise); standalone Checkbox / Radio keep the circle; action rows pass a blue title (titleColor: .custom(.systemBlue)), info and menu rows stay in the text colour.</td>
+<td>Apple's inline Picker and List Button rows (measured exact on 27.2 / 26.5 / 17.5). Most of the app's 37 rows without a chevron are info / menu rows, so blue is opt-in.</td><td>Approved (Sabari, 3 Dec 2026)</td></tr>
+<tr><td>N7</td><td>DropDown's trailing mark is Apple's affordance, never a custom arrow: <code>.chevronRight</code> = a navigation row (grey value, chevron.right, as NavigationLink); <code>.none</code> = no mark; anything else (<code>.chevronDown</code>, the app's dropdown or calendar image) = the menu picker's chevron.up.chevron.down with the value in the tint colour. A prefix icon sits before the value. The placeholder stays tertiary (Apple's Picker has none). Review 27/33.</td></tr>
+<tr><td>N8</td><td>Alert (inline message) is laid out like TipKit's TipView, iOS's inline message: card colour with a soft rim, a large status icon (the status is the icon, not a tinted box), headline title, secondary message, large semibold capsule buttons with the primary last. Chosen by Sabari over the tinted box, review 29/33.</td></tr>
+<tr><td>N9</td><td>Toast is a Liquid Glass HUD capsule as Apple's apps show (no public API), measured against Safari's "Added to Bookmarks" HUD: centred, hugging the message, body semibold. Chosen by Sabari over the full-width bar, review 31/33. It stays at the top (where the app places it); Apple's HUD sits at the bottom above the toolbar, see F38.</td></tr>
+<tr><td>C3</td><td>Status colours (Blue, Green, Orange, Red, Indico) are iOS's system colours in both variants: Normal = the system colour; Dark = the same hue shaded to 4.5:1 for text (A1); Light = 15 % tint; Hover / Active = darker steps. White text on a status fill (filled badges, status and destructive buttons) sits on the deeper A1 fill. Selection and focus (Checkbox, Radio, focus ring, help text) use blue instead of indigo. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
+<tr><td>C4</td><td>Neutral colours (Ink, Icon, Cloud, White, Screen) are iOS's semantic colours in both variants: Ink Dark / Icon Primary = label; Ink Normal, Ink Light, Icon Secondary = the secondary label colour at 75 % (5.2:1 on the card in light mode, where Apple's 60 % is 3.4:1); Cloud = system fills and greys; White = the card colour; Screen = the grouped background. Product (brand) unchanged. Hard-coded app colours checked: none copies the old navy. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
+
+<tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
+<td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
+<tr><td>D6</td><td>HorizontalScroll removed in 4.0.0: SwiftUI <code>ScrollView(.horizontal)</code>.</td>
+<td>0 uses in the app; the app already uses ScrollView(.horizontal) 96 times.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
+<tr><td>A1</td><td>Native status badges: text and solid fills shaded to 4.5:1 (WCAG AA) in light and dark; enforced by BadgeContrastTests.</td>
+<td>Plain system colours on their own 15 % tint measured 1.8-2.9:1 in light mode; .zuper badges are 1.0:1 for green / orange in dark mode (unchanged in .zuper, see F28).</td><td>Done</td></tr>
+<tr><td>D7</td><td>NotificationBadge deprecated: Badge draws the same count (true circle for one digit).</td>
+<td>2 app calls (Messages list cards); Badge already measured 24 x 24 pt for one digit; one component for pills and counts.</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>
+<tr><td>D8</td><td>Tag, TagGroup, TagModel, CollectionView and isFadeIn removed in 4.0.0.</td>
+<td>0 uses in the app (CollectionView and isFadeIn only served TagGroup). Apple: Toggle with .button style.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>B1</td><td>Native buttons use the Zuper brand colour (Product Normal): primary black with white text, white with black text in dark mode; secondary and neutral grey with label-colour text; destructive red. Blue is only for tappable text. No extra .accent style for now (F31 if a screen needs it).</td>
+<td>The app tints its root with Product Normal; .tint(nil) reset native buttons to Apple blue and screens outside the root would be blue. Same colour as today's .zuper primary.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>S1</td><td>Switch is Apple's green Toggle in every variant (the blue capsule is removed), with an optional accessibilityLabel.</td>
+<td>The app had already replaced Zuper Switch with its own green ZSwitch (24 uses); only 1 call still drew the blue capsule. One switch everywhere; .zuper changes on purpose.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>C2</td><td>Selection indicators are system blue in every native component (Checkbox, Radio, ListChoice checkmarks), whatever the app tint.</td>
+<td>The app's black root tint made checkboxes black while list checkmarks were blue; one colour for "selected".</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>D9</td><td>Tabs and Tab removed in 4.0.0: use SwiftUI's segmented Picker directly.</td>
+<td>0 uses in the app, which already uses Picker(.segmented) 58 times; native Tabs only wrapped it.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>P1</td><td>Parity target: iOS 26 and 27 (most users). On iOS 17 and 18 the native variant must work and look right, but small differences from Apple are accepted (row spacing, iOS 17's truncating Form at accessibility sizes).</td>
+<td>Most users are on iOS 26 / 27; there is no iOS 18 simulator on the review Mac.</td><td>Approved (Sabari, 5 Dec 2026)</td></tr>
+<tr><td>K1</td><td>KeyValue key uses <code>valueSize</code> in the Zuper variant (pre-existing); <code>keySize</code> is unused.</td>
+<td>Changing it moves every Zuper KeyValue; the native variant uses its own sizes.</td><td>Follow-up</td></tr>
+<tr><td>C1</td><td><code>Color.separator</code> says it maps to <code>.separator</code> but is opaque Cloud Normal (pre-existing).</td>
+<td>Changing the token moves every Zuper separator; native uses the system colour.</td><td>Follow-up</td></tr>
+</table><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

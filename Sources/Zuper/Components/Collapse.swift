@@ -10,16 +10,62 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// Native variant: SwiftUI's `DisclosureGroup` (the iOS disclosure triangle: points right when closed,
+/// down when open; VoiceOver reads the expanded state).
+///
 /// - Note: [Orbit.kiwi documentation](https://orbit.kiwi/components/collapse/)
 public struct Collapse<Header: View, Content: View>: View {
 
+    @Environment(\.zuperVariant) private var variant
+
     private let headerVerticalPadding: CGFloat
+    /// The title of a titled Collapse, so the native variant can draw it in the `.body` style.
+    private var title: String? = nil
     private let showSeparator: Bool
     private let isExpanded: Binding<Bool>?
     @ViewBuilder private let content: Content
     @ViewBuilder private let header: Header
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeBody: some View {
+        BindingSource(isExpanded, fallbackInitialValue: false) { $isExpanded in
+            // Measured against `DisclosureGroup` in an inset-grouped List (iOS 26 / 27): `.body` title,
+            // system row height, child rows indented 20 pt.
+            DisclosureGroup(isExpanded: $isExpanded) {
+                VStack(alignment: .leading, spacing: 0) {
+                    // The header separator a List draws under an expanded DisclosureGroup.
+                    Separator()
+                    content
+                        .padding(.leading, NativeMetrics.disclosureIndent)
+                }
+            } label: {
+                Group {
+                    if let title {
+                        Text(title, size: .body, color: .primary)
+                    } else {
+                        header
+                    }
+                }
+                .accessibility(.collapseHeader)
+                // DisclosureGroup's default style adds its own label padding outside a List (measured
+                // ~8 pt), so the header asks for that much less to land on the system row height.
+                // ponytail: measured offset; re-check with scripts/audit-capture.sh on new iOS versions.
+                .padding(.vertical, NativeMetrics.rowVerticalPadding - 4)
+                .frame(minHeight: NativeMetrics.rowMinHeight - 8)
+            }
+            .modifier(ListDisclosureChevron())
+            .overlay(separator, alignment: .bottom)
+        }
+    }
+
+    private var zuperBody: some View {
         BindingSource(isExpanded, fallbackInitialValue: false) { $isExpanded in
             VStack(alignment: .leading, spacing: 0) {
                 SwiftUI.Button {
@@ -90,6 +136,7 @@ public extension Collapse where Header == Text {
     init(_ title: String, isExpanded: Binding<Bool>, showSeparator: Bool = true,  @ViewBuilder content: () -> Content) {
         self.header = Text(title)
         self.headerVerticalPadding = .small
+        self.title = title
         self.content = content()
         self.showSeparator = showSeparator
         self.isExpanded = isExpanded
@@ -99,6 +146,7 @@ public extension Collapse where Header == Text {
     init(_ title: String, showSeparator: Bool = true, @ViewBuilder content: () -> Content) {
         self.header = Text(title)
         self.headerVerticalPadding = .small
+        self.title = title
         self.content = content()
         self.showSeparator = showSeparator
         self.isExpanded = nil
@@ -194,6 +242,48 @@ extension Collapse {
 
         func backgroundColor(isPressed: Bool) -> Color {
             isPressed ? .inkNormal.opacity(0.06) : .clear
+        }
+    }
+}
+
+/// Before iOS 26 a `DisclosureGroup` outside a `List` draws a dimmed chevron; inside a List it is the solid tint
+/// colour. Native Collapse lives in cards, so on iOS 17 it draws the List chevron (review 10/33). iOS 26+ is the
+/// system style unchanged.
+private struct ListDisclosureChevron: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content
+        } else {
+            content.disclosureGroupStyle(ListChevronDisclosureStyle())
+        }
+    }
+}
+
+private struct ListChevronDisclosureStyle: DisclosureGroupStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SwiftUI.Button {
+                withAnimation { configuration.isExpanded.toggle() }
+            } label: {
+                HStack {
+                    configuration.label
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.body.weight(.semibold))
+                        .imageScale(.small)
+                        .foregroundStyle(.tint)
+                        .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
+                }
+                // Measured against DisclosureGroup in a List on iOS 17.5: header 44 pt.
+                .padding(.vertical, 2.7)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityValue(configuration.isExpanded ? "Expanded" : "Collapsed")
+            if configuration.isExpanded {
+                configuration.content
+            }
         }
     }
 }

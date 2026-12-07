@@ -70,7 +70,7 @@ public struct Storybook: View {
 
     @ViewBuilder var foundation: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
-            Heading("Foundation", style: .h1)
+            Text("Foundation", size: .largeTitle, weight: .bold)
                 .padding(.vertical, .small)
                 .padding(.horizontal, .medium)
             tileStack(items: Self.foundationItems)
@@ -79,7 +79,7 @@ public struct Storybook: View {
 
     @ViewBuilder var components: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
-            Heading("Components", style: .h1)
+            Text("Components", size: .largeTitle, weight: .bold)
                 .padding(.vertical, .small)
                 .padding(.horizontal, .medium)
             tileStack(items: Self.componentItems)
@@ -101,16 +101,20 @@ public struct Storybook: View {
     }
 
     @ViewBuilder func tile(_ item: Item) -> some View {
-        Tile(disclosure: .none, showBorder: item.tabs.isEmpty == false) {
+        SwiftUI.Button {
             selectedItem = item
-        } content: {
+        } label: {
             Label(
                 String(describing: item).titleCased,
                 icon: item.tabs.isEmpty ? .timelapse : .sfSymbol(item.sfSymbol),
                 style: .title5
             )
             .padding(.small)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.whiteDarker)
         }
+        .buttonStyle(.plain)
+        .tileBorder(item.tabs.isEmpty ? .none : .iOS)
         .environment(\.isElevationEnabled, item.tabs.isEmpty == false)
         .opacity(item.tabs.isEmpty ? 0.4 : 1)
         .disabled(item.tabs.isEmpty)

@@ -16,6 +16,8 @@ public enum InputFieldStyle {
 /// - Important: Component expands horizontally unless prevented by `fixedSize` modifier.
 public struct InputField<Value>: View where Value: LosslessStringConvertible {
 
+    @Environment(\.zuperVariant) private var variant
+
     private enum Mode {
         case actionsHandler(onEditingChanged: (Bool) -> Void, onCommit: () -> Void, isSecure: Bool)
         case formatter(formatter: Formatter)
@@ -49,6 +51,69 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
     private let mode: Mode
 
     public var body: some View {
+        if variant == .native {
+            nativeBody
+        } else {
+            zuperBody
+        }
+    }
+
+    /// Native: a form row (``NativeFormRow``): label left, field right; the same text field, prefix /
+    /// suffix, secure toggle and message as the Zuper body.
+    private var nativeBody: some View {
+        NativeFormRow(label: label, labelAccentColor: labelAccentColor, message: message, isDisabled: state == .disabled) {
+            HStack(alignment: .firstTextBaseline, spacing: .xSmall) {
+                if prefix.isEmpty == false {
+                    Icon(content: prefix, size: .default)
+                        .foregroundColor(Color(uiColor: .secondaryLabel))
+                } else if let prefixContent, prefixContent.isEmpty == false {
+                    // Text before the value ("$", "+1"), as in the Zuper body.
+                    Text(prefixContent, size: .body, color: .secondary)
+                }
+                input
+                    .textFieldStyle(.plain)
+                    .autocapitalization(effectiveAutocapitalization)
+                    .disableAutocorrection(isAutocompleteEnabled == false)
+                    .textContentType(textContent)
+                    .keyboardType(keyboard)
+                    .font(.body)
+                    .background(nativePlaceholder, alignment: .leading)
+                    .disabled(state == .disabled)
+                    .focused($inputFocus)
+                    // Cursor and selection handles in system blue, whatever the app tint (C2: selection is blue).
+                    .tint(Color(uiColor: .systemBlue))
+                    .accessibility(.inputValue)
+                sufixContentLabel
+                if suffix.isEmpty == false {
+                    Icon(content: suffix, size: .default)
+                        .foregroundColor(suffixColor ?? Color(uiColor: .tertiaryLabel))
+                        .onTapGesture { suffixAction?() }
+                        .accessibility(addTraits: suffixAction == nil ? [] : .isButton)
+                }
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isEditing = true
+            inputFocus = true
+        }
+        .onChange(of: inputFocus) { isFocused in
+            isEditing = isFocused
+        }
+        .accessibilityElement(children: .contain)
+        .accessibility(label: .init(label))
+        .accessibility(value: .init(value.description))
+        .accessibility(hint: .init(messageDescription.isEmpty ? placeholder : messageDescription))
+        .onAppear {
+            // isFocus: open the keyboard when the field appears, as the Zuper body does.
+            if isFocus {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { isEditing = true }
+                inputFocus = true
+            }
+        }
+    }
+
+    private var zuperBody: some View {
         FieldWrapper(
             fieldLabel,
             labelAccentColor: labelAccentColor,
@@ -74,7 +139,7 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
                         .textContentType(textContent)
                         .keyboardType(keyboard)
                         .zuperFont(size: TextSize.body.value, style: .body)
-                        .accentColor(.indicoNormal)
+                        .accentColor(.blueNormal)
                         .background(textFieldPlaceholder, alignment: .leading)
                         .disabled(state == .disabled)
                         .focused($inputFocus)
@@ -132,6 +197,13 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
         }
     }
 
+    /// As a `TextField` prompt: `.body` in the system placeholder colour.
+    @ViewBuilder private var nativePlaceholder: some View {
+        if showPlaceholder {
+            Text(placeholder, size: .body, color: .custom(.placeholderText))
+        }
+    }
+
     @ViewBuilder var textFieldPlaceholder: some View {
         if showPlaceholder {
             Text(placeholder, color: .none)
@@ -184,13 +256,15 @@ public struct InputField<Value>: View where Value: LosslessStringConvertible {
             style: .init(
                 textContentType: textContent,
                 keyboardType: keyboard,
-                font: .zuper(size: TextSize.body.value, weight: .regular, textStyle: .body),
+                // Native: the system body font and placeholder, like the other native fields (review 26/33).
+                font: variant == .native ? .preferredFont(forTextStyle: .body)
+                                         : .zuper(size: TextSize.body.value, weight: .regular, textStyle: .body),
                 state: state
             ),
             onEditingChanged: onEditingChanged,
             onCommit: onCommit
         )
-        .background(textFieldPlaceholder, alignment: .leading)
+        .background(variant == .native ? AnyView(nativePlaceholder) : AnyView(textFieldPlaceholder), alignment: .leading)
     }
 
     @ViewBuilder func textField(
@@ -468,7 +542,7 @@ struct InputFieldPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Input Field", style: .h2)
+            Text("Zuper Input Field", size: .title, weight: .bold)
             
             InputField(label + " prefix icon",value: .constant(""),prefix: gridIcon, prefixContent: "USD", placeholder: "placeholder", message: .none, style: .default)
             
@@ -580,6 +654,28 @@ struct InputFieldPreviews: PreviewProvider {
         storybookPassword
             .padding(.medium)
     }
+
+    /// Cases added in 4.0.0 (IOS-4997): rows inside a grouped card, as native forms use them.
+    static var additions: some View {
+        VStack(alignment: .leading, spacing: .medium) {
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField("Name", value: .constant("Priya Raman"), placeholder: "Required")
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
+                InputField("Email", value: .constant("priya@"), placeholder: "name@company.com",
+                           message: .error("Enter a valid email address."))
+                Separator().padding(NativeMetrics.rowSeparatorInsets)
+                InputField("Phone", value: .constant(""), placeholder: "Optional")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField(value: .constant(""), placeholder: "Job title")
+            }
+            Card(contentLayout: .fill, style: .grouped) {
+                InputField("Access instructions for the field technician", value: .constant("Use the side gate"),
+                           placeholder: "Optional")
+            }
+        }
+        .padding(.medium)
+    }
 }
 
 struct InputFieldLivePreviews: PreviewProvider {
@@ -620,7 +716,7 @@ struct InputFieldLivePreviews: PreviewProvider {
         var body: some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: .medium) {
-                    Heading("Heading", style: .h2)
+                    Text("Heading", size: .title, weight: .bold)
 
                     Text("Some text, but also very long and multi-line to test that it works.")
 
@@ -693,7 +789,7 @@ struct InputFieldLivePreviews: PreviewProvider {
     static var securedWrapper: some View {
         StateWrapper(initialState: "textfield-should-respect-long-password-and-screen-bounds-1234567890") { state in
             VStack(alignment: .leading, spacing: .medium) {
-                Heading("Secured TextField with long init value", style: .h2)
+                Text("Secured TextField with long init value", size: .title, weight: .bold)
 
                 InputField(
                     value: state,
@@ -741,3 +837,4 @@ struct InputFieldDynamicTypePreviews: PreviewProvider {
         InputField("Secured", value: .constant(""), placeholder: "Input password", isSecure: true)
     }
 }
+

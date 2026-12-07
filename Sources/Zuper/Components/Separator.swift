@@ -2,25 +2,45 @@ import SwiftUI
 
 /// Separates content.
 /// 
+/// Native variant: a plain separator is SwiftUI's `Divider` (system `.separator` colour, hairline). A
+/// labelled one keeps its layout with solid system-coloured lines (Apple has no labelled divider).
+/// An explicit `color` or `thickness` is always respected.
+///
 /// - Important: Component expands horizontally to infinity.
 public struct Separator: View {
-    
+
+    @Environment(\.zuperVariant) private var variant
+
     let label: String
     let labelColor: TextColor
-    let color: Color
-    let thickness: CGFloat
-    
+    let customColor: Color?
+    let thicknessOption: Thickness
+
+    private var isNative: Bool { variant == .native }
+    private var color: Color { customColor ?? (isNative ? Color(uiColor: .separator) : .cloudNormal) }
+    private var thickness: CGFloat {
+        if isNative, case .default = thicknessOption { return NativeMetrics.separatorThickness }
+        return thicknessOption.value
+    }
+
     public var body: some View {
-        if label.isEmpty {
+        if label.isEmpty, isNative, customColor == nil, case .default = thicknessOption {
+            // Native: a List row separator (`.separator` at the system thickness), not `Divider()`, which on
+            // iOS 26+ still draws the older, darker hairline (review 6/33). Like Apple's, it takes no layout height:
+            // it is drawn into the bottom edge of the row above, so rows keep the system height (review 26/33).
+            Color.clear
+                .frame(height: 0)
+                .overlay(alignment: .bottom) { line }
+        } else if label.isEmpty {
             line
         } else {
-            HStack(spacing: .xxxSmall) {
-                leadingLine
+            HStack(spacing: isNative ? .xSmall : .xxxSmall) {
+                if isNative { line } else { leadingLine }
 
                 Text(label, size: .caption, color: labelColor, weight: .medium, alignment: .center)
                     .layoutPriority(1)
 
-                trailingLine
+                if isNative { line } else { trailingLine }
             }
         }
     }
@@ -53,16 +73,19 @@ public struct Separator: View {
 public extension Separator {
     
     /// Creates Zuper Separator component.
+    ///
+    /// - Parameter color: Line colour. `nil` (default) = Cloud Normal in `.zuper`, the system
+    ///   `.separator` colour in `.native`.
     init(
         _ label: String = "",
         labelColor: TextColor = .inkNormal,
-        color: Color = .cloudNormal,
+        color: Color? = nil,
         thickness: Thickness = .default
     ) {
         self.label = label
         self.labelColor = labelColor
-        self.color = color
-        self.thickness = thickness.value
+        self.customColor = color
+        self.thicknessOption = thickness
     }
 }
 

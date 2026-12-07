@@ -45,8 +45,9 @@ public struct Label: View {
     @ViewBuilder var titleView: some View {
         switch style {
             case .heading(let style, let color):
-                Heading(title, style: style, color: color)
-            case .text(let size, let weight, let color, _, _, _):
+                Text(title, size: style.textSize, color: color?.textColor, weight: style.weight)
+                    .accessibilityAddTraits(.isHeader)
+            case .text(let size, let weight, let color, _):
                 Text(
                     title,
                     size: size,
@@ -90,9 +91,7 @@ public extension Label {
             _ size: TextSize = .subheadline,
             weight: Font.Weight = .regular,
             color: TextColor? = .inkDark,
-            accentColor: UIColor = .inkDark,
-            linkColor: TextLink.Color = .primary,
-            linkAction: TextLink.Action = { _, _ in }
+            accentColor: UIColor = .inkDark
         )
 
         /// 34 pts - Large Title
@@ -115,28 +114,28 @@ public extension Label {
         var size: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.size
-                case .text(let size, _, _, _, _, _):    return size.value
+                case .text(let size, _, _, _):    return size.value
             }
         }
 
         var textStyle: Font.TextStyle {
             switch self {
                 case .heading(let style, _):            return style.textStyle
-                case .text(let size, _, _, _, _, _):    return size.textStyle
+                case .text(let size, _, _, _):    return size.textStyle
             }
         }
         
         var iconSize: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.iconSize
-                case .text(let size, _, _, _, _, _):    return size.iconSize
+                case .text(let size, _, _, _):    return size.iconSize
             }
         }
         
         var lineHeight: CGFloat {
             switch self {
                 case .heading(let style, _):            return style.lineHeight
-                case .text(let size, _, _, _, _, _):    return size.lineHeight
+                case .text(let size, _, _, _):    return size.lineHeight
             }
         }
         
@@ -147,7 +146,7 @@ public extension Label {
         var color: Color? {
             switch self {
                 case .heading(_ , let color):           return color?.value
-                case .text(_, _, let color, _, _, _):   return color?.value
+                case .text(_, _, let color, _):   return color?.value
             }
         }
     }
@@ -198,7 +197,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .leading, spacing: 0) {
-                Heading("leading alignment", style: .title5)
+                Text("leading alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -207,7 +206,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .labelTextLeading, spacing: 0) {
-                Heading("labelTextLeading alignment", style: .title5)
+                Text("labelTextLeading alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -216,7 +215,7 @@ struct LabelPreviews: PreviewProvider {
 
 
             VStack(alignment: .labelIconCenter, spacing: 0) {
-                Heading("labelIconCenter alignment", style: .title5)
+                Text("labelIconCenter alignment", size: .headline, weight: .semibold)
                 Label("Label", icon: gridIcon, style: .title1)
                 Label("Label", icon: gridIcon, style: .text(.small))
                 Label("Label", icon: .sfSymbol("info.circle.fill"), style: .title1)
@@ -245,7 +244,7 @@ struct LabelPreviews: PreviewProvider {
             Icon(content: gridIcon, size: .label(.title2))
 
             VStack(alignment: .leading, spacing: .xSmall) {
-                Heading("Label with long multiline text", style: .h2)
+                Text("Label with long multiline text", size: .title, weight: .bold)
                 Text("Description very very very very verylong multiline text", color: .inkNormal)
                 contentPlaceholder
             }

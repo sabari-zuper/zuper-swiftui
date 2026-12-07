@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Enables users to pick exactly one option from a group.
 ///
+/// Native variant: the iOS selection indicator (see `NativeSelectionControl`, decision N1).
+///
 /// Can be also used to display just the radio rounded indicator.
 public struct Radio: View {
 
@@ -11,7 +13,18 @@ public struct Radio: View {
     let isChecked: Bool
     let action: () -> Void
 
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
+        if variant == .native {
+            NativeSelectionControl(title: title, description: description, isOn: isChecked,
+                                   isDisabled: state == .disabled, action: action)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 HapticsProvider.sendHapticFeedback(.light(0.5))
@@ -144,8 +157,8 @@ extension Radio {
 
         func indicatorStrokeColor(isPressed: Bool) -> some ShapeStyle {
             switch (state, isChecked, isPressed) {
-                case (.normal, true, false):     return Color.indicoNormal
-                case (.normal, true, true):       return Color.indicoLightActive
+                case (.normal, true, false):     return Color.blueNormal
+                case (.normal, true, true):       return Color.blueLightActive
                 case (_, _, _):                                         return Color.cloudDark
             }
         }
@@ -159,7 +172,7 @@ extension Radio {
 
         func indicatorOverlayStrokeColor(isPressed: Bool) -> some ShapeStyle {
             switch (state, isPressed) {
-                case (.normal, true):                       return Color.indicoNormal
+                case (.normal, true):                       return Color.blueNormal
                 case (_, _):                                return Color.clear
             }
         }
@@ -201,7 +214,7 @@ struct RadioPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Radio", style: .h2)
+            Text("Zuper Radio", size: .title, weight: .bold)
             Radio("Radio unchecked", state: .normal, isChecked: false)
             Radio("Radio checked", state: .normal, isChecked: true)
             Radio("Disable Radio checked", state: .disabled, isChecked: false)

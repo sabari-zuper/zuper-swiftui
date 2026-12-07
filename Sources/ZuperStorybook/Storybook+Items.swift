@@ -34,7 +34,6 @@ extension Storybook {
         case emptyState
       //  case featureIcon
         case heading
-      //  case horizontalScroll
         case icon
         case illustration
         case inputField
@@ -61,12 +60,8 @@ extension Storybook {
       //  case stepper
         case `switch`
       //  case tabs
-        case tag
         case text
       //  case textarea
-        case textLink
-        case tile
-        case tileGroup
        // case timeline
         case toast
        // case wizard
@@ -92,7 +87,6 @@ extension Storybook {
                 case .dialog:               return ["Basic"]
                 case .emptyState:           return ["Basic"]
                 case .heading:              return ["Basic"]
-               // case .horizontalScroll:     return ["Basic"]
                 case .icon:                 return ["Basic", "Mix"]
                 case .illustration:         return ["Basic"]
                 case .inputField:           return ["Basic", "Inline", "Password", "Mix"]
@@ -106,12 +100,7 @@ extension Storybook {
                 case .skeleton:             return ["Basic", "Atomic"]
               //  case .socialButton:         return ["Basic"]
                 case .`switch`:             return ["Basic"]
-             //   case .tabs:                 return ["Basic", "Live"]
-                case .tag:                  return ["Basic"]
                 case .text:                 return ["Basic"]
-                case .textLink:             return ["Basic", "Live"]
-                case .tile:                 return ["Basic", "Mix"]
-                case .tileGroup:            return ["Basic"]
               //  case .timeline:             return ["Basic", "Mix"]
                 case .toast:                return ["Basic", "Live"]
                 default:                    return []
@@ -138,7 +127,6 @@ extension Storybook {
                 case .dialog:               return "text.bubble.fill"
                 case .emptyState:           return "icloud.slash"
                 case .heading:              return "textformat.size.larger"
-             //   case .horizontalScroll:     return "rectangle.lefthalf.inset.filled.arrow.left"
                 case .icon:                 return "info.circle.fill"
                 case .illustration:         return "photo.on.rectangle.angled"
                 case .inputField:           return "rectangle.and.pencil.and.ellipsis"
@@ -152,12 +140,7 @@ extension Storybook {
                 case .skeleton:             return "rectangle.dashed"
               //  case .socialButton:         return "lock.icloud"
                 case .`switch`:             return "switch.2"
-            //    case .tabs:                 return "menubar.rectangle"
-                case .tag:                  return "123.rectangle.fill"
                 case .text:                 return "text.alignleft"
-                case .textLink:             return "text.redaction"
-                case .tile:                 return "rectangle"
-                case .tileGroup:            return "rectangle.grid.2x2"
              //   case .timeline:             return "calendar.day.timeline.left"
                 case .toast:                return "ellipsis.rectangle.fill"
                 default:                    return ""

@@ -12,10 +12,13 @@ public struct BadgeList: View {
     let style: Style
     let labelColor: LabelColor
     let size: Size
-    let linkAction: TextLink.Action
     
+    @Environment(\.zuperVariant) private var variant
+
     public var body: some View {
-        if isEmpty == false {
+        if isEmpty == false, variant == .native {
+            nativeBody
+        } else if isEmpty == false {
             HStack(alignment: .firstTextBaseline, spacing: Self.spacing) {
                 badgeOrEmptySpace
                     .foregroundColor(.init(style.iconColor))
@@ -25,11 +28,44 @@ public struct BadgeList: View {
                     label,
                     size: size.textSize,
                     color: .custom(labelColor.color),
-                    accentColor: style.iconColor,
-                    linkColor: .custom(labelColor.color),
-                    linkAction: linkAction
+                    accentColor: style.iconColor
                 )
             }
+        }
+    }
+
+    /// Native: Apple's `Label` (review 18/33): the symbol sized by the label's font in the status colour, no circle,
+    /// system text colours. Measured against SwiftUI Label on iOS 27.2 / 26.5 / 17.5.
+    private var nativeBody: some View {
+        SwiftUI.Label {
+            ZText(label, size: size.textSize, color: .custom(nativeLabelColor), accentColor: style.nativeIconColor)
+        } icon: {
+            nativeIcon
+                .foregroundStyle(Color(uiColor: style.nativeIconColor))
+        }
+        // The Label's font sizes the symbol exactly as Apple's Label does (the title sets its own).
+        .font(.system(size.textSize.textStyle))
+        .labelStyle(ListRowLabelStyle(textStyle: size.textSize.textStyle))
+    }
+
+    @ViewBuilder private var nativeIcon: some View {
+        switch iconContent {
+        case .sfSymbol(let name, _, let weight):
+            Image(systemName: name).fontWeight(weight)
+        case .none:
+            Image(systemName: "circle").hidden()
+        default:
+            Icon(content: iconContent, size: .text(size.textSize))
+        }
+    }
+
+    /// Ink and Zuper blue become the label colours / system blue; any other custom colour is kept.
+    private var nativeLabelColor: UIColor {
+        switch labelColor {
+        case .primary:                                       return .label
+        case .secondary:                                     return .secondaryLabel
+        case .custom(let color) where color == .blueNormal:  return .systemBlue
+        case .custom(let color):                             return color
         }
     }
 
@@ -67,15 +103,13 @@ public extension BadgeList {
         icon: Icon.Content = .none,
         style: Style = .neutral,
         labelColor: LabelColor = .primary,
-        size: Size = .normal,
-        linkAction: @escaping TextLink.Action = { _, _ in }
+        size: Size = .normal
     ) {
         self.label = label
         self.iconContent = icon
         self.style = style
         self.labelColor = labelColor
         self.size = size
-        self.linkAction = linkAction
     }
 }
 
@@ -96,6 +130,15 @@ public extension BadgeList {
                 case .status(.warning):                     return .orangeLight
                 case .status(.critical):                    return .redLight
                 case .custom(_, let backgroundColor):       return backgroundColor
+            }
+        }
+
+        /// Native icon colour: the system status colours (neutral: secondary label); custom kept.
+        var nativeIconColor: UIColor {
+            switch self {
+                case .neutral:                              return .secondaryLabel
+                case .status(let status):                   return status.nativeUIColor
+                case .custom(let iconColor, _):             return iconColor
             }
         }
 
@@ -224,5 +267,43 @@ struct BadgeListDynamicTypePreviews: PreviewProvider {
 
     @ViewBuilder static var content: some View {
         BadgeListPreviews.standalone
+    }
+}
+
+/// A `Label` as a List row draws it (review 18/33, measured on 27.2 / 26.5 / 17.5 for .subheadline): the symbol at
+/// large image scale centred in a fixed icon column (21.3 pt on iOS 26+, 25.3 pt before), the title 18.4 pt after it;
+/// both scale with Dynamic Type. Outside a List a plain Label is tighter, and BadgeList lives in Cards.
+/// ponytail: measured constants; re-check with scripts/audit-capture.sh <sim> BL on new iOS versions.
+private struct ListRowLabelStyle: LabelStyle {
+    let textStyle: Font.TextStyle
+
+    func makeBody(configuration: Configuration) -> some View {
+        let metrics = UIFontMetrics(forTextStyle: textStyle.uiKitStyle)
+        let column: CGFloat
+        if #available(iOS 26, *) { column = 21.3 } else { column = 25.3 }
+        return HStack(alignment: .firstTextBaseline, spacing: metrics.scaledValue(for: 18.4)) {
+            configuration.icon
+                .imageScale(.large)
+                .frame(width: metrics.scaledValue(for: column))
+            configuration.title
+        }
+    }
+}
+
+private extension Font.TextStyle {
+    var uiKitStyle: UIFont.TextStyle {
+        switch self {
+        case .largeTitle:   return .largeTitle
+        case .title:        return .title1
+        case .title2:       return .title2
+        case .title3:       return .title3
+        case .headline:     return .headline
+        case .subheadline:  return .subheadline
+        case .callout:      return .callout
+        case .footnote:     return .footnote
+        case .caption:      return .caption1
+        case .caption2:     return .caption2
+        default:            return .body
+        }
     }
 }

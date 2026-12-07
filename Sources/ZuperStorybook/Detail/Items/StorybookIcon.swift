@@ -54,7 +54,7 @@ struct StorybookIcon {
         HStack(spacing: .xSmall) {
             HStack(alignment: .firstTextBaseline, spacing: .xxSmall) {
                 Icon(content: .person, size: .heading(style))
-                Heading("Heading", style: style)
+                Text("Heading", size: style.textSize, weight: style.weight)
             }
             .overlay(Separator(thickness: .hairline), alignment: .top)
             .overlay(Separator(thickness: .hairline), alignment: .bottom)

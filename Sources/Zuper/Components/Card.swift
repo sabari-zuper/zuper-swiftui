@@ -78,9 +78,15 @@ public enum CardStyle {
 /// ```
 ///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
+///
+/// ## Native variant
+/// `.grouped` and `.filled` use the corner radius of an inset-grouped `List` section on the running
+/// iOS (24 pt on iOS 26, 10 pt before), so a card sits next to native lists without a seam. Cards hold
+/// content, so they never get Liquid Glass (glass is for controls and navigation).
 public struct Card<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
 
     let content: Content
     let contentLayout: CardContentLayout
@@ -88,15 +94,80 @@ public struct Card<Content: View>: View {
     let style: CardStyle
     let showBorder: Bool
     let backgroundColor: Color?
+    /// Section header and footer (``init(header:footer:contentLayout:contentAlignment:backgroundColor:style:content:)``).
+    var header: String = ""
+    var footer: String = ""
+
+    @State private var nativeFooters: [NativeSectionFooter] = []
 
     public var body: some View {
+        if variant == .native {
+            // A native card is a List / Form section: header above, row messages and the footer below.
+            VStack(alignment: .leading, spacing: 0) {
+                if header.isEmpty == false {
+                    nativeHeader
+                        .padding(.horizontal, NativeMetrics.rowInset)
+                        .padding(.bottom, NativeMetrics.sectionHeaderSpacing)
+                        .padding(.top, -NativeMetrics.sectionHeaderOverlap)
+                }
+                surface
+                    .environment(\.isInNativeSection, true)
+                    .onPreferenceChange(NativeSectionFooter.Key.self) { nativeFooters = $0 }
+                if nativeFooters.isEmpty == false || footer.isEmpty == false {
+                    VStack(alignment: .leading, spacing: NativeMetrics.sectionFooterSpacing) {
+                        ForEach(nativeFooters.indices, id: \.self) { index in
+                            Text(nativeFooters[index].text, size: .footnote, color: .custom(nativeFooters[index].color))
+                                .accessibility(.fieldMessage)
+                        }
+                        if footer.isEmpty == false {
+                            Text(footer, size: .footnote, color: .secondary)
+                        }
+                    }
+                    .padding(.horizontal, NativeMetrics.rowInset)
+                    .padding(.top, NativeMetrics.sectionFooterSpacing)
+                    .padding(.bottom, -NativeMetrics.sectionFooterOverlap)
+                }
+            }
+        } else if header.isEmpty && footer.isEmpty {
+            surface
+        } else {
+            VStack(alignment: .leading, spacing: .xSmall) {
+                if header.isEmpty == false {
+                    Text(header, size: .subheadline, color: .inkNormal, weight: .semibold)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.horizontal, .medium)
+                }
+                surface
+                if footer.isEmpty == false {
+                    Text(footer, size: .footnote, color: .inkNormal)
+                        .padding(.horizontal, .medium)
+                }
+            }
+        }
+    }
+
+    /// Apple's section header (measured against `List(.insetGrouped)`): `.headline`, secondary, as written on
+    /// iOS 26+; uppercase `.footnote` before.
+    @ViewBuilder private var nativeHeader: some View {
+        Group {
+            if #available(iOS 26, *) {
+                Text(header, size: .headline, color: .secondary, weight: .semibold)
+            } else {
+                Text(header, size: .footnote, color: .secondary)
+                    .textCase(.uppercase)
+            }
+        }
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var surface: some View {
         VStack(alignment: contentAlignment, spacing: contentSpacing) {
             content
         }
-        .padding(contentPadding)
+        .padding(contentInsets)
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
         .background(resolvedBackgroundColor)
-        .modifier(CardStyleModifier(style: style, showBorder: showBorder))
+        .modifier(CardStyleModifier(style: resolvedStyle, showBorder: showBorder, variant: variant))
         .ignoreScreenLayoutHorizontalPadding()
         // .padding(.horizontal, horizontalInset)
         .listRowSeparator(.hidden)
@@ -107,7 +178,7 @@ public struct Card<Content: View>: View {
     /// Horizontal inset based on card style.
     /// iOS 26 styles get 16pt inset, legacy styles stay edge-to-edge.
     private var horizontalInset: CGFloat {
-        switch style {
+        switch resolvedStyle {
         case .bordered, .plain:
             return 0
         case .filled, .grouped:
@@ -117,12 +188,24 @@ public struct Card<Content: View>: View {
 
     // MARK: - Private
 
+    /// Native: the deprecated `.bordered` renders as `.grouped` (its documented migration); iOS has no
+    /// bordered card.
+    private var resolvedStyle: CardStyle {
+        if variant == .native, case .bordered = style { return .grouped }
+        return style
+    }
+
     private var resolvedBackgroundColor: Color {
         if let backgroundColor {
+            // Native: Zuper's white surface tokens are Apple's card colour (they differ slightly in dark mode);
+            // any other colour (selection states) is kept.
+            if variant == .native, backgroundColor == .whiteNormal || backgroundColor == .whiteDarker {
+                return .secondarySystemGroupedBackground
+            }
             return backgroundColor
         }
 
-        switch style {
+        switch resolvedStyle {
         case .bordered:
             return .whiteDarker
         case .filled:
@@ -132,6 +215,16 @@ public struct Card<Content: View>: View {
         case .plain:
             return .clear
         }
+    }
+
+    /// Native `.default`: free content inset like a List row (``NativeMetrics/rowInset``, measured vertical inset).
+    private var contentInsets: EdgeInsets {
+        if variant == .native, case .default = contentLayout {
+            let v = NativeMetrics.freeContentVerticalInset, h = NativeMetrics.rowInset
+            return EdgeInsets(top: v, leading: h, bottom: v, trailing: h)
+        }
+        let p = contentPadding
+        return EdgeInsets(top: p, leading: p, bottom: p, trailing: p)
     }
 
     private var contentPadding: CGFloat {
@@ -162,9 +255,14 @@ public struct Card<Content: View>: View {
 private struct CardStyleModifier: ViewModifier {
     let style: CardStyle
     let showBorder: Bool
+    var variant: ZuperVariant = .zuper
 
     /// iOS standard card corner radius
-    private let iosCornerRadius: CGFloat = 20
+    private var iosCornerRadius: CGFloat {
+        variant == .native ? Self.nativeSectionCornerRadius : 20
+    }
+
+    static var nativeSectionCornerRadius: CGFloat { NativeMetrics.sectionCornerRadius }
 
     func body(content: Content) -> some View {
         switch style {
@@ -182,6 +280,24 @@ private struct CardStyleModifier: ViewModifier {
 
 // MARK: - Inits (Backward Compatible)
 public extension Card {
+
+    /// A card with a section header and an optional footer, as a `List` / `Form` section. In `.native` they are
+    /// Apple's: `.headline` header on iOS 26+ (uppercase footnote before) and a footnote footer, inset like the
+    /// rows. Rows go straight inside (`contentLayout: .fill`).
+    init(
+        header: String,
+        footer: String = "",
+        contentLayout: CardContentLayout = .fill,
+        contentAlignment: HorizontalAlignment = .leading,
+        backgroundColor: Color? = nil,
+        style: CardStyle = .grouped,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.init(contentLayout: contentLayout, contentAlignment: contentAlignment, backgroundColor: backgroundColor,
+                  style: style, content: content)
+        self.header = header
+        self.footer = footer
+    }
 
     // PATTERN 1: Custom padding/spacing (most common)
     init(
@@ -394,18 +510,7 @@ struct CardPreviews: PreviewProvider {
         Card {
             contentPlaceholder
                 .frame(height: 30).clipped()
-            Tile("Tile")
-
-            TileGroup {
-                Tile("Tile in TileGroup 1")
-                Tile("Tile in TileGroup 2")
-            }
-
-            TileGroup {
-                Tile("Tile in TileGroup 1 (fixed)")
-                Tile("Tile in TileGroup 2 (fixed)")
-            }
-            .fixedSize(horizontal: true, vertical: false)
+            ListChoice("ListChoice in a card")
 
             ListChoice("ListChoice 1")
                 .padding(.trailing, -.medium)
@@ -453,6 +558,27 @@ struct CardPreviews: PreviewProvider {
         standalone
             .screenLayout()
             .background(Color.screen)
+    }
+
+    /// Cases added in 4.0.0 (IOS-4997): each style holding rows, on a grouped background.
+    static var additions: some View {
+        VStack(spacing: .large) {
+            Card(contentLayout: .fill, style: .grouped) {
+                VStack(alignment: .leading, spacing: .small) {
+                    KeyValue("Roof type", value: "Asphalt shingle")
+                    Separator()
+                    KeyValue("Survey date", value: "Dec 4, 2026 at 10:30 AM")
+                }
+                .padding(.medium)
+            }
+            Card(contentLayout: .default(), style: .filled) {
+                Text("Filled card", size: .body)
+            }
+            Card(contentLayout: .default(), style: .plain) {
+                Text("Plain card", size: .body)
+            }
+        }
+        .padding(.medium)
     }
 }
 

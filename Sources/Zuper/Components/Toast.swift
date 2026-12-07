@@ -49,14 +49,45 @@ public struct Toast: View {
 }
 
 /// Variant of Zuper `Toast` component with no gesture handling or queue management.
+/// Native variant: Liquid Glass on iOS 26 (as before); earlier iOS a `.regularMaterial` HUD with the
+/// label colour instead of the inverted dark capsule.
 public struct ToastContent: View {
 
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.zuperVariant) private var variant
 
     let description: String
     let iconContent: Icon.Content
 
     public var body: some View {
+        if variant == .native { nativeBody } else { zuperBody }
+    }
+
+    /// Native: a HUD as Apple's apps show one (no public API), measured against Safari's "Added to Bookmarks" HUD
+    /// on 27.2: a Liquid Glass capsule centred over the content, hugging the message (wrapping into a rounded shape
+    /// up to the margins), `.body` semibold label with its icon. Before iOS 26 the same shape in `.regularMaterial`
+    /// (review 31/33).
+    private var nativeBody: some View {
+        HStack(spacing: 8) {
+            if iconContent.isEmpty == false {
+                Icon(content: iconContent, size: .default)
+                    .accessibilityHidden(true)
+            }
+            Text(description, size: .body, color: .primary, weight: .semibold)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        // Safari's "Added to Bookmarks" HUD on 27.2: 53.3 pt capsule, body text, 23 pt to the ends (review 31/33).
+        .padding(.horizontal, 22.5)
+        .padding(.vertical, 16.5)
+        .modifier(NativeToastSurface())
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 8)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isStaticText)
+    }
+
+    private var zuperBody: some View {
         HStack {
             Label(
                 description,
@@ -77,6 +108,8 @@ public struct ToastContent: View {
     @ViewBuilder var background: some View {
         if #available(iOS 26.0, *) {
             Color.clear
+        } else if variant == .native {
+            Rectangle().fill(.regularMaterial).clipShape(shape)
         } else {
             backgroundColor
                 .clipShape(shape)
@@ -88,6 +121,7 @@ public struct ToastContent: View {
         if #available(iOS 26.0, *) {
             return .primary
         }
+        if variant == .native { return .primary }
         return colorScheme == .light ? .whiteNormal : .inkDark
     }
 
@@ -245,7 +279,7 @@ struct ToastPreviews: PreviewProvider {
 
     static var storybookLive: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Toast enabled screen", style: .h2)
+            Text("Toast enabled screen", size: .title, weight: .bold)
 
             Spacer()
 
@@ -283,5 +317,16 @@ struct ToastDynamicTypePreviews: PreviewProvider {
 
     @ViewBuilder static var content: some View {
         ToastPreviews.standaloneWrapper
+    }
+}
+
+/// Native toast surface: glass on iOS 26+, material before; a capsule for one line (53 pt tall), 27 pt corners when it wraps.
+private struct NativeToastSurface: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular, in: .rect(cornerRadius: 27))
+        } else {
+            content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: 27, style: .continuous))
+        }
     }
 }

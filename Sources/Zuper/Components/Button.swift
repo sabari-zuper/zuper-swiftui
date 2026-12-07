@@ -1,10 +1,18 @@
 import SwiftUI
 
 /// Displays a single important action a user can take.
+///
+/// Native variant: the system content-layer button styles, `.borderedProminent` for primary, prominent,
+/// destructive (`role: .destructive`) and status, `.bordered` for secondary, neutral and subtle status;
+/// capsule shape, system control sizes, no forced haptics. Not Liquid Glass: the HIG (Materials, Sep 2025)
+/// says "Don't use Liquid Glass in the content layer", and Apple's own content buttons (Contacts "Add
+/// Photo", iOS 26 / 27) are bordered. System toolbars and sheets apply glass to their own controls.
+///
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
 public struct Button: View {
 
     @Environment(\.idealSize) var idealSize
+    @Environment(\.zuperVariant) private var variant
 
     let label: String
     let iconContent: Icon.Content
@@ -14,6 +22,50 @@ public struct Button: View {
     let action: () -> Void
 
     public var body: some View {
+        if variant == .native {
+            nativeStyled(nativeButton, prominent: style.isNativeProminent)
+                // Audit (iOS 26 / 27): system buttons use the system label font; full-width buttons are
+                // `.large`, buttons that hug their label (`.idealSize()`, e.g. in an empty state) `.regular`.
+                .controlSize(size == .small ? .small : idealSize.horizontal == true ? .regular : .large)
+                .buttonBorderShape(.capsule)
+                .tint(style.nativeTint)
+        } else {
+            zuperBody
+        }
+    }
+
+    private var nativeButton: some View {
+        SwiftUI.Button(role: style.isNativeDestructive ? .destructive : nil, action: action) {
+            HStack(spacing: .xSmall) {
+                // SF Symbols take the button's font, as in Apple's buttons (a Label inside the button style);
+                // measured against SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (review 20/33).
+                if case .sfSymbol(let name, _, let weight) = iconContent {
+                    if label.isEmpty {
+                        Image(systemName: name).fontWeight(weight)
+                    } else {
+                        SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
+                    }
+                } else {
+                    Icon(content: iconContent, size: iconSize)
+                    if label.isEmpty == false {
+                        SwiftUI.Text(label)
+                    }
+                }
+                Icon(content: disclosureIconContent, size: iconSize)
+            }
+            .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity)
+            // Brand-filled buttons: Product Normal is white in dark mode, where the system style keeps white text,
+            // so the label takes the opposite colour (white on black, black on white).
+            .modifier(BrandFilledLabel(isOn: style.isNativeBrandFilled))
+        }
+    }
+
+    @ViewBuilder
+    private func nativeStyled(_ button: some View, prominent: Bool) -> some View {
+        if prominent { button.buttonStyle(.borderedProminent) } else { button.buttonStyle(.bordered) }
+    }
+
+    private var zuperBody: some View {
         SwiftUI.Button(
             action: {
                 presentHapticFeedback()
@@ -138,6 +190,42 @@ extension Button {
         case prominent
         case status(_ status: Status, subtle: Bool = false)
 
+        /// Native: filled (`.glassProminent` / `.borderedProminent`) or not (`.glass` / `.bordered`).
+        var isNativeProminent: Bool {
+            switch self {
+            case .primary, .prominent, .destructive, .status(_, false):    return true
+            case .secondary, .neutral, .status(_, true):                    return false
+            }
+        }
+
+        /// Filled with the brand colour (primary, prominent) in the native variant.
+        var isNativeBrandFilled: Bool {
+            switch self {
+            case .primary, .prominent:  return true
+            default:                    return false
+            }
+        }
+
+        var isNativeDestructive: Bool {
+            if case .destructive = self { return true }
+            return false
+        }
+
+        /// Native tint. Primary, prominent and secondary use Zuper's brand colour (Product Normal: black, white in dark
+        /// mode), the same colour as the `.zuper` primary button, so screens hosted outside the app's tinted root
+        /// don't fall back to Apple blue (`.tint(nil)` resets to blue, review 20/33). Status colours are system colours.
+        var nativeTint: SwiftUI.Color? {
+            switch self {
+            case .primary, .prominent, .secondary:  return .productNormal
+            case .neutral:                          return .primary
+            case .destructive:                      return .red
+            case .status(.info, _):                 return .blue
+            case .status(.success, _):              return .green
+            case .status(.warning, _):              return .orange
+            case .status(.critical, _):             return .red
+            }
+        }
+
         public var foregroundColor: Color {
             Color(foregroundUIColor)
         }
@@ -147,15 +235,15 @@ extension Button {
                 case .primary:                  return .whiteNormal
                 case .secondary:            return .productDark
                 case .neutral:                return .inkDark
-                case .destructive:                 return .whiteNormal
+                case .destructive:                 return .white
                 case .prominent:                return .whiteNormal
-                case .status(.critical, false): return .whiteNormal
+                case .status(.critical, false): return .white
                 case .status(.critical, true):  return .redDarkHover
-                case .status(.info, false):     return .whiteNormal
+                case .status(.info, false):     return .white
                 case .status(.info, true):      return .blueDarkHover
-                case .status(.success, false):  return .whiteNormal
+                case .status(.success, false):  return .white
                 case .status(.success, true):   return .greenDarkHover
-                case .status(.warning, false):  return .whiteNormal
+                case .status(.warning, false):  return .white
                 case .status(.warning, true):   return .orangeDarkHover
             }
         }
@@ -165,15 +253,15 @@ extension Button {
                 case .primary:                  Color.productNormal
                 case .secondary:            Color.productLight
                 case .neutral:                Color.cloudNormal
-                case .destructive:                 Color.redNormal
+                case .destructive:                 Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .prominent:                Color.inkDark
-                case .status(.critical, false): Color.redNormal
+                case .status(.critical, false): Color(uiColor: Status.critical.nativeSolidFillColor)
                 case .status(.critical, true):  Color.redLightHover
-                case .status(.info, false):     Color.blueNormal
+                case .status(.info, false):     Color(uiColor: Status.info.nativeSolidFillColor)
                 case .status(.info, true):      Color.blueLightHover
-                case .status(.success, false):  Color.greenNormal
+                case .status(.success, false):  Color(uiColor: Status.success.nativeSolidFillColor)
                 case .status(.success, true):   Color.greenLightHover
-                case .status(.warning, false):  Color.orangeNormal
+                case .status(.warning, false):  Color(uiColor: Status.warning.nativeSolidFillColor)
                 case .status(.warning, true):   Color.orangeLightHover
             }
         }
@@ -183,15 +271,15 @@ extension Button {
                 case .primary:                  Color.productNormalActive
                 case .secondary:            Color.productLightActive
                 case .neutral:                Color.cloudNormalActive
-                case .destructive:                 Color.redNormalActive
+                case .destructive:                 Color(uiColor: Status.critical.nativeSolidFillPressedColor)
                 case .prominent:                Color.inkDarkActive
-                case .status(.critical, false): Color.redNormalActive
+                case .status(.critical, false): Color(uiColor: Status.critical.nativeSolidFillPressedColor)
                 case .status(.critical, true):  Color.redLightActive
-                case .status(.info, false):     Color.blueNormalActive
+                case .status(.info, false):     Color(uiColor: Status.info.nativeSolidFillPressedColor)
                 case .status(.info, true):      Color.blueLightActive
-                case .status(.success, false):  Color.greenNormalActive
+                case .status(.success, false):  Color(uiColor: Status.success.nativeSolidFillPressedColor)
                 case .status(.success, true):   Color.greenLightActive
-                case .status(.warning, false):  Color.orangeNormalActive
+                case .status(.warning, false):  Color(uiColor: Status.warning.nativeSolidFillPressedColor)
                 case .status(.warning, true):   Color.orangeLightActive
             }
         }
@@ -289,14 +377,14 @@ struct ButtonPreviews: PreviewProvider {
     
     static var zuper: some View {
         VStack(alignment: .leading, spacing: .medium) {
-            Heading("Zuper Buttons", style: .h2)
+            Text("Zuper Buttons", size: .title, weight: .bold)
             Button("Primary Button", style: .primary)
             Button("Secondary Button", style: .secondary)
             Button("Neutral Button", style: .neutral)
             Button("Destructive Button", style: .destructive)
             Button("Prominent Button", style: .prominent)
 
-            Heading("Status Buttons", style: .h2)
+            Text("Status Buttons", size: .title, weight: .bold)
             Button("Status Info", style: .status(.info))
             Button("Status Success", style: .status(.success))
             Button("Status Warning", style: .status(.warning))
@@ -474,4 +562,17 @@ public extension View {
    func disableMultiTap() -> some View {
     self.modifier(SingleTapButtonModifier())
   }
+}
+
+/// Opposite-colour label for brand-filled native buttons; other buttons keep the system style's colours.
+private struct BrandFilledLabel: ViewModifier {
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.foregroundStyle(Color(uiColor: .systemBackground))
+        } else {
+            content
+        }
+    }
 }

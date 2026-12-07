@@ -1,0 +1,668 @@
+[
+ {
+  "name": "Text",
+  "group": "Foundations",
+  "summary": "Body copy, labels and any single-style text.",
+  "apple": "SwiftUI Text with a system text style (.body, .headline…) and semantic label colours.",
+  "native": "System text styles (Apple's Dynamic Type curve, leading, tracking, hyphenation) and .label / .secondaryLabel / .tertiaryLabel. .headline is semibold when no weight is given.",
+  "use": [
+   "Any text in app UI: titles, labels, values, captions.",
+   "Choose the size by role (TextSize mirrors Apple's text styles), never by point size.",
+   "Titles too: Text(title, size: .title2, weight: .bold).accessibilityAddTraits(.isHeader) (replaces Heading).",
+   "Copyable values: Text(value, …).textSelection(.enabled) (replaces ZText(isSelectable: true))."
+  ],
+  "apple_direct": "Inside a SwiftUI List/Form that already sets fonts (e.g. a Section header), plain SwiftUI.Text is fine; everywhere else use Zuper Text so the variant applies.",
+  "do": [
+   "Use .primary for content, .secondary for supporting text, .tertiary for placeholders.",
+   "Let text wrap; never truncate a value the user needs.",
+   "Always pass size: (the default is .subheadline, 15 pt; Apple's Text defaults to .body).",
+   "Style with size:, weight: and color:."
+  ],
+  "dont": [
+   "Don't use .custom(size) for normal UI: it keeps the Zuper scaling in .native.",
+   "Don't hard-code colours like .black or Color(hex:).",
+   "Don't add .font(...) or .foregroundColor(...) to a Zuper Text: the component sets its own, so they are ignored.",
+   "Don't use SwiftUI.Text in app screens: it bypasses Zuper and never follows the variant."
+  ],
+  "a11y": "Scales with Dynamic Type up to AX5. Semantic colours keep contrast in dark mode and with Increase Contrast.",
+  "code": "Text(\"Roof type\", size: .subheadline, color: .secondary)\nText(\"Asphalt shingle\", size: .body)\n\n// A section title (replaces Heading)\nText(\"Site Survey\", size: .headline, weight: .semibold)\n    .accessibilityAddTraits(.isHeader)",
+  "snapshot": "Text"
+ },
+ {
+  "name": "Heading",
+  "group": "Foundations",
+  "summary": "Deprecated in 4.0.0: use Text with the header trait. Screen and section titles.",
+  "apple": "SwiftUI has no Heading: a Text in a title style with .accessibilityAddTraits(.isHeader). Apple's emphasized weights: Large Title, Title, Title 2 bold; Title 3, Headline semibold.",
+  "native": "Heading is now a Text in the style's size and weight plus the .isHeader trait (pixel-identical to 3.0.13 in both variants). Its init is deprecated; it will be removed once the app has migrated.",
+  "use": [
+   "Existing code only. New code: Text(_:size:weight:) + .accessibilityAddTraits(.isHeader)."
+  ],
+  "apple_direct": "Navigation titles use .navigationTitle, not Heading.",
+  "do": [
+   "Migrate: Heading(t, style: .headline) becomes Text(t, size: .headline, weight: .semibold).accessibilityAddTraits(.isHeader).",
+   "Use the emphasized weight: .bold for largeTitle, title, title2; .semibold for title3, headline."
+  ],
+  "dont": [
+   "Don't write new Heading calls (deprecated).",
+   "Don't add .font(...) to it: the component sets its own font."
+  ],
+  "a11y": "Header trait for the VoiceOver rotor; scales with Dynamic Type.",
+  "code": "// Before (deprecated)\nHeading(\"Site Survey\", style: .headline)\n\n// After\nText(\"Site Survey\", size: .headline, weight: .semibold)\n    .accessibilityAddTraits(.isHeader)",
+  "snapshot": "Heading"
+ },
+ {
+  "name": "ZText",
+  "group": "Foundations",
+  "summary": "Text with a coloured part: a red required asterisk or a highlighted name. Everything else is Text.",
+  "apple": "SwiftUI Text with AttributedString / Markdown.",
+  "native": "Plain text uses the system text styles; HTML text keeps UIFontMetrics scaling (Apple's curve); semantic label colours; <ref> parts in the accent colour; <a href> drawn in the tint, not tappable (TextLink removed in 4.0.0).",
+  "use": [
+   "A title with the required asterisk: title + mandatorySymbol with accentColor: .redNormal.",
+   "A sentence with one highlighted part (<ref>…</ref>), e.g. the active job in the time-log bar."
+  ],
+  "apple_direct": "Plain text, copyable or not: Text. Apple's equivalent of ZText is a Text with an AttributedString.",
+  "do": [
+   "Copyable text: add .textSelection(.enabled) (Apple's menu; word selection, Look Up and Translate on iOS 27)."
+  ],
+  "dont": [
+   "Don't pass isSelectable (deprecated in 4.0.0): its UIKit Copy bubble is misplaced on iOS 17 / 26.",
+   "Don't use ZText for plain text: use Text."
+  ],
+  "a11y": "Read as one text. Copy: add .textSelection(.enabled) (the system menu; isSelectable is deprecated).",
+  "code": "// Required field title\nZText(dueDateText + \" \" + mandatorySymbol, weight: .medium, accentColor: .redNormal)\n\n// Copyable value: before (deprecated) and after\nZText(value, weight: .medium, isSelectable: true)\nText(value, weight: .medium)\n    .textSelection(.enabled)",
+  "snapshot": "ZText",
+  "apple_images": [
+   [
+    "images/audit/Select-menus.jpg",
+    "Long-press copy, rows iOS 27.2 / 26.5 / 17.5. Columns: Apple Text, Zuper Text .native, Zuper Text .zuper (all .textSelection(.enabled)), old ZText(isSelectable:)."
+   ]
+  ]
+ },
+ {
+  "name": "Icon",
+  "group": "Foundations",
+  "summary": "SF Symbols and images sized to sit with text.",
+  "apple": "Image(systemName:) with .font(textStyle) next to Text of the same style (or a Label).",
+  "native": "SF Symbols take the font of the size's text style (.compact caption, .default subheadline, .comfortable callout, .prominent title 3, .text / .heading / .label their own style): the same size and baseline as Image(systemName:).font(style) at every Dynamic Type size on iOS 27 / 26 / 17. .custom / .fontSize and custom images scale on that style's curve, width and height together. Ink and status tokens become semantic / system colours.",
+  "use": [
+   "Any SF Symbol next to text, in rows, buttons and badges."
+  ],
+  "apple_direct": "Inside a SwiftUI Label in a List, the system sizes the symbol; Icon is not needed.",
+  "do": [
+   "Pick the size by the text beside it: .compact with .caption, .default with .subheadline (the Text default), .comfortable with .callout, .prominent with .title3, .text(size) for any other Text.",
+   "Put icon and text in an HStack(alignment: .firstTextBaseline): the symbol then sits on the text baseline, as Apple's does.",
+   "Use color: nil to inherit the colour from outside (.foregroundColor on the parent). Ink colours become the label colours in native, status colours the system colours.",
+   "Give custom images (Icon(image:)) a size: in native they grow with Dynamic Type."
+  ],
+  "dont": [
+   "Don't use .custom(points) for icons beside text: it doesn't follow the text style. Use .text(size).",
+   "Don't add .font(...) to an Icon: it sets its own font, so the modifier is ignored."
+  ],
+  "a11y": "Decorative by default; give meaningful icons a label.",
+  "code": "// Icon beside text: same style, aligned on the baseline\nHStack(alignment: .firstTextBaseline, spacing: .xSmall) {\n    Icon(sfSymbol: \"calendar\", size: .default)          // .subheadline\n    Text(\"Dec 4, 2026\", size: .subheadline)\n}\n\n// Any text size\nIcon(sfSymbol: \"mappin.and.ellipse\", size: .text(.body))\n\n// Colour: status colour, or inherited\nIcon(sfSymbol: \"checkmark.circle.fill\", color: .greenNormal)\nIcon(sfSymbol: \"info.circle\", color: nil)\n\n// Custom image: grows with Dynamic Type in native\nIcon(image: Image(\"job-type-roof\"), size: .default)",
+  "snapshot": "Icon"
+ },
+ {
+  "name": "Separator",
+  "group": "Foundations",
+  "summary": "A line between rows or sections, optionally with a centred label.",
+  "apple": "The separator a List / Form draws between rows (no public view). Divider() matches it only on iOS 17.",
+  "native": "The List row separator: .separator at 1 pt on iOS 26 / 27 and one pixel on iOS 17, the exact line Apple's List and Form draw (measured, light and dark). Not Divider(): on iOS 26+ Divider still draws the older, darker hairline. A labelled separator keeps its layout with the same line (Apple has no labelled divider). An explicit colour or thickness is respected.",
+  "use": [
+   "Between rows inside a Card or custom list.",
+   "A labelled separator for \"or\" between alternatives."
+  ],
+  "apple_direct": "Inside a SwiftUI List, rows already have separators; don't add Separator.",
+  "do": [
+   "Between rows in a Card, start the separator where the text starts: Separator().padding(NativeMetrics.rowSeparatorInsets) (after an icon, add the icon column)."
+  ],
+  "dont": [
+   "Don't use SwiftUI Divider() in native screens: on iOS 26+ it is darker and thinner than the List separator.",
+   "Don't give it a colour or thickness in native screens unless the design needs it: the default is the system line."
+  ],
+  "a11y": "Hidden from VoiceOver.",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    KeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    KeyValue(\"Model\", value: \"iPhone 17 Pro\", layout: .horizontal).zuperRowPadding()\n}\n\n// Labelled separator between alternatives\nSeparator(\"or\")",
+  "snapshot": "Separator"
+ },
+ {
+  "name": "Illustration",
+  "group": "Foundations",
+  "summary": "Deprecated in 4.0.0: use SwiftUI Image. Brand artwork, resizable, scaled to fit.",
+  "apple": "None: SwiftUI Image(name, bundle:).resizable().scaledToFit(). Apple's empty states use a large SF Symbol (ContentUnavailableView); alerts have no image.",
+  "native": "Same in both variants (artwork has no native form). The init is deprecated; EmptyState and Dialog keep imgName: and draw it with Image internally (pixel-identical).",
+  "use": [
+   "Existing code only. New code: SwiftUI Image (below). In EmptyState / Dialog keep passing imgName:."
+  ],
+  "apple_direct": "For a symbol-sized image, use an SF Symbol instead.",
+  "do": [
+   "Migrate .frame(maxHeight: h): Image(name, bundle: bundle).resizable().scaledToFit().frame(maxHeight: h).frame(maxWidth: .infinity).",
+   "Migrate .resizeable: Image(…).resizable().scaledToFit(); .intrinsic: Image(…)."
+  ],
+  "dont": [
+   "Don't write new Illustration calls (deprecated).",
+   "Don't put artwork in a native alert: Apple's alerts have no image."
+  ],
+  "a11y": "Decorative; hidden from VoiceOver.",
+  "code": "// Before (deprecated)\nIllustration(\"forgot-password\", bundle: .module, layout: .frame(maxHeight: 120))\n\n// After\nImage(\"forgot-password\", bundle: .module)\n    .resizable()\n    .scaledToFit()\n    .frame(maxHeight: 120)\n    .frame(maxWidth: .infinity)\n\n// EmptyState / Dialog: unchanged\nEmptyState(\"No jobs today\", description: \"New jobs appear here.\", imgName: \"emptyPlaceholder\", bundle: .module)",
+  "snapshot": "Illustration"
+ },
+ {
+  "name": "Card",
+  "group": "Layout",
+  "summary": "A grouped section: optional header, rows or content in a rounded box, optional footer.",
+  "apple": "A Section in List(.insetGrouped) / Form, with its header and footer.",
+  "native": "Apple's section, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (all gaps within 0.4 pt): section corner radius (24 pt on 26/27, 10 pt on 17), the system card colour, header .headline in secondary grey, as written, on iOS 26/27 (uppercase footnote on 17), footer footnote, both inset like the rows. The header sits inside the space between sections, as Apple's does. .default content is inset like a row (20 / 16 / 20 pt, vertical 15 / 13 pt). White surface tokens become the system card colour. The deprecated .bordered renders as .grouped. Cards hold content, so they never get Liquid Glass.",
+  "use": [
+   "A group of rows (ListChoice, KeyValue, InputField, DropDown) with an optional title and note: one Card per group.",
+   "A paragraph or custom content in a grouped box: contentLayout .default()."
+  ],
+  "apple_direct": "When the whole screen is a List / Form, use Section instead of Card.",
+  "do": [
+   "Give a group a title with header: (and a note with footer:) instead of a Text above the card: the style then follows iOS (bold sentence case on 26/27, small capitals on 17).",
+   "Rows go straight inside with contentLayout .fill (the header init's default), separated by Separator().padding(NativeMetrics.rowSeparatorInsets).",
+   "Stack sections with VStack(spacing: NativeMetrics.sectionSpacing) and .padding(.horizontal, NativeMetrics.sectionMargin) on the screen, on the grouped background."
+  ],
+  "dont": [
+   "Don't write your own Text above or below a card for its title or note: use header: / footer:.",
+   "Don't uppercase titles yourself: native does it only where iOS does (17).",
+   "Don't apply glassEffect to a card (HIG: glass is for controls and navigation)."
+  ],
+  "a11y": "Groups its children (.contain) for VoiceOver.",
+  "code": "ScrollView {\n    VStack(spacing: NativeMetrics.sectionSpacing) {\n        Card(header: \"Site Survey\", footer: \"Measured on arrival.\") {\n            KeyValue(\"Roof type\", value: \"Asphalt\", layout: .horizontal).zuperRowPadding()\n            Separator().padding(NativeMetrics.rowSeparatorInsets)\n            KeyValue(\"Pitch\", value: \"32°\", layout: .horizontal).zuperRowPadding()\n        }\n        Card(header: \"Notes\", contentLayout: .default()) {\n            Text(notes, size: .body)\n        }\n    }\n    .padding(.horizontal, NativeMetrics.sectionMargin)\n}\n.background(Color(uiColor: .systemGroupedBackground))\n.zuperVariant(.native)",
+  "snapshot": "Card",
+  "extra": "Card_additions"
+ },
+ {
+  "name": "KeyValue",
+  "group": "Layout",
+  "summary": "A label and its value, read-only.",
+  "apple": ".vertical: the field rows of the Contacts app (small label above the value). .horizontal: LabeledContent in a List (iOS Settings).",
+  "native": ".vertical is a Contacts field row: secondary .subheadline label above a primary .body value, with Apple's spacing and row height (measured against Contacts on iOS 27.2 / 26.5 / 17.5: identical text sizes, label→value 19 / 22.7 / 26.3 pt and row pitch 68.7 / 75.7 / 76 pt, exact). .horizontal is the system LabeledContent row (iOS Settings) and stacks at accessibility sizes. KeyValue(key) { view } takes any view as the value.",
+  "use": [
+   "Details screens, custom fields, summaries.",
+   "Use the view-value init for links, lookups, phone numbers and files."
+  ],
+  "apple_direct": "Inside a SwiftUI Form, LabeledContent alone is fine.",
+  "do": [
+   "Use .vertical for user data (custom fields, addresses, emails): long labels and values wrap.",
+   "In a Card, one KeyValue per row with .zuperRowPadding() and a Separator between rows.",
+   "Show \"-\" for empty values, never a blank.",
+   "Tappable values (Link, phone, email) are blue in native: system blue, even when the app tint is black. Plain values are never blue.",
+   "Make values copyable with .textSelection(.enabled) on a custom value."
+  ],
+  "dont": [
+   "Don't squeeze long values into .horizontal.",
+   "Don't add your own spacing between key and value: native already uses Apple's."
+  ],
+  "a11y": "Text values are read as one element (\"label, value\"); custom values stay individually focusable.",
+  "code": "Card(header: \"Contact\") {\n    KeyValue(\"mobile\", value: \"88855 55512\").zuperRowPadding()\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n}\n\nKeyValue(\"Version\", value: \"26.5\", layout: .horizontal).zuperRowPadding()   // Settings-style row",
+  "snapshot": "KeyValue",
+  "extra": "KeyValue_additions"
+ },
+ {
+  "name": "Collapse",
+  "group": "Layout",
+  "summary": "Hides content until the user opens it.",
+  "apple": "DisclosureGroup, as inside a List / Form section.",
+  "native": "SwiftUI DisclosureGroup with the List look, measured on iOS 27.2 / 26.5 / 17.5: .body title, system row height, the separator under the open header, child rows indented 20 pt, VoiceOver expanded / collapsed. iOS 26/27: the system chevron. iOS 17: the solid tint chevron a List draws (outside a List iOS 17 dims it).",
+  "use": [
+   "A collapsible group of rows inside a Card (custom fields groups, associated items).",
+   "Inside a real SwiftUI List / Form, plain DisclosureGroup is fine: the List adds the spacing."
+  ],
+  "apple_direct": "Inside a SwiftUI List or Form, use DisclosureGroup directly. In a Card (ScrollView screens) use Collapse: a bare DisclosureGroup there loses the row height, separator and indent.",
+  "do": [
+   "Put Collapse inside a Card, padded with .padding(.horizontal, NativeMetrics.rowInset).",
+   "Name what is hidden in the title (HIG); keep the open state in a Binding if it should persist.",
+   "Offer Edit outside the header: a long-press menu on the header and a visible Edit button in the card (not a pencil in the header)."
+  ],
+  "dont": [
+   "Don't build your own collapsible header (title + chevron): app views like CustomFieldCollapseView don't follow .zuperVariant, Collapse does.",
+   "Don't use a bare DisclosureGroup inside a Card on native screens.",
+   "Don't hide essential information behind a collapse."
+  ],
+  "a11y": "VoiceOver announces expanded / collapsed.",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    Collapse(group.name, isExpanded: $isOpen) {\n        KeyValue(\"Roof type\", value: \"Asphalt\").zuperRowPadding()\n        Separator()\n        KeyValue(\"Website\") { Link(\"zuper.co\", destination: url) }.zuperRowPadding()\n    }\n    .padding(.horizontal, NativeMetrics.rowInset)\n}\n.zuperVariant(.native)",
+  "snapshot": "Collapse"
+ },
+ {
+  "name": "ListChoice",
+  "group": "Layout",
+  "summary": "A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).",
+  "apple": "A List row: NavigationLink (chevron), Button (action), Toggle, an inline Picker (checkmark), Label for icons.",
+  "native": "A system List row, measured against List(.insetGrouped) on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Rows): .body title, .subheadline secondary description with Apple's two-line row height (exact on 26/27), the system chevron, Settings-style icon tiles, row height and inset within 0.3 pt, separators under the text, system press highlight. Controls on the right are full colour. .radio and .checkbox are Apple's option-list checkmark, a plain checkmark with no circle (inline Picker, Clock › Repeat): system blue on chosen rows, nothing on the others, VoiceOver 'selected'. Standalone Checkbox / Radio keep the selection circle.",
+  "use": [
+   "Rows inside a Card that navigate or act.",
+   "Card titles (with titleSize: .headline and no disclosure)."
+  ],
+  "apple_direct": "Inside a real SwiftUI List / Form, use NavigationLink, Button, Toggle and Picker directly; in a Card (ScrollView screens) use ListChoice.",
+  "do": [
+   "Chevron (.disclosure) only for rows that open another screen (HIG).",
+   ".radio for pick-one, .checkbox for pick-several: both show a plain checkmark; for pick-several say so in the Card footer (\"Select all that apply\").",
+   "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).",
+   "Keep titles short; put detail in the description."
+  ],
+  "dont": [
+   "Don't colour info or menu rows blue: only actions.",
+   "Don't use a chevron for actions that leave the app: use arrow.up.right.",
+   "Don't put a tappable control (Button, Switch) inside the row expecting its own tap: the row is the tap target."
+  ],
+  "a11y": "One button element with title, value and description as hint.",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    ListChoice(\"Language\", description: \"English (US)\", action: openLanguage)      // chevron by default\n    ListChoice(\"Notifications\", disclosure: .switch(isOn: isOn), action: toggle)\n    ListChoice(\"Sign Out\", titleColor: .custom(.systemBlue), disclosure: .none, showSeparator: false, action: signOut)\n}\n\nCard(header: \"Priority\") {\n    ForEach(priorities) { p in\n        ListChoice(p.title, disclosure: .radio(isChecked: p == selected)) { selected = p }\n    }\n}\n\nCard(header: \"Repeat\", footer: \"Select all that apply.\") {\n    ForEach(days) { day in\n        ListChoice(day.name, disclosure: .checkbox(isChecked: selected.contains(day))) { toggle(day) }\n    }\n}",
+  "snapshot": "ListChoice",
+  "figure": [
+   "images/audit/ListChoice-kinds.png",
+   "Every kind of ListChoice row in .native (iOS 27.2), with the parameter that makes it."
+  ]
+ },
+ {
+  "name": "Timeline",
+  "group": "Layout",
+  "summary": "Steps over time with past / present / future states.",
+  "apple": "None: iOS has no timeline control (Apple builds order-tracking steps by hand). Native uses system status colours and text styles.",
+  "native": "System status colours for the indicators; native text and icons.",
+  "use": [
+   "Status history of a record (quote / invoice status card, work order, material request)."
+  ],
+  "apple_direct": "-",
+  "do": [
+   "Keep step titles short; put detail in the description."
+  ],
+  "dont": [
+   "Don't rely on colour alone: each step has an icon and text.",
+   "Don't put interactive controls in a step's footer: the step is read as one element."
+  ],
+  "a11y": "Each step is one VoiceOver element that says its state: \"Booked, January 3, … — Completed\" / \"Current step\" (\"failed\", \"needs attention\") / \"Upcoming\", because the indicator shows the state only by icon and colour. Titles are headers.",
+  "code": "Timeline {\n    TimelineItem(\"Booked\", sublabel: \"Jan 3, 10:43\", type: .past, description: \"Job booked.\")\n    TimelineItem(\"On the way\", type: .present())\n}",
+  "snapshot": "Timeline"
+ },
+ {
+  "name": "Button",
+  "group": "Controls",
+  "summary": "The primary actions on a screen.",
+  "apple": "SwiftUI Button with .borderedProminent / .bordered (content-layer buttons; glass is for controls floating over content).",
+  "native": "Apple's content-layer buttons (HIG Materials: no Liquid Glass in content), in the Zuper brand colour: .borderedProminent filled with Product Normal for primary and prominent (black with white text; white with black text in dark mode, the same colour as the .zuper primary button), .bordered for secondary and neutral (grey, label-colour text), red for destructive (role: .destructive), system colours for status. The brand colour is set by the component, so screens outside the app's tinted root don't turn Apple blue. Capsule, system label font, .large when full width, .regular when it hugs its label, .small for small; SF Symbol icons take the button's font. Shape, size, font and icons are pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Buttons; the Apple side shows Apple's default blue).",
+  "use": [
+   "One prominent action per view; secondary actions with .secondary."
+  ],
+  "apple_direct": "Toolbar buttons use ToolbarItem, not Zuper Button.",
+  "do": [
+   "Use .destructive for destructive actions and confirm them (HIG).",
+   "Keep labels to a verb (\"Save\", \"Send quote\").",
+   "Full width for the main action of a screen or sheet; .idealSize() when the button sits beside other content.",
+   "Use SF Symbols for icons so they size with the label."
+  ],
+  "dont": [
+   "Don't put many prominent buttons in one view.",
+   "Don't add a glassEffect to a content button: glass is for controls floating over content.",
+   "Don't make buttons blue: blue is for tappable text (links, phone numbers, action rows)."
+  ],
+  "a11y": "At least 44 pt; label read as the button title.",
+  "code": "Button(\"Send quote\", style: .primary) { send() }\nButton(\"Delete\", style: .destructive) { confirmDelete() }",
+  "snapshot": "Button"
+ },
+ {
+  "name": "ButtonLink",
+  "group": "Controls",
+  "summary": "A less important action shown as text.",
+  "apple": "A text button: SwiftUI Button with .borderless style.",
+  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is red (role: .destructive); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font.",
+  "use": [
+   "Secondary actions: \"View all\", \"Edit\", \"Show more\"."
+  ],
+  "apple_direct": "To open a URL, SwiftUI Link is fine.",
+  "do": [
+   "Use for secondary actions inside content (\"View all\", \"Add note\", \"Edit\").",
+   "Keep the label short and a verb.",
+   "Use .destructive for removing things."
+  ],
+  "dont": [
+   "Don't colour a ButtonLink like body text (ink): users can't tell it's tappable. Use .primary (blue).",
+   "Don't use it for the main action of a screen: use Button."
+  ],
+  "a11y": "Button trait; at least 44 pt tall when size is .button.",
+  "code": "ButtonLink(\"View all\") { openAll() }",
+  "snapshot": "ButtonLink"
+ },
+ {
+  "name": "Switch",
+  "group": "Controls",
+  "summary": "Apple's green switch, in every variant.",
+  "apple": "SwiftUI Toggle (switch style).",
+  "native": "Apple's switch in both variants since 4.0.0 (decision S1): SwiftUI Toggle in system green, no other colours. The old blue capsule is gone (the app had already replaced it with its own ZSwitch). Identical to Apple's Toggle in colour and size (List and Rows comparisons).",
+  "use": [
+   "Binary settings that apply immediately."
+  ],
+  "apple_direct": "In a Form, Toggle(\"Label\", isOn:) with its own label is the system pattern.",
+  "do": [
+   "Put the switch at the trailing edge of a row with its title (or use ListChoice(disclosure: .switch(...))).",
+   "Pass accessibilityLabel: with the row's title.",
+   "Use it for settings that take effect immediately."
+  ],
+  "dont": [
+   "Don't recolour the switch: it is always system green.",
+   "Don't use a switch for an action (use a Button) or for choosing between options (use a Picker / ListChoice checkmarks)."
+  ],
+  "a11y": "Pass accessibilityLabel: (the row's title): the switch shows no text, so without it VoiceOver reads an unnamed switch. Inside ListChoice(.switch) the row's title names it.",
+  "code": "HStack {\n    Text(\"Enable surcharge\", size: .body)\n    Spacer()\n    Switch(isOn: $isOn, accessibilityLabel: \"Enable surcharge\")\n}\n\n// In a list row\nListChoice(\"Notifications\", disclosure: .switch(isOn: isOn), action: toggle)",
+  "snapshot": "Switch"
+ },
+ {
+  "name": "Checkbox",
+  "group": "Controls",
+  "summary": "Pick any number of options.",
+  "apple": "iOS has no checkbox. Apple's selection indicator (Mail / Photos / Files Select, Reminders; a List in edit mode).",
+  "native": "Apple's selection indicator: a system blue tick in a filled circle when checked, an empty circle when not (decision N1, colour C2). Blue whatever the app tint, like ListChoice checkmarks. Size measured against a List's edit-mode selection circle on iOS 27.2 / 26.5 / 17.5 (21 pt, within 0.4 pt). Title .body, description .footnote secondary; disabled dims; VoiceOver 'selected'.",
+  "use": [
+   "Multi-select lists and consent options."
+  ],
+  "apple_direct": "In a List with edit mode, use the system selection.",
+  "do": [
+   "Use for an on/off choice the user confirms (\"Save card for future payments\").",
+   "Inside a list of options use ListChoice with .checkbox (plain tick, like Settings)."
+  ],
+  "dont": [
+   "Don't use a checkbox for a setting that applies immediately: use Switch.",
+   "Don't recolour it: selection is system blue."
+  ],
+  "a11y": ".isSelected trait when checked.",
+  "code": "Checkbox(\"Include tax\", isChecked: includeTax) { includeTax.toggle() }",
+  "snapshot": "Checkbox"
+ },
+ {
+  "name": "Radio",
+  "group": "Controls",
+  "summary": "Pick exactly one option from a group.",
+  "apple": "iOS has no radio button. Apple's pick-one patterns: a plain tick in a list (Settings › Language, inline Picker), a segmented control for 2-3 options, a menu picker for many.",
+  "native": "Standalone: Apple's selection indicator, the same as Checkbox: a system blue tick in a filled circle when chosen, an empty circle when not (decisions N1, C2; a lone choice needs a visible off state). 21 pt, within 0.4 pt of Apple's selection circle on iOS 27.2 / 26.5 / 17.5. One vs several is shown by context, as in Apple's apps. VoiceOver 'selected'.",
+  "use": [
+   "A short pick-one choice that stands alone in a form (\"All day\" / \"Custom time\").",
+   "A list of options: ListChoice with .radio (plain tick, like Settings). Two or three options side by side: Tabs (segmented). Many options in one row: DropDown (menu picker)."
+  ],
+  "apple_direct": "In a Form, Picker(.inline) is the system single-choice list.",
+  "do": [
+   "Prefer ListChoice .radio for lists of options, Tabs for 2-3 options.",
+   "Group the choices under a title (Card header) so it's clear only one can be picked."
+  ],
+  "dont": [
+   "Don't expect a dot-in-circle radio: iOS has none.",
+   "Don't recolour it: selection is system blue."
+  ],
+  "a11y": ".isSelected trait on the chosen option.",
+  "code": "Radio(\"Whole quote\", isChecked: scope == .transaction) { scope = .transaction }",
+  "snapshot": "Radio"
+ },
+ {
+  "name": "InputField",
+  "group": "Controls",
+  "summary": "Text entry with label, prefix / suffix and a message.",
+  "apple": "TextField / SecureField.",
+  "native": "A Form row, as LabeledContent { TextField } (decision N2): label in .body then the field, Apple's row height and insets (within 1 pt of a SwiftUI Form on iOS 27.2 / 26.5 / 17.5, default and accessibility sizes), placeholder in .body placeholderText, no box of its own (place it in a Card). Cursor and selection handles in system blue whatever the app tint (C2). No label: a placeholder-only row. Long labels and accessibility sizes stack the label above the value (iOS 17's own Form truncates instead). Messages show below the card as the section footer (red for errors). Everything the Zuper field supports works in native: required asterisk in the label (<ref>*</ref> / mandatorySymbol, in system red), text before / after the value (prefixContent \"$\", \"+1\" / sufixContent \"ft\"), prefix / suffix icons and suffix action, secure fields (system font, show / hide), disabled, auto-focus (isFocus), keyboard, content type, formatter.",
+  "use": [
+   "Forms outside a SwiftUI Form.",
+   "Show errors with message: .error(...) so the message and outline appear together."
+  ],
+  "apple_direct": "Inside a SwiftUI Form, TextField in a row is the system pattern.",
+  "do": [
+   "Put fields in a Card with Separators between them, like a Form section; use header: / footer: for its title and note.",
+   "Set keyboard and textContentType for the data (email, phone, name).",
+   "Keep the label short; the placeholder says what to type, not the label again."
+  ],
+  "dont": [
+   "Don't show an error by colour alone: pass message: .error(\"…\").",
+   "Don't put a field in its own box: it is a row of a Card."
+  ],
+  "a11y": "Label is the accessibility label; messages are read after the value.",
+  "code": "Card(header: \"Payment\") {\n    InputField(\"Amount \" + mandatorySymbol, labelAccentColor: .redNormal, value: $amount,\n               prefixContent: \"$\", placeholder: \"0.00\", keyboard: .decimalPad)\n    Separator()\n    InputField(\"Email\", value: $email, placeholder: \"name@company.com\",\n               message: emailError.map { .error($0) })\n}",
+  "snapshot": "InputField",
+  "native_snapshot": "InputField_additions"
+ },
+ {
+  "name": "DropDown",
+  "group": "Controls",
+  "summary": "A field that opens a picker (list, date, menu).",
+  "apple": "Picker(.menu) / DatePicker / Menu.",
+  "native": "Decisions N2, N7: a picker row like Apple's menu Picker: label in .body, the value in the tint colour, 4 pt to chevron.up.chevron.down (13 pt medium, growing with Dynamic Type); placeholder in tertiary; system row height. .chevronRight makes it a navigation row (grey value, tertiary chevron.right, as NavigationLink + LabeledContent); .none shows no mark; custom suffix images become Apple's menu chevron. At accessibility sizes the value moves under the label inside the menu button's insets (12 pt in, 7 pt above and below); a navigation row keeps its chevron at the trailing edge. Messages show below the card as the section footer. Measured on 27.2 / 26.5: identical in light and dark; the menu chevron is 1.3 pt smaller than Apple's at accessibility XL.",
+  "use": [
+   "Choosing one value from a list that opens elsewhere (menu, sheet or picker screen): suffix .chevronDown (default).",
+   "A row that pushes a screen to choose (long lists, search): suffix .chevronRight.",
+   "Dates until a DateField exists (F31): the calendar suffix shows Apple's menu chevron in native."
+  ],
+  "apple_direct": "For a short fixed list, a SwiftUI Picker(.menu) is simpler.",
+  "do": [
+   "Show the current value, or a placeholder when nothing is chosen.",
+   "Pass labelAccentColor: .redNormal and \"Label <ref>*</ref>\" for a required field.",
+   "Separate rows with Separator().padding(NativeMetrics.rowSeparatorInsets).",
+   "Use .chevronRight when the row opens a screen, .chevronDown when it opens a menu or sheet."
+  ],
+  "dont": [
+   "Don't use DropDown for free text: use InputField.",
+   "Don't pass a custom arrow image to look native: native draws Apple's chevron itself.",
+   "Don't put the error inside the row: pass message:, it becomes the card footer."
+  ],
+  "a11y": "One element: label, value, Button trait; the hint is the message or the placeholder. The chevrons and prefix icon are hidden from VoiceOver.",
+  "code": "Card(contentLayout: .fill, style: .grouped) {\n    DropDown(\"Priority\", value: priority?.title, placeholder: \"Select\") { showPriorityMenu = true }\n    Separator().padding(NativeMetrics.rowSeparatorInsets)\n    DropDown(\"Customer <ref>*</ref>\", labelAccentColor: .redNormal, value: customer?.name,\n             placeholder: \"Select\", suffix: .chevronRight, message: customerError.map { .error($0) }) { path.append(.customers) }\n}",
+  "snapshot": "DropDown",
+  "native_snapshot": "DropDown_additions"
+ },
+ {
+  "name": "Progress",
+  "group": "Controls",
+  "summary": "Shows how far a task has gone.",
+  "apple": "ProgressView(value:).",
+  "native": "Apple's ProgressView(value:) in the linear style: system track, fill in the tint colour (Product Normal in the app, from its root tint). Pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes. Values below 0 or above 1 are clamped.",
+  "use": [
+   "A task with a known amount done: a download, upload or sync (ZuperPay's update download).",
+   "Steps through a known number of stages."
+  ],
+  "apple_direct": "For loading with no known amount, use SwiftUI's ProgressView() spinner directly: Zuper has no spinner component, and it doesn't need one.",
+  "do": [
+   "Put the amount in words next to it (\"Downloading update 45%\", \"3 of 5\").",
+   "Pass a value from 0 to 1."
+  ],
+  "dont": [
+   "Don't use it for loading with no known amount: use ProgressView().",
+   "Don't move it backwards."
+  ],
+  "a11y": "VoiceOver reads the percentage (\"45 percent\") in both variants; the .zuper bar was silent before 4.0.0. Put the task's name in a nearby label.",
+  "code": "VStack(spacing: .xSmall) {\n    Text(\"Downloading update \\(percent)%\", size: .callout)\n    Progress(progress)          // 0…1\n}",
+  "snapshot": "Progress"
+ },
+ {
+  "name": "Alert",
+  "group": "Feedback",
+  "summary": "An inline message in the content (info, success, warning, critical).",
+  "apple": "TipKit's TipView (iOS's inline message); errors next to a field are a red section footer.",
+  "native": "Decision N8: laid out like TipKit's TipView. A card in secondarySystemBackground with TipView's soft 1 pt rim and the section radius; a 38 pt status-coloured icon in a 50 pt frame; a .headline title over a secondary .subheadline message; buttons as large semibold capsules, primary last (first when stacked). At accessibility sizes the icon moves above the text and buttons stack. applyStatusColor keeps the text in the status colour shaded to 4.5:1 (A1). Measured on 27.2 / 26.5: card, icon, text and buttons within 0.3 pt in light and dark; TipView's close button is not drawn (Alert has no dismiss API), so Apple's text wraps a little earlier.",
+  "use": [
+   "A message about the screen or a section that needs the user's attention: info, warning or critical (the app has 118).",
+   "A message that offers up to two actions (\"Retry\", \"Cancel\")."
+  ],
+  "apple_direct": "A message that blocks the task: SwiftUI .alert or .confirmationDialog. An error on one field: pass message: to the field, it becomes the card footer.",
+  "do": [
+   "Pass the status icon (info, warning, critical) so the status is visible without colour.",
+   "Keep the title short and the message to one or two sentences.",
+   "Put the primary action in primary: it is drawn last, on the right."
+  ],
+  "dont": [
+   "Don't use Alert for a field error: use the field's message.",
+   "Don't add more than two actions.",
+   "Don't rely on applyStatusColor alone to show the status: keep the icon."
+  ],
+  "a11y": "Children stay separate: the title, message and each button are read in order. The icon is decorative; say the status in the title or message.",
+  "code": "Alert(\"Payment pending\", description: \"A previous payment is still processing.\",\n      icon: .sfSymbol(\"xmark.octagon.fill\"), buttons: .primaryAndSecondary(\"Retry\", \"Cancel\"), status: .critical)",
+  "snapshot": "Alert"
+ },
+ {
+  "name": "Dialog",
+  "group": "Feedback",
+  "summary": "A modal card with illustration, title, description and up to three buttons.",
+  "apple": ".alert / .confirmationDialog / a sheet.",
+  "native": "The system alert (N3), measured against .alert on 27.2 / 26.5 / 17.5. iOS 26 / 27: 320 pt Liquid Glass panel; leading .headline title and secondary .subheadline message 7.5 pt apart; 48 pt grey capsule buttons (primary colour at 13 %, 11.5 % on 26) with a medium label, side by side with the preferred action last, stacked with it first at accessibility sizes or with three. Title, message and buttons are pixel-identical on iOS 26 / 27 (message within 0.3 pt). At accessibility sizes the alert widens to 12 pt from the screen edges and buttons grow with the text (95 pt at AX XL, as Apple's). Destructive: red label. Before iOS 26: the 270 pt centred alert with hairline-separated text buttons. Zuper's optional illustration stays on top.",
+  "use": [
+   "Rich confirmations or announcements that need an illustration."
+  ],
+  "apple_direct": "Without an illustration a Dialog is exactly a system alert, so .alert(...) is equally fine.",
+  "do": [
+   "Keep the title a short question and the message one sentence.",
+   "Use style .destructive when the primary action deletes or cancels something."
+  ],
+  "dont": [
+   "Don't use a Dialog for errors the user can't act on: use Toast."
+  ],
+  "a11y": "Contains its elements; focus moves into the dialog.",
+  "code": "Dialog(\n    title: \"Allow notifications?\",\n    description: \"Get alerts for new jobs.\",\n    buttons: .primaryAndSecondary(Button.Content(\"Allow\") { allow() }, \"Not now\")\n)",
+  "snapshot": "Dialog"
+ },
+ {
+  "name": "Toast",
+  "group": "Feedback",
+  "summary": "A brief, non-blocking confirmation (\"Saved\").",
+  "apple": "No public API. Apple's apps show a Liquid Glass HUD capsule (Safari \"Added to Bookmarks\", Music \"Added to Library\").",
+  "native": "Decision N9: a HUD like Apple's apps show, measured against Safari's \"Added to Bookmarks\" HUD on 27.2: a Liquid Glass capsule centred over the content and hugging the message (53 pt tall, 23 pt to the ends), .body semibold text with the icon when given; long messages wrap into a rounded shape up to 8 pt from the edges. Before iOS 26 the same shape in .regularMaterial. The queue, timing, slide-in and swipe-up to dismiss are unchanged. The .zuper toast (full-width bar) is unchanged.",
+  "use": [
+   "Confirm a completed action; show a short error that needs no action."
+  ],
+  "apple_direct": "-",
+  "do": [
+   "Keep it short: what happened, in a few words (\"Changes saved\").",
+   "Use it for confirmations and brief errors that need no action."
+  ],
+  "dont": [
+   "Don't put actions in a toast: use an Alert with buttons.",
+   "Don't use it for errors the user must fix: put them by the field or in an Alert."
+  ],
+  "a11y": "Read as one static text element (icon hidden). The queue keeps it on screen long enough to be read; a swipe up dismisses it.",
+  "code": "toastQueue.add(\"Quote sent\")",
+  "snapshot": "Toast",
+  "apple_images": [
+   [
+    "images/audit/Toast-hud.jpg",
+    "iOS 27: Safari's real HUD (left) · Zuper .native Toast with the same words (right)"
+   ],
+   [
+    "images/audit/Toast-native.jpg",
+    "Zuper .native Toast over a list, iOS 27 light and dark (the demo shows three; the app shows one at a time)"
+   ]
+  ]
+ },
+ {
+  "name": "EmptyState",
+  "group": "Feedback",
+  "summary": "What to show when there is no content.",
+  "apple": "ContentUnavailableView (iOS 17+).",
+  "native": "Apple's ContentUnavailableView: the title as a Label (the system's bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. Your own image works the same way: pass imgName: and bundle:; it fills the image slot of ContentUnavailableView in full colour, with its dark version in dark mode. Without layout: it is drawn at its own size, as Apple draws a custom image; with layout: (e.g. .frame(maxHeight: 56)) at the size you ask for. Measured with the app's ic_emptyPlaceholder against Apple's ContentUnavailableView with the same image: image, gap to the title, title and description identical on 27 / 26 / 17, light and dark. The .zuper look keeps its 120 pt default.",
+  "use": [
+   "A screen or list with nothing to show yet, with the app's illustration (imgName:) or none.",
+   "A search with no results (\"No results for …\")."
+  ],
+  "apple_direct": "ContentUnavailableView.search for plain search results.",
+  "do": [
+   "Say what belongs here and how to add it (\"No jobs today\" / \"New jobs appear here.\").",
+   "Offer one action when there is one obvious next step."
+  ],
+  "dont": [
+   "Don't add more than one action.",
+   "Don't use it for errors that need a retry button and an explanation: use an Alert."
+  ],
+  "a11y": "Title, description and button read in order.",
+  "code": "// Your own illustration (the app's asset catalog):\nEmptyState(\"No jobs today\", description: \"New jobs appear here.\",\n           action: .button(\"Create job\") { createJob() },\n           imgName: Image.ZIcon.emptyPlaceholder.assetName, bundle: .currentBundle)\n\n// Smaller artwork:\nEmptyState(\"No results\", description: \"Try another search.\", imgName: …, bundle: .currentBundle,\n           layout: .frame(maxHeight: 56))",
+  "snapshot": "EmptyState",
+  "apple_images": [
+   [
+    "images/audit/EmptyImage-iOS27-light.jpg",
+    "iOS 27 light: Apple's ContentUnavailableView with the app's illustration (left) · Zuper EmptyState with the same image (right)"
+   ],
+   [
+    "images/audit/EmptyImage-iOS27-dark.jpg",
+    "iOS 27 dark: the illustration switches to its dark version on both"
+   ]
+  ]
+ },
+ {
+  "name": "Skeleton",
+  "group": "Feedback",
+  "summary": "Placeholders while content loads.",
+  "apple": "SwiftUI's .redacted(reason: .placeholder).",
+  "native": "Static placeholders with no shimmer, in the colour of SwiftUI's .redacted(reason: .placeholder): the label colour at 16 %, identical to Apple's on iOS 27.2 / 26.5 / 17.5 in light and dark (214 on white, 64 on the dark card). Shapes, sizes and corner radii stay as the screen sets them.",
+  "use": [
+   "Placeholder shapes while a screen loads (the app's 248 uses: rectangles 180, circles 34, cards, text lines).",
+   "Where the real views exist already, SwiftUI's .redacted(reason: .placeholder) on them is the Apple way and needs no Skeleton."
+  ],
+  "apple_direct": "If you have placeholder data, .redacted(reason: .placeholder) on the real view is simpler.",
+  "do": [
+   "Match the real layout: same sizes and positions as the content that replaces it.",
+   "Tell VoiceOver the screen is loading (e.g. an accessibility label on the container)."
+  ],
+  "dont": [
+   "Don't animate placeholders in native screens: Apple's are static.",
+   "Don't leave a skeleton up when loading fails: show an EmptyState or Alert."
+  ],
+  "a11y": "Shapes are not read by VoiceOver, as Apple's redacted placeholders; the screen should announce that it is loading.",
+  "code": "Skeleton(.list(rows: 3))",
+  "snapshot": "Skeleton"
+ },
+ {
+  "name": "Badge",
+  "group": "Status",
+  "summary": "A small label for status or category.",
+  "apple": "No public status-pill control (SwiftUI .badge() is a count on tabs and list rows). Apple draws status labels as tinted capsules.",
+  "native": "A tinted capsule in system colours: status text on a 15 % tint of the status colour, or white on a solid fill (inverted). Status text and solid fills are shaded so they read at 4.5:1 or more (WCAG AA) in light and dark mode on every background: plain system colours on their own tint only reach 1.8-2.9:1 in light mode (measured, review 16/33). A unit test (BadgeContrastTests) keeps it that way.",
+  "use": [
+   "Job status, tags on rows, counts with text."
+  ],
+  "apple_direct": "Counts on a List row or tab: .badge(n).",
+  "do": [
+   "Use .status(...) for record status; the label names it (\"Overdue\", \"Accepted\")."
+  ],
+  "dont": [
+   "Don't pass raw system colours for status badges with .custom: they fail contrast in light mode.",
+   "Don't use a Badge for counts on tabs or list rows: use SwiftUI .badge(n) (or NotificationBadge)."
+  ],
+  "a11y": "Text contrast at least 4.5:1 in light and dark (tested). Say the status in the label: the colour is never the only signal.",
+  "code": "Badge(\"Scheduled\", style: .status(.info))",
+  "snapshot": "Badge"
+ },
+ {
+  "name": "NotificationBadge",
+  "group": "Status",
+  "summary": "Deprecated in 4.0.0: use Badge (a number in a circle or capsule). Unread counts.",
+  "apple": "SwiftUI .badge(n) on tabs and List rows (red / grey count); for a count inside a card, Badge.",
+  "native": "Same drawing as before (system colours, contrast fix A1). The public inits are deprecated: Badge draws the same count, a true circle for one digit and a capsule for more (measured 24 x 24 pt for \"3\").",
+  "use": [
+   "Existing code only (2 app calls: message and mail conversation cards). New code: Badge, or .badge(n) in a List / tab bar."
+  ],
+  "apple_direct": "On TabView items and List rows use .badge.",
+  "do": [
+   "Migrate: NotificationBadge(count, style: s) becomes Badge(count, style: s).",
+   "In a List row or tab bar use SwiftUI .badge(n)."
+  ],
+  "dont": [
+   "Don't write new NotificationBadge calls (deprecated)."
+  ],
+  "a11y": "Give the parent an accessibility value with the count.",
+  "code": "// Before (deprecated)\nNotificationBadge(String(unread), style: .status(.info, inverted: true))\n\n// After\nBadge(String(unread), style: .status(.info, inverted: true))\n\n// In a List row or tab bar\nText(\"Inbox\").badge(unread)",
+  "snapshot": "NotificationBadge"
+ },
+ {
+  "name": "BadgeList",
+  "group": "Status",
+  "summary": "A list of short points with a status icon each.",
+  "apple": "SwiftUI Label (icon + text), as a List row draws it: Calendar event details, Maps place cards.",
+  "native": "Apple's Label as a List row draws it, measured on iOS 27.2 / 26.5 / 17.5 (within 1.3 pt): the symbol at large image scale in the status colour (system blue / green / orange / red; neutral secondary), no circle, centred in a fixed icon column; the text in the system label colour (.custom(.blueNormal) becomes system blue for tappable rows). The API is unchanged, so app calls get it when their screen goes native.",
+  "use": [
+   "Feature lists, checklists of facts."
+  ],
+  "apple_direct": "Inside a List, use Label rows.",
+  "do": [
+   "Use for short details with an icon (updated at, updated by, remarks): one BadgeList per line, 8 pt apart.",
+   "Use SF Symbols that exist on the oldest iOS you support: text.document is iOS 18+ and shows nothing on iOS 17; doc.text works everywhere.",
+   "Make a tappable line a Button (or ListChoice), not .onTapGesture, so VoiceOver announces it."
+  ],
+  "dont": [
+   "Don't rely on the icon colour alone: the text says what it is."
+  ],
+  "a11y": "Each item read in order.",
+  "code": "BadgeList(\"Includes 2-year warranty\", style: .status(.success))",
+  "snapshot": "BadgeList"
+ }
+]

@@ -21,11 +21,13 @@ struct StorybookDetail: View {
     @ViewBuilder var detailView: some View {
         VStack(alignment: .leading, spacing: 0) {
             if menuItem.tabs.count > 1 {
-                Tabs(selectedIndex: $selectedTab) {
-                    ForEach(menuItem.tabs, id: \.self) { tab in
-                        Tab(tab)
+                Picker("", selection: $selectedTab) {
+                    ForEach(Array(menuItem.tabs.enumerated()), id: \.offset) { index, tab in
+                        SwiftUI.Text(tab).tag(index)
                     }
                 }
+                .pickerStyle(.segmented)
+                .labelsHidden()
                 .padding(.medium)
                 .overlay(Separator(), alignment: .bottom)
             }
@@ -80,7 +82,7 @@ struct StorybookDetail: View {
          //   case (.illustrations, _):       StorybookIllustrations.storybook(filter: filter)
             case (.typography, 0):          StorybookTypography.storybook
             case (.typography, 1):          StorybookTypography.storybookHeading
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 
@@ -118,11 +120,11 @@ struct StorybookDetail: View {
                     StorybookKeyValue.basic
                 } else {
                     VStack {
-                        Heading("KeyValue requires iOS 16+", style: .h3)
+                        Text("KeyValue requires iOS 16+", size: .title2, weight: .semibold)
                         Text("This component uses native LabeledContent", size: .small, color: .inkNormal)
                     }.padding(.large)
                 }
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 
@@ -146,25 +148,18 @@ struct StorybookDetail: View {
             case (.skeleton, 1):            StorybookSkeleton.atomic
          //   case (.socialButton, _):        StorybookSocialButton.basic
             case (.`switch`, _):            StorybookSwitch.basic
-            case (.tag, _):                 StorybookTag.basic
             case (.text, _):                StorybookText.basic
-            case (.textLink, 0):            StorybookTextLink.basic
-            case (.textLink, 1):            StorybookTextLink.live
-            case (.tile, 0):                StorybookTile.basic
-            case (.tile, 1):                StorybookTile.mix
-            case (.tileGroup, _):           StorybookTileGroup.basic
 //            case (.timeline, 0):            StorybookTimeline.basic
 //            case (.timeline, 1):            StorybookTimeline.mix
             case (.toast, 0):               StorybookToast.basic
             case (.toast, 1):               StorybookToast.live
-            default:                        HStack { Heading("🚧 WIP 🚧", style: .h3) }.padding(.large)
+            default:                        HStack { Text("🚧 WIP 🚧", size: .title2, weight: .semibold) }.padding(.large)
         }
     }
 
     var background: Color {
         switch(menuItem, selectedTab) {
             case (.card, _):                return .screen
-          //  case (.horizontalScroll, _):    return .screen
           //  case (.icons, _):               return .screen
            // case (.illustrations, _):       return .screen
             default:                        return .whiteNormal
