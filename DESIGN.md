@@ -257,7 +257,7 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Dialog | System alert layout | 320 pt wide; 48 pt grey capsule buttons that darken when pressed |
 | Alert | TipKit's `TipView` (N8) | Card colour, large status icon, headline title, secondary message; primary button last |
 | Toast | Liquid Glass HUD capsule (N9) | Centred, hugs the message, body semibold; announced to VoiceOver |
-| Skeleton | `.redacted(reason: .placeholder)` colour | Static, label at 16 %; shapes as the screen sets them |
+| Skeleton | `secondarySystemFill` | Static, lighter than `.redacted` so large blocks stay light; shapes as the screen sets them |
 | EmptyState | `ContentUnavailableView` | One action (small button); your image at its own size unless `layout:` |
 
 ### Component pages
