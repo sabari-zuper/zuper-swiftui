@@ -939,14 +939,14 @@
    "status": "Stable",
    "reviewed": "33/33",
    "uses": "248 calls (rectangle 180, circle 34)",
-   "parity": "Colour identical (27 / 26 / 17, light and dark)",
+   "parity": "Lighter than Apple's .redacted on purpose (large blocks); system fill, light and dark",
    "related": [
     "Progress"
    ],
    "specs": [
     [
      "Colour",
-     "label at 16 % (214 on white, 64 on the dark card), as .redacted(reason: .placeholder)"
+     "secondarySystemFill (≈ 233 on white, adapts to dark); .redacted's 214 was too dark on large blocks"
     ],
     [
      "Animation",
@@ -964,7 +964,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: native colour is Apple's placeholder redaction colour, static (review 33)."
+    "4.0.0: native colour is Apple's placeholder redaction colour, static (review 33).",
+    "4.0.3: native colour is secondarySystemFill, lighter than .redacted, because the app's large placeholder blocks looked too dark on real screens (IOS-5119)."
    ]
   },
   "Badge": {

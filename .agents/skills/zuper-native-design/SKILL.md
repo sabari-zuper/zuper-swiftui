@@ -57,7 +57,7 @@ Components with a decided native look (keep them that way):
 - **Toast (N9):** Liquid Glass HUD capsule, centred, body semibold, announced to VoiceOver.
 - **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
 - **EmptyState:** `ContentUnavailableView`; your image at its own size unless `layout:`.
-- **Skeleton:** static, `.redacted(reason: .placeholder)` colour.
+- **Skeleton:** static, `secondarySystemFill` (lighter than `.redacted`, which is too dark on large blocks).
 - Full list of decisions (N1–N9, A1, B1, C2–C4, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
 
 Text:

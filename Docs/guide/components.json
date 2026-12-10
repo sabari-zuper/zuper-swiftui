@@ -583,7 +583,7 @@
   "group": "Feedback",
   "summary": "Placeholders while content loads.",
   "apple": "SwiftUI's .redacted(reason: .placeholder).",
-  "native": "Static placeholders with no shimmer, in the colour of SwiftUI's .redacted(reason: .placeholder): the label colour at 16 %, identical to Apple's on iOS 27.2 / 26.5 / 17.5 in light and dark (214 on white, 64 on the dark card). Shapes, sizes and corner radii stay as the screen sets them.",
+  "native": "Static placeholders with no shimmer, in iOS's secondarySystemFill (≈ 233 on white, adapts to dark). 4.0.0 used the .redacted(reason: .placeholder) colour (label at 16 %, 214), which is right for text-sized lines but made the app's large blocks too dark on real screens (IOS-5119), so 4.0.3 uses the lighter system fill. Shapes, sizes and corner radii stay as the screen sets them.",
   "use": [
    "Placeholder shapes while a screen loads (the app's 248 uses: rectangles 180, circles 34, cards, text lines).",
    "Where the real views exist already, SwiftUI's .redacted(reason: .placeholder) on them is the Apple way and needs no Skeleton."

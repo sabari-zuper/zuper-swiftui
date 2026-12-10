@@ -126,14 +126,14 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <span class="status Stable">Stable</span><span class="status">Review 33/33</span>
 <figure class="hero"><img src="../images/hero/Skeleton.jpg" alt="Skeleton next to Apple's control"></figure><p class="caption">iOS 27 · Apple's control (left) and Zuper <code>.native</code> (right).</p>
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>SwiftUI&#x27;s .redacted(reason: .placeholder).</dd></div>
-<div><dt>Matches Apple</dt><dd>Colour identical (27 / 26 / 17, light and dark)</dd></div>
+<div><dt>Matches Apple</dt><dd>Lighter than Apple&#x27;s .redacted on purpose (large blocks); system fill, light and dark</dd></div>
 <div><dt>Used in the app</dt><dd>248 calls (rectangle 180, circle 34)</dd></div></dl>
 <h2>Best practices</h2>
-<p>Static placeholders with no shimmer, in the colour of SwiftUI&#x27;s .redacted(reason: .placeholder): the label colour at 16 %, identical to Apple&#x27;s on iOS 27.2 / 26.5 / 17.5 in light and dark (214 on white, 64 on the dark card). Shapes, sizes and corner radii stay as the screen sets them.</p>
+<p>Static placeholders with no shimmer, in iOS&#x27;s secondarySystemFill (≈ 233 on white, adapts to dark). 4.0.0 used the .redacted(reason: .placeholder) colour (label at 16 %, 214), which is right for text-sized lines but made the app&#x27;s large blocks too dark on real screens (IOS-5119), so 4.0.3 uses the lighter system fill. Shapes, sizes and corner radii stay as the screen sets them.</p>
 <ul><li>Placeholder shapes while a screen loads (the app&#x27;s 248 uses: rectangles 180, circles 34, cards, text lines).</li><li>Where the real views exist already, SwiftUI&#x27;s .redacted(reason: .placeholder) on them is the Apple way and needs no Skeleton.</li></ul>
 <div class="dd"><div class="do"><h4>Do</h4><ul><li>Match the real layout: same sizes and positions as the content that replaces it.</li><li>Tell VoiceOver the screen is loading (e.g. an accessibility label on the container).</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t animate placeholders in native screens: Apple&#x27;s are static.</li><li>Don&#x27;t leave a skeleton up when loading fails: show an EmptyState or Alert.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>If you have placeholder data, .redacted(reason: .placeholder) on the real view is simpler.</p>
-<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Colour</td><td>label at 16 % (214 on white, 64 on the dark card), as .redacted(reason: .placeholder)</td></tr><tr><td>Animation</td><td>none in native (.zuper keeps its pulse)</td></tr><tr><td>Shapes</td><td>as the screen sets them</td></tr></table>
+<h2>Specifications</h2><table><tr><th>Property</th><th>Native variant</th></tr><tr><td>Colour</td><td>secondarySystemFill (≈ 233 on white, adapts to dark); .redacted&#x27;s 214 was too dark on large blocks</td></tr><tr><td>Animation</td><td>none in native (.zuper keeps its pulse)</td></tr><tr><td>Shapes</td><td>as the screen sets them</td></tr></table>
 
 <h2>Developer usage</h2>
 <pre><code>Skeleton(.list(rows: 3))
@@ -152,5 +152,5 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Progress.html"><b>Progress</b><span>Shows how far a task has gone.</span></a></div>
-<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native colour is Apple&#x27;s placeholder redaction colour, static (review 33).</td></tr></table>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native colour is Apple&#x27;s placeholder redaction colour, static (review 33).</td></tr><tr><td>4.0.3</td><td>native colour is secondarySystemFill, lighter than .redacted, because the app&#x27;s large placeholder blocks looked too dark on real screens (IOS-5119).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
