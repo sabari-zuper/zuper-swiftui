@@ -429,11 +429,11 @@ GUIDE["color"] = """<p class="eyebrow">Foundations</p><h1>Color</h1>
 <h2>Semantic colours</h2>
 <p>Use these by name in code, never as hex: they adapt to dark mode, Increase Contrast and future iOS versions. Values are light · dark, for reference.</p>
 <table><tr><th>Role</th><th>Native</th><th>Light · dark</th><th>Zuper token</th></tr>
-<tr><td colspan="4"><small>Since 4.0.0 each Zuper token below <b>is</b> this native colour in both variants (decisions C3, C4); secondary text is the secondary label colour at 75 %.</small></td></tr>
+<tr><td colspan="4"><small>Since 4.0.0 each Zuper token below <b>is</b> this native colour (decisions C3, C4), except Cloud and the status Light tints, which keep their 3.0.13 values for the default look (C5, 4.0.4); secondary text is the secondary label colour at 75 %.</small></td></tr>
 <tr><td>Primary text</td><td>.label</td><td><i class="c" style="background:#000"></i> #000 · <i class="c" style="background:#fff"></i> #FFF</td><td>inkDark</td></tr>
 <tr><td>Secondary text</td><td>.secondaryLabel at 75 %</td><td>5.2:1 on the card · 8.6:1 in dark</td><td>inkNormal, inkLight, iconSecondary</td></tr>
 <tr><td>Tertiary text, placeholders, chevrons</td><td>.tertiaryLabel</td><td>30 % · 30 %</td><td>(placeholders, chevrons only)</td></tr>
-<tr><td>Lines</td><td>.separator</td><td>29 % grey · 60 % grey</td><td>cloudNormal</td></tr>
+<tr><td>Lines</td><td>.separator (hairline)</td><td>29 % grey · 60 % grey</td><td>native only; default look: cloudNormal (3.0.13, C5)</td></tr>
 <tr><td>Screen</td><td>.systemGroupedBackground</td><td><i class="c" style="background:#F2F2F7"></i> #F2F2F7 · <i class="c" style="background:#000"></i> #000</td><td>screen</td></tr>
 <tr><td>Card and row surface</td><td>.secondarySystemGroupedBackground</td><td><i class="c" style="background:#fff"></i> #FFF · <i class="c" style="background:#1C1C1E"></i> #1C1C1E</td><td>whiteNormal (mapped)</td></tr>
 <tr><td>Inline message (Alert)</td><td>.secondarySystemBackground</td><td>#F2F2F7 · #1C1C1E, with a 1 pt rim (N8)</td><td>status tints</td></tr>
@@ -501,8 +501,9 @@ def color_comparison():
 <div class="facts"><div><dt>= native</dt><dd>{counts['native']} tokens are now exactly the iOS colour</dd></div>
 <div><dt>Native, adjusted</dt><dd>{counts['adjusted']} use the iOS colour, tuned on purpose (75 % grey for readable secondary text, readable text shades, pressed steps)</dd></div>
 <div><dt>Brand</dt><dd>{counts['brand']} Product tokens stay Zuper's brand</dd></div></div>
-<p>Decisions C3 (status: Blue, Green, Orange, Red, Indico) and C4 (neutrals: Ink, Icon, Cloud, White, Screen) moved the tokens to iOS's colours in
-<b>both</b> variants; Product is unchanged. Values were resolved by iOS itself on the iOS 27.2 simulator (<code>ColorDumpTests</code>,
+<p>Decisions C3 (status: Blue, Green, Orange, Red, Indico) and C4 (neutrals: Ink, Icon, Cloud, White, Screen) moved the tokens to iOS's colours;
+Product is unchanged. <b>4.0.4 (C5):</b> Cloud and the status Light tints are back to their 3.0.13 values, because on iOS 26 / 17 the system greys made 1 pt
+lines three times heavier than Apple's hairline and the 15 % tints turned yellow warnings orange (audit IOS-5119). Values were resolved by iOS itself on the iOS 27.2 simulator (<code>ColorDumpTests</code>,
 <code>scripts/color-compare.py</code>). Swatches sit on the card colour (white in light, #1C1C1E in dark); colours with transparency are shown as iOS draws them
 there. <b>Text contrast</b> is against the card (4.5:1 is the WCAG AA minimum for body text). Status tints are the system colour at 15 % over the card.</p>
 <div class="note">Why some are adjusted rather than exact: Apple's secondary grey (60 %) reads at 3.4:1 on white, below 4.5:1 for small text, so Ink
@@ -665,6 +666,7 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <tr><td>N9</td><td>Toast is a Liquid Glass HUD capsule as Apple's apps show (no public API), measured against Safari's "Added to Bookmarks" HUD: centred, hugging the message, body semibold. Chosen by Sabari over the full-width bar, review 31/33. It stays at the top (where the app places it); Apple's HUD sits at the bottom above the toolbar, see F38.</td></tr>
 <tr><td>C3</td><td>Status colours (Blue, Green, Orange, Red, Indico) are iOS's system colours in both variants: Normal = the system colour; Dark = the same hue shaded to 4.5:1 for text (A1); Light = 15 % tint; Hover / Active = darker steps. White text on a status fill (filled badges, status and destructive buttons) sits on the deeper A1 fill. Selection and focus (Checkbox, Radio, focus ring, help text) use blue instead of indigo. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
 <tr><td>C4</td><td>Neutral colours (Ink, Icon, Cloud, White, Screen) are iOS's semantic colours in both variants: Ink Dark / Icon Primary = label; Ink Normal, Ink Light, Icon Secondary = the secondary label colour at 75 % (5.2:1 on the card in light mode, where Apple's 60 % is 3.4:1); Cloud = system fills and greys; White = the card colour; Screen = the grouped background. Product (brand) unchanged. Hard-coded app colours checked: none copies the old navy. Chosen by Sabari from a before / after of a real screen; tested by BadgeContrastTests.</td></tr>
+<tr><td>C5</td><td>Default look keeps the 3.0.13 Cloud greys (lines, borders, grey fills) and status Light tints (yellow warning, light pink error, badge backgrounds); native draws separator hairlines, system fills and neutral message boxes. Found by the whole-app audit: Apple's opaqueSeparator is 198 on iOS 26 / 17 (231 on 27), three times heavier than Apple's hairline at Zuper's 1 pt, and the 15 % tints turned warnings orange. Blue selection, ink, white and status text / icon colours stay from 4.0. Evidence: audit IOS-5119, 160 screens per version; measured on the app: lines 238 (today) · 198 (4.0.3) · 238 (4.0.4). Approved by Sabari.</td></tr>
 
 <tr><td>D5</td><td>Tile and TileGroup removed in 4.0.0; a tappable box is a ListChoice in a Card. <code>.tileBorder</code> stays.</td>
 <td>0 uses in the app; same job as ListChoice; Apple has no tile control (a list row).</td><td>Approved (Sabari, 4 Dec 2026)</td></tr>

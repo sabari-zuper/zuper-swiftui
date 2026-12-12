@@ -26,7 +26,7 @@ Removed in 4.0.0, so don't use them: `TextLink`, `Tile`, `TileGroup`, `Horizonta
 
 ## 2. Apply the rules
 
-Colour (the tokens are iOS's colours in both variants since 4.0.0, decisions C3 / C4):
+Colour (the tokens are iOS's colours since 4.0.0, decisions C3 / C4; Cloud and status Light tints keep 3.0.13 values, C5):
 
 - **Brand (Product Normal)** = buttons only (B1). No `.accent` style. Product is the only family that stays Zuper's.
 - **System blue** = tappable text and selection: links, phone and email values, action rows, checkmarks, Checkbox
@@ -35,10 +35,15 @@ Colour (the tokens are iOS's colours in both variants since 4.0.0, decisions C3 
 - **System green** = Switch, both variants (S1).
 - Text contrast ≥ 4.5:1 in light and dark (A1).
 - **Status** (`blue` / `green` / `orange` / `red` / `indico`): `…Normal` = system colour for fills and icons; `…Dark` =
-  readable text shade (use it for text); `…Light` = 15 % tint. White text on a status fill goes on
+  readable text shade (use it for text); `…Light` = the 3.0.13 tint in light mode (yellow warning, light pink error; 4.0 tint in dark mode and when pressed; C5), used for
+  default-look boxes and badge backgrounds only. White text on a status fill goes on
   `Status.nativeSolidFillColor` (deeper), never on `…Normal`.
 - **Neutrals:** `.inkDark` = label; `.inkNormal` / `.inkLight` / `.iconSecondary` = secondary label at 75 % (Apple's 60 %
-  is 3.4:1 on white); `.cloud…` = system fills and greys; `.whiteNormal` = card colour; `.screen` = grouped background.
+  is 3.4:1 on white); `.cloud…` = the 3.0.13 light greys (C5) for default-look 1 pt lines, borders and grey fills;
+  `.whiteNormal` = card colour; `.screen` = grouped background.
+- **Native screens** never use `.cloud…` or `…Light`: lines are `separator` hairlines, fills the system fills, messages a
+  neutral box with a coloured icon (N8). Don't use `opaqueSeparator` / system greys for 1 pt lines in the default look:
+  198 on iOS 26 / 17, three times heavier than Apple's hairline (audit IOS-5119).
 
 Layout:
 
@@ -58,7 +63,7 @@ Components with a decided native look (keep them that way):
 - **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
 - **EmptyState:** `ContentUnavailableView`; your image at its own size unless `layout:`.
 - **Skeleton:** static, `secondarySystemFill` (lighter than `.redacted`, which is too dark on large blocks).
-- Full list of decisions (N1–N9, A1, B1, C2–C4, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
+- Full list of decisions (N1–N9, A1, B1, C2–C5, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
 
 Text:
 

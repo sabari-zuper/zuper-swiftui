@@ -47,7 +47,7 @@ This file holds the tokens, roles and rules. The full guide is HTML in this repo
 | Layout and metrics (`NativeMetrics` per iOS version) | `@Docs/site/layout.html` |
 | Liquid Glass: where glass is and isn't used | `@Docs/site/liquid-glass.html` |
 | Accessibility | `@Docs/site/accessibility.html` |
-| Decisions with reasons (N1–N9, A1, B1, C2–C4, S1, P1, D1–D9) | `@Docs/site/decisions.html` |
+| Decisions with reasons (N1–N9, A1, B1, C2–C5, S1, P1, D1–D9) | `@Docs/site/decisions.html` |
 | Testing and verification status | `@Docs/site/testing.html` |
 | Adding or changing a component | `@Docs/site/contributing.html` |
 | Release notes (removed, deprecated, changed look) | `@Docs/site/release-notes.html` |
@@ -66,11 +66,22 @@ Colour carries meaning, never decoration. There are exactly three accent roles:
 
 Everything else is semantic: `label` / `secondaryLabel` / `tertiaryLabel` for text, `separator` for lines, the
 grouped backgrounds for screens and cards, `systemRed` for errors and destructive actions. Status colours (badges,
-timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`). Since 4.0.0
-the Zuper status tokens are these system colours in both variants (decision C3): `.blueNormal` = system blue, `.blueDark` =
-its readable text shade, `.blueLight` = its 15 % tint; white text on a status fill sits on the deeper fill. The neutrals
-are iOS's too (decision C4): `.inkDark` = label, `.inkNormal` / `.inkLight` = the secondary label colour at 75 %, Cloud =
-system fills and greys, `.whiteNormal` = the card colour, `.screen` = the grouped background. Product stays the brand.
+timeline) are shaded so text reaches **WCAG AA 4.5:1** in light and dark (decision A1, `BadgeContrastTests`). The Zuper
+status tokens are the system colours (decision C3): `.blueNormal` = system blue, `.blueDark` = its readable text shade;
+white text on a status fill sits on the deeper fill. The neutrals are iOS's too (decision C4): `.inkDark` = label,
+`.inkNormal` / `.inkLight` = the secondary label colour at 75 %, `.whiteNormal` = the card colour, `.screen` = the grouped
+background. Product stays the brand.
+
+**Default look exception (4.0.4, decision C5):** two token families keep their **3.0.13 values**, because the system
+colours made the default look heavier on real screens (audit IOS-5119):
+- **Cloud** (`.cloudLight` / `.cloudNormal` / `.cloudDark` and states): 1 pt lines, borders and grey fills. Apple's
+  `opaqueSeparator` is 198 on iOS 26 and 17, which at Zuper's 1 pt is three times heavier than Apple's hairline.
+- **Status Light tints** (`.blueLight`, `.greenLight`, `.orangeLight`, `.redLight`, `.indicoLight` and states): boxes and
+  badge backgrounds. The 15 % system tint turned yellow warnings orange and made red boxes heavier.
+The tints are 3.0.13 in **light mode** (the base and the Hover step, used for borders and outlines); in dark mode and when
+pressed they stay the 4.0 system tints, because the 4.0 text shades only reach 4.5:1 on those (`BadgeContrastTests`). **Native screens do not
+use these tokens:** they draw lines with `separator` (hairline), fills with the system fills, and messages as neutral boxes
+with a coloured icon (TipKit style).
 
 The hex values below are reference values for tools; in code always use the semantic colour
 (`Color(.label)`, `.tint`, `Color(.systemBlue)`), which adapts to dark mode, contrast settings and future iOS.
@@ -93,6 +104,15 @@ colors:
     warning-text: "#945217"
     critical: "#FF383C"
     critical-text: "#B5282B"
+  # Default (.zuper) look only, 3.0.13 values (decision C5, 4.0.4). Native uses separator / system fills instead.
+  zuper-default:
+    cloud-light: "#F5F5F5"
+    cloud-normal: "#EEEEEE"     # 1 pt lines, borders, grey button fill
+    cloud-dark: "#DFDFDF"
+    tint-info: "#E1F5FE"
+    tint-success: "#D7F0E5"
+    tint-warning: "#FEF2D5"     # yellow warning box
+    tint-critical: "#FFEBEE"    # light pink error box
   light:
     background: "#F2F2F7"       # systemGroupedBackground
     surface: "#FFFFFF"          # secondarySystemGroupedBackground (cards, rows)
@@ -336,7 +356,25 @@ components:
     backgroundColor: "{colors.dark.switch-on}"
   form-message-error-dark:
     textColor: "{colors.dark.error}"
-  # Status (C3): text in the readable shade on the 15 % tint; icons and fills in the system colour.
+  # Default (.zuper) look, 3.0.13 values (C5).
+  separator-default:
+    backgroundColor: "{colors.zuper-default.cloud-normal}"
+  button-neutral-default:
+    backgroundColor: "{colors.zuper-default.cloud-normal}"
+  skeleton-default:
+    backgroundColor: "{colors.zuper-default.cloud-light}"
+  control-disabled-default:
+    backgroundColor: "{colors.zuper-default.cloud-dark}"
+  alert-info-default:
+    backgroundColor: "{colors.zuper-default.tint-info}"
+  alert-success-default:
+    backgroundColor: "{colors.zuper-default.tint-success}"
+  alert-warning-default:
+    backgroundColor: "{colors.zuper-default.tint-warning}"
+  alert-critical-default:
+    backgroundColor: "{colors.zuper-default.tint-critical}"
+  # Status (C3): text in the readable shade; icons and fills in the system colour. Box / badge tints: 3.0.13 in the
+  # default look (C5), neutral box + coloured icon in native.
   badge-info:
     textColor: "{colors.status.info-text}"
   status-icon-info:
@@ -378,6 +416,8 @@ Each rule can be checked in code review or with grep.
 - Do use a `Zuper.*` component; don't use a raw SwiftUI control on a screen when a Zuper one exists.
 - Do pass `size:` to every `Text`; don't use `.font(.system(size:))` or a custom font in native screens.
 - Do use semantic colours (`label`, `secondaryLabel`, `separator`, `.tint`); don't use hex or RGB colours in a view.
+- Do draw default-look lines and grey fills with the Cloud tokens (3.0.13 values, C5); don't use `opaqueSeparator` or
+  system greys for 1 pt lines in the default look: they are much darker on iOS 26 and 17.
 - Do colour tappable text and selection system blue; don't make non-tappable text blue.
 - Do use the brand colour for buttons only; don't add an `.accent` / blue button style.
 - Do use Apple's green `Toggle` (Zuper `Switch`); don't draw a custom switch.
