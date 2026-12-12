@@ -47,7 +47,7 @@ This file holds the tokens, roles and rules. The full guide is HTML in this repo
 | Layout and metrics (`NativeMetrics` per iOS version) | `@Docs/site/layout.html` |
 | Liquid Glass: where glass is and isn't used | `@Docs/site/liquid-glass.html` |
 | Accessibility | `@Docs/site/accessibility.html` |
-| Decisions with reasons (N1–N9, A1, B1, C2–C5, S1, P1, D1–D9) | `@Docs/site/decisions.html` |
+| Decisions with reasons (N1–N11, A1, B1, C2–C5, S1, P1, D1–D9) | `@Docs/site/decisions.html` |
 | Testing and verification status | `@Docs/site/testing.html` |
 | Adding or changing a component | `@Docs/site/contributing.html` |
 | Release notes (removed, deprecated, changed look) | `@Docs/site/release-notes.html` |
@@ -275,10 +275,10 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Illustration *(deprecated)* | — | Use `Image(name, bundle:).resizable().scaledToFit()` |
 | NotificationBadge *(deprecated)* | — | Use `Badge`; `.badge(n)` in Lists and tab bars |
 | Dialog | System alert layout | 320 pt wide; 48 pt grey capsule buttons that darken when pressed |
-| Alert | TipKit's `TipView` (N8) | Card colour, large status icon, headline title, secondary message; primary button last |
-| Toast | Liquid Glass HUD capsule (N9) | Centred, hugs the message, body semibold; announced to VoiceOver |
+| Alert | TipKit's `TipView` (N8) for two buttons; compact inline message for 0–1 action (N10) | Compact: title3 status icon, headline title, secondary message, the action as text (readable red for critical, blue otherwise). Two buttons: TipView with capsule buttons, primary last |
+| Toast | Liquid Glass HUD capsule (N9) | At the bottom above the tab bar, hugs the message, subheadline regular; announced to VoiceOver |
 | Skeleton | `secondarySystemFill` | Static, lighter than `.redacted` so large blocks stay light; shapes as the screen sets them |
-| EmptyState | `ContentUnavailableView` | One action (small button); your image at its own size unless `layout:` |
+| EmptyState | Compact empty state (N11); Apple's `ContentUnavailableView` was too loud inside tabs and lists | Image up to 88 pt, headline title, subheadline secondary message, one regular-size brand button |
 
 ### Component pages
 
@@ -438,3 +438,5 @@ Each rule can be checked in code review or with grep.
 - Do let DropDown draw its chevron (pass `.chevronDown`, `.chevronRight` or `.none`); don't pass a custom arrow image.
 - Do show inline messages with `Alert` (status icon + text); don't tint the whole message box.
 - Do confirm actions with `toastQueue.add(...)`; don't put actions or long errors in a toast.
+- Do give inline messages one action at most so they stay compact (N10); don't use a two-button Alert for a routine error.
+- Don't use `EmptyState` for hints such as a search start prompt; use a secondary `Text`.

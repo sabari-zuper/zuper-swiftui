@@ -25,8 +25,9 @@ comparison with Apple) is online: https://sabari-zuper.github.io/zuper-swiftui/
    `…Light` tints and lines the `.cloud…` greys (3.0.13 values, C5), native uses `separator` and neutral boxes with a
    coloured icon; white text on a status fill only on the deeper fill; secondary text `.inkNormal` (75 % grey). No hex colours.
 4. **Text:** Apple text styles only, always pass `size:` (default `.subheadline`), sentence case, headings get `.isHeader`.
-5. **Decided looks:** DropDown draws Apple's chevrons only; Alert looks like TipKit's TipView; Toast is a glass HUD
-   capsule; Dialog is the system alert; EmptyState is `ContentUnavailableView`; Skeleton is static.
+5. **Decided looks:** DropDown draws Apple's chevrons only; Alert is a compact inline message (TipKit's TipView only with
+   two buttons); Toast is a glass HUD capsule at the bottom, regular weight; Dialog is the system alert; EmptyState is a
+   compact block (headline title, brand button); Skeleton is static.
 6. **Check:** light and dark, the largest accessibility text size, text contrast ≥ 4.5:1, and the do / don't list in
    `DESIGN.md`. Explain any rule you bend.
 

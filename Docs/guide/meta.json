@@ -739,7 +739,7 @@
    "status": "Stable",
    "reviewed": "29/33",
    "uses": "~118 (critical 60, warning 40, info 18)",
-   "parity": "Within 0.3 pt of TipView (27 / 26)",
+   "parity": "TipView within 0.3 pt (two buttons, 27 / 26); compact layout is Zuper's (N10)",
    "related": [
     "Toast",
     "Dialog"
@@ -789,7 +789,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: native laid out like TipKit's TipView (N8, review 29)."
+    "4.0.0: native laid out like TipKit's TipView (N8, review 29).",
+    "4.0.5: native messages with no or one action are compact, the action as text (N10, audit IOS-5119)."
    ]
   },
   "Dialog": {
@@ -849,7 +850,7 @@
    "status": "Stable",
    "reviewed": "31/33",
    "uses": "240 screens, ~1,440 messages (8 with an icon)",
-   "parity": "Within 1 pt of Safari's HUD (27)",
+   "parity": "Safari HUD shape (27); bottom position and regular weight are Zuper's",
    "related": [
     "Alert"
    ],
@@ -886,14 +887,15 @@
     ]
    ],
    "changelog": [
-    "4.0.0: native is a glass HUD capsule measured against Safari's (N9, review 31)."
+    "4.0.0: native is a glass HUD capsule measured against Safari's (N9, review 31).",
+    "4.0.5: native toast at the bottom above the tab bar, subheadline regular, swipe down to dismiss (audit IOS-5119)."
    ]
   },
   "EmptyState": {
    "status": "Stable",
    "reviewed": "32/33",
    "uses": "198 calls (action 91, illustration 190)",
-   "parity": "Identical (27 / 26 / 17, default and AX; with your own image too)",
+   "parity": "Compact layout is Zuper's (N11); ContentUnavailableView no longer used",
    "related": [
     "Illustration",
     "Button"
@@ -932,7 +934,8 @@
    ],
    "changelog": [
     "4.0.0: ContentUnavailableView; action button at Apple's small size, pixel-identical (review 32).",
-    "4.0.0: layout: is optional; native draws your image at its own size by default, identical to ContentUnavailableView with a custom image."
+    "4.0.0: layout: is optional; native draws your image at its own size by default, identical to ContentUnavailableView with a custom image.",
+    "4.0.5: native is a compact block with a regular-size brand button (N11, audit IOS-5119)."
    ]
   },
   "Skeleton": {

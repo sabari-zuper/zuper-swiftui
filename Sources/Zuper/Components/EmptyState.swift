@@ -1,7 +1,9 @@
 import SwiftUI
 
 /// Indicates when there’s no data to show, like when a search has no results.
-/// Native variant (iOS 17+): `ContentUnavailableView`, with the illustration as its image.
+/// Native variant: a compact empty state (DS-4, IOS-5119): the illustration up to 88 pt, a `.headline` title, a
+/// `.subheadline` secondary message and a regular-size button in the caller's style (brand by default). Apple's `ContentUnavailableView` (22 pt bold title,
+/// small button) was too loud inside tabs and lists, where Zuper's empty states sit.
 public struct EmptyState: View {
 
     @Environment(\.zuperVariant) private var variant
@@ -11,32 +13,42 @@ public struct EmptyState: View {
     let action: Action
     let imgName: String
     let bundle: Bundle
-    /// `nil` when the caller didn't choose a size: native then draws the image at its own size, as
-    /// ContentUnavailableView does with a custom image; the Zuper look keeps its 120 pt default (review 32/33).
+    /// `nil` when the caller didn't choose a size: 120 pt in the Zuper look, up to 88 pt in native.
     let requestedLayout: Illustration.Layout?
-    private var layout: Illustration.Layout {
-        requestedLayout ?? (variant == .native ? .intrinsic : .frame(maxHeight: 120))
-    }
+    private var layout: Illustration.Layout { requestedLayout ?? .frame(maxHeight: 120) }
 
     public var body: some View {
-        if variant == .native, #available(iOS 17, *) {
-            ContentUnavailableView {
-                // A Label, so the system styles the title (bold) and places the image, as Apple's own.
-                SwiftUI.Label {
-                    SwiftUI.Text(title)
-                } icon: {
-                    IllustrationImage(name: imgName, bundle: bundle, layout: layout)
-                }
-            } description: {
-                if description.isEmpty == false {
-                    SwiftUI.Text(description)
-                }
-            } actions: {
-                actions
+        if variant == .native { nativeBody } else { zuperBody }
+    }
+
+    private var nativeBody: some View {
+        VStack(spacing: 0) {
+            if imgName.isEmpty == false {
+                IllustrationImage(name: imgName, bundle: bundle, layout: requestedLayout ?? .frame(maxHeight: 88))
+                    .padding(.bottom, 12)
             }
-        } else {
-            zuperBody
+            if title.isEmpty == false {
+                Text(title, size: .headline, weight: .semibold, alignment: .center)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibility(.emptyStateTitle)
+            }
+            if description.isEmpty == false {
+                Text(description, size: .subheadline, color: .secondary, alignment: .center)
+                    .padding(.top, 4)
+                    .accessibility(.emptyStateDescription)
+            }
+            if case .button(let label, let style, let action) = action {
+                // The caller's style (brand by default, B1) at regular size: ContentUnavailableView's small button was hard
+                // to hit, and a grey one too faint for the screen's only action (DS-4, IOS-5119).
+                Button(label, style: style, size: .default, action: action)
+                    .idealSize()
+                    .padding(.top, 14)
+                    .accessibility(.emptyStateButton)
+            }
         }
+        .padding(.horizontal, 32)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .contain)
     }
 
     private var zuperBody: some View {
@@ -68,8 +80,7 @@ public struct EmptyState: View {
             case .none:
                 EmptyView()
             case .button(let label, let style, let action):
-                // Native: ContentUnavailableView's action is a small bordered button (measured on 27.2, review 32/33).
-                Button(label, style: style, size: variant == .native ? .small : .default, action: action)
+                Button(label, style: style, size: .default, action: action)
                     .idealSize()
                     .accessibility(.emptyStateButton)
         }
