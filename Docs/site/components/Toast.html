@@ -126,10 +126,10 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <span class="status Stable">Stable</span><span class="status">Review 31/33</span>
 
 <dl class="facts"><div><dt>Apple equivalent</dt><dd>No public API. Apple&#x27;s apps show a Liquid Glass HUD capsule (Safari &quot;Added to Bookmarks&quot;, Music &quot;Added to Library&quot;).</dd></div>
-<div><dt>Matches Apple</dt><dd>Within 1 pt of Safari&#x27;s HUD (27)</dd></div>
+<div><dt>Matches Apple</dt><dd>Safari HUD shape (27); bottom position and regular weight are Zuper&#x27;s</dd></div>
 <div><dt>Used in the app</dt><dd>240 screens, ~1,440 messages (8 with an icon)</dd></div></dl>
 <h2>Best practices</h2>
-<p>Decision N9: a HUD like Apple&#x27;s apps show, measured against Safari&#x27;s &quot;Added to Bookmarks&quot; HUD on 27.2: a Liquid Glass capsule centred over the content and hugging the message (53 pt tall, 23 pt to the ends), .body semibold text with the icon when given; long messages wrap into a rounded shape up to 8 pt from the edges. Before iOS 26 the same shape in .regularMaterial. The queue, timing, slide-in and swipe-up to dismiss are unchanged. The .zuper toast (full-width bar) is unchanged.</p>
+<p>Decision N9: a Liquid Glass HUD capsule as Apple&#x27;s apps show (no public API), hugging the message, subheadline regular, at the bottom of the screen above the tab bar (swipe down to dismiss). Shape measured against Safari&#x27;s HUD on 27.2; lighter text and bottom position from the whole-app audit (IOS-5119).</p>
 <ul><li>Confirm a completed action; show a short error that needs no action.</li></ul>
 <div class="dd"><div class="do"><h4>Do</h4><ul><li>Keep it short: what happened, in a few words (&quot;Changes saved&quot;).</li><li>Use it for confirmations and brief errors that need no action.</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>Don&#x27;t put actions in a toast: use an Alert with buttons.</li><li>Don&#x27;t use it for errors the user must fix: put them by the field or in an Alert.</li></ul></div></div>
 <h3>When to use Apple's control instead</h3><p>-</p>
@@ -150,5 +150,5 @@ The Zuper default is proved pixel-identical to 3.0.13 by the snapshot test unles
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Alert.html"><b>Alert</b><span>An inline message in the content (info, success, warning, critical).</span></a></div>
-<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is a glass HUD capsule measured against Safari&#x27;s (N9, review 31).</td></tr></table>
+<h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>native is a glass HUD capsule measured against Safari&#x27;s (N9, review 31).</td></tr><tr><td>4.0.5</td><td>native toast at the bottom above the tab bar, subheadline regular, swipe down to dismiss (audit IOS-5119).</td></tr></table>
 <div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

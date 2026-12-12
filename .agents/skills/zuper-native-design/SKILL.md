@@ -57,13 +57,14 @@ Components with a decided native look (keep them that way):
 
 - **DropDown (N7):** Apple's chevrons only: ⌃⌄ for a menu, `chevron.right` with a grey value for a navigation row, none
   for `.none`; custom suffix images become the menu chevron.
-- **Alert (N8):** TipKit's `TipView` layout: card colour, large status icon, headline title, secondary message, primary
-  button last.
-- **Toast (N9):** Liquid Glass HUD capsule, centred, body semibold, announced to VoiceOver.
+- **Alert (N8, N10):** 0–1 action: compact inline message (title3 status icon, headline title, secondary message, the
+  action as text: readable red for critical, blue otherwise). Two buttons: TipKit's `TipView` layout, primary last.
+- **Toast (N9):** Liquid Glass HUD capsule at the bottom above the tab bar, subheadline regular, announced to VoiceOver.
 - **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
-- **EmptyState:** `ContentUnavailableView`; your image at its own size unless `layout:`.
+- **EmptyState (N11):** compact: image up to 88 pt, headline title, secondary subheadline message, one regular-size
+  brand button. Not for hints (a search start prompt is a secondary `Text`).
 - **Skeleton:** static, `secondarySystemFill` (lighter than `.redacted`, which is too dark on large blocks).
-- Full list of decisions (N1–N9, A1, B1, C2–C5, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
+- Full list of decisions (N1–N11, A1, B1, C2–C5, S1, P1, D1–D9) with reasons: guide › Decisions (`Docs/site/decisions.html`).
 
 Text:
 

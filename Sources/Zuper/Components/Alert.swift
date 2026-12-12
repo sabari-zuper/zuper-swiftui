@@ -51,10 +51,68 @@ public struct Alert<Content: View>: View {
         if isNative { nativeBody } else { zuperBody }
     }
 
-    /// Native: laid out like TipKit's `TipView`, iOS's inline message: a card in the system card colour, a large
+    /// Native: messages with two buttons are laid out like TipKit's `TipView` (`tipBody`); messages with no or one
+    /// action use the compact inline layout (`compactBody`, DS-3 / IOS-5119), because TipView's 38 pt icon and full-width
+    /// capsule made inline errors dominate dense screens such as Home.
+    @ViewBuilder private var nativeBody: some View {
+        if case .primaryAndSecondary = buttons { tipBody } else { compactBody }
+    }
+
+    /// Compact inline message: a `.title3` status icon, `.headline` title, secondary `.subheadline` message and the
+    /// action as text (readable red for critical, system blue otherwise: tappable text is blue).
+    private var compactBody: some View {
+        HStack(alignment: .top, spacing: 10) {
+            if iconContent.isEmpty == false {
+                Group {
+                    if case let .sfSymbol(name, _, _) = iconContent {
+                        Image(systemName: name).font(.title3).symbolRenderingMode(.monochrome)
+                    } else {
+                        Icon(content: iconContent, size: .default)
+                    }
+                }
+                .foregroundStyle(status.nativeColor)
+                .accessibility(.alertIcon)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                if title.isEmpty == false {
+                    Text(title, size: .headline, color: applyStatusColor ? .custom(status.nativeTintedTextColor) : .primary)
+                        .accessibility(.alertTitle)
+                }
+                if description.isEmpty == false {
+                    ZText(description, size: .subheadline,
+                          color: .custom(applyStatusColor ? status.nativeTintedTextColor : .secondaryLabel))
+                        .accessibility(.alertDescription)
+                }
+                content
+                compactAction
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color(uiColor: .secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private var compactAction: some View {
+        switch buttons {
+        case .primary(let action), .secondary(let action):
+            SwiftUI.Button(action: action.action) {
+                SwiftUI.Text(action.label).font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(Color(uiColor: status == .critical ? status.nativeTintedTextColor : .systemBlue))
+            .padding(.top, 6)
+            .accessibility({ if case .primary = buttons { return .alertButtonPrimary }; return .alertButtonSecondary }())
+        case .none, .primaryAndSecondary:
+            EmptyView()
+        }
+    }
+
+    /// Two buttons: laid out like TipKit's `TipView`, iOS's inline message: a card in the system card colour, a large
     /// status-coloured icon, a `.headline` title over a secondary `.subheadline` message, and large capsule
     /// buttons with the primary action last (review 29/33).
-    private var nativeBody: some View {
+    private var tipBody: some View {
         VStack(alignment: .leading, spacing: 16) {
             // At accessibility sizes the icon moves above the text, as TipView does.
             let header = dynamicTypeSize.isAccessibilitySize
@@ -465,6 +523,21 @@ struct AlertPreviews: PreviewProvider {
     static var snapshot: some View {
         standalone
             .padding(.medium)
+    }
+
+    /// Inline messages with one or no action (native: the compact layout, DS-3 / IOS-5119).
+    static var inlineSnapshot: some View {
+        VStack(spacing: .medium) {
+            Alert("Failed", description: "Login to the telephony service failed. Please try again.",
+                  icon: .sfSymbol("exclamationmark.circle.fill", color: nil), buttons: .primary("Retry"), status: .critical)
+            Alert("Punch in first", description: "Punch in before you start this job.",
+                  icon: .sfSymbol("exclamationmark.triangle.fill", color: nil), buttons: .secondary("Punch in"), status: .warning)
+            Alert("Multi-trade proposal", description: "The first group is the primary trade.",
+                  icon: .sfSymbol("info.circle.fill", color: nil), status: .info)
+            Alert("Missing data", description: "Add a customer to continue.",
+                  icon: .sfSymbol("xmark.octagon.fill", color: nil), status: .critical, applyStatusColor: true)
+        }
+        .padding(.medium)
     }
 }
 

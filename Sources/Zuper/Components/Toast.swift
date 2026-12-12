@@ -26,9 +26,13 @@ import SwiftUI
 public struct Toast: View {
     
     @ObservedObject var toastQueue: ToastQueue
+    @Environment(\.zuperVariant) private var variant
 
     public var body: some View {
         if let toast = toastQueue.toast {
+            // Native: at the bottom, above the tab bar, as Apple's HUDs (decision N9, DS-5 / IOS-5119); whatever the
+            // overlay alignment, the toast places itself. `.zuper` keeps the top.
+            let isNative = variant == .native
             ToastWrapper(
                 toast.description,
                 icon: toast.icon,
@@ -38,7 +42,9 @@ public struct Toast: View {
             )
             .id(toast.id)
             .padding(.xSmall)
-            .transition(.move(edge: .top).combined(with: .opacity))
+            .frame(maxHeight: isNative ? .infinity : nil, alignment: .bottom)
+            .padding(.bottom, isNative ? 8 : 0)
+            .transition(.move(edge: isNative ? .bottom : .top).combined(with: .opacity))
         }
     }
     
@@ -63,22 +69,21 @@ public struct ToastContent: View {
         if variant == .native { nativeBody } else { zuperBody }
     }
 
-    /// Native: a HUD as Apple's apps show one (no public API), measured against Safari's "Added to Bookmarks" HUD
-    /// on 27.2: a Liquid Glass capsule centred over the content, hugging the message (wrapping into a rounded shape
-    /// up to the margins), `.body` semibold label with its icon. Before iOS 26 the same shape in `.regularMaterial`
-    /// (review 31/33).
+    /// Native: a HUD as Apple's apps show one (no public API): a Liquid Glass capsule hugging the message (wrapping
+    /// into a rounded shape up to the margins), `.subheadline` regular label with its icon, shown at the bottom of the
+    /// screen. Shape from Safari's "Added to Bookmarks" HUD on 27.2 (review 31/33); lighter text and bottom position
+    /// chosen after the whole-app audit (DS-5, IOS-5119). Before iOS 26 the same shape in `.regularMaterial`.
     private var nativeBody: some View {
         HStack(spacing: 8) {
             if iconContent.isEmpty == false {
                 Icon(content: iconContent, size: .default)
                     .accessibilityHidden(true)
             }
-            Text(description, size: .body, color: .primary, weight: .semibold)
+            Text(description, size: .subheadline, color: .primary, weight: .regular)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        // Safari's "Added to Bookmarks" HUD on 27.2: 53.3 pt capsule, body text, 23 pt to the ends (review 31/33).
-        .padding(.horizontal, 22.5)
-        .padding(.vertical, 16.5)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
         .modifier(NativeToastSurface())
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 8)
@@ -154,16 +159,21 @@ public struct ToastWrapper: View {
 
     @State private var offsetY: CGFloat = 0
     @State private var gaveFeedback: Bool = false
+    @Environment(\.zuperVariant) private var variant
+
+    /// `offsetY` is measured towards the edge the toast sits on: up for the `.zuper` top toast, down for the native
+    /// bottom toast, so a swipe towards that edge dismisses it.
+    private var edgeSign: CGFloat { variant == .native ? -1 : 1 }
 
     public var body: some View {
         ToastContent(description, icon: iconContent)
             .opacity(opacity)
-            .offset(y: cappedOffsetY)
+            .offset(y: cappedOffsetY * edgeSign)
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { gesture in
                         pauseAction()
-                        offsetY = gesture.translation.height / 2
+                        offsetY = gesture.translation.height * edgeSign / 2
                         processDragChanged()
                     }
                     .onEnded { _ in

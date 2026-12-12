@@ -472,7 +472,7 @@
   "group": "Feedback",
   "summary": "An inline message in the content (info, success, warning, critical).",
   "apple": "TipKit's TipView (iOS's inline message); errors next to a field are a red section footer.",
-  "native": "Decision N8: laid out like TipKit's TipView. A card in secondarySystemBackground with TipView's soft 1 pt rim and the section radius; a 38 pt status-coloured icon in a 50 pt frame; a .headline title over a secondary .subheadline message; buttons as large semibold capsules, primary last (first when stacked). At accessibility sizes the icon moves above the text and buttons stack. applyStatusColor keeps the text in the status colour shaded to 4.5:1 (A1). Measured on 27.2 / 26.5: card, icon, text and buttons within 0.3 pt in light and dark; TipView's close button is not drawn (Alert has no dismiss API), so Apple's text wraps a little earlier.",
+  "native": "Decision N10: inline messages with no or one action are compact: a title3 status icon, a headline title, the secondary subheadline message and the action as text (readable red for critical, system blue otherwise), on the card colour. Decision N8: with two buttons, laid out like TipKit's TipView (38 pt icon, capsule buttons, primary last), within 0.3 pt of Apple's on 27 / 26.",
   "use": [
    "A message about the screen or a section that needs the user's attention: info, warning or critical (the app has 118).",
    "A message that offers up to two actions (\"Retry\", \"Cancel\")."
@@ -518,7 +518,7 @@
   "group": "Feedback",
   "summary": "A brief, non-blocking confirmation (\"Saved\").",
   "apple": "No public API. Apple's apps show a Liquid Glass HUD capsule (Safari \"Added to Bookmarks\", Music \"Added to Library\").",
-  "native": "Decision N9: a HUD like Apple's apps show, measured against Safari's \"Added to Bookmarks\" HUD on 27.2: a Liquid Glass capsule centred over the content and hugging the message (53 pt tall, 23 pt to the ends), .body semibold text with the icon when given; long messages wrap into a rounded shape up to 8 pt from the edges. Before iOS 26 the same shape in .regularMaterial. The queue, timing, slide-in and swipe-up to dismiss are unchanged. The .zuper toast (full-width bar) is unchanged.",
+  "native": "Decision N9: a Liquid Glass HUD capsule as Apple's apps show (no public API), hugging the message, subheadline regular, at the bottom of the screen above the tab bar (swipe down to dismiss). Shape measured against Safari's HUD on 27.2; lighter text and bottom position from the whole-app audit (IOS-5119).",
   "use": [
    "Confirm a completed action; show a short error that needs no action."
   ],
@@ -550,7 +550,7 @@
   "group": "Feedback",
   "summary": "What to show when there is no content.",
   "apple": "ContentUnavailableView (iOS 17+).",
-  "native": "Apple's ContentUnavailableView: the title as a Label (the system's bold title), the description, and the action as a small bordered button in the brand colour (B1). Title, description and button are pixel-identical to Apple's on iOS 27.2 / 26.5 / 17.5 at the default and accessibility sizes. Your own image works the same way: pass imgName: and bundle:; it fills the image slot of ContentUnavailableView in full colour, with its dark version in dark mode. Without layout: it is drawn at its own size, as Apple draws a custom image; with layout: (e.g. .frame(maxHeight: 56)) at the size you ask for. Measured with the app's ic_emptyPlaceholder against Apple's ContentUnavailableView with the same image: image, gap to the title, title and description identical on 27 / 26 / 17, light and dark. The .zuper look keeps its 120 pt default.",
+  "native": "Decision N11: a compact block: your image up to 88 pt (or layout:), a headline title, the subheadline secondary message and one regular-size button in your style (brand by default). Apple's ContentUnavailableView was too loud inside Zuper's tabs and lists (audit IOS-5119).",
   "use": [
    "A screen or list with nothing to show yet, with the app's illustration (imgName:) or none.",
    "A search with no results (\"No results for …\")."

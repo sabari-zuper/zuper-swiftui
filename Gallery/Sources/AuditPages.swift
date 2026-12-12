@@ -35,6 +35,7 @@ struct AuditPage: View {
             case ("Progress", _): ProgressStates(apple: side == "apple")
             case ("Inline", "apple"): AppleInline()
             case ("Toasts", _): ToastDemo(native: side != "apple")
+            case ("ToastLive", _): ToastLiveDemo(native: side != "apple")
             case ("EmptyImage", "apple"): AppleEmptyImage()
             case ("Redact", "apple"): AppleRedacted()
             case ("Palette", _): PaletteDemo(mode: side)
@@ -1113,6 +1114,29 @@ private struct ZuperEmptyImage: View {
                 .frame(maxHeight: .infinity)
         }
         .zuperVariant(.native)
+    }
+}
+
+// MARK: - Toast in place (DS-5, IOS-5119): the real queue overlay on a tab screen; native sits at the bottom
+private struct ToastLiveDemo: View {
+    let native: Bool
+    @StateObject private var queue = ToastQueue()
+    var body: some View {
+        TabView {
+            List {
+                Section("Today") {
+                    ForEach(["Roof inspection", "Gutter repair", "Panel install", "Site survey", "Follow-up visit", "Final walkthrough", "Estimate review"], id: \.self) {
+                        LabeledContent($0, value: "9:00 AM")
+                    }
+                }
+            }
+            .overlay(alignment: .top) { Toast(toastQueue: queue) }
+            .tabItem { Label("Jobs", systemImage: "briefcase") }
+            Color.clear.tabItem { Label("Quotes", systemImage: "doc.text") }
+            Color.clear.tabItem { Label("More", systemImage: "ellipsis") }
+        }
+        .zuperVariant(native ? .native : .zuper)
+        .onAppear { queue.add("Note added", icon: .sfSymbol("checkmark.circle.fill", color: .greenNormal)) }
     }
 }
 
