@@ -21,8 +21,9 @@ comparison with Apple) is online: https://sabari-zuper.github.io/zuper-swiftui/
 2. **Native screens:** `.zuperVariant(.native)` once on the screen; rows grouped in `Card(header:footer:)`, separated by
    `Separator().padding(NativeMetrics.rowSeparatorInsets)`; metrics from `NativeMetrics`; field messages in the card footer.
 3. **Colour roles:** brand (Product Normal, black / white in dark) = buttons only; system blue = tappable text and
-   selection; green = Switch; status text uses the `…Dark` tokens, fills and icons `…Normal`, tints `…Light`; white text on
-   a status fill only on the deeper fill; secondary text `.inkNormal` (75 % grey). No hex colours.
+   selection; green = Switch; status text uses the `…Dark` tokens, fills and icons `…Normal`; default-look boxes use the
+   `…Light` tints and lines the `.cloud…` greys (3.0.13 values, C5), native uses `separator` and neutral boxes with a
+   coloured icon; white text on a status fill only on the deeper fill; secondary text `.inkNormal` (75 % grey). No hex colours.
 4. **Text:** Apple text styles only, always pass `size:` (default `.subheadline`), sentence case, headings get `.isHeader`.
 5. **Decided looks:** DropDown draws Apple's chevrons only; Alert looks like TipKit's TipView; Toast is a glass HUD
    capsule; Dialog is the system alert; EmptyState is `ContentUnavailableView`; Skeleton is static.

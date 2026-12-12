@@ -4,6 +4,14 @@ struct TimelineLine: View {
     var height: CGFloat
     var startPointType: TimelineItemType
     var endPointType: TimelineItemType
+    @Environment(\.zuperVariant) private var variant
+
+    /// Native: the system status colours (upcoming steps in systemGray4); `.zuper`: the tokens.
+    private func lineColor(_ type: TimelineItemType) -> Color {
+        guard variant == .native else { return type.color }
+        if case .future = type { return Color(uiColor: .systemGray4) }
+        return type.nativeColor
+    }
 
     var body: some View {
         coloredLine
@@ -13,11 +21,11 @@ struct TimelineLine: View {
     @ViewBuilder var coloredLine: some View {
         if endPointType.isLineDashed {
             linePath
-                .fill(endPointType.color)
+                .fill(lineColor(endPointType))
         } else {
             linePath
                 .fill(LinearGradient(
-                    colors: [startPointType.color, endPointType.color],
+                    colors: [lineColor(startPointType), lineColor(endPointType)],
                     startPoint: .top,
                     endPoint: .bottom
                 ))

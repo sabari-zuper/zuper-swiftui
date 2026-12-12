@@ -36,15 +36,16 @@ public extension UIColor {
     static var iconSecondary: UIColor = NeutralPalette.secondaryText
 
     // MARK: - Cloud
-    static var cloudLight: UIColor = .tertiarySystemFill
-    static var cloudLightHover: UIColor = .secondarySystemFill
-    static var cloudLightActive: UIColor = .systemFill
-    static var cloudNormal: UIColor = .opaqueSeparator
-    static var cloudNormalHover: UIColor = .systemGray4
-    static var cloudNormalActive: UIColor = .systemGray3
-    static var cloudDark: UIColor = .systemGray4
-    static var cloudDarkHover: UIColor = .systemGray3
-    static var cloudDarkActive: UIColor = .systemGray2
+    // 3.0.13 values (4.0.4, IOS-5119): the system greys made 1 pt lines and grey fills much darker on iOS 26 / 17.
+    static var cloudLight: UIColor = fromResource(named: "Cloud Light")
+    static var cloudLightHover: UIColor = fromResource(named: "Cloud Light Hover")
+    static var cloudLightActive: UIColor = fromResource(named: "Cloud Light Active")
+    static var cloudNormal: UIColor = fromResource(named: "Cloud Normal")
+    static var cloudNormalHover: UIColor = fromResource(named: "Cloud Normal Hover")
+    static var cloudNormalActive: UIColor = fromResource(named: "Cloud Normal Active")
+    static var cloudDark: UIColor = fromResource(named: "Cloud Dark")
+    static var cloudDarkHover: UIColor = fromResource(named: "Cloud Dark Hover")
+    static var cloudDarkActive: UIColor = fromResource(named: "Cloud Dark Active")
 
     // MARK: - White
     static var whiteNormal: UIColor = .secondarySystemGroupedBackground

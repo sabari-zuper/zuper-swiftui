@@ -38,6 +38,12 @@ enum StatusPalette {
         }
     }
 
+    /// The default-look tint: the 3.0.13 asset in light mode, the 4.0 system tint in dark mode (C5).
+    static func lightTint(zuper name: String, dark: UIColor) -> UIColor {
+        let zuper = UIColor.fromResource(named: name)
+        return UIColor { $0.userInterfaceStyle == .dark ? dark.resolvedColor(with: $0) : zuper.resolvedColor(with: $0) }
+    }
+
     static let blue = Family(base: .systemBlue, text: Status.info.nativeTintedTextColor)
     static let green = Family(base: .systemGreen, text: Status.success.nativeTintedTextColor)
     static let orange = Family(base: .systemOrange, text: Status.warning.nativeTintedTextColor)
@@ -50,6 +56,10 @@ enum StatusPalette {
 }
 
 public extension UIColor {
+    // Light tints (boxes, badge backgrounds) use the 3.0.13 value in light mode (4.0.4, C5, IOS-5119): the system colour at
+    // 15 % turned yellow warnings orange and made red boxes heavier. Light Hover (Alert borders, Badge outlines, subtle
+    // button fills) does the same. Dark mode and the pressed (Active) steps keep the 4.0 system tints,
+    // which the 4.0 text shades read on at 4.5:1 (BadgeContrastTests). Native uses the system colours directly.
 
     // MARK: - Blue
     static var blueNormal = StatusPalette.blue.normal
@@ -58,8 +68,8 @@ public extension UIColor {
     static var blueDark = StatusPalette.blue.dark
     static var blueDarkHover = StatusPalette.blue.darkHover
     static var blueDarkActive = StatusPalette.blue.darkActive
-    static var blueLight = StatusPalette.blue.light
-    static var blueLightHover = StatusPalette.blue.lightHover
+    static var blueLight: UIColor = StatusPalette.lightTint(zuper: "Blue Light", dark: StatusPalette.blue.light)
+    static var blueLightHover: UIColor = StatusPalette.lightTint(zuper: "Blue Light Hover", dark: StatusPalette.blue.lightHover)
     static var blueLightActive = StatusPalette.blue.lightActive
 
     // MARK: - Green
@@ -69,8 +79,8 @@ public extension UIColor {
     static var greenDark = StatusPalette.green.dark
     static var greenDarkHover = StatusPalette.green.darkHover
     static var greenDarkActive = StatusPalette.green.darkActive
-    static var greenLight = StatusPalette.green.light
-    static var greenLightHover = StatusPalette.green.lightHover
+    static var greenLight: UIColor = StatusPalette.lightTint(zuper: "Green Light", dark: StatusPalette.green.light)
+    static var greenLightHover: UIColor = StatusPalette.lightTint(zuper: "Green Light Hover", dark: StatusPalette.green.lightHover)
     static var greenLightActive = StatusPalette.green.lightActive
 
     // MARK: - Orange
@@ -80,8 +90,8 @@ public extension UIColor {
     static var orangeDark = StatusPalette.orange.dark
     static var orangeDarkHover = StatusPalette.orange.darkHover
     static var orangeDarkActive = StatusPalette.orange.darkActive
-    static var orangeLight = StatusPalette.orange.light
-    static var orangeLightHover = StatusPalette.orange.lightHover
+    static var orangeLight: UIColor = StatusPalette.lightTint(zuper: "Orange Light", dark: StatusPalette.orange.light)
+    static var orangeLightHover: UIColor = StatusPalette.lightTint(zuper: "Orange Light Hover", dark: StatusPalette.orange.lightHover)
     static var orangeLightActive = StatusPalette.orange.lightActive
 
     // MARK: - Red
@@ -91,8 +101,8 @@ public extension UIColor {
     static var redDark = StatusPalette.red.dark
     static var redDarkHover = StatusPalette.red.darkHover
     static var redDarkActive = StatusPalette.red.darkActive
-    static var redLight = StatusPalette.red.light
-    static var redLightHover = StatusPalette.red.lightHover
+    static var redLight: UIColor = StatusPalette.lightTint(zuper: "Red Light", dark: StatusPalette.red.light)
+    static var redLightHover: UIColor = StatusPalette.lightTint(zuper: "Red Light Hover", dark: StatusPalette.red.lightHover)
     static var redLightActive = StatusPalette.red.lightActive
 
     // MARK: - Indico
@@ -100,8 +110,8 @@ public extension UIColor {
     static var indicoNormalHover = StatusPalette.indico.normalHover
     static var indicoDark = StatusPalette.indico.dark
     static var indicoDarkHover = StatusPalette.indico.darkHover
-    static var indicoLight = StatusPalette.indico.light
-    static var indicoLightHover = StatusPalette.indico.lightHover
+    static var indicoLight: UIColor = StatusPalette.lightTint(zuper: "Indico Light", dark: StatusPalette.indico.light)
+    static var indicoLightHover: UIColor = StatusPalette.lightTint(zuper: "Indico Light Hover", dark: StatusPalette.indico.lightHover)
     static var indicoLightActive = StatusPalette.indico.lightActive
 }
 
