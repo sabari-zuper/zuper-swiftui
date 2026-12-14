@@ -209,13 +209,16 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     @ViewBuilder var iconView: some View {
         if isNative, let iconBackgroundColor {
-            // Settings-style tile: solid colour, white glyph. An SF Symbol is sized as a List row's Label draws it
-            // (body, large image scale), measured against Apple on 27.2 / 26.5 (review 27/33).
+            // Settings-style tile: solid colour, white glyph. The SF Symbol fits inside 66 % of the tile, as Apple's
+            // Settings icons do (19–21 pt in a 29 pt tile, measured on 26.5); at text size wide symbols such as
+            // `checklist` or `ruler` touched the edges (F41, audit DS-7).
             Group {
                 if case let .sfSymbol(name, _, weight) = iconContent {
                     Image(systemName: name)
-                        .font(.body.weight(weight))
-                        .imageScale(.large)
+                        .resizable()
+                        .fontWeight(weight)
+                        .scaledToFit()
+                        .frame(width: iconBackgroundSize.value * 0.66, height: iconBackgroundSize.value * 0.66)
                 } else {
                     Icon(content: iconContent, size: .custom(iconBackgroundSize.value / 1.5))
                 }
@@ -901,6 +904,19 @@ struct ListChoicePreviews: PreviewProvider {
 
     static var snapshot: some View {
         standalone
+    }
+
+    /// Settings-style icon tiles (job Overview symbols, widest first) for the snapshot gallery (F41).
+    static var tiles: some View {
+        VStack(spacing: 0) {
+            ListChoice("Tasks", description: "3 pending tasks", icon: .sfSymbol("checklist", color: nil), iconBackgroundColor: .red)
+            ListChoice("Measurements", description: "2 items", icon: .sfSymbol("ruler", color: nil), iconBackgroundColor: .pink)
+            ListChoice("Line items", description: "4 items", icon: .sfSymbol("list.bullet.rectangle", color: nil), iconBackgroundColor: .blue)
+            ListChoice("Appointments", description: "2 appointments", icon: .sfSymbol("calendar.badge.clock", color: nil), iconBackgroundColor: .indigo)
+            ListChoice("Internal chat", icon: .sfSymbol("bubble.left.and.bubble.right", color: nil), iconBackgroundColor: .yellow)
+            ListChoice("Settings", description: "App preferences", icon: .sfSymbol("gearshape.fill", color: nil), iconBackgroundColor: .greenNormal)
+            ListChoice("Large tile", description: "iconBackgroundSize 50", icon: .sfSymbol("building.fill", color: nil), iconBackgroundColor: .greenNormal, iconBackgroundSize: .custom(50), showSeparator: false)
+        }
     }
 }
 

@@ -254,7 +254,7 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | Zuper | Native variant draws | Rule |
 |---|---|---|
 | Card | List section (inset grouped) | `Card(header:footer:)`; rows straight inside |
-| ListChoice | List row | Selection = plain blue checkmark; action rows blue title |
+| ListChoice | List row | Selection = plain blue checkmark; action rows blue title; icon tiles = white symbol fitted to 66 % of the tile, as Settings |
 | KeyValue | Contacts field / `LabeledContent` | Tappable values blue |
 | InputField | `LabeledContent { TextField }` form row | Message = card footer; required = red asterisk |
 | DropDown | menu `Picker` row | Apple's chevrons only (N7): ⌃⌄ for a menu, `chevron.right` + grey value for navigation, none for `.none` |

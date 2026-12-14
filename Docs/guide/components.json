@@ -239,7 +239,8 @@
    "Chevron (.disclosure) only for rows that open another screen (HIG).",
    ".radio for pick-one, .checkbox for pick-several: both show a plain checkmark; for pick-several say so in the Card footer (\"Select all that apply\").",
    "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).",
-   "Keep titles short; put detail in the description."
+   "Keep titles short; put detail in the description.",
+   "Icon tiles (iconBackgroundColor:) take a plain SF Symbol; the tile fits it to two-thirds of its size, so wide and tall symbols look the same size."
   ],
   "dont": [
    "Don't colour info or menu rows blue: only actions.",
