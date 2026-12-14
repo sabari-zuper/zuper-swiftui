@@ -5,10 +5,20 @@ description: Zuper iOS design system (zuper-swiftui 4.x) for designing, writing 
 
 # Zuper native design
 
-The full design system is in **`DESIGN.md`** in this skill folder (Google DESIGN.md format): tokens (colours light and
-dark, text styles, spacing, corner radii), the colour roles, a component table and checkable do / don't rules. **Read it
-before answering.** The illustrated guide (one page per component, with specifications, what VoiceOver says and a
-comparison with Apple) is online: https://sabari-zuper.github.io/zuper-swiftui/
+Two files in this skill folder hold the design system. **Read them before answering:**
+
+- **`DESIGN.md`** (Google DESIGN.md format): tokens (colours light and dark, text styles, spacing, corner radii), the
+  colour roles, a component table and checkable do / don't rules.
+- **`components.json`**: the exact rules for each of the 27 components: `use` (when to use it), `do`, `dont`, `code`
+  (sample code), `native` (the native look), `apple` (the Apple control it matches), `a11y` (what VoiceOver says).
+  For any component you pick, read its entry.
+
+The illustrated guide (one page per component, with specifications and pictures) is online:
+https://sabari-zuper.github.io/zuper-swiftui/
+
+**Be precise:** for each choice, quote the line from `components.json` or `DESIGN.md` that supports it. If the files
+don't answer something, say "not in the docs" and say what you chose instead of guessing. Report functional problems
+(wrong action, missing state) even when no design rule covers them.
 
 ## Rules to apply every time
 
@@ -19,7 +29,9 @@ comparison with Apple) is online: https://sabari-zuper.github.io/zuper-swiftui/
    `EmptyState`, `Skeleton`. Removed in 4.0: TextLink, Tile, TileGroup, HorizontalScroll, Tag, TagGroup, Tabs.
    Deprecated: Heading → `Text` + `.isHeader`; Illustration → `Image`; NotificationBadge → `Badge`.
 2. **Native screens:** `.zuperVariant(.native)` once on the screen; rows grouped in `Card(header:footer:)`, separated by
-   `Separator().padding(NativeMetrics.rowSeparatorInsets)`; metrics from `NativeMetrics`; field messages in the card footer.
+   `Separator().padding(NativeMetrics.rowSeparatorInsets)`; metrics from `NativeMetrics`; field messages: pass `message:` to the field. Icon tiles
+   (`ListChoice(icon: .sfSymbol(...), iconBackgroundColor:)`): pass a plain SF Symbol; native fits it inside 66 % of the
+   tile like Apple's Settings.
 3. **Colour roles:** brand (Product Normal, black / white in dark) = buttons only; system blue = tappable text and
    selection; green = Switch; status text uses the `…Dark` tokens, fills and icons `…Normal`; default-look boxes use the
    `…Light` tints and lines the `.cloud…` greys (3.0.13 values, C5), native uses `separator` and neutral boxes with a

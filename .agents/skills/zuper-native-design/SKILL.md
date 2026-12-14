@@ -30,8 +30,8 @@ Colour (the tokens are iOS's colours since 4.0.0, decisions C3 / C4; Cloud and s
 
 - **Brand (Product Normal)** = buttons only (B1). No `.accent` style. Product is the only family that stays Zuper's.
 - **System blue** = tappable text and selection: links, phone and email values, action rows, checkmarks, Checkbox
-  and Radio, the cursor (C2, N5, N6). Non-tappable text is never blue. The app's root tint is `.productNormal`, so
-  set blue explicitly (`.tint(nil)` or `Color(.systemBlue)`).
+  and Radio, the cursor (C2, N5, N6). Non-tappable text is never blue. Zuper Checkbox, Radio and the focus ring are already
+  blue; where a parent view sets `.tint(...)`, set blue on the control (`.tint(Color(.systemBlue))`).
 - **System green** = Switch, both variants (S1).
 - Text contrast ≥ 4.5:1 in light and dark (A1).
 - **Status** (`blue` / `green` / `orange` / `red` / `indico`): `…Normal` = system colour for fills and icons; `…Dark` =
@@ -51,6 +51,8 @@ Layout:
   below a card as its title.
 - Separate rows with `Separator().padding(NativeMetrics.rowSeparatorInsets)`, never `Divider()`.
 - Row heights, insets, margins, radii: `NativeMetrics` only.
+- Icon tiles (`ListChoice(icon: .sfSymbol(...), iconBackgroundColor:)`): pass a plain SF Symbol; native fits the white
+  symbol inside 66 % of the tile like Apple's Settings (4.0.6, F41). Don't resize or pad the symbol yourself.
 - Content buttons are bordered, never glass (N4). Glass is for bars and floating controls only.
 
 Components with a decided native look (keep them that way):
