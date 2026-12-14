@@ -39,7 +39,7 @@ Releases: **4.0.0** (code), **4.0.1** and **4.0.2** (docs only).
 | **DESIGN.md** | repo root, and https://sabari-zuper.github.io/zuper-swiftui/DESIGN.md | Designers and AI tools. Every token (colours light and dark, text styles, spacing, radii), the component table and checkable do / don't rules. |
 | **Agent skill** (repo) | `.agents/skills/zuper-native-design/SKILL.md` (+ `.claude/skills/` link) | Claude Code / Codex working in this repo. |
 | **Agent skill** (app) | Zuper-iOS: `.agents/skills/zuper-native-design/` | Claude Code working in the app. Reads DESIGN.md for the exact version the app uses. |
-| **Claude desktop / claude.ai skill** | `Docs/claude-desktop-skill/SKILL.md`, packaged by `scripts/package-desktop-skill.sh` | Anyone designing or asking about Zuper screens in Claude chat. Bundles DESIGN.md. |
+| **Claude desktop / claude.ai skill** | `Docs/claude-desktop-skill/SKILL.md`, packaged by `scripts/package-desktop-skill.sh` | Anyone designing or asking about Zuper screens in Claude chat. Bundles DESIGN.md and components.json (re-package and re-upload after each release). |
 | **Follow-ups** | `Docs/FOLLOWUPS.md` (F1–F40) | Remaining work and decisions still open. |
 | **Device checklist** | `Docs/DEVICE-CHECKLIST.md` | What to check on a real iPhone before a release. |
 | **Gallery app** | `Gallery/` | Every component, both variants, on a simulator or iPhone. |
