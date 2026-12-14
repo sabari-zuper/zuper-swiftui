@@ -20,6 +20,26 @@ https://sabari-zuper.github.io/zuper-swiftui/
 don't answer something, say "not in the docs" and say what you chose instead of guessing. Report functional problems
 (wrong action, missing state) even when no design rule covers them.
 
+## Two looks: Default and Native
+
+Every Zuper component has two looks. **Decide which one first, and say which one you used.**
+
+| | **Default** (`.zuper`) | **Native** (`.zuperVariant(.native)`) |
+|---|---|---|
+| What it is | The Zuper look the app ships today (same as 3.0.13) | Apple's own iOS 26 / 27 look (Settings, Contacts style) |
+| When | **Always, unless the request or ticket asks for native** | Only when asked ("native", "like iOS / Apple"), for a whole screen |
+| How | Nothing to add | `.zuperVariant(.native)` once on the screen |
+| Lines, grey fills | `.cloud…` greys (3.0.13 values, C5) | system `separator` hairlines, system fills |
+| Status boxes, badges | `…Light` tints | neutral box with a coloured icon, system tints |
+| Inline Alert | Zuper alert box | compact: icon, headline, message, action as text (N10) |
+| EmptyState | Zuper illustration layout | compact block with a brand button (N11) |
+| Toast | top | glass capsule at the bottom (N9) |
+| Rows | Zuper rows | system list rows (taller), Settings-style icon tiles |
+
+Both looks share: brand = buttons only, system blue = tappable text and selection (Checkbox, Radio, focus ring),
+green Switch, Apple text styles, text contrast ≥ 4.5:1. If you are not sure which look is wanted, use **Default** and
+offer the native version.
+
 ## Rules to apply every time
 
 1. **Pick the component.** Presentation and structure stay SwiftUI (`.sheet`, `.alert`, `.confirmationDialog`,
