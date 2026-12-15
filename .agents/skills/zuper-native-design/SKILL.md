@@ -8,6 +8,12 @@ description: Build, review or change iOS UI with the Zuper design system's nativ
 The values (colours, text styles, spacing, radii, component tokens) live in `DESIGN.md` at the zuper-swiftui repo
 root. Read it first. This skill is the workflow and the decisions behind the values.
 
+**Two looks.** Every component has a **Default** look (`.zuper`, what the Zuper app ships, unchanged from 3.0.13
+except the decided colour changes) and a **Native** look (`.zuperVariant(.native)` once on a screen, Apple's iOS
+26 / 27 look). Use Default unless the ticket asks for native; a change to a component must keep the Default images
+identical (snapshot gallery) unless the release notes list it. The rest of this skill is about Native; Default-only
+rules are marked.
+
 ## 1. Pick the component
 
 Walk this list top to bottom and stop at the first match:
