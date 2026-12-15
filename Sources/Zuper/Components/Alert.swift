@@ -24,9 +24,9 @@ public enum AlertButtons {
 ///
 /// Use at most two actions in each Alert: one primary and one subtle.
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
-/// Native variant: a status-tinted system background (15%) with no stroke, the inset-grouped section
-/// radius, label-coloured text and a status-coloured icon. iOS has no inline alert; system alerts are
-/// `.alert` / `.confirmationDialog`.
+/// Native variant: with no or one action a compact message on the card colour (title3 status icon, headline title,
+/// secondary message, the action as text; N10); with two buttons laid out like TipKit's `TipView` (N8). iOS has no
+/// inline alert; blocking alerts are `.alert` / `.confirmationDialog`.
 public struct Alert<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize

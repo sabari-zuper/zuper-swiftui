@@ -173,7 +173,8 @@
    ],
    "changelog": [
     "4.0.0: native is the List row separator, not Divider(); takes no layout height (review 26).",
-    "4.0.0: NativeMetrics.rowSeparatorInsets for card rows: Apple's trailing inset on 26 / 27 (review 27)."
+    "4.0.0: NativeMetrics.rowSeparatorInsets for card rows: Apple's trailing inset on 26 / 27 (review 27).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Illustration": {
@@ -249,7 +250,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: Card(header:footer:); native section metrics; footer / header gaps tuned to Apple's (review 26)."
+    "4.0.0: Card(header:footer:); native section metrics; footer / header gaps tuned to Apple's (review 26).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "KeyValue": {
@@ -291,7 +293,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: field rows match Contacts; tappable values blue (N5)."
+    "4.0.0: field rows match Contacts; tappable values blue (N5).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Collapse": {
@@ -329,7 +332,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: DisclosureGroup; iOS 17 chevron; Edit via long-press + Edit button (N5)."
+    "4.0.0: DisclosureGroup; iOS 17 chevron; Edit via long-press + Edit button (N5).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "ListChoice": {
@@ -386,6 +390,7 @@
    "changelog": [
     "4.0.0: full-colour accessories, subtitle rows, Apple checkmarks (N6), iOS 17 icon rows (review 26).",
     "4.0.0: native icon tiles sit in Apple's Label icon column (tile 3 pt inside the inset, text 40 pt after it, glyph body / large scale like Apple's); separators stop short of the trailing edge on 26 / 27 (review 27).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
     "4.0.6: native icon tile glyph fitted inside 66 % of the tile like Apple's Settings (19–21 pt in a 29 pt tile); at text size wide symbols (checklist, ruler) touched the edges (F41, audit DS-7). New gallery snapshot test_ListChoice_tiles."
    ]
   },
@@ -414,7 +419,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: each step tells VoiceOver its state (review 15)."
+    "4.0.0: each step tells VoiceOver its state (review 15).",
+    "4.0.4: default look greys and light-mode tints back to 3.0.13 (decision C5); native line colours picked explicitly (past and current in the status colour, future steps systemGray4)."
    ]
   },
   "Button": {
@@ -456,7 +462,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1)."
+    "4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "ButtonLink": {
@@ -550,7 +557,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: system blue (C2), Apple's size."
+    "4.0.0: system blue (C2), Apple's size.",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Radio": {
@@ -584,7 +592,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: iOS has no radio; tick-in-circle standalone (C2)."
+    "4.0.0: iOS has no radio; tick-in-circle standalone (C2).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "InputField": {
@@ -631,7 +640,8 @@
    ],
    "changelog": [
     "4.0.0: Form rows (N2); pixel parity, edge cases (asterisk, prefix text, secure, auto-focus) (review 26).",
-    "4.0.0: previews use rowSeparatorInsets; accessibility XL residuals ≤ 1.3 pt per row recorded (F36, review 27)."
+    "4.0.0: previews use rowSeparatorInsets; accessibility XL residuals ≤ 1.3 pt per row recorded (F36, review 27).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "DropDown": {
@@ -693,7 +703,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: Form row (N2); pixel parity with the menu Picker and NavigationLink row; Apple's chevrons only (N7); prefix before the value (review 27)."
+    "4.0.0: Form row (N2); pixel parity with the menu Picker and NavigationLink row; Apple's chevrons only (N7); prefix before the value (review 27).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Progress": {
@@ -733,7 +744,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: native is Apple's ProgressView, pixel-identical; .zuper now tells VoiceOver the percentage (review 28)."
+    "4.0.0: native is Apple's ProgressView, pixel-identical; .zuper now tells VoiceOver the percentage (review 28).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Alert": {
@@ -747,31 +759,47 @@
    ],
    "specs": [
     [
-     "Background",
+     "Compact (0–1 action): background",
+     "the card colour (secondarySystemGroupedBackground: white in light, dark grey in dark), no rim, the card corner radius, 14 pt padding"
+    ],
+    [
+     "Compact: icon",
+     "title3 status glyph, status colour"
+    ],
+    [
+     "Compact: text",
+     "headline title over a secondary subheadline message, 2 pt apart (status colour with applyStatusColor)"
+    ],
+    [
+     "Compact: action",
+     "subheadline semibold text, not a button: readable red for critical, system blue otherwise; 6 pt under the message"
+    ],
+    [
+     "Two buttons: background",
      "secondarySystemBackground, soft 1 pt rim, 24 pt radius (26 / 27)"
     ],
     [
-     "Padding",
+     "Two buttons: padding",
      "16 pt"
     ],
     [
-     "Icon",
+     "Two buttons: icon",
      "38 pt glyph, status colour, top of a 50 pt frame; fixed size"
     ],
     [
-     "Title",
+     "Two buttons: title",
      "headline, label colour (status colour with applyStatusColor)"
     ],
     [
-     "Message",
+     "Two buttons: message",
      "subheadline, secondary (status colour with applyStatusColor)"
     ],
     [
-     "Title to message",
+     "Two buttons: title to message",
      "4 pt (27), 8 pt (26)"
     ],
     [
-     "Buttons",
+     "Two buttons: buttons",
      "large semibold capsules, 10 pt apart, primary last; stacked primary first at accessibility sizes"
     ],
     [
@@ -781,6 +809,10 @@
     [
      "iOS 17",
      "the same card (TipView there is a plain list style; accepted, P1)"
+    ],
+    [
+     "Default look (.zuper)",
+     "status box with a 1 pt status border; buttons are small capsules (Button size .small)"
     ]
    ],
    "voiceover": [
@@ -791,6 +823,7 @@
    ],
    "changelog": [
     "4.0.0: native laid out like TipKit's TipView (N8, review 29).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
     "4.0.5: native messages with no or one action are compact, the action as text (N10, audit IOS-5119)."
    ]
   },
@@ -858,27 +891,27 @@
    "specs": [
     [
      "Shape",
-     "Liquid Glass capsule (26 / 27), regularMaterial (17); 27 pt corners when wrapped"
+     "Liquid Glass capsule (26 / 27), regularMaterial (17); rounded corners when it wraps"
     ],
     [
      "Size",
-     "hugs the message; 53 pt tall for one line"
+     "hugs the message, up to the screen margins"
     ],
     [
      "Text",
-     "body semibold, label colour; icon before it"
+     "subheadline regular, label colour; icon before it"
     ],
     [
      "Padding",
-     "23 pt to the ends, 16.5 pt top and bottom"
+     "20 pt to the ends, 14 pt top and bottom"
     ],
     [
      "Position",
-     "top of the screen (the app's overlay), as before"
+     "native: bottom of the screen, above the tab bar (8 pt); .zuper: top, as before"
     ],
     [
      "Behaviour",
-     "queue, timing, slide-in, swipe up to dismiss: unchanged"
+     "queue and timing unchanged; native slides in from the bottom and a swipe down dismisses it (.zuper: top, swipe up)"
     ]
    ],
    "voiceover": [
@@ -904,27 +937,27 @@
    "specs": [
     [
      "Native",
-     "ContentUnavailableView"
+     "compact block (N11); Apple's ContentUnavailableView was too loud inside tabs and lists"
+    ],
+    [
+     "Image",
+     "your image up to 88 pt tall (or layout:), 12 pt above the title; .zuper: 120 pt"
     ],
     [
      "Title",
-     "Label title (system bold)"
+     "headline semibold, centred"
     ],
     [
      "Description",
-     "system secondary"
+     "subheadline secondary, centred, 4 pt under the title"
     ],
     [
      "Action",
-     "small bordered-prominent button, brand colour (B1)"
+     "one regular-size button in your style (brand by default, B1), 14 pt under the text"
     ],
     [
-     "Your own image",
-     "imgName: + bundle:; full colour, dark version in dark mode; 24 pt to the title (27), as Apple's"
-    ],
-    [
-     "Image size",
-     "native: the image's own size unless layout: is passed (as Apple); .zuper: 120 pt default"
+     "Margins",
+     "32 pt on each side"
     ]
    ],
    "voiceover": [
@@ -969,7 +1002,8 @@
    ],
    "changelog": [
     "4.0.0: native colour is Apple's placeholder redaction colour, static (review 33).",
-    "4.0.3: native colour is secondarySystemFill, lighter than .redacted, because the app's large placeholder blocks looked too dark on real screens (IOS-5119)."
+    "4.0.3: native colour is secondarySystemFill, lighter than .redacted, because the app's large placeholder blocks looked too dark on real screens (IOS-5119).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "Badge": {
@@ -999,7 +1033,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: contrast ≥ 4.5:1 in light and dark (A1)."
+    "4.0.0: contrast ≥ 4.5:1 in light and dark (A1).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "NotificationBadge": {
@@ -1023,7 +1058,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: deprecated (D7)."
+    "4.0.0: deprecated (D7).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   },
   "BadgeList": {
@@ -1052,7 +1088,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: native draws Apple's Label (review 18)."
+    "4.0.0: native draws Apple's Label (review 18).",
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
    ]
   }
  },

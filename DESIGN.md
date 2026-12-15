@@ -19,7 +19,7 @@ dense but readable, nothing decorative, every control behaving as iOS users expe
 Three ideas decide everything:
 
 1. **Native first.** Where Apple has a control, the native variant draws it (`Toggle`, `Picker`, `DisclosureGroup`,
-   `LabeledContent`, `ProgressView`, `ContentUnavailableView`, bordered buttons, the system alert). Where Apple has
+   `LabeledContent`, `ProgressView`, bordered buttons, the system alert). Where Apple has
    none (badges, toasts, timelines), the layout stays and every font, colour and metric comes from the system.
 2. **Zuper is the single entry point.** Screens use `Zuper.*` components, never raw SwiftUI controls, so one change
    reaches every screen. The native look is a variant of a component, not a fork. Presentation and structure APIs

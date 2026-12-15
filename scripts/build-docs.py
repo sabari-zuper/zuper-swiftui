@@ -7,9 +7,12 @@ Content: Docs/guide/components.json (one entry per component: summary, best prac
 Images: the snapshot gallery (Tests/SnapshotTests/__Snapshots__) and Docs/site/images/maestro.
 Open Docs/site/index.html in a browser.
 """
-import html, json, pathlib
+import html, json, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# The guide shows the latest release tag (code releases only; docs-only changes go to main without a tag).
+VERSION = subprocess.run(["git", "describe", "--tags", "--abbrev=0", "--match", "[0-9]*"], cwd=ROOT,
+                         capture_output=True, text=True).stdout.strip() or "4.0.0"
 SITE = ROOT / "Docs/site"
 SNAP = "../../../Tests/SnapshotTests/__Snapshots__"  # relative to Docs/site/components/
 COMPONENTS = json.loads((ROOT / "Docs/guide/components.json").read_text())
@@ -129,10 +132,11 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 
 def page(title, body, active, depth=0):
     up = "../" * depth
+    body = body.replace("{VERSION}", VERSION)  # guide pages are plain strings
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Zuper Design System</title><style>{CSS}</style><script>{JS}</script></head>
-<body><header class="top"><a href="{up}index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.0 · native variant</span></header>
-<div class="wrap"><nav>{nav(active, depth)}</nav><main>{body}<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>"""
+<body><header class="top"><a href="{up}index.html"><b>Zuper Design System</b></a><span>iOS · {VERSION} · default and native</span></header>
+<div class="wrap"><nav>{nav(active, depth)}</nav><main>{body}<div class="footer">Zuper Design System for iOS · zuper-swiftui {VERSION} · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>"""
 
 
 def esc(s):
@@ -176,6 +180,10 @@ def component_page(c):
                         ("Native · accessibility", f"{SNAP}/iOS26/native/test_{native_snap}.accessibility.png"),
                         ("Zuper (default) · light", f"{SNAP}/iOS26/zuper/test_{c['snapshot']}.light.png")]):
         shots.append(f'<div class="shot"><img src="{path}" alt="{esc(n)} {esc(label)}" loading="lazy">{esc(label)}</div>')
+    for snap, label in c.get("more_snapshots", []):
+        for mode in ("light", "dark"):
+            shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/native/test_{snap}.{mode}.png" alt="{esc(n)} {esc(label)}" loading="lazy">Native · {esc(label)} · {mode}</div>')
+        shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/zuper/test_{snap}.light.png" alt="{esc(n)} {esc(label)}" loading="lazy">Zuper (default) · {esc(label)}</div>')
     if c.get("extra"):
         shots.append(f'<div class="shot"><img src="{SNAP}/iOS26/native/test_{c["extra"]}.light.png" loading="lazy">Native · new in 4.0.0</div>')
     real = ""
@@ -242,7 +250,7 @@ SomeScreen()
 <h2>Platform considerations</h2><p>Built for iOS 26 and 27, where the native variant matches Apple pixel for pixel (decision P1).
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 {('<h2>Related</h2><div class="grid">' + related + '</div>') if related else ''}
-<h2>Change log</h2>{('<table><tr><th>Version</th><th>Change</th></tr>' + ''.join(f"<tr><td>{esc(x.split(':', 1)[0])}</td><td>{esc(x.split(':', 1)[1].strip())}</td></tr>" for x in changes) + '</table>') if changes else '<p>No changes in 4.0.0 yet: review pending.</p>'}
+<h2>Change log</h2>{('<table><tr><th>Version</th><th>Change</th></tr>' + ''.join(f"<tr><td>{esc(x.split(':', 1)[0])}</td><td>{esc(x.split(':', 1)[1].strip())}</td></tr>" for x in changes) + '</table>') if changes else '<p>No changes since 4.0.0.</p>'}
 """, n, depth=1)
 
 
@@ -314,7 +322,7 @@ a feature flag, ship, then move the next.</p>
 {''.join(f'<h3>{g}</h3><div class="grid">{cards(g)}</div>' for g in GROUPS)}"""
 
 GUIDE["getting-started"] = """<h1>Getting started</h1><p class="lede">Turn a screen native in one line.</p>
-<h2>Add the package</h2><p>Depend on <code>zuper-swiftui</code> <code>from: "4.0.0"</code>. 4.0.0 adds the native variant; the
+<h2>Add the package</h2><p>Depend on <code>zuper-swiftui</code> <code>from: "{VERSION}"</code>. 4.0.0 added the native variant; the
 default <code>.zuper</code> look is unchanged. It is a major version because unused link APIs were removed; see
 <a href="release-notes.html">Release notes</a>.</p>
 <h2>Opt a screen in</h2><pre><code>import Zuper
@@ -464,7 +472,7 @@ with primary text; the native variant fixes this.</p>
 """
 
 def color_comparison():
-    """Every Zuper colour token: its 3.0.13 value, what it is in 4.0.0, and the native colour for its role (Docs/guide/colors.json)."""
+    """Every Zuper colour token: its 3.0.13 value, what it is now, and the native colour for its role (Docs/guide/colors.json)."""
     data = json.loads((ROOT / "Docs/guide/colors.json").read_text())
     hexs = lambda c: "#%02X%02X%02X" % tuple(c[:3]) + ("" if c[3] >= 0.999 else f" · {round(c[3] * 100)} %")
     css = lambda c: f"rgba({c[0]},{c[1]},{c[2]},{c[3]})"
@@ -487,9 +495,9 @@ def color_comparison():
                     f'{sw(r["zuper"]["light"], "light")}{sw(r["now"]["light"], "light")}{sw(r["sys"].get("light"), "light")}'
                     f'{sw(r["zuper"]["dark"], "dark")}{sw(r["now"]["dark"], "dark")}{sw(r["sys"].get("dark"), "dark")}'
                     f'<td><code>{esc(native)}</code></td><td><span class="{cls}">{word}</span></td><td><small>{ctext}</small></td></tr>')
-        head = ('<tr><th>Token</th><th>3.0.13<br>light</th><th>4.0.0<br>light</th><th>Native<br>light</th>'
-                '<th>3.0.13<br>dark</th><th>4.0.0<br>dark</th><th>Native<br>dark</th><th>Native colour</th><th>4.0.0 is</th>'
-                '<th>Text contrast<br>3.0.13 → 4.0.0</th></tr>')
+        head = ('<tr><th>Token</th><th>3.0.13<br>light</th><th>Now<br>light</th><th>Native<br>light</th>'
+                '<th>3.0.13<br>dark</th><th>Now<br>dark</th><th>Native<br>dark</th><th>Native colour</th><th>Now is</th>'
+                '<th>Text contrast<br>3.0.13 → now</th></tr>')
         base = "".join(tr(r) for r in rows if not r["state"])
         states = [r for r in rows if r["state"]]
         more = (f'<details><summary>Hover and active states ({len(states)})</summary><table class="cc">{head}{"".join(tr(r) for r in states)}</table></details>'
@@ -497,7 +505,7 @@ def color_comparison():
         fams.append(f'<h2>{fam}</h2><table class="cc">{head}{base}</table>{more}')
     counts = {k: sum(1 for r in data["rows"] if r["status"] == k) for k in ("native", "adjusted", "brand")}
     return f"""<p class="eyebrow">Foundations</p><h1>Colour comparison</h1>
-<p class="lede">Every Zuper colour token in 3.0.13, what it is in 4.0.0, and the native iOS colour for its role, in light and dark.</p>
+<p class="lede">Every Zuper colour token in 3.0.13, what it is now ({VERSION}), and the native iOS colour for its role, in light and dark.</p>
 <div class="facts"><div><dt>= native</dt><dd>{counts['native']} tokens are now exactly the iOS colour</dd></div>
 <div><dt>Native, adjusted</dt><dd>{counts['adjusted']} use the iOS colour, tuned on purpose (75 % grey for readable secondary text, readable text shades, pressed steps)</dd></div>
 <div><dt>Brand</dt><dd>{counts['brand']} Product tokens stay Zuper's brand</dd></div></div>
@@ -616,7 +624,7 @@ KeyValue field rows vs Contacts; ListChoice chevron and description rows and che
 <tr><td>Known difference</td><td>First card with a header at the top of a screen sits 17.4 pt lower than a List's first section (screen spacing, F20); iOS 27 ListChoice add-button row 52 vs 55 pt (hand-built Apple reference).</td></tr>
 <tr><td>Looked at, not measured</td><td>Dark and accessibility captures of the Rows, Sections and Values pages.</td></tr>
 <tr><td>Snapshot environment</td><td>Snapshots run on dedicated simulators with English (US) only: a second preferred language (Hindi) made iOS 27 draw all text with taller line heights.</td></tr>
-<tr><td>Not compared yet</td><td>iPad (F24); key app screens in light and dark with the 4.0.0 colours (F40, with the app bump). Required asterisk and prefix text have no Apple equivalent: checked visually only.</td></tr>
+<tr><td>Not compared yet</td><td>iPad (F24); iOS 17 / 18 and iPad app screens (QA, IOS-5136). Done: whole-app audit today vs 4.0.5 default vs native, 199 screens light and 47 dark on the latest app (IOS-5136), and iPhone iOS 27 light + dark device check, 24 screens (F40, IOS-4997). Required asterisk and prefix text have no Apple equivalent: checked visually only.</td></tr>
 <tr><td>Device test (F22, F23)</td><td>Every native component tested on a real iPhone by Sabari, 7 Dec 2026: all passed.</td></tr>
 <tr><td>Interactions (F22)</td><td>Row press colour measured on a simulator recording: Apple's list highlight is <code>systemGray4</code>, the same as native ListChoice. Switch, Collapse, Progress, Button, ButtonLink, EmptyState and InputField use Apple's controls (Apple's interactions). Dialog buttons darken when pressed like Apple's. Press timing and animations of the custom pieces need a device: <code>Docs/DEVICE-CHECKLIST.md</code>.</td></tr>
 <tr><td>VoiceOver (F23)</td><td><code>VoiceOverDumpTests</code> reads what VoiceOver announces for each native component and for Apple's controls: Collapse, Switch and Progress are identical to Apple's; rows, headers, DropDown, Checkbox, Radio, Alert, Dialog, Badge and KeyValue read correctly. Toasts are now announced. The text field, dialog focus and long-press Copy need a device.</td></tr>
@@ -696,7 +704,21 @@ GUIDE["decisions"] = """<h1>Decisions</h1><p class="lede">Choices that need a hu
 <td>Changing the token moves every Zuper separator; native uses the system colour.</td><td>Follow-up</td></tr>
 </table>"""
 
-GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">4.0.0: the native variant.</p>
+GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">The latest release is {VERSION}. 4.0.0 introduced the native variant; the
+patch releases after it come from the whole-app audit (IOS-5119). Docs-only changes go to main without a new version.</p>
+<h2>4.0.1 – 4.0.6</h2>
+<table><tr><th>Version</th><th>Look</th><th>Change</th></tr>
+<tr><td>4.0.6</td><td>Native</td><td><code>ListChoice</code> icon tiles: the white SF Symbol fits inside 66 % of the tile, as Apple's Settings
+icons; wide symbols (checklist, ruler) filled 79 % before (F41, audit DS-7). New snapshot <code>test_ListChoice_tiles</code>.</td></tr>
+<tr><td>4.0.5</td><td>Native</td><td><code>Alert</code> with no or one action is compact, the action as text (N10); <code>EmptyState</code> is a
+compact block with a regular-size brand button (N11); <code>Toast</code> sits at the bottom above the tab bar, subheadline regular, swipe
+down to dismiss. Default look unchanged.</td></tr>
+<tr><td>4.0.4</td><td>Default</td><td>Decision C5: the Cloud greys (lines, borders, grey fills) and the light-mode status Light tints (yellow
+warning, light pink error, badge backgrounds, Alert borders) are back to their 3.0.13 values; 4.0.0–4.0.3 drew them darker on iOS 26 / 17.
+Dark mode and pressed tints keep 4.0 for contrast. <code>TimelineLine</code> picks native colours explicitly.</td></tr>
+<tr><td>4.0.3</td><td>Native</td><td><code>Skeleton</code> uses <code>secondarySystemFill</code>, lighter than <code>.redacted</code> on large blocks.</td></tr>
+<tr><td>4.0.1, 4.0.2</td><td>Docs</td><td><code>DESIGN.md</code>, the skill and links to every guide page.</td></tr></table>
+<h2>4.0.0</h2><p>The native variant.</p>
 <h2>New</h2><ul>
 <li>Every component has a native variant: <code>.zuperVariant(.native)</code> on a screen. The default <code>.zuper</code> is
 pixel-identical to 3.0.13 (snapshot gallery on iOS 27.2, 26.5, 17.5).</li>
@@ -728,8 +750,8 @@ same inset short of the trailing edge.</li>
 <tr><td><code>ZText(…, isSelectable:)</code></td><td><code>Text(…)</code> + <code>.textSelection(.enabled)</code></td></tr>
 <tr><td><code>NotificationBadge(_:style:)</code></td><td><code>Badge(_:style:)</code> (circle for one digit, capsule for more); <code>.badge(n)</code> in a List row or tab bar.</td></tr>
 <tr><td><code>Illustration(_:bundle:layout:)</code></td><td><code>Image(name, bundle:).resizable().scaledToFit()</code> (+ <code>.frame(maxHeight:)</code>). EmptyState / Dialog <code>imgName:</code> unchanged.</td></tr></table>
-<h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.0"</code> (Xcode project and <code>ZLiteHome/Package.swift</code>).</li>
-<li>Fix the deprecation warnings: 17 Heading, 30 isSelectable, 4 Illustration, 2 NotificationBadge.</li></ol>"""
+<h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.5"</code> or later in every module <code>Package.swift</code> and pin it in each <code>Package.resolved</code> (done in the app: PR #2693, 13 Dec 2026, 4.0.5).</li>
+<li>Fix the deprecation warnings: 17 Heading, 60 isSelectable, 4 Illustration, 2 NotificationBadge (migration PR pending).</li></ol>"""
 
 (SITE / "components").mkdir(parents=True, exist_ok=True)
 for slug, title in PAGES:
