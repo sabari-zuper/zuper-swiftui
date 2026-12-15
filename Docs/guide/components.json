@@ -253,6 +253,12 @@
   "figure": [
    "images/audit/ListChoice-kinds.png",
    "Every kind of ListChoice row in .native (iOS 27.2), with the parameter that makes it."
+  ],
+  "more_snapshots": [
+   [
+    "ListChoice_tiles",
+    "icon tiles"
+   ]
   ]
  },
  {
@@ -491,7 +497,13 @@
   ],
   "a11y": "Children stay separate: the title, message and each button are read in order. The icon is decorative; say the status in the title or message.",
   "code": "Alert(\"Payment pending\", description: \"A previous payment is still processing.\",\n      icon: .sfSymbol(\"xmark.octagon.fill\"), buttons: .primaryAndSecondary(\"Retry\", \"Cancel\"), status: .critical)",
-  "snapshot": "Alert"
+  "snapshot": "Alert",
+  "more_snapshots": [
+   [
+    "Alert_inline",
+    "compact (0–1 action)"
+   ]
+  ]
  },
  {
   "name": "Dialog",
@@ -532,7 +544,7 @@
    "Don't put actions in a toast: use an Alert with buttons.",
    "Don't use it for errors the user must fix: put them by the field or in an Alert."
   ],
-  "a11y": "Read as one static text element (icon hidden). The queue keeps it on screen long enough to be read; a swipe up dismisses it.",
+  "a11y": "Read as one static text element (icon hidden). The queue keeps it on screen long enough to be read; a swipe towards its edge dismisses it (down for the native toast at the bottom, up for the .zuper toast at the top).",
   "code": "toastQueue.add(\"Quote sent\")",
   "snapshot": "Toast",
   "apple_images": [
@@ -571,7 +583,7 @@
   "apple_images": [
    [
     "images/audit/EmptyImage-iOS27-light.jpg",
-    "iOS 27 light: Apple's ContentUnavailableView with the app's illustration (left) · Zuper EmptyState with the same image (right)"
+    "iOS 27 light: Apple's ContentUnavailableView (left) · Zuper EmptyState, compact since 4.0.5 (N11, right): image up to 88 pt, headline title"
    ],
    [
     "images/audit/EmptyImage-iOS27-dark.jpg",
