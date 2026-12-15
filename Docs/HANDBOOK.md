@@ -83,7 +83,7 @@ look, so users see no difference until the app moves up.
 
 ### Claude desktop skill: install or update
 
-1. In zuper-swiftui: `scripts/package-desktop-skill.sh` → `~/Downloads/zuper-native-design.zip`.
+1. In zuper-swiftui: `scripts/package-desktop-skill.sh` → `~/Downloads/zuper-ios-native-design.zip` (skill name `zuper-ios-native-design`, so an upload replaces the installed one).
 2. Claude desktop → **Settings → Customize → Skills → + Add → Upload a skill** → choose the ZIP, toggle on.
 3. For the whole Zuperinc organisation, an **Owner** uploads the same ZIP in Organization settings → Skills.
    The app is on 4.0.x now, so it can be shared.
