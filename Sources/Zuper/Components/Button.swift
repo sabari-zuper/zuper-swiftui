@@ -57,6 +57,7 @@ public struct Button: View {
             // Brand-filled buttons: Product Normal is white in dark mode, where the system style keeps white text,
             // so the label takes the opposite colour (white on black, black on white).
             .modifier(BrandFilledLabel(isOn: style.isNativeBrandFilled))
+            .modifier(SubtleStatusLabel(color: style.nativeSubtleTextColor))
         }
     }
 
@@ -213,16 +214,28 @@ extension Button {
 
         /// Native tint. Primary, prominent and secondary use Zuper's brand colour (Product Normal: black, white in dark
         /// mode), the same colour as the `.zuper` primary button, so screens hosted outside the app's tinted root
-        /// don't fall back to Apple blue (`.tint(nil)` resets to blue, review 20/33). Status colours are system colours.
+        /// don't fall back to Apple blue (`.tint(nil)` resets to blue, review 20/33). Filled status and destructive
+        /// buttons use the deeper status fill, so white text reads at 4.5:1 or more in light and dark (decision A1);
+        /// Apple's bright system colours gave 2.0–3.6:1. Subtle ones keep the system colour for their tint and draw the
+        /// label in `nativeSubtleTextColor`.
         var nativeTint: SwiftUI.Color? {
             switch self {
             case .primary, .prominent, .secondary:  return .productNormal
             case .neutral:                          return .primary
-            case .destructive:                      return .red
-            case .status(.info, _):                 return .blue
-            case .status(.success, _):              return .green
-            case .status(.warning, _):              return .orange
-            case .status(.critical, _):             return .red
+            case .destructive:                      return Color(uiColor: Status.critical.nativeSolidFillColor)
+            case .status(let status, false):        return Color(uiColor: status.nativeSolidFillColor)
+            case .status(let status, true):         return Color(uiColor: status.nativeUIColor)
+            }
+        }
+
+        /// Subtle status buttons keep Apple's tinted background (the bright status colour) but draw the label in the
+        /// readable status text colour, 4.5:1 or more on that tint (decision A1).
+        var nativeSubtleTextColor: UIColor? {
+            guard case .status(let status, true) = self else { return nil }
+            // The badge text colour, a step stronger: the button's tint is a little denser than a badge's.
+            return UIColor { traits in
+                let base = status.nativeTintedTextColor.resolvedColor(with: traits)
+                return traits.userInterfaceStyle == .dark ? base.mixed(with: .white, by: 0.25) : base.mixed(with: .black, by: 0.15)
             }
         }
 
@@ -565,6 +578,18 @@ public extension View {
 }
 
 /// Opposite-colour label for brand-filled native buttons; other buttons keep the system style's colours.
+private struct SubtleStatusLabel: ViewModifier {
+    let color: UIColor?
+
+    func body(content: Content) -> some View {
+        if let color {
+            content.foregroundStyle(Color(uiColor: color))
+        } else {
+            content
+        }
+    }
+}
+
 private struct BrandFilledLabel: ViewModifier {
     let isOn: Bool
 
