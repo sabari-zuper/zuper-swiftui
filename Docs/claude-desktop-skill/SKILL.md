@@ -1,5 +1,5 @@
 ---
-name: zuper-native-design
+name: zuper-ios-native-design
 description: Zuper iOS design system (zuper-swiftui 4.x) for designing, writing or reviewing Zuper iOS screens in SwiftUI, especially native screens that should look like iOS 26 / 27. Use when someone asks for a Zuper screen, mock-up, component choice, colours, fonts, spacing, "make it native", "match Apple", HIG, DESIGN.md, or a design review of Zuper iOS UI.
 ---
 

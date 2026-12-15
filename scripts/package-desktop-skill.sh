@@ -9,11 +9,12 @@ set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${1:-$HOME/Downloads}
 TMP=$(mktemp -d)
-mkdir -p "$TMP/zuper-native-design"
-cp "$ROOT/Docs/claude-desktop-skill/SKILL.md" "$TMP/zuper-native-design/SKILL.md"
-cp "$ROOT/DESIGN.md" "$TMP/zuper-native-design/DESIGN.md"
-cp "$ROOT/Docs/guide/components.json" "$TMP/zuper-native-design/components.json"
-rm -f "$OUT/zuper-native-design.zip"
-(cd "$TMP" && zip -qr "$OUT/zuper-native-design.zip" zuper-native-design)
+NAME=zuper-ios-native-design   # must match name: in Docs/claude-desktop-skill/SKILL.md (Claude replaces a skill by name)
+mkdir -p "$TMP/$NAME"
+cp "$ROOT/Docs/claude-desktop-skill/SKILL.md" "$TMP/$NAME/SKILL.md"
+cp "$ROOT/DESIGN.md" "$TMP/$NAME/DESIGN.md"
+cp "$ROOT/Docs/guide/components.json" "$TMP/$NAME/components.json"
+rm -f "$OUT/$NAME.zip"
+(cd "$TMP" && zip -qr "$OUT/$NAME.zip" "$NAME")
 rm -rf "$TMP"
-echo "$OUT/zuper-native-design.zip"
+echo "$OUT/$NAME.zip"
