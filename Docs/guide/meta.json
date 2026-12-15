@@ -443,8 +443,8 @@
      ".bordered grey, label-colour text"
     ],
     [
-     "Destructive",
-     "red"
+     "Destructive / status (filled)",
+     "the deeper status fill (Status.nativeSolidFillColor): white text 4.5:1 or more, light and dark"
     ],
     [
      "Sizes",
@@ -453,6 +453,10 @@
     [
      "Shape",
      "capsule"
+    ],
+    [
+     "Status (subtle)",
+     "Apple's tinted background; label in the readable status text colour (4.5:1 or more)"
     ]
    ],
    "voiceover": [
@@ -463,7 +467,8 @@
    ],
    "changelog": [
     "4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1).",
-    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged."
+    "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
+    "4.0.7: destructive and filled status buttons use the deeper status fill and subtle ones a readable label (decision A1; white text on Apple's bright fills was 2.0–3.6:1)."
    ]
   },
   "ButtonLink": {
@@ -487,6 +492,10 @@
     [
      "Zuper tokens in .custom",
      "mapped to system colours"
+    ],
+    [
+     "Destructive",
+     "readable red (Status.critical.nativeTintedTextColor), 5.7:1 light, 6.7:1 dark (N12)"
     ]
    ],
    "voiceover": [
@@ -496,7 +505,8 @@
     ]
    ],
    "changelog": [
-    "4.0.0: primary system blue explicitly; icons sized like Apple's."
+    "4.0.0: primary system blue explicitly; icons sized like Apple's.",
+    "4.0.7: destructive text in the readable red (N12); system red text was 3.2:1 on the grouped background."
    ]
   },
   "Switch": {
@@ -752,63 +762,31 @@
    "status": "Stable",
    "reviewed": "29/33",
    "uses": "~118 (critical 60, warning 40, info 18)",
-   "parity": "TipView within 0.3 pt (two buttons, 27 / 26); compact layout is Zuper's (N10)",
+   "parity": "Compact layout is Zuper's (N10, N13); iOS has no inline alert",
    "related": [
     "Toast",
     "Dialog"
    ],
    "specs": [
     [
-     "Compact (0–1 action): background",
-     "the card colour (secondarySystemGroupedBackground: white in light, dark grey in dark), no rim, the card corner radius, 14 pt padding"
+     "Card (cardColor:)",
+     ".white (default): the card colour, white in light and dark grey in dark, no rim; .grey: secondary system background with a soft 1 pt rim; card corner radius, 14 pt padding"
     ],
     [
-     "Compact: icon",
+     "Icon",
      "title3 status glyph, status colour"
     ],
     [
-     "Compact: text",
+     "Text",
      "headline title over a secondary subheadline message, 2 pt apart (status colour with applyStatusColor)"
     ],
     [
-     "Compact: action",
+     "One action",
      "subheadline semibold text, not a button: readable red for critical, system blue otherwise; 6 pt under the message"
     ],
     [
-     "Two buttons: background",
-     "secondarySystemBackground, soft 1 pt rim, 24 pt radius (26 / 27)"
-    ],
-    [
-     "Two buttons: padding",
-     "16 pt"
-    ],
-    [
-     "Two buttons: icon",
-     "38 pt glyph, status colour, top of a 50 pt frame; fixed size"
-    ],
-    [
-     "Two buttons: title",
-     "headline, label colour (status colour with applyStatusColor)"
-    ],
-    [
-     "Two buttons: message",
-     "subheadline, secondary (status colour with applyStatusColor)"
-    ],
-    [
-     "Two buttons: title to message",
-     "4 pt (27), 8 pt (26)"
-    ],
-    [
-     "Two buttons: buttons",
-     "large semibold capsules, 10 pt apart, primary last; stacked primary first at accessibility sizes"
-    ],
-    [
-     "Accessibility sizes",
-     "icon above the text"
-    ],
-    [
-     "iOS 17",
-     "the same card (TipView there is a plain list style; accepted, P1)"
+     "Two actions",
+     "small capsules (Button size .small): primary filled, secondary tinted, in the status colour; primary last, 8 pt apart, 10 pt under the message; stacked, primary first, at accessibility sizes (N13)"
     ],
     [
      "Default look (.zuper)",
@@ -824,7 +802,8 @@
    "changelog": [
     "4.0.0: native laid out like TipKit's TipView (N8, review 29).",
     "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
-    "4.0.5: native messages with no or one action are compact, the action as text (N10, audit IOS-5119)."
+    "4.0.5: native messages with no or one action are compact, the action as text (N10, audit IOS-5119).",
+    "4.0.7: two actions are small capsules on the compact card instead of TipView's large capsules (N13); new cardColor: .white (default) / .grey."
    ]
   },
   "Dialog": {

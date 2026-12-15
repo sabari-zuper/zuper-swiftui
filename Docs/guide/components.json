@@ -238,7 +238,7 @@
   "do": [
    "Chevron (.disclosure) only for rows that open another screen (HIG).",
    ".radio for pick-one, .checkbox for pick-several: both show a plain checkmark; for pick-several say so in the Card footer (\"Select all that apply\").",
-   "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(.systemRed).",
+   "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(Status.critical.nativeTintedTextColor) (readable red, N12).",
    "Keep titles short; put detail in the description.",
    "Icon tiles (iconBackgroundColor:) take a plain SF Symbol; the tile fits it to two-thirds of its size, so wide and tall symbols look the same size."
   ],
@@ -287,7 +287,7 @@
   "group": "Controls",
   "summary": "The primary actions on a screen.",
   "apple": "SwiftUI Button with .borderedProminent / .bordered (content-layer buttons; glass is for controls floating over content).",
-  "native": "Apple's content-layer buttons (HIG Materials: no Liquid Glass in content), in the Zuper brand colour: .borderedProminent filled with Product Normal for primary and prominent (black with white text; white with black text in dark mode, the same colour as the .zuper primary button), .bordered for secondary and neutral (grey, label-colour text), red for destructive (role: .destructive), system colours for status. The brand colour is set by the component, so screens outside the app's tinted root don't turn Apple blue. Capsule, system label font, .large when full width, .regular when it hugs its label, .small for small; SF Symbol icons take the button's font. Shape, size, font and icons are pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Buttons; the Apple side shows Apple's default blue).",
+  "native": "Apple's content-layer buttons (HIG Materials: no Liquid Glass in content), in the Zuper brand colour: .borderedProminent filled with Product Normal for primary and prominent (black with white text; white with black text in dark mode, the same colour as the .zuper primary button), .bordered for secondary and neutral (grey, label-colour text), destructive and filled status buttons in the deeper status fill (Status.nativeSolidFillColor, 4.5:1 or more for white text; Apple's bright colours were 2.0–3.6:1), subtle status buttons with Apple's tinted background and the readable status text colour. The brand colour is set by the component, so screens outside the app's tinted root don't turn Apple blue. Capsule, system label font, .large when full width, .regular when it hugs its label, .small for small; SF Symbol icons take the button's font. Shape, size, font and icons are pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 (Gallery -audit Buttons; the Apple side shows Apple's default blue).",
   "use": [
    "One prominent action per view; secondary actions with .secondary."
   ],
@@ -296,7 +296,8 @@
    "Use .destructive for destructive actions and confirm them (HIG).",
    "Keep labels to a verb (\"Save\", \"Send quote\").",
    "Full width for the main action of a screen or sheet; .idealSize() when the button sits beside other content.",
-   "Use SF Symbols for icons so they size with the label."
+   "Use SF Symbols for icons so they size with the label.",
+   "A destructive action next to the main button is a red text link under it (ButtonLink(\"Reject\", colorStyle: .destructive), N12), not a second filled button."
   ],
   "dont": [
    "Don't put many prominent buttons in one view.",
@@ -312,7 +313,7 @@
   "group": "Controls",
   "summary": "A less important action shown as text.",
   "apple": "A text button: SwiftUI Button with .borderless style.",
-  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is red (role: .destructive); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font.",
+  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is the readable red (Status.critical.nativeTintedTextColor, 5.7:1 light / 6.7:1 dark; N12); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font.",
   "use": [
    "Secondary actions: \"View all\", \"Edit\", \"Show more\"."
   ],
@@ -320,7 +321,7 @@
   "do": [
    "Use for secondary actions inside content (\"View all\", \"Add note\", \"Edit\").",
    "Keep the label short and a verb.",
-   "Use .destructive for removing things."
+   "Use .destructive for removing things, and for a destructive action under the main button (N12)."
   ],
   "dont": [
    "Don't colour a ButtonLink like body text (ink): users can't tell it's tappable. Use .primary (blue).",
@@ -479,7 +480,7 @@
   "group": "Feedback",
   "summary": "An inline message in the content (info, success, warning, critical).",
   "apple": "TipKit's TipView (iOS's inline message); errors next to a field are a red section footer.",
-  "native": "Decision N10: inline messages with no or one action are compact: a title3 status icon, a headline title, the secondary subheadline message and the action as text (readable red for critical, system blue otherwise), on the card colour. Decision N8: with two buttons, laid out like TipKit's TipView (38 pt icon, capsule buttons, primary last), within 0.3 pt of Apple's on 27 / 26.",
+  "native": "Decision N10: inline messages are compact: a title3 status icon, a headline title and the secondary subheadline message on the card colour. One action is text (readable red for critical, system blue otherwise). Decision N13 (4.0.7): two actions are small capsules in the status colour (primary filled, secondary tinted), primary last; the TipKit TipView layout (large capsules, 38 pt icon) is no longer used because it dominated dense screens. cardColor: .white (default, the card colour) or .grey (grey card with a soft rim).",
   "use": [
    "A message about the screen or a section that needs the user's attention: info, warning or critical (the app has 118).",
    "A message that offers up to two actions (\"Retry\", \"Cancel\")."
@@ -488,7 +489,8 @@
   "do": [
    "Pass the status icon (info, warning, critical) so the status is visible without colour.",
    "Keep the title short and the message to one or two sentences.",
-   "Put the primary action in primary: it is drawn last, on the right."
+   "Prefer one action (drawn as text); with two, put the main one in primary: it is drawn last, on the right.",
+   "Leave cardColor at .white; use .grey only when the message should sit back on a white screen."
   ],
   "dont": [
    "Don't use Alert for a field error: use the field's message.",
@@ -502,6 +504,10 @@
    [
     "Alert_inline",
     "compact (0–1 action)"
+   ],
+   [
+    "Alert_two_actions",
+    "two actions and the grey card"
    ]
   ]
  },

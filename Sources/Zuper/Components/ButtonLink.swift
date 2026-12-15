@@ -45,6 +45,11 @@ public struct ButtonLink: View {
             .font(.body)
             .frame(maxWidth: size.maxWidth, minHeight: size == .default ? nil : 44)
             .contentShape(Rectangle())
+            // Destructive text in the readable red (5.7:1 light, 6.7:1 dark); system red text is 3.2:1 on the grouped
+            // background (decision A1). A destructive action next to the main button is this text button, not a
+            // second filled button (decision N12).
+            .foregroundStyle(colorStyle == .destructive
+                ? AnyShapeStyle(Color(uiColor: Status.critical.nativeTintedTextColor)) : AnyShapeStyle(.tint))
         }
         .buttonStyle(.borderless)
         .tint(colorStyle.nativeTint)

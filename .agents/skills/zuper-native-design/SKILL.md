@@ -65,8 +65,11 @@ Components with a decided native look (keep them that way):
 
 - **DropDown (N7):** Apple's chevrons only: ⌃⌄ for a menu, `chevron.right` with a grey value for a navigation row, none
   for `.none`; custom suffix images become the menu chevron.
-- **Alert (N8, N10):** 0–1 action: compact inline message (title3 status icon, headline title, secondary message, the
-  action as text: readable red for critical, blue otherwise). Two buttons: TipKit's `TipView` layout, primary last.
+- **Alert (N10, N13):** compact inline message on a white card (title3 status icon, headline title, secondary message).
+  One action as text (readable red for critical, blue otherwise); two as small capsules in the status colour, primary
+  last. `cardColor: .grey` only for a message that should sit back on a white screen.
+- **Destructive next to the main button (N12):** a red `ButtonLink(..., colorStyle: .destructive)` under it, never a second
+  filled button. Filled status / destructive buttons use the deeper fill (white text ≥ 4.5:1, A1).
 - **Toast (N9):** Liquid Glass HUD capsule at the bottom above the tab bar, subheadline regular, announced to VoiceOver.
 - **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
 - **EmptyState (N11):** compact: image up to 88 pt, headline title, secondary subheadline message, one regular-size

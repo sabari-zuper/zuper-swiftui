@@ -15,6 +15,7 @@ final class GalleryTests: XCTestCase {
 
     func test_Alert() { gallery(AlertPreviews.snapshot) }
     func test_Alert_inline() { gallery(AlertPreviews.inlineSnapshot) }
+    func test_Alert_two_actions() { gallery(AlertPreviews.twoActionSnapshot) }
     func test_Badge() { gallery(BadgePreviews.snapshot) }
     func test_BadgeList() { gallery(BadgeListPreviews.snapshot) }
     func test_Button() { gallery(ButtonPreviews.snapshot) }

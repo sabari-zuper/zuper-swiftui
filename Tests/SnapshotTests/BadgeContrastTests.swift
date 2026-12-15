@@ -81,4 +81,31 @@ final class BadgeContrastTests: XCTestCase {
             }
         }
     }
+    /// Native buttons (decision A1, Option 3 + N12): white on filled status / destructive buttons, readable text on subtle
+    /// buttons (tint at up to 20 % over the page) and the destructive ButtonLink text, all >= 4.5:1, light and dark.
+    func test_nativeButtonsMeetWCAGAA() {
+        let filled: [Button.Style] = [.destructive, .status(.info, subtle: false), .status(.success, subtle: false),
+                                      .status(.warning, subtle: false), .status(.critical, subtle: false)]
+        let subtle: [Button.Style] = [.status(.info, subtle: true), .status(.success, subtle: true),
+                                      .status(.warning, subtle: true), .status(.critical, subtle: true)]
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let t = UITraitCollection(userInterfaceStyle: style)
+            let mode = style == .dark ? "dark" : "light"
+            for b in filled {
+                let fill = UIColor(b.nativeTint!).resolvedColor(with: t)
+                XCTAssertGreaterThanOrEqual(ratio(.white, fill), 4.5, "filled \(b), \(mode)")
+            }
+            for page in [UIColor.secondarySystemGroupedBackground, .systemGroupedBackground, .systemBackground] {
+                let bg = page.resolvedColor(with: t)
+                for b in subtle {
+                    let tint = UIColor(b.nativeTint!).resolvedColor(with: t)
+                    let text = b.nativeSubtleTextColor!.resolvedColor(with: t)
+                    XCTAssertGreaterThanOrEqual(ratio(text, bg.mixed(with: tint, by: 0.2)), 4.5, "subtle \(b), \(mode)")
+                }
+                let link = Status.critical.nativeTintedTextColor.resolvedColor(with: t)
+                XCTAssertGreaterThanOrEqual(ratio(link, bg), 4.5, "destructive ButtonLink, \(mode)")
+            }
+        }
+    }
 }
+

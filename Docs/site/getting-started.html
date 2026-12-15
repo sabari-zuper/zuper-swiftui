@@ -73,7 +73,7 @@ document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=f
 window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
 if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
 </script></head>
-<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.6 · default and native</span></header>
+<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.7 · default and native</span></header>
 <div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="index.html">Introduction</a>
@@ -121,7 +121,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <a href="components/Badge.html">Badge</a>
 <a href="components/NotificationBadge.html">NotificationBadge<i>Deprecated</i></a>
 <a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Getting started</h1><p class="lede">Turn a screen native in one line.</p>
-<h2>Add the package</h2><p>Depend on <code>zuper-swiftui</code> <code>from: "4.0.6"</code>. 4.0.0 added the native variant; the
+<h2>Add the package</h2><p>Depend on <code>zuper-swiftui</code> <code>from: "4.0.7"</code>. 4.0.0 added the native variant; the
 default <code>.zuper</code> look is unchanged. It is a major version because unused link APIs were removed; see
 <a href="release-notes.html">Release notes</a>.</p>
 <h2>Opt a screen in</h2><pre><code>import Zuper
@@ -142,4 +142,4 @@ struct CustomFieldsView: View {
 <h2>Behind a feature flag</h2><pre><code>.zuperVariant(isNativeCustomFieldsEnabled ? .native : .zuper)</code></pre>
 <p>Read the flag once per screen. Flag off renders exactly what the screen shows today.</p>
 <h2>Mixing</h2><p>The environment value flows down, so a child can override it: <code>.zuperVariant(.zuper)</code> on one subview keeps the
-Zuper look there. Don't mix on purpose inside one card; match sibling views (ui.md rule 6).</p><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.6 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
+Zuper look there. Don't mix on purpose inside one card; match sibling views (ui.md rule 6).</p><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.7 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

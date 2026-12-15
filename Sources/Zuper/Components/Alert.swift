@@ -14,6 +14,15 @@ public enum AlertButtons {
     }
 }
 
+/// The card behind a native Alert (`.zuperVariant(.native)`; the default look takes its colour from `status:`).
+public enum AlertCardColor {
+    /// The card colour, as other Cards: white in light mode, dark grey in dark mode. Default.
+    case white
+    /// A grey card with a soft 1 pt rim (secondary system background), for a message that should sit back on a white
+    /// screen. The same dark grey as `.white` in dark mode.
+    case grey
+}
+
 /// Breaks the main user flow to present information.
 ///
 /// There are times when just simple information isn’t enough and the user needs
@@ -24,17 +33,14 @@ public enum AlertButtons {
 ///
 /// Use at most two actions in each Alert: one primary and one subtle.
 /// - Important: Component expands horizontally unless prevented by `fixedSize` or `idealSize` modifier.
-/// Native variant: with no or one action a compact message on the card colour (title3 status icon, headline title,
-/// secondary message, the action as text; N10); with two buttons laid out like TipKit's `TipView` (N8). iOS has no
+/// Native variant: a compact message on a white card (`cardColor:` `.white` or `.grey`): title3 status icon, headline
+/// title, secondary message; one action as text (N10), two actions as small capsules, primary last (N13). iOS has no
 /// inline alert; blocking alerts are `.alert` / `.confirmationDialog`.
 public struct Alert<Content: View>: View {
 
     @Environment(\.idealSize) var idealSize
     @Environment(\.zuperVariant) private var variant
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    /// TipView's icon: a 38 pt glyph in a 50 pt frame, the same at every text size (measured on 27.2, review 29/33).
-    private let tipIconSize: CGFloat = 38
-    private let tipIconFrame: CGFloat = 50
 
     private var isNative: Bool { variant == .native }
 
@@ -45,22 +51,17 @@ public struct Alert<Content: View>: View {
     let status: Status
     let isSuppressed: Bool
     let applyStatusColor: Bool
+    let cardColor: AlertCardColor
     @ViewBuilder let content: Content
 
     public var body: some View {
         if isNative { nativeBody } else { zuperBody }
     }
 
-    /// Native: messages with two buttons are laid out like TipKit's `TipView` (`tipBody`); messages with no or one
-    /// action use the compact inline layout (`compactBody`, DS-3 / IOS-5119), because TipView's 38 pt icon and full-width
-    /// capsule made inline errors dominate dense screens such as Home.
-    @ViewBuilder private var nativeBody: some View {
-        if case .primaryAndSecondary = buttons { tipBody } else { compactBody }
-    }
-
-    /// Compact inline message: a `.title3` status icon, `.headline` title, secondary `.subheadline` message and the
-    /// action as text (readable red for critical, system blue otherwise: tappable text is blue).
-    private var compactBody: some View {
+    /// Native: every message uses the compact inline layout (DS-3 / IOS-5119): a full TipView (38 pt icon, full-width
+    /// capsules) made inline messages dominate dense screens such as Home. One action is text (N10); two actions are
+    /// small capsules, primary last (N13).
+    private var nativeBody: some View {
         HStack(alignment: .top, spacing: 10) {
             if iconContent.isEmpty == false {
                 Group {
@@ -84,122 +85,44 @@ public struct Alert<Content: View>: View {
                         .accessibility(.alertDescription)
                 }
                 content
-                compactAction
+                nativeActions
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
         .padding(14)
-        .background(Color(uiColor: .secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
+        .modifier(NativeAlertCard(color: cardColor))
         .accessibilityElement(children: .contain)
     }
 
-    @ViewBuilder private var compactAction: some View {
+    @ViewBuilder private var nativeActions: some View {
         switch buttons {
         case .primary(let action), .secondary(let action):
+            // One action: text, readable red for critical, system blue otherwise (tappable text is blue; N10).
             SwiftUI.Button(action: action.action) {
                 SwiftUI.Text(action.label).font(.subheadline.weight(.semibold))
             }
             .foregroundStyle(Color(uiColor: status == .critical ? status.nativeTintedTextColor : .systemBlue))
             .padding(.top, 6)
             .accessibility({ if case .primary = buttons { return .alertButtonPrimary }; return .alertButtonSecondary }())
-        case .none, .primaryAndSecondary:
-            EmptyView()
-        }
-    }
-
-    /// Two buttons: laid out like TipKit's `TipView`, iOS's inline message: a card in the system card colour, a large
-    /// status-coloured icon, a `.headline` title over a secondary `.subheadline` message, and large capsule
-    /// buttons with the primary action last (review 29/33).
-    private var tipBody: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            // At accessibility sizes the icon moves above the text, as TipView does.
-            let header = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: 6))
-            header {
-                if iconContent.isEmpty == false {
-                    nativeIcon
-                        .foregroundStyle(status.nativeColor)
-                        // Top-aligned in the frame as TipView (a triangle's top sits as high as a circle's): the
-                        // glyph's ink starts 6 pt down at 38 pt, its own frame adds the rest.
-                        .padding(.top, tipIconSize * 0.07)
-                        .frame(width: tipIconFrame, height: tipIconFrame, alignment: .top)
-                        .accessibility(.alertIcon)
-                }
-                if isHeaderEmpty == false {
-                    VStack(alignment: .leading, spacing: tipTitleSpacing) {
-                        if title.isEmpty == false {
-                            Text(title, size: .headline, color: applyStatusColor ? .custom(status.nativeTintedTextColor) : .primary)
-                                .accessibility(.alertTitle)
-                        }
-                        if description.isEmpty == false {
-                            ZText(description, size: .subheadline,
-                                  color: .custom(applyStatusColor ? status.nativeTintedTextColor : .secondaryLabel))
-                                .accessibility(.alertDescription)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 5 / 3)
-                }
-            }
-            content
-            if buttons.isVisible {
-                // Primary last side by side, first when stacked (accessibility sizes); semibold, as TipView's actions.
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(spacing: 10) { nativePrimaryButton; nativeSecondaryButton }
-                        .fontWeight(.semibold)
-                } else {
-                    HStack(spacing: 10) { nativeSecondaryButton; nativePrimaryButton }
-                        .fontWeight(.semibold)
-                }
-            }
-        }
-        .frame(maxWidth: idealSize.horizontal == true ? nil : .infinity, alignment: .leading)
-        .padding(16)
-        .background(Color(uiColor: .secondarySystemBackground),
-                    in: RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous))
-        // TipView's rim: a soft 1 pt line, light and dark.
-        .overlay(
-            RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous)
-                .strokeBorder(Color(uiColor: .separator).opacity(0.25), lineWidth: 1)
-        )
-        .accessibilityElement(children: .contain)
-    }
-
-    /// Title to message: 4 pt on iOS 27, 8 pt on iOS 26 (TipView, measured on 27.2 / 26.5).
-    private var tipTitleSpacing: CGFloat {
-        if #available(iOS 27, *) { return 4 }
-        if #available(iOS 26, *) { return 8 }
-        return 4
-    }
-
-    @ViewBuilder private var nativePrimaryButton: some View {
-        switch buttons {
-        case .primary(let primary), .primaryAndSecondary(let primary, _):
-            Button(primary.label, style: primaryButtonStyle, size: .default, action: primary.action)
+        case .primaryAndSecondary(let primary, let secondary):
+            // Two actions: small capsules in the status colour, primary last; stacked, primary first, at
+            // accessibility sizes (N13).
+            let primaryButton = Button(primary.label, style: primaryButtonStyle, size: .small, action: primary.action)
                 .accessibility(.alertButtonPrimary)
-        case .none, .secondary:
-            EmptyView()
-        }
-    }
-
-    @ViewBuilder private var nativeSecondaryButton: some View {
-        switch buttons {
-        case .secondary(let secondary), .primaryAndSecondary(_, let secondary):
-            Button(secondary.label, style: secondaryButtonStyle, size: .default, action: secondary.action)
+            let secondaryButton = Button(secondary.label, style: secondaryButtonStyle, size: .small, action: secondary.action)
                 .accessibility(.alertButtonSecondary)
-        case .none, .primary:
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) { primaryButton; secondaryButton }
+                } else {
+                    HStack(spacing: 8) { secondaryButton; primaryButton }
+                }
+            }
+            .idealSize()
+            .padding(.top, 10)
+        case .none:
             EmptyView()
-        }
-    }
-
-    @ViewBuilder private var nativeIcon: some View {
-        if case let .sfSymbol(name, _, _) = iconContent {
-            Image(systemName: name).font(.system(size: tipIconSize)).symbolRenderingMode(.monochrome)
-        } else {
-            Icon(content: iconContent, size: .prominent)
         }
     }
 
@@ -333,6 +256,7 @@ public extension Alert {
         status: Status = .info,
         isSuppressed: Bool = false,
         applyStatusColor: Bool = false,
+        cardColor: AlertCardColor = .white,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
@@ -343,6 +267,7 @@ public extension Alert {
         self.isSuppressed = isSuppressed
         self.content = content()
         self.applyStatusColor = applyStatusColor
+        self.cardColor = cardColor
     }
     
     /// Creates Zuper Alert component.
@@ -353,7 +278,8 @@ public extension Alert {
         buttons: AlertButtons = .none,
         status: Status = .info,
         isSuppressed: Bool = false,
-        applyStatusColor: Bool = false
+        applyStatusColor: Bool = false,
+        cardColor: AlertCardColor = .white
     ) where Content == EmptyView {
         self.init(
             title,
@@ -363,6 +289,7 @@ public extension Alert {
             status: status,
             isSuppressed: isSuppressed,
             applyStatusColor: applyStatusColor,
+            cardColor: cardColor,
             content: { EmptyView() }
             
         )
@@ -539,6 +466,19 @@ struct AlertPreviews: PreviewProvider {
         }
         .padding(.medium)
     }
+
+    /// Two actions (small capsules, N13) and the grey card (`cardColor: .grey`) for the snapshot gallery.
+    static var twoActionSnapshot: some View {
+        VStack(spacing: .medium) {
+            Alert("Payment pending", description: "A previous payment is still processing.",
+                  icon: .sfSymbol("xmark.octagon.fill", color: nil), buttons: .primaryAndSecondary("Retry", "Cancel"), status: .critical)
+            Alert("New version available", description: "Update to get the latest job forms.",
+                  icon: .sfSymbol("info.circle.fill", color: nil), buttons: .primaryAndSecondary("Update", "Later"), status: .info)
+            Alert("Offline", description: "Changes are saved and sent when you are back online.",
+                  icon: .sfSymbol("wifi.slash", color: nil), buttons: .primary("Settings"), status: .warning, cardColor: .grey)
+        }
+        .padding(.medium)
+    }
 }
 
 struct AlertDynamicTypePreviews: PreviewProvider {
@@ -577,6 +517,24 @@ private struct AlertSurface<ZuperBackground: View>: ViewModifier {
             content
                 .background(zuperBackground)
                 .cornerRadius(BorderRadius.iOS26)
+        }
+    }
+}
+
+/// Native Alert card: `.white` is the card colour (as other Cards); `.grey` the secondary system background with a
+/// soft rim, so it still shows on a grey grouped screen.
+private struct NativeAlertCard: ViewModifier {
+    let color: AlertCardColor
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: NativeMetrics.sectionCornerRadius, style: .continuous)
+        switch color {
+        case .white:
+            content.background(Color(uiColor: .secondarySystemGroupedBackground), in: shape)
+        case .grey:
+            content
+                .background(Color(uiColor: .secondarySystemBackground), in: shape)
+                .overlay(shape.strokeBorder(Color(uiColor: .separator).opacity(0.25), lineWidth: 1))
         }
     }
 }
