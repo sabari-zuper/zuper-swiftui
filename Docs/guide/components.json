@@ -560,7 +560,7 @@
    ],
    [
     "images/audit/Toast-native.jpg",
-    "Zuper .native Toast over a list, iOS 27 light and dark (the demo shows three; the app shows one at a time)"
+    "Zuper .native Toast at the bottom above the tab bar, iOS 27 light and dark (since 4.0.5; the .zuper toast stays at the top)"
    ]
   ]
  },
