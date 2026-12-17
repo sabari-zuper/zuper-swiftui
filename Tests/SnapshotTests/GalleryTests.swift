@@ -19,6 +19,7 @@ final class GalleryTests: XCTestCase {
     func test_Badge() { gallery(BadgePreviews.snapshot) }
     func test_BadgeList() { gallery(BadgeListPreviews.snapshot) }
     func test_Button() { gallery(ButtonPreviews.snapshot) }
+    func test_Button_menu() { gallery(ButtonPreviews.menuSnapshot) }
     func test_ButtonLink() { gallery(ButtonLinkPreviews.snapshot) }
     func test_Card() { gallery(CardPreviews.snapshot) }
     func test_Card_additions() { gallery(CardPreviews.additions) }

@@ -439,5 +439,7 @@ Each rule can be checked in code review or with grep.
 - Do show inline messages with `Alert` (status icon + text); don't tint the whole message box.
 - Do confirm actions with `toastQueue.add(...)`; don't put actions or long errors in a toast.
 - Do give inline messages one action where you can (drawn as text, N10); two actions are small capsules (N13). Don't use a two-button Alert for a routine error.
+- Do give a `Menu` the button look with `.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))`; don't copy
+  the button style into app code (IOS-5197).
 - Do put a destructive action next to the main button as a red text link under it (`ButtonLink(..., colorStyle: .destructive)`, N12); don't stack two filled buttons.
 - Don't use `EmptyState` for hints such as a search start prompt; use a secondary `Text`.

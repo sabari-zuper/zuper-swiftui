@@ -711,6 +711,9 @@ GUIDE["release-notes"] = """<h1>Release notes</h1><p class="lede">The latest rel
 patch releases after it come from the whole-app audit (IOS-5119). Docs-only changes go to main without a new version.</p>
 <h2>4.0.1 – 4.0.6</h2>
 <table><tr><th>Version</th><th>Look</th><th>Change</th></tr>
+<tr><td>4.1.0</td><td>API</td><td><code>Zuper.Button.ButtonStyle</code> has a public <code>init(style:size:)</code>: a <code>Menu</code> takes the
+Zuper button look with <code>.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))</code> instead of a copied style (IOS-5197).
+Additive; no visual change. New snapshot <code>test_Button_menu</code>.</td></tr>
 <tr><td>4.0.7</td><td>Native</td><td><code>Alert</code> with two actions: small capsules on the compact card (N13); new <code>cardColor:</code>
 <code>.white</code> / <code>.grey</code>. <code>Button</code>: destructive and filled status buttons use the deeper status fill and subtle ones a readable
 label, so white and status text read at 4.5:1 or more (A1; Apple's bright fills gave 2.0–3.6:1). <code>ButtonLink</code> destructive text in the readable

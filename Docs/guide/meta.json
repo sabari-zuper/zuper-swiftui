@@ -457,6 +457,10 @@
     [
      "Status (subtle)",
      "Apple's tinted background; label in the readable status text colour (4.5:1 or more)"
+    ],
+    [
+     "ButtonStyle (public)",
+     "Zuper.Button.ButtonStyle(style:size:): the default-look surface (background, pressed colour, capsule) for a Menu or SwiftUI.Button; the label sets its text and padding"
     ]
    ],
    "voiceover": [
@@ -468,7 +472,8 @@
    "changelog": [
     "4.0.0: content buttons bordered (N4); icons sized like Apple's; brand colour (B1).",
     "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
-    "4.0.7: destructive and filled status buttons use the deeper status fill and subtle ones a readable label (decision A1; white text on Apple's bright fills was 2.0–3.6:1)."
+    "4.0.7: destructive and filled status buttons use the deeper status fill and subtle ones a readable label (decision A1; white text on Apple's bright fills was 2.0–3.6:1).",
+    "4.1.0: Zuper.Button.ButtonStyle has a public init(style:size:), so a Menu can take the Zuper button look without copying the style (IOS-5197). New snapshot test_Button_menu."
    ]
   },
   "ButtonLink": {

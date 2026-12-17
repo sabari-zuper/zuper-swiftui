@@ -332,10 +332,28 @@ extension Button {
         }
     }
 
+    /// The default (`.zuper`) button surface: the style's background, darker while pressed, and the capsule corners.
+    /// Public so app code can give a `Menu` the Zuper button look (IOS-5197):
+    ///
+    ///     Menu { … } label: {
+    ///         Text(title, size: Button.Size.default.textSize, color: .custom(Button.Style.primary.foregroundUIColor), weight: .semibold)
+    ///             .padding(.horizontal, .medium)
+    ///             .padding(.vertical, Button.Size.default.verticalPadding)
+    ///     }
+    ///     .menuStyle(.button)
+    ///     .buttonStyle(Zuper.Button.ButtonStyle(style: .primary))
+    ///
+    /// It draws the surface only; the label sets its own text and padding. In a `.zuperVariant(.native)` screen use
+    /// SwiftUI's `.borderedProminent` instead, as the native `Zuper.Button` does.
     public struct ButtonStyle: SwiftUI.ButtonStyle {
 
         var style: Style
         var size: Size
+
+        public init(style: Style = .primary, size: Size = .default) {
+            self.style = style
+            self.size = size
+        }
 
         public func makeBody(configuration: Configuration) -> some View {
             configuration.label
@@ -471,6 +489,26 @@ struct ButtonPreviews: PreviewProvider {
         VStack(alignment: .leading, spacing: .xLarge) {
             Button("Button with SF Symbol", icon: .sfSymbol("info.circle.fill"))
         }
+    }
+
+    /// A `Menu` given the Zuper button look with the public `ButtonStyle` (IOS-5197), next to a `Zuper.Button`.
+    static var menuSnapshot: some View {
+        VStack(spacing: .medium) {
+            Button("Show related media", style: .primary) {}
+                .idealSize()
+            Menu {
+                SwiftUI.Button("Customer") {}
+                SwiftUI.Button("Project") {}
+            } label: {
+                Text("Show related media", size: Button.Size.default.textSize,
+                     color: .custom(Button.Style.primary.foregroundUIColor), weight: .semibold)
+                    .padding(.horizontal, .medium)
+                    .padding(.vertical, Button.Size.default.verticalPadding)
+            }
+            .menuStyle(.button)
+            .buttonStyle(Zuper.Button.ButtonStyle(style: .primary))
+        }
+        .padding(.medium)
     }
 
     static var snapshot: some View {
