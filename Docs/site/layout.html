@@ -73,7 +73,7 @@ document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=f
 window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
 if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
 </script></head>
-<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.0.7 · default and native</span></header>
+<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.1.0 · default and native</span></header>
 <div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="index.html">Introduction</a>
@@ -166,4 +166,4 @@ Picker("Section", selection: $tab) {
 <p>2 to 5 short labels; it switches views in place (for different screens use a tab bar or navigation).</p>
 <ul><li>Tap targets at least 44 × 44 pt.</li><li>Row separators start where the text starts.</li>
 <li>Spacing tokens (<code>.small</code>, <code>.medium</code>…) are unchanged in both variants.</li>
-<li>Re-measure on every new iOS: <code>scripts/audit-capture.sh &lt;sim&gt;</code>, then compare the Apple and Zuper screens.</li></ul><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.0.7 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
+<li>Re-measure on every new iOS: <code>scripts/audit-capture.sh &lt;sim&gt;</code>, then compare the Apple and Zuper screens.</li></ul><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.1.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

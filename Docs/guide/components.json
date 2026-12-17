@@ -297,7 +297,8 @@
    "Keep labels to a verb (\"Save\", \"Send quote\").",
    "Full width for the main action of a screen or sheet; .idealSize() when the button sits beside other content.",
    "Use SF Symbols for icons so they size with the label.",
-   "A destructive action next to the main button is a red text link under it (ButtonLink(\"Reject\", colorStyle: .destructive), N12), not a second filled button."
+   "A destructive action next to the main button is a red text link under it (ButtonLink(\"Reject\", colorStyle: .destructive), N12), not a second filled button.",
+   "A Menu that must look like a button (e.g. \"Show related media\" opening a list): .menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary)) with the label's text in Button.Size / Button.Style tokens; don't copy the style into the app (IOS-5197)."
   ],
   "dont": [
    "Don't put many prominent buttons in one view.",
@@ -306,7 +307,13 @@
   ],
   "a11y": "At least 44 pt; label read as the button title.",
   "code": "Button(\"Send quote\", style: .primary) { send() }\nButton(\"Delete\", style: .destructive) { confirmDelete() }",
-  "snapshot": "Button"
+  "snapshot": "Button",
+  "more_snapshots": [
+   [
+    "Button_menu",
+    "Menu with Zuper.Button.ButtonStyle (below a Zuper.Button)"
+   ]
+  ]
  },
  {
   "name": "ButtonLink",
