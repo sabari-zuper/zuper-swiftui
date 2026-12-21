@@ -73,7 +73,7 @@ document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=f
 window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
 if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
 </script></head>
-<body><header class="top"><a href="../index.html"><b>Zuper Design System</b></a><span>iOS · 4.1.0 · default and native</span></header>
+<body><header class="top"><a href="../index.html"><b>Zuper Design System</b></a><span>iOS · 4.2.0 · default and native</span></header>
 <div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="../index.html">Introduction</a>
@@ -157,4 +157,4 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Alert.html"><b>Alert</b><span>An inline message in the content (info, success, warning, critical).</span></a><a class="card" href="Button.html"><b>Button</b><span>The primary actions on a screen.</span></a></div>
 <h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>system alert layout (N3); pixel parity with .alert on 26 / 27, Apple&#x27;s 48 pt buttons, accessibility width (review 30).</td></tr></table>
-<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.1.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
+<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.2.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

@@ -27,6 +27,22 @@ public enum ListChoiceDisclosure: Equatable {
     case `switch`(isEnabled: Bool = true, isOn: Bool = true)
     /// An icon content.
     case icon(Icon.Content)
+    /// A non-interactive selection circle for picking several items from a list (Mail's edit mode, Photos).
+    ///
+    /// Default look: a 22 pt `blueNormal` circle with a white bold tick, and a 1.5 pt `cloudDark` ring when not
+    /// checked; the tick scales in with the fill. Native: Apple's selection indicator (`checkmark.circle.fill` in
+    /// system blue, `circle` when not checked), as ``Checkbox`` draws it in that look.
+    case circleCheck(isChecked: Bool = true)
+}
+
+/// The horizontal insets a ``ListChoice`` adds around its header and its disclosure.
+public enum ListChoiceHeaderInsets: Equatable {
+    /// The row insets: the header content is inset from the row's edge when the row has no title or icon, and from
+    /// the trailing edge when it has no disclosure; the disclosure is inset on both sides.
+    case `default`
+    /// No row insets: the header content and the disclosure sit flush with the row's edges, and the caller's
+    /// content owns its spacing (a custom row such as an avatar, a name and a selection circle).
+    case none
 }
 /// Size options for ListChoice icon background.
 public enum ListChoiceIconBackgroundSize {
@@ -79,6 +95,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
     let content: Content
     let action: () -> Void
     let position: ListChoiceDisclosurePosition
+    let headerInsets: ListChoiceHeaderInsets
     @ViewBuilder let headerContent: HeaderContent
 
     public var body: some View {
@@ -107,7 +124,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is leading
             if position == .leading {
                 disclosureView
-                    .padding(.leading, rowInset)
+                    .padding(.leading, hasRowInsets ? rowInset : 0)
                     .padding(.vertical, isNative ? 0 : .small)
                     .modifier(RowAccessory(isNative: isNative))
             }
@@ -118,7 +135,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             // If position is trailing
             if position == .trailing {
                 disclosureView
-                    .padding(.horizontal, rowInset)
+                    .padding(.horizontal, hasRowInsets ? rowInset : 0)
                     .padding(.vertical, isNative ? 0 : .small)
                     .modifier(RowAccessory(isNative: isNative))
             }
@@ -142,8 +159,8 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                     .padding(.vertical, rowVerticalPadding)
 
                 headerContent
-                    .padding(.leading, isHeaderEmpty ? rowInset : 0)
-                    .padding(.trailing, disclosure == .none ? rowInset : 0)
+                    .padding(.leading, isHeaderEmpty && hasRowInsets ? rowInset : 0)
+                    .padding(.trailing, disclosure == .none && hasRowInsets ? rowInset : 0)
                     .accessibility(.listChoiceValue)
             }
         }
@@ -192,6 +209,8 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
 
     /// Row insets: the measured system list-row metrics in `.native` (``NativeMetrics``), Zuper's otherwise.
     private var rowInset: CGFloat { isNative ? NativeMetrics.rowInset : .medium }
+    /// `false` for ``ListChoiceHeaderInsets/none``: the header content and the disclosure sit flush with the row.
+    private var hasRowInsets: Bool { headerInsets == .default }
     private var rowVerticalPadding: CGFloat {
         isNative ? NativeMetrics.rowVerticalPadding(scaled: scaledRowPadding) : verticalPadding
     }
@@ -278,6 +297,12 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 }
             case .icon(let content):
                 Icon(content: content)
+            case .circleCheck(let isChecked):
+                if isNative {
+                    nativeCircleCheck(isChecked)
+                } else {
+                    circleCheck(isChecked)
+                }
         case .switch(isEnabled: let isEnabled, isOn: let isOn):
             Switch(isOn: .constant(isOn), isEnabled: isEnabled)
         }
@@ -292,6 +317,37 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             .foregroundStyle(Color(uiColor: .systemBlue))
             .padding(.trailing, 2.3)
             .opacity(isChecked ? 1 : 0)
+            .accessibilityHidden(true)
+    }
+
+    /// The default look's selection circle (IOS-4880): a circle, not the square ``Checkbox``, because iOS marks
+    /// multi-select in a list with a circle and keeps squares for forms. The tick is the SF Symbol `checkmark`, the
+    /// glyph iOS uses for a selected row, and scales in with the fill.
+    private func circleCheck(_ isChecked: Bool) -> some View {
+        Circle()
+            .fill(isChecked ? Color.blueNormal : Color.clear)
+            .frame(width: 22, height: 22)
+            .overlay {
+                Circle()
+                    .strokeBorder(isChecked ? Color.blueNormal : Color.cloudDark, lineWidth: 1.5)
+            }
+            .overlay {
+                if isChecked {
+                    Icon(content: .sfSymbol("checkmark", color: .whiteNormal, weight: .bold), size: .compact)
+                        .transition(.scale(scale: 0.6).combined(with: .opacity))
+                }
+            }
+            .animation(.easeInOut(duration: 0.18), value: isChecked)
+            .accessibilityHidden(true)
+    }
+
+    /// Apple's selection indicator (Mail, Photos, Reminders), as the native ``Checkbox`` draws it: a blue tick in a
+    /// filled circle when checked, an empty circle when not; system blue whatever the app tint.
+    private func nativeCircleCheck(_ isChecked: Bool) -> some View {
+        Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
+            // Apple's List selection circle is 21 pt (measured on iOS 27.2): the .title2 symbol.
+            .font(.title2)
+            .foregroundStyle(isChecked ? AnyShapeStyle(Color(uiColor: .systemBlue)) : AnyShapeStyle(.tertiary))
             .accessibilityHidden(true)
     }
 
@@ -362,9 +418,10 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
     
     var accessibilityTraitsToAdd: AccessibilityTraits {
         switch disclosure {
-        case .none, .disclosure, .button(.add), .buttonLink, .checkbox(false, _), .radio(false, _), .icon:
+        case .none, .disclosure, .button(.add), .buttonLink, .checkbox(false, _), .radio(false, _), .icon,
+             .circleCheck(false):
             return []
-        case .button(.remove), .checkbox(true, _), .radio(true, _):
+        case .button(.remove), .checkbox(true, _), .radio(true, _), .circleCheck(true):
             return .isSelected
         case .switch(isEnabled: _, isOn: _):
             return []
@@ -386,6 +443,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {},
         @ViewBuilder content: () -> Content,
         @ViewBuilder headerContent: () -> HeaderContent
@@ -407,6 +465,7 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
         self.content = content()
         self.headerContent = headerContent()
         self.position = disclosurePosition
+        self.headerInsets = headerInsets
     }
 }
 
@@ -426,6 +485,7 @@ public extension ListChoice {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {},
         @ViewBuilder content: () -> Content,
         @ViewBuilder headerContent: () -> HeaderContent
@@ -443,6 +503,7 @@ public extension ListChoice {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: content,
             headerContent: headerContent
@@ -462,6 +523,7 @@ public extension ListChoice {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {},
         @ViewBuilder headerContent: () -> HeaderContent
     ) where Content == EmptyView {
@@ -477,6 +539,7 @@ public extension ListChoice {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: { EmptyView() },
             headerContent: headerContent
@@ -496,6 +559,7 @@ public extension ListChoice {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {},
         @ViewBuilder content: () -> Content
     ) where HeaderContent == EmptyView {
@@ -511,6 +575,7 @@ public extension ListChoice {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: content,
             headerContent: { EmptyView() }
@@ -532,6 +597,7 @@ public extension ListChoice {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {}
     ) where HeaderContent == EmptyView, Content == EmptyView {
         self.init(
@@ -548,6 +614,7 @@ public extension ListChoice {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: { EmptyView() },
             headerContent: { EmptyView() }
@@ -571,6 +638,7 @@ public extension ListChoice where HeaderContent == Text {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {},
         @ViewBuilder content: () -> Content
     ) {
@@ -587,6 +655,7 @@ public extension ListChoice where HeaderContent == Text {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: content
         ) {
@@ -608,6 +677,7 @@ public extension ListChoice where HeaderContent == Text {
         showSeparator: Bool = true,
         showsPressHighlight: Bool = true,
         disclosurePosition: ListChoiceDisclosurePosition = .trailing,
+        headerInsets: ListChoiceHeaderInsets = .default,
         action: @escaping () -> Void = {}
     ) where Content == EmptyView {
         self.init(
@@ -623,6 +693,7 @@ public extension ListChoice where HeaderContent == Text {
             showSeparator: showSeparator,
             showsPressHighlight: showsPressHighlight,
             disclosurePosition: disclosurePosition,
+            headerInsets: headerInsets,
             action: action,
             content: { EmptyView() }
         )
@@ -917,6 +988,46 @@ struct ListChoicePreviews: PreviewProvider {
             ListChoice("Settings", description: "App preferences", icon: .sfSymbol("gearshape.fill", color: nil), iconBackgroundColor: .greenNormal)
             ListChoice("Large tile", description: "iconBackgroundSize 50", icon: .sfSymbol("building.fill", color: nil), iconBackgroundColor: .greenNormal, iconBackgroundSize: .custom(50), showSeparator: false)
         }
+    }
+
+    /// `.circleCheck` and `headerInsets: .none` (IOS-4880): a people picker's rows (avatar, name, selection circle;
+    /// a locked person shows a padlock instead), then the same disclosure on a plain titled row.
+    static var circleCheck: some View {
+        VStack(spacing: 0) {
+            personRow("Alex Morgan", isChecked: true)
+            personRow("Sam Lee", isChecked: false)
+            personRow("Jordan Fitzgerald-Ramirez Montgomery", isChecked: true)
+            personRow("Chris Park", isChecked: true, isLocked: true)
+            ListChoice("Titled row, checked", disclosure: .circleCheck(isChecked: true))
+            ListChoice("Titled row, not checked", disclosure: .circleCheck(isChecked: false), showSeparator: false)
+        }
+        .padding(.horizontal, .medium)
+    }
+
+    /// One person: the header content owns its spacing, so the row adds no insets.
+    static func personRow(_ name: String, isChecked: Bool, isLocked: Bool = false) -> some View {
+        ListChoice(
+            disclosure: isLocked ? .none : .circleCheck(isChecked: isChecked),
+            showSeparator: false,
+            showsPressHighlight: false,
+            headerInsets: .none,
+            headerContent: {
+                HStack(spacing: .xSmall) {
+                    Circle()
+                        .fill(Color.cloudLight)
+                        .frame(width: 32, height: 32)
+                    Text(name, size: .subheadline, color: .custom(.inkDark))
+                        .lineLimit(1)
+                    Spacer(minLength: .xSmall)
+                    if isLocked {
+                        Icon(content: .sfSymbol("lock.fill", color: .inkLight, weight: .regular), size: .compact)
+                    }
+                }
+                .padding(.trailing, isLocked ? 0 : .xSmall)
+                .padding(.vertical, .xSmall)
+                .opacity(isLocked ? 0.6 : 1)
+            }
+        )
     }
 }
 

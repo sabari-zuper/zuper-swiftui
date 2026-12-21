@@ -13,6 +13,7 @@ public struct ButtonLink: View {
     let iconContent: Icon.Content
     let style: TypeStyle
     let size: Size
+    let weight: Font.Weight
     let action: () -> Void
 
     public var body: some View {
@@ -72,7 +73,7 @@ public struct ButtonLink: View {
                                 label,
                                 size: .subheadline,
                                 color: TextColor.custom(colorStyle.color.normal),
-                                weight: .semibold)
+                                weight: weight)
                             .padding(.vertical, verticalPadding)
                         }
                     }
@@ -106,12 +107,16 @@ public struct ButtonLink: View {
 public extension ButtonLink {
 
     /// Creates Zuper ButtonLink component.
+    ///
+    /// - Parameter weight: The label's weight in the default look (`.semibold`), e.g. `.medium` for a link that sits
+    ///   beside a medium value. The native look keeps Apple's regular-weight text button and ignores it.
     init(
         _ label: String = "",
         style :TypeStyle = .default,
         colorStyle: ColorStyle = .primary,
         icon: Icon.Content = .none,
         size: Size = .default,
+        weight: Font.Weight = .semibold,
         action: @escaping () -> Void = {}
     ) {
         self.label = label
@@ -119,6 +124,7 @@ public extension ButtonLink {
         self.colorStyle = colorStyle
         self.iconContent = icon
         self.size = size
+        self.weight = weight
         self.action = action
     }
 }
@@ -370,6 +376,17 @@ struct ButtonLinkPreviews: PreviewProvider {
     static var snapshot: some View {
         storybook
             .padding(.medium)
+    }
+
+    /// `weight:` (IOS-4880): the default `.semibold`, then `.medium` for a link beside a medium value.
+    static var weights: some View {
+        VStack(alignment: .leading, spacing: .medium) {
+            ButtonLink("Check Availability", style: .text, colorStyle: .status(.info))
+            ButtonLink("Check Availability", style: .text, colorStyle: .status(.info), weight: .medium)
+            ButtonLink("Check Availability", style: .text, colorStyle: .status(.info), weight: .regular)
+        }
+        .fixedSize()
+        .padding(.medium)
     }
 }
 

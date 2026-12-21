@@ -29,7 +29,7 @@ What changed in 4.0:
 - **Deprecated** (still work, warnings in the app): Heading → `Text` + `.isHeader`, Illustration → `Image`,
   NotificationBadge → `Badge`, `isSelectable` → `.textSelection(.enabled)`.
 
-Releases (latest **4.1.0**; full list in the guide's Release notes):
+Releases (latest **4.2.0**; full list in the guide's Release notes):
 
 | Version | What |
 |---|---|
@@ -41,6 +41,7 @@ Releases (latest **4.1.0**; full list in the guide's Release notes):
 | 4.0.6 | Native ListChoice tile icon fitted to 66 % of the tile (F41) |
 | 4.0.7 | Native Alert with two actions as small capsules, `cardColor:` `.white` / `.grey` (N13); readable native filled buttons; destructive action as a red text link (N12) |
 | 4.1.0 | Public `Zuper.Button.ButtonStyle(style:size:)` so a `Menu` can look like a Zuper button (IOS-5197) |
+| 4.2.0 | `ListChoice` `.circleCheck(isChecked:)` and `headerInsets: .none`; `ButtonLink(weight:)` (IOS-4880) |
 
 The app (Zuper-iOS `development`) is on **4.0.5** in the default look (PR #2693); 4.0.6 and 4.0.7 change only the native
 look, so users see no difference until the app moves up.

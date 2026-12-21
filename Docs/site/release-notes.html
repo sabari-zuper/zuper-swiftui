@@ -73,7 +73,7 @@ document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=f
 window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
 if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
 </script></head>
-<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.1.0 · default and native</span></header>
+<body><header class="top"><a href="index.html"><b>Zuper Design System</b></a><span>iOS · 4.2.0 · default and native</span></header>
 <div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="index.html">Introduction</a>
@@ -120,7 +120,7 @@ if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=
 <h4>Status</h4>
 <a href="components/Badge.html">Badge</a>
 <a href="components/NotificationBadge.html">NotificationBadge<i>Deprecated</i></a>
-<a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Release notes</h1><p class="lede">The latest release is 4.1.0. 4.0.0 introduced the native variant; the
+<a href="components/BadgeList.html">BadgeList</a></nav><main><h1>Release notes</h1><p class="lede">The latest release is 4.2.0. 4.0.0 introduced the native variant; the
 patch releases after it come from the whole-app audit (IOS-5119). Docs-only changes go to main without a new version.</p>
 <h2>4.0.1 – 4.0.6</h2>
 <table><tr><th>Version</th><th>Look</th><th>Change</th></tr>
@@ -174,4 +174,4 @@ same inset short of the trailing edge.</li>
 <tr><td><code>NotificationBadge(_:style:)</code></td><td><code>Badge(_:style:)</code> (circle for one digit, capsule for more); <code>.badge(n)</code> in a List row or tab bar.</td></tr>
 <tr><td><code>Illustration(_:bundle:layout:)</code></td><td><code>Image(name, bundle:).resizable().scaledToFit()</code> (+ <code>.frame(maxHeight:)</code>). EmptyState / Dialog <code>imgName:</code> unchanged.</td></tr></table>
 <h2>Migrating the app</h2><ol><li>Bump <code>from: "3.0.0"</code> to <code>from: "4.0.5"</code> or later in every module <code>Package.swift</code> and pin it in each <code>Package.resolved</code> (done in the app: PR #2693, 13 Dec 2026, 4.0.5).</li>
-<li>Fix the deprecation warnings: 17 Heading, 60 isSelectable, 4 Illustration, 2 NotificationBadge (migration PR pending).</li></ol><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.1.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
+<li>Fix the deprecation warnings: 17 Heading, 60 isSelectable, 4 Illustration, 2 NotificationBadge (migration PR pending).</li></ol><div class="footer">Zuper Design System for iOS · zuper-swiftui 4.2.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>

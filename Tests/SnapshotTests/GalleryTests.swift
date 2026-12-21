@@ -21,6 +21,7 @@ final class GalleryTests: XCTestCase {
     func test_Button() { gallery(ButtonPreviews.snapshot) }
     func test_Button_menu() { gallery(ButtonPreviews.menuSnapshot) }
     func test_ButtonLink() { gallery(ButtonLinkPreviews.snapshot) }
+    func test_ButtonLink_weights() { gallery(ButtonLinkPreviews.weights) }
     func test_Card() { gallery(CardPreviews.snapshot) }
     func test_Card_additions() { gallery(CardPreviews.additions) }
     func test_Checkbox() { gallery(CheckboxPreviews.snapshot) }
@@ -38,6 +39,7 @@ final class GalleryTests: XCTestCase {
     func test_KeyValue_additions() { gallery(KeyValuePreviews.additions) }
     func test_ListChoice() { gallery(ListChoicePreviews.snapshot) }
     func test_ListChoice_tiles() { gallery(ListChoicePreviews.tiles) }
+    func test_ListChoice_circleCheck() { gallery(ListChoicePreviews.circleCheck) }
     func test_NotificationBadge() { gallery(NotificationBadgePreviews.snapshot) }
     func test_Progress() { gallery(ProgressPreviews.previews) }
     func test_Radio() { gallery(RadioPreviews.snapshot) }

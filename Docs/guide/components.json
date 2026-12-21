@@ -240,7 +240,8 @@
    ".radio for pick-one, .checkbox for pick-several: both show a plain checkmark; for pick-several say so in the Card footer (\"Select all that apply\").",
    "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(Status.critical.nativeTintedTextColor) (readable red, N12).",
    "Keep titles short; put detail in the description.",
-   "Icon tiles (iconBackgroundColor:) take a plain SF Symbol; the tile fits it to two-thirds of its size, so wide and tall symbols look the same size."
+   "Icon tiles (iconBackgroundColor:) take a plain SF Symbol; the tile fits it to two-thirds of its size, so wide and tall symbols look the same size.",
+   "A custom row that owns its spacing (avatar, name, selection circle) takes headerInsets: .none and .circleCheck(isChecked:) for pick-several; don't cancel the row insets with negative padding or draw the circle in the app (IOS-4880)."
   ],
   "dont": [
    "Don't colour info or menu rows blue: only actions.",
@@ -258,6 +259,10 @@
    [
     "ListChoice_tiles",
     "icon tiles"
+   ],
+   [
+    "ListChoice_circleCheck",
+    ".circleCheck and headerInsets: .none (a people picker; a locked person shows a padlock)"
    ]
   ]
  },
@@ -328,15 +333,22 @@
   "do": [
    "Use for secondary actions inside content (\"View all\", \"Add note\", \"Edit\").",
    "Keep the label short and a verb.",
-   "Use .destructive for removing things, and for a destructive action under the main button (N12)."
+   "Use .destructive for removing things, and for a destructive action under the main button (N12).",
+   "A link beside a medium-weight value takes weight: .medium (default look); don't copy ButtonLink into the app to change its weight (IOS-4880)."
   ],
   "dont": [
    "Don't colour a ButtonLink like body text (ink): users can't tell it's tappable. Use .primary (blue).",
    "Don't use it for the main action of a screen: use Button."
   ],
   "a11y": "Button trait; at least 44 pt tall when size is .button.",
-  "code": "ButtonLink(\"View all\") { openAll() }",
-  "snapshot": "ButtonLink"
+  "code": "ButtonLink(\"View all\") { openAll() }\nButtonLink(\"Check Availability\", style: .text, colorStyle: .status(.info), weight: .medium) { check() }",
+  "snapshot": "ButtonLink",
+  "more_snapshots": [
+   [
+    "ButtonLink_weights",
+    "weight: .semibold (default), .medium, .regular"
+   ]
+  ]
  },
  {
   "name": "Switch",

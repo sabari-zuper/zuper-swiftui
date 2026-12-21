@@ -441,5 +441,8 @@ Each rule can be checked in code review or with grep.
 - Do give inline messages one action where you can (drawn as text, N10); two actions are small capsules (N13). Don't use a two-button Alert for a routine error.
 - Do give a `Menu` the button look with `.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))`; don't copy
   the button style into app code (IOS-5197).
+- Do give a custom row that owns its spacing `ListChoice(headerInsets: .none)` and pick-several rows `.circleCheck(isChecked:)`;
+  don't cancel the row insets with negative padding or draw the selection circle in app code (IOS-4880).
+- Do set `ButtonLink(weight: .medium)` for a link beside a medium value; don't copy `ButtonLink` to change its weight (IOS-4880).
 - Do put a destructive action next to the main button as a red text link under it (`ButtonLink(..., colorStyle: .destructive)`, N12); don't stack two filled buttons.
 - Don't use `EmptyState` for hints such as a search start prompt; use a secondary `Text`.

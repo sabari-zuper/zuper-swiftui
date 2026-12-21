@@ -73,7 +73,7 @@ document.querySelectorAll('nav h4').forEach(h=>{let n=h.nextElementSibling,any=f
 window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t)return;const hs=[...document.querySelectorAll('main h2')];
 if(!hs.length){t.remove();return}t.innerHTML='<b>On this page</b>'+hs.map((h,i)=>{if(!h.id)h.id='s'+i+'-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('')})
 </script></head>
-<body><header class="top"><a href="../index.html"><b>Zuper Design System</b></a><span>iOS · 4.1.0 · default and native</span></header>
+<body><header class="top"><a href="../index.html"><b>Zuper Design System</b></a><span>iOS · 4.2.0 · default and native</span></header>
 <div class="wrap"><nav><input type="search" placeholder="Search" oninput="filterNav(this.value)" aria-label="Search the guide">
 <h4>Guide</h4>
 <a href="../index.html">Introduction</a>
@@ -161,4 +161,4 @@ from these and match within 1 pt on iOS 26 and 27 (see <a href="../layout.html">
 On iOS 17 and 18 it uses those systems' own metrics (44 pt rows, 10 pt corners, uppercase headers); small differences there are accepted.</p>
 <h2>Related</h2><div class="grid"><a class="card" href="Card.html"><b>Card</b><span>A grouped section: optional header, rows or content in a rounded box, optional footer.</span></a><a class="card" href="KeyValue.html"><b>KeyValue</b><span>A label and its value, read-only.</span></a><a class="card" href="ListChoice.html"><b>ListChoice</b><span>A tappable row: title, optional description and icon, and something on the right (chevron, checkmark, switch, button).</span></a></div>
 <h2>Change log</h2><table><tr><th>Version</th><th>Change</th></tr><tr><td>4.0.0</td><td>DisclosureGroup; iOS 17 chevron; Edit via long-press + Edit button (N5).</td></tr><tr><td>4.0.4</td><td>default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.</td></tr></table>
-<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.1.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
+<div class="footer">Zuper Design System for iOS · zuper-swiftui 4.2.0 · generated from Docs/guide by scripts/build-docs.py</div></main><aside class="toc"></aside></div></body></html>
