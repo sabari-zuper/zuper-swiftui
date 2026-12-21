@@ -73,8 +73,8 @@ Components with a decided native look (keep them that way):
 - **Menu with a button look:** `.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))`, label text and
   padding from `Button.Size` / `Button.Style`; never copy the style into app code (IOS-5197).
 - **Custom rows and links (IOS-4880):** a row that owns its spacing takes `ListChoice(headerInsets: .none)`, pick-several
-  people rows `.circleCheck(isChecked:)`; a link beside a medium value `ButtonLink(weight: .medium)`. Never negative padding,
-  a hand-drawn circle or a copied `ButtonLink` in app code.
+  people rows `.checkbox(isChecked:)`; a link beside a medium value `ButtonLink(weight: .medium)`. Never negative padding,
+  a hand-drawn selection mark or a copied `ButtonLink` in app code.
 - **Toast (N9):** Liquid Glass HUD capsule at the bottom above the tab bar, subheadline regular, announced to VoiceOver.
 - **Dialog:** the system alert: 48 pt grey capsule buttons that darken when pressed.
 - **EmptyState (N11):** compact: image up to 88 pt, headline title, secondary subheadline message, one regular-size

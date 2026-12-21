@@ -377,10 +377,6 @@
      "30 pt tile in Apple's Label icon column (3 pt inside the inset, text 40 pt after; 44 on 17); white SF Symbol fitted inside 66 % of the tile (about 20 pt), as Apple's Settings icons (F41)"
     ],
     [
-     ".circleCheck",
-     "default look: 22 pt blueNormal circle, white bold tick, 1.5 pt cloudDark ring when not checked; native: Apple's selection circle (checkmark.circle.fill / circle, system blue, 21 pt)"
-    ],
-    [
      "headerInsets: .none",
      "no row insets: header content and disclosure flush with the row's edges"
     ]
@@ -400,7 +396,7 @@
     "4.0.0: native icon tiles sit in Apple's Label icon column (tile 3 pt inside the inset, text 40 pt after it, glyph body / large scale like Apple's); separators stop short of the trailing edge on 26 / 27 (review 27).",
     "4.0.4: default look: lines, borders and grey fills back to the 3.0.13 greys and light-mode status tints back to 3.0.13 (decision C5, audit IOS-5119); native unchanged.",
     "4.0.6: native icon tile glyph fitted inside 66 % of the tile like Apple's Settings (19–21 pt in a 29 pt tile); at text size wide symbols (checklist, ruler) touched the edges (F41, audit DS-7). New gallery snapshot test_ListChoice_tiles.",
-    "4.2.0: .circleCheck(isChecked:) disclosure (VoiceOver 'selected' when checked) and headerInsets: .none, so a custom row such as a people picker needs no negative padding or hand-drawn circle; default rows unchanged (IOS-4880). New snapshot test_ListChoice_circleCheck."
+    "4.2.0: headerInsets: .none, so a custom row such as a people picker needs no negative padding and takes .checkbox(isChecked:) instead of a hand-drawn mark; default rows unchanged (IOS-4880). New snapshot test_ListChoice_headerInsets."
    ]
   },
   "Timeline": {

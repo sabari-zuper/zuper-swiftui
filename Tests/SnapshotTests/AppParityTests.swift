@@ -4,12 +4,14 @@ import XCTest
 @testable import Zuper
 
 /// IOS-4880: the app restyled two components because each lacked one option. These tests render the app's
-/// workaround ("before", copied from Zuper-iOS) and the new option ("after") in the default look, light and dark,
-/// and fail on any pixel that differs, so moving the app to the option changes nothing on screen.
+/// workaround ("before", copied from Zuper-iOS) and the new option ("after") in the default look, light and dark.
 ///
 /// - `SlotSchedulerComponents.swift` (technician row): `ListChoice` with `.padding(.horizontal, -.medium)` and a
-///   hand-drawn circle → `headerInsets: .none` + `.circleCheck(isChecked:)`.
-/// - `ScheduleCheckAvailabilityLink.swift`: a copy of `ButtonLink` drawn medium → `ButtonLink(weight: .medium)`.
+///   hand-drawn circle → `headerInsets: .none` + the existing `.checkbox(isChecked:)`. The circle becomes the
+///   library's square checkbox (the one intended change, decided on the ticket), so the insets are checked pixel
+///   for pixel with the same checkbox on both sides, and the circle → square swap only keeps the row's size.
+/// - `ScheduleCheckAvailabilityLink.swift`: a copy of `ButtonLink` drawn medium → `ButtonLink(weight: .medium)`,
+///   pixel for pixel.
 ///
 /// `PARITY_OUT=<folder>` (`TEST_RUNNER_PARITY_OUT` for xcodebuild) also writes each pair as PNGs.
 final class AppParityTests: XCTestCase {
@@ -21,16 +23,31 @@ final class AppParityTests: XCTestCase {
         ("Chris Park", true, true),
     ]
 
-    func test_technicianRow_circleCheck_matchesAppRow() {
-        let before = VStack(spacing: 0) {
-            ForEach(Self.people, id: \.name) { AppTechnicianRow(name: $0.name, isSelected: $0.isChecked, isLocked: $0.isLocked) }
+    /// `headerInsets: .none` puts everything where the negative padding did: same checkbox, same pixels.
+    func test_technicianRow_headerInsets_matchesAppRow() {
+        assertSamePixels(appRows(mark: .checkbox), newRows, name: "technician-row-insets")
+    }
+
+    /// Today's rows (hand-drawn circle) next to the new ones (square checkbox): the row keeps its size, only the
+    /// mark changes. Writes `technician-row.*` for the ticket.
+    func test_technicianRow_checkbox_keepsRowSize() {
+        assertSameSize(appRows(mark: .circle), newRows, name: "technician-row")
+    }
+
+    private func appRows(mark: AppTechnicianRow.Mark) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Self.people, id: \.name) {
+                AppTechnicianRow(name: $0.name, isSelected: $0.isChecked, isLocked: $0.isLocked, mark: mark)
+            }
         }
-        let after = VStack(spacing: 0) {
+    }
+
+    private var newRows: some View {
+        VStack(spacing: 0) {
             ForEach(Self.people, id: \.name) {
                 ListChoicePreviews.personRow($0.name, isChecked: $0.isChecked, isLocked: $0.isLocked)
             }
         }
-        assertSamePixels(before, after, name: "technician-row")
     }
 
     func test_checkAvailability_weight_matchesAppLink() {
@@ -44,11 +61,15 @@ final class AppParityTests: XCTestCase {
 // MARK: - The app's views as they are today (Zuper-iOS development, 2026-12-21)
 
 /// `SlotSchedulerComponents.technicianRow` + `selectionMark`, with `SlotInitialsAvatar`'s circle (initials left out:
-/// the same text in both rows).
+/// the same text in both rows). `mark: .checkbox` swaps the hand-drawn circle for the library checkbox, to check the
+/// insets alone.
 private struct AppTechnicianRow: View {
+    enum Mark { case circle, checkbox }
+
     let name: String
     let isSelected: Bool
     let isLocked: Bool
+    let mark: Mark
 
     var body: some View {
         ListChoice(
@@ -65,6 +86,8 @@ private struct AppTechnicianRow: View {
                     Spacer(minLength: .xSmall)
                     if isLocked {
                         Icon(content: .sfSymbol("lock.fill", color: .inkLight, weight: .regular), size: .compact)
+                    } else if mark == .checkbox {
+                        Checkbox(state: .normal, isChecked: isSelected)
                     } else {
                         selectionMark
                     }
@@ -129,6 +152,16 @@ private extension AppParityTests {
 
     func assertSamePixels<A: View, B: View>(_ before: A, _ after: B, name: String,
                                            file: StaticString = #filePath, line: UInt = #line) {
+        compare(before, after, name: name, pixels: true, file: file, line: line)
+    }
+
+    func assertSameSize<A: View, B: View>(_ before: A, _ after: B, name: String,
+                                         file: StaticString = #filePath, line: UInt = #line) {
+        compare(before, after, name: name, pixels: false, file: file, line: line)
+    }
+
+    private func compare<A: View, B: View>(_ before: A, _ after: B, name: String, pixels: Bool,
+                                           file: StaticString, line: UInt) {
         for (mode, style) in [("light", UIUserInterfaceStyle.light), ("dark", .dark)] {
             guard let old = render(before, style: style), let new = render(after, style: style),
                   let oldData = old.pngData(), let newData = new.pngData() else {
@@ -142,7 +175,9 @@ private extension AppParityTests {
                 try? newData.write(to: url.appendingPathComponent("\(name).\(mode).after.png"))
             }
             XCTAssertEqual(old.size, new.size, "[\(name) \(mode)] size", file: file, line: line)
-            XCTAssertTrue(oldData == newData, "[\(name) \(mode)] pixels differ", file: file, line: line)
+            if pixels {
+                XCTAssertTrue(oldData == newData, "[\(name) \(mode)] pixels differ", file: file, line: line)
+            }
         }
     }
 }

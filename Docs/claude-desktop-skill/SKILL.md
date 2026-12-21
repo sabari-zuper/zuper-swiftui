@@ -60,7 +60,7 @@ offer the native version.
 5. **Decided looks:** DropDown draws Apple's chevrons only; Alert is a compact inline message on a white card (one action
    as text, two as small capsules; `cardColor: .grey` optional); a destructive action under the main button is a red
    `ButtonLink`, not a second filled button; filled status / destructive buttons use the deeper fill; a `Menu` that looks like a button uses
-   `.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))`; pick-several rows with an avatar use `ListChoice(headerInsets: .none)` with `.circleCheck(isChecked:)`; a link beside a medium value is `ButtonLink(weight: .medium)`; Toast is a glass HUD capsule at the bottom, regular weight; Dialog is the system alert; EmptyState is a
+   `.menuStyle(.button).buttonStyle(Zuper.Button.ButtonStyle(style: .primary))`; pick-several rows with an avatar use `ListChoice(headerInsets: .none)` with `.checkbox(isChecked:)`; a link beside a medium value is `ButtonLink(weight: .medium)`; Toast is a glass HUD capsule at the bottom, regular weight; Dialog is the system alert; EmptyState is a
    compact block (headline title, brand button); Skeleton is static.
 6. **Check:** light and dark, the largest accessibility text size, text contrast ≥ 4.5:1, and the do / don't list in
    `DESIGN.md`. Explain any rule you bend.

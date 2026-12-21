@@ -241,7 +241,7 @@
    "A row that performs an action (Sign Out, Add) has a blue title: titleColor: .custom(.systemBlue); destructive actions red: .custom(Status.critical.nativeTintedTextColor) (readable red, N12).",
    "Keep titles short; put detail in the description.",
    "Icon tiles (iconBackgroundColor:) take a plain SF Symbol; the tile fits it to two-thirds of its size, so wide and tall symbols look the same size.",
-   "A custom row that owns its spacing (avatar, name, selection circle) takes headerInsets: .none and .circleCheck(isChecked:) for pick-several; don't cancel the row insets with negative padding or draw the circle in the app (IOS-4880)."
+   "A custom row that owns its spacing (avatar, name, checkbox) takes headerInsets: .none and .checkbox(isChecked:) for pick-several; don't cancel the row insets with negative padding or draw a selection mark in the app (IOS-4880)."
   ],
   "dont": [
    "Don't colour info or menu rows blue: only actions.",
@@ -261,8 +261,8 @@
     "icon tiles"
    ],
    [
-    "ListChoice_circleCheck",
-    ".circleCheck and headerInsets: .none (a people picker; a locked person shows a padlock)"
+    "ListChoice_headerInsets",
+    "headerInsets: .none with .checkbox (a people picker; a locked person shows a padlock)"
    ]
   ]
  },

@@ -27,12 +27,6 @@ public enum ListChoiceDisclosure: Equatable {
     case `switch`(isEnabled: Bool = true, isOn: Bool = true)
     /// An icon content.
     case icon(Icon.Content)
-    /// A non-interactive selection circle for picking several items from a list (Mail's edit mode, Photos).
-    ///
-    /// Default look: a 22 pt `blueNormal` circle with a white bold tick, and a 1.5 pt `cloudDark` ring when not
-    /// checked; the tick scales in with the fill. Native: Apple's selection indicator (`checkmark.circle.fill` in
-    /// system blue, `circle` when not checked), as ``Checkbox`` draws it in that look.
-    case circleCheck(isChecked: Bool = true)
 }
 
 /// The horizontal insets a ``ListChoice`` adds around its header and its disclosure.
@@ -41,7 +35,7 @@ public enum ListChoiceHeaderInsets: Equatable {
     /// the trailing edge when it has no disclosure; the disclosure is inset on both sides.
     case `default`
     /// No row insets: the header content and the disclosure sit flush with the row's edges, and the caller's
-    /// content owns its spacing (a custom row such as an avatar, a name and a selection circle).
+    /// content owns its spacing (a custom row such as an avatar, a name and a checkbox).
     case none
 }
 /// Size options for ListChoice icon background.
@@ -297,12 +291,6 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
                 }
             case .icon(let content):
                 Icon(content: content)
-            case .circleCheck(let isChecked):
-                if isNative {
-                    nativeCircleCheck(isChecked)
-                } else {
-                    circleCheck(isChecked)
-                }
         case .switch(isEnabled: let isEnabled, isOn: let isOn):
             Switch(isOn: .constant(isOn), isEnabled: isEnabled)
         }
@@ -317,37 +305,6 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
             .foregroundStyle(Color(uiColor: .systemBlue))
             .padding(.trailing, 2.3)
             .opacity(isChecked ? 1 : 0)
-            .accessibilityHidden(true)
-    }
-
-    /// The default look's selection circle (IOS-4880): a circle, not the square ``Checkbox``, because iOS marks
-    /// multi-select in a list with a circle and keeps squares for forms. The tick is the SF Symbol `checkmark`, the
-    /// glyph iOS uses for a selected row, and scales in with the fill.
-    private func circleCheck(_ isChecked: Bool) -> some View {
-        Circle()
-            .fill(isChecked ? Color.blueNormal : Color.clear)
-            .frame(width: 22, height: 22)
-            .overlay {
-                Circle()
-                    .strokeBorder(isChecked ? Color.blueNormal : Color.cloudDark, lineWidth: 1.5)
-            }
-            .overlay {
-                if isChecked {
-                    Icon(content: .sfSymbol("checkmark", color: .whiteNormal, weight: .bold), size: .compact)
-                        .transition(.scale(scale: 0.6).combined(with: .opacity))
-                }
-            }
-            .animation(.easeInOut(duration: 0.18), value: isChecked)
-            .accessibilityHidden(true)
-    }
-
-    /// Apple's selection indicator (Mail, Photos, Reminders), as the native ``Checkbox`` draws it: a blue tick in a
-    /// filled circle when checked, an empty circle when not; system blue whatever the app tint.
-    private func nativeCircleCheck(_ isChecked: Bool) -> some View {
-        Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
-            // Apple's List selection circle is 21 pt (measured on iOS 27.2): the .title2 symbol.
-            .font(.title2)
-            .foregroundStyle(isChecked ? AnyShapeStyle(Color(uiColor: .systemBlue)) : AnyShapeStyle(.tertiary))
             .accessibilityHidden(true)
     }
 
@@ -418,10 +375,9 @@ public struct ListChoice<HeaderContent: View, Content: View>: View {
     
     var accessibilityTraitsToAdd: AccessibilityTraits {
         switch disclosure {
-        case .none, .disclosure, .button(.add), .buttonLink, .checkbox(false, _), .radio(false, _), .icon,
-             .circleCheck(false):
+        case .none, .disclosure, .button(.add), .buttonLink, .checkbox(false, _), .radio(false, _), .icon:
             return []
-        case .button(.remove), .checkbox(true, _), .radio(true, _), .circleCheck(true):
+        case .button(.remove), .checkbox(true, _), .radio(true, _):
             return .isSelected
         case .switch(isEnabled: _, isOn: _):
             return []
@@ -990,16 +946,15 @@ struct ListChoicePreviews: PreviewProvider {
         }
     }
 
-    /// `.circleCheck` and `headerInsets: .none` (IOS-4880): a people picker's rows (avatar, name, selection circle;
-    /// a locked person shows a padlock instead), then the same disclosure on a plain titled row.
-    static var circleCheck: some View {
+    /// `headerInsets: .none` (IOS-4880): a people picker's rows (avatar, name, checkbox; a locked person shows a
+    /// padlock instead), then a row with the default insets for comparison.
+    static var headerInsets: some View {
         VStack(spacing: 0) {
             personRow("Alex Morgan", isChecked: true)
             personRow("Sam Lee", isChecked: false)
             personRow("Jordan Fitzgerald-Ramirez Montgomery", isChecked: true)
             personRow("Chris Park", isChecked: true, isLocked: true)
-            ListChoice("Titled row, checked", disclosure: .circleCheck(isChecked: true))
-            ListChoice("Titled row, not checked", disclosure: .circleCheck(isChecked: false), showSeparator: false)
+            ListChoice("Default insets, for comparison", disclosure: .checkbox(isChecked: true), showSeparator: false)
         }
         .padding(.horizontal, .medium)
     }
@@ -1007,7 +962,7 @@ struct ListChoicePreviews: PreviewProvider {
     /// One person: the header content owns its spacing, so the row adds no insets.
     static func personRow(_ name: String, isChecked: Bool, isLocked: Bool = false) -> some View {
         ListChoice(
-            disclosure: isLocked ? .none : .circleCheck(isChecked: isChecked),
+            disclosure: isLocked ? .none : .checkbox(isChecked: isChecked),
             showSeparator: false,
             showsPressHighlight: false,
             headerInsets: .none,

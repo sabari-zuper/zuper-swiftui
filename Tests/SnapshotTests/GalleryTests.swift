@@ -39,7 +39,7 @@ final class GalleryTests: XCTestCase {
     func test_KeyValue_additions() { gallery(KeyValuePreviews.additions) }
     func test_ListChoice() { gallery(ListChoicePreviews.snapshot) }
     func test_ListChoice_tiles() { gallery(ListChoicePreviews.tiles) }
-    func test_ListChoice_circleCheck() { gallery(ListChoicePreviews.circleCheck) }
+    func test_ListChoice_headerInsets() { gallery(ListChoicePreviews.headerInsets) }
     func test_NotificationBadge() { gallery(NotificationBadgePreviews.snapshot) }
     func test_Progress() { gallery(ProgressPreviews.previews) }
     func test_Radio() { gallery(RadioPreviews.snapshot) }
