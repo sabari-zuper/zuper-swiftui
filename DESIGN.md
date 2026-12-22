@@ -260,7 +260,7 @@ says, comparison with Apple, change log. Each component maps to one Apple contro
 | DropDown | menu `Picker` row | Apple's chevrons only (N7): ⌃⌄ for a menu, `chevron.right` + grey value for navigation, none for `.none` |
 | Collapse | `DisclosureGroup` | Children indented 20 pt |
 | Button | `.borderedProminent` / `.bordered` | Brand colour; capsule; no glass; destructive and status fills in the deeper status fill (4.5:1) |
-| ButtonLink | `.borderless` button | Blue; destructive in the readable red (N12) |
+| ButtonLink | `.borderless` button | Blue; destructive in the readable red (N12); 44 pt tap area, no extra layout room (4.1.1) |
 | Switch | `Toggle` | Green, both variants |
 | Checkbox / Radio | List edit-mode selection circle | Blue, 21 pt |
 | Text | `Text` with a text style | Always pass `size:` |
