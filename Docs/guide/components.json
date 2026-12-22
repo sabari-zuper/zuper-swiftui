@@ -320,7 +320,7 @@
   "group": "Controls",
   "summary": "A less important action shown as text.",
   "apple": "A text button: SwiftUI Button with .borderless style.",
-  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is the readable red (Status.critical.nativeTintedTextColor, 5.7:1 light / 6.7:1 dark; N12); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font.",
+  "native": "Apple's text button (.borderless), pixel-identical to SwiftUI.Button on iOS 27.2 / 26.5 / 17.5 in light, dark and accessibility sizes (Gallery -audit Links). Tappable text is blue (B1): .primary is system blue, set explicitly so the app's black root tint doesn't make it black; destructive is the readable red (Status.critical.nativeTintedTextColor, 5.7:1 light / 6.7:1 dark; N12); Zuper tokens passed as .custom become system colours (blue → system blue, ink dark → label, ink normal → secondary label, red → system red). SF Symbol icons take the text's font. Tap area (4.1.1): at least 44 pt tall at every size, 44 × 44 for an icon-only link (HIG); a `.default` link reports its text's own size to its parent, so one-line links take no extra layout room.",
   "use": [
    "Secondary actions: \"View all\", \"Edit\", \"Show more\"."
   ],
@@ -328,7 +328,8 @@
   "do": [
    "Use for secondary actions inside content (\"View all\", \"Add note\", \"Edit\").",
    "Keep the label short and a verb.",
-   "Use .destructive for removing things, and for a destructive action under the main button (N12)."
+   "Use .destructive for removing things, and for a destructive action under the main button (N12).",
+   "Rely on the link's own 44 pt tap area (4.1.1); don't wrap a ButtonLink in a bigger frame to grow it (a frame outside a Button doesn't grow its hit area)."
   ],
   "dont": [
    "Don't colour a ButtonLink like body text (ink): users can't tell it's tappable. Use .primary (blue).",

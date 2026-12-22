@@ -24,35 +24,42 @@ public struct ButtonLink: View {
     }
 
     private var nativeBody: some View {
-        SwiftUI.Button(role: colorStyle == .destructive ? .destructive : nil, action: action) {
-            HStack(spacing: .xSmall) {
-                // SF Symbols take the text's font, as in Apple's buttons (review 21/33).
-                if style != .text, case .sfSymbol(let name, _, let weight) = iconContent {
-                    if style == .icon {
-                        Image(systemName: name).fontWeight(weight)
+        // 4.1.1 (IOS-5212): a 44 pt tap area at every size, 44 × 44 for an icon-only link (HIG). A `.default` link reports
+        // its text's own size to its parent, so the extra area takes no layout room: one-line links sit where they did.
+        NativeTapAreaLayout(isOn: size == .default, includesWidth: style == .icon) {
+            SwiftUI.Button(role: colorStyle == .destructive ? .destructive : nil, action: action) {
+                HStack(spacing: .xSmall) {
+                    // SF Symbols take the text's font, as in Apple's buttons (review 21/33).
+                    if style != .text, case .sfSymbol(let name, _, let weight) = iconContent {
+                        if style == .icon {
+                            Image(systemName: name).fontWeight(weight)
+                        } else {
+                            SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
+                        }
                     } else {
-                        SwiftUI.Label { SwiftUI.Text(label) } icon: { Image(systemName: name).fontWeight(weight) }
-                    }
-                } else {
-                    if style != .text {
-                        Icon(content: iconContent, size: iconSize)
-                    }
-                    if style != .icon {
-                        SwiftUI.Text(label)
+                        if style != .text {
+                            Icon(content: iconContent, size: iconSize)
+                        }
+                        if style != .icon {
+                            SwiftUI.Text(label)
+                        }
                     }
                 }
+                .font(.body)
+                // Fills what `NativeTapAreaLayout` proposes (44 pt), and is only as tall as its text when asked for its own size.
+                .frame(maxWidth: size == .default && style == .icon ? .infinity : size.maxWidth,
+                       minHeight: size == .default ? nil : 44,
+                       maxHeight: size == .default ? .infinity : nil)
+                .contentShape(Rectangle())
+                // Destructive text in the readable red (5.7:1 light, 6.7:1 dark); system red text is 3.2:1 on the grouped
+                // background (decision A1). A destructive action next to the main button is this text button, not a
+                // second filled button (decision N12).
+                .foregroundStyle(colorStyle == .destructive
+                    ? AnyShapeStyle(Color(uiColor: Status.critical.nativeTintedTextColor)) : AnyShapeStyle(.tint))
             }
-            .font(.body)
-            .frame(maxWidth: size.maxWidth, minHeight: size == .default ? nil : 44)
-            .contentShape(Rectangle())
-            // Destructive text in the readable red (5.7:1 light, 6.7:1 dark); system red text is 3.2:1 on the grouped
-            // background (decision A1). A destructive action next to the main button is this text button, not a
-            // second filled button (decision N12).
-            .foregroundStyle(colorStyle == .destructive
-                ? AnyShapeStyle(Color(uiColor: Status.critical.nativeTintedTextColor)) : AnyShapeStyle(.tint))
+            .buttonStyle(.borderless)
+            .tint(colorStyle.nativeTint)
         }
-        .buttonStyle(.borderless)
-        .tint(colorStyle.nativeTint)
     }
 
     private var zuperBody: some View {
@@ -392,5 +399,33 @@ struct ButtonLinkDynamicTypePreviews: PreviewProvider {
     @ViewBuilder static var content: some View {
         ButtonLinkPreviews.standalone
         ButtonLinkPreviews.storybookSizes
+    }
+}
+
+/// 4.1.1 (IOS-5212): gives a native `.default` `ButtonLink` a 44 pt tap area without taking layout room. It reports the
+/// link's own (text) size to its parent and places the button at least 44 pt tall (and 44 pt wide for an icon-only link),
+/// centred on that size, so the extra area overhangs evenly. A link taller than 44 pt (wrapping text) keeps its height.
+struct NativeTapAreaLayout: SwiftUI.Layout {
+    static let side: CGFloat = 44
+    var isOn: Bool
+    var includesWidth: Bool
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let link = subviews.first else { return .zero }
+        guard isOn else { return link.sizeThatFits(proposal) }
+        // The link's own size: its width as proposed (an icon-only link: its ideal width), its height as its text needs.
+        return link.sizeThatFits(ProposedViewSize(width: includesWidth ? nil : proposal.width, height: nil))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let link = subviews.first else { return }
+        guard isOn else {
+            link.place(at: bounds.origin, proposal: proposal)
+            return
+        }
+        let width = includesWidth ? max(Self.side, bounds.width) : bounds.width
+        let height = max(Self.side, bounds.height)
+        link.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center,
+                   proposal: ProposedViewSize(width: width, height: height))
     }
 }

@@ -511,7 +511,8 @@
    ],
    "changelog": [
     "4.0.0: primary system blue explicitly; icons sized like Apple's.",
-    "4.0.7: destructive text in the readable red (N12); system red text was 3.2:1 on the grouped background."
+    "4.0.7: destructive text in the readable red (N12); system red text was 3.2:1 on the grouped background.",
+    "4.1.1: native tap area at least 44 pt (44 × 44 icon-only) at every size, with no layout change for one-line links (IOS-5212; before, a `.default` link was ~22 pt tall)."
    ]
   },
   "Switch": {
