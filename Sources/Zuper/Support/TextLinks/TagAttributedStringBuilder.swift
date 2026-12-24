@@ -35,10 +35,17 @@ final class TagAttributedStringBuilder {
 
         attributedString.addAttributes(textAttributes, range: NSRange(location: 0, length: string.utf16.count))
 
-        var results: [TagAttributedStringBuilderTagFinder.Result] = []
+        // IOS-638: keep going only while a pass replaced at least one tag.
+        // The old exit, "until no tag is left", never came when a tag matched but could not be converted
+        // (an <a> whose href is not a valid URL, e.g. `<a href="http://[">`, or a <ref> without an accent
+        // colour): that tag stays in the text, so every pass found it again and the main thread spun forever.
+        // Seen as a full app freeze on a job's Details tab (custom field with a broken link).
+        // Every successful replacement makes the string shorter, so this loop always ends.
+        var didReplace = false
 
         repeat {
-            results = tagFinder.innermostResults(for: attributedString.string)
+            didReplace = false
+            let results = tagFinder.innermostResults(for: attributedString.string)
 
             results.sorted(by: \.ranges[0].lowerBound).reversed().forEach { result in
 
@@ -56,9 +63,10 @@ final class TagAttributedStringBuilder {
 
                 let nsRange = NSRange(result.ranges[0], in: result.input)
                 attributedString.replaceCharacters(in: nsRange, with: tagAttributedString)
+                didReplace = true
             }
 
-        } while results.count > 0
+        } while didReplace
 
         return attributedString
     }
@@ -110,35 +118,46 @@ struct TagAttributedStringBuilderTagFinder {
 
     let tags: [TagAttributedStringBuilder.Tag]
 
-    func hasMatches(for input: String) -> Bool {
-
-        let regularExpressions: [(TagAttributedStringBuilder.Tag, NSRegularExpression)] = tags.map { tag in
+    /// IOS-638: the tag expressions are compiled once per app run and shared.
+    /// Before, `hasMatches` and `innermostResults` compiled all of them on every call, and `ZText.body` calls
+    /// `hasMatches` (through `containsHtmlFormatting`) on every render. A list of texts re-measured by a lazy
+    /// stack compiled hundreds of expressions on the main thread: Sentry "App Hanging for at least 2000 ms"
+    /// with `NSRegularExpression.init` under `ZText.body` (ZUPER-IOS-329 / 4H6).
+    /// `NSRegularExpression` is immutable and safe to share between threads.
+    private static let expressions: [TagAttributedStringBuilder.Tag: NSRegularExpression] = Dictionary(
+        uniqueKeysWithValues: TagAttributedStringBuilder.Tag.allCases.map { tag in
             do {
-                return try (tag, NSRegularExpression(pattern: tag.pattern))
+                return (tag, try NSRegularExpression(pattern: tag.pattern))
             } catch {
-                fatalError("Invalid pattern")
+                fatalError("Invalid pattern for \(tag): \(tag.pattern)")
             }
         }
+    )
 
-        let matches = regularExpressions.flatMap { tag, expression in
-            expression.matches(in: input, range: NSRange(location: 0, length: input.utf16.count)).map { (tag, $0) }
-        }
+    /// Every tag pattern starts with "<", so text without one cannot hold a tag and needs no regular expression.
+    /// Most texts are plain, so this skips the expensive part for nearly every render.
+    /// Checked on UTF-8 bytes, not `Character`s: "<" followed by a combining mark is a different `Character`,
+    /// and a `Character` check would miss it while the expressions (which work on UTF-16) would not.
+    private static func mayContainTag(_ input: String) -> Bool {
+        input.utf8.contains(UInt8(ascii: "<"))
+    }
 
-        return matches.isEmpty == false
+    func hasMatches(for input: String) -> Bool {
+        guard Self.mayContainTag(input) else { return false }
+
+        // IOS-638: stop at the first match; this answers yes / no on every `ZText` render.
+        let range = NSRange(location: 0, length: input.utf16.count)
+        return tags.contains { tag in Self.expressions[tag]?.firstMatch(in: input, range: range) != nil }
     }
 
     func innermostResults(for input: String) -> [Result] {
+        guard Self.mayContainTag(input) else { return [] }
 
-        let regularExpressions: [(TagAttributedStringBuilder.Tag, NSRegularExpression)] = tags.map { tag in
-            do {
-                return try (tag, NSRegularExpression(pattern: tag.pattern))
-            } catch {
-                fatalError("Invalid pattern")
-            }
-        }
+        let range = NSRange(location: 0, length: input.utf16.count)
 
-        let matches = regularExpressions.flatMap { tag, expression in
-            expression.matches(in: input, range: NSRange(location: 0, length: input.utf16.count)).map { (tag, $0) }
+        // In `tags` order, so results come out in the same order as before the expressions were shared.
+        let matches = tags.flatMap { tag in
+            (Self.expressions[tag]?.matches(in: input, range: range) ?? []).map { (tag, $0) }
         }
 
         let results = matches.map { match in Result(input: input, tag: match.0, textCheckingResult: match.1) }

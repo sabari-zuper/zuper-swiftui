@@ -34,6 +34,11 @@ let package = Package(
             name: "ZuperStorybook",
             dependencies: ["Zuper"]
         ),
+        // Logic tests that need no snapshots, e.g. ZText tag detection and conversion (IOS-638).
+        .testTarget(
+            name: "ZuperTests",
+            dependencies: ["Zuper"]
+        ),
         // Every component's preview states in each variant (IOS-4997). See Tests/SnapshotTests/README.md.
         .testTarget(
             name: "SnapshotTests",
